@@ -57,3 +57,13 @@ def test_bitset_blast_radius_matches_bfs(seed):
     fast = g.blast_radius()
     for v in names:
         assert fast[v] == len(g.downstream(v))
+
+
+def test_communities_split_two_cliques():
+    a = [f"a{i}" for i in range(5)]
+    b = [f"b{i}" for i in range(5)]
+    edges = {u: {v for v in grp if v < u} for grp in (a, b) for u in grp}
+    edges["b0"] = {"a0"}  # one bridge
+    c = Graph(a + b, edges).communities()
+    assert len({c[x] for x in a}) == 1 and len({c[x] for x in b}) == 1
+    assert c["a0"] != c["b0"]

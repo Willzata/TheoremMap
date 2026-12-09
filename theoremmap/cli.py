@@ -109,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
     sh.add_argument("--only", nargs="*")
     sh.add_argument("--min-lines", type=int, default=5, help="skip proofs shorter than this")
     sh.add_argument("--workers", type=int, default=4)
+    cl = sub.add_parser("cluster", help="Stage 4: group declarations into topics and name them")
+    cl.add_argument("graph", type=Path)
+    cl.add_argument("--min-size", type=int, default=5)
+    cl.add_argument("--model", default=None)
     st = sub.add_parser("story", help="numbered walkthrough of how the main result is proved")
     st.add_argument("graph", type=Path)
     st.add_argument("--root", help="main result (default: deepest theorem)")
@@ -150,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
         run_prune_project(args)
     elif args.cmd == "shrink":
         run_shrink(args)
+    elif args.cmd == "cluster":
+        run_cluster(args)
     elif args.cmd == "story":
         run_story(args)
     elif args.cmd == "usage":
@@ -576,3 +582,14 @@ def run_shrink(args) -> None:
                "notes": dict(__import__("collections").Counter(x["note"] for x in rows if x["note"]))}
     (outdir / "summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
+
+
+def run_cluster(args) -> None:
+    from .cluster import clusters
+
+    cards = json.loads(summaries_path(args.graph).read_text())
+    out = clusters(audit(load_graph(args.graph)), cards, args.min_size, args.model)
+    path = args.graph.parent / f"{args.graph.stem}-clusters.json"
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    for c in out["clusters"]:
+        print(f"{c['size']:5}  {c['title']}: {c['summary']}")

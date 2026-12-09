@@ -109,7 +109,12 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
         nodes.append(node)
     root = root or default_root(r)
     story = _load(out_dir / f"{stem}-story.json")
-    return {"name": stem, "root": root, "story": story, "nodes": nodes}
+    cl = _load(out_dir / f"{stem}-clusters.json")
+    if cl:
+        for node in nodes:
+            node["cluster"] = cl["of"].get(node["id"])
+    return {"name": stem, "root": root, "story": story,
+            "clusters": cl["clusters"] if cl else [], "nodes": nodes}
 
 
 def _load(path: Path):

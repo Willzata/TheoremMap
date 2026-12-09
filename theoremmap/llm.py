@@ -62,12 +62,14 @@ def _pick_account() -> str:
         time.sleep(max(60, wake - time.time()))
 
 
-def _run(cmd: list[str], account: str, timeout: int) -> tuple[dict | None, str]:
+def _run(cmd: list[str], account: str, timeout: int, prompt: str = "") -> tuple[dict | None, str]:
     env = dict(os.environ)
     if account:
         env["CLAUDE_CONFIG_DIR"] = account
+    # The prompt goes on stdin: as an argument, one starting with "-" is read
+    # as an option, and long prompts can exceed the argument length limit.
     r = subprocess.run(cmd, cwd=tempfile.gettempdir(), capture_output=True, text=True,
-                       timeout=timeout, env=env)
+                       timeout=timeout, env=env, input=prompt)
     result = None
     for line in r.stdout.splitlines():
         try:
@@ -91,8 +93,8 @@ def _run(cmd: list[str], account: str, timeout: int) -> tuple[dict | None, str]:
 def usage() -> dict[str, dict]:
     """Current usage of every account (one tiny uncached call each)."""
     for a in ACCOUNTS:
-        _run(["claude", "-p", "ok", "--output-format", "stream-json", "--verbose", "--tools", "",
-              "--no-session-persistence", "--strict-mcp-config"], a, 120)
+        _run(["claude", "-p", "--output-format", "stream-json", "--verbose", "--tools", "",
+              "--no-session-persistence", "--strict-mcp-config"], a, 120, "ok")
     return {a or "default": _usage.get(a, {}) for a in ACCOUNTS}
 
 
@@ -115,7 +117,7 @@ def ask(prompt: str, system: str, model: str | None = None, timeout: int = 900) 
     if row:
         return row[0]
     cmd = [
-        "claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--tools", "",
+        "claude", "-p", "--output-format", "stream-json", "--verbose", "--tools", "",
         "--no-session-persistence", "--strict-mcp-config", "--system-prompt", system,
     ]
     if model:
@@ -129,7 +131,7 @@ def ask(prompt: str, system: str, model: str | None = None, timeout: int = 900) 
             time.sleep(min(600, 30 * 2 ** (attempt - 1)))
         account = _pick_account()
         try:
-            out, err = _run(cmd, account, timeout)
+            out, err = _run(cmd, account, timeout, prompt)
         except subprocess.TimeoutExpired:
             out, err = None, "timeout"
         if out is not None:

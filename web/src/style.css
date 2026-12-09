@@ -44,3 +44,6 @@ a.red { color: #d64545; } a.amber { color: #b07a0a; }
 .card-idea { background: #f6f6f4; padding: 6px 8px; }
 .card-lean { font-size: 11px; }
 .card-kids { border-left: 1px dashed #ccc; margin-top: 6px; }
+.badge.topic { background: #e8eefc; color: #1a4d9b; }
+.topic-row { margin: 6px 0; }
+.topic-row > button { border: none; background: none; cursor: pointer; font-size: 13px; padding: 0; }

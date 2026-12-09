@@ -28,6 +28,14 @@ export interface Decl {
   blueprint?: { kind?: string; title?: string; statement?: string };
   source?: string;
   routine: boolean;
+  cluster?: number | null;
+}
+
+export interface Topic {
+  id: number;
+  size: number;
+  title: string;
+  summary: string;
 }
 
 export interface Story {
@@ -41,5 +49,6 @@ export interface Bundle {
   name: string;
   root: string;
   story: Story | null;
+  clusters?: Topic[];
   nodes: Decl[];
 }

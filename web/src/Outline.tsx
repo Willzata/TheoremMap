@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Bundle, Decl } from "./types";
+import type { Bundle, Decl, Topic } from "./types";
 import { TeX } from "./Details";
 
 function headline(d: Decl): string {
@@ -33,6 +33,7 @@ function Card({
   toggle,
   showOnMap,
   depth,
+  topics,
 }: {
   id: string;
   byId: Map<string, Decl>;
@@ -41,6 +42,7 @@ function Card({
   toggle: (key: string) => void;
   showOnMap: (id: string) => void;
   depth: number;
+  topics: Map<number, Topic>;
 }) {
   const d = byId.get(id)!;
   const key = (part: string) => `${id}|${part}`;
@@ -54,6 +56,11 @@ function Card({
       <div className="card-head">
         <div className="card-title">{headline(d)}</div>
         <div className="card-badges">
+          {d.cluster != null && topics.get(d.cluster) && topics.get(d.cluster)!.title !== "Other" && (
+            <span className="badge topic" title={topics.get(d.cluster)!.summary}>
+              {topics.get(d.cluster)!.title}
+            </span>
+          )}
           {d.compressed && (
             <span className="badge" title="shorter proof, accepted by every Lean check">
               ✂ {d.compressed.old_lines}→{d.compressed.new_lines} lines
@@ -106,12 +113,12 @@ function Card({
       {expanded && (
         <div className="card-kids">
           {main.map((x) => (
-            <Card key={x} {...{ id: x, byId, weight, open, toggle, showOnMap, depth: depth + 1 }} />
+            <Card key={x} {...{ id: x, byId, weight, open, toggle, showOnMap, depth: depth + 1, topics }} />
           ))}
           {routine.length > 0 &&
             (open.has(key("routine")) ? (
               routine.map((x) => (
-                <Card key={x} {...{ id: x, byId, weight, open, toggle, showOnMap, depth: depth + 1 }} />
+                <Card key={x} {...{ id: x, byId, weight, open, toggle, showOnMap, depth: depth + 1, topics }} />
               ))
             ) : (
               <button className="routine" onClick={() => toggle(key("routine"))}>
@@ -142,6 +149,9 @@ export default function Outline({
     });
   const weight = weightOf(byId);
   const story = bundle.story;
+  const topics = new Map((bundle.clusters ?? []).map((t) => [t.id, t]));
+  const members = (t: number) =>
+    bundle.nodes.filter((d) => d.cluster === t).sort((a, b) => b.blast - a.blast);
 
   // Open every card on a path from the main result down to `target`.
   function reveal(target: string) {
@@ -201,8 +211,36 @@ export default function Outline({
       ) : (
         <p className="muted">No walkthrough yet: run `theoremmap story` for this proof.</p>
       )}
+      {topics.size > 0 && (
+        <section>
+          <h2>Topics</h2>
+          <p className="muted">
+            Groups of results that mostly use each other, found from the dependency graph; names written by AI from the
+            members' summaries.
+          </p>
+          {(bundle.clusters ?? []).map((t) => (
+            <div key={t.id} className="topic-row">
+              <button onClick={() => toggle(`topic|${t.id}`)}>
+                {open.has(`topic|${t.id}`) ? "▾" : "▸"} <strong>{t.title}</strong>{" "}
+                <span className="muted">({t.size})</span>
+              </button>{" "}
+              <span>{t.summary}</span>
+              {open.has(`topic|${t.id}`) && (
+                <div className="card-kids">
+                  {members(t.id)
+                    .slice(0, 12)
+                    .map((d) => (
+                      <Card key={d.id} {...{ id: d.id, byId, weight, open, toggle, showOnMap, depth: 1, topics }} />
+                    ))}
+                  {t.size > 12 && <p className="muted">showing the 12 most used of {t.size}</p>}
+                </div>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
       <h2>The main result and what it rests on</h2>
-      <Card {...{ id: bundle.root, byId, weight, open, toggle, showOnMap, depth: 0 }} />
+      <Card {...{ id: bundle.root, byId, weight, open, toggle, showOnMap, depth: 0, topics }} />
     </div>
   );
 }

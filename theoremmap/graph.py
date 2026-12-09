@@ -166,3 +166,71 @@ class Graph:
                     queue.append(w)
         seen.discard(start)
         return seen
+
+    # ------------------------------------------------------------------
+    def communities(self, resolution: float = 1.0) -> dict[str, int]:
+        """Louvain method: group nodes into clusters with many edges inside
+        and few between. Edges are treated as undirected.
+
+        Quality is *modularity*: the fraction of edges inside clusters minus
+        what a random graph with the same degrees would have there. Raising it
+        is done in two alternating phases:
+
+        1. Local moves. Visit each node and move it to the neighbouring
+           cluster that raises modularity most; repeat until no move helps.
+           The gain of moving node i into cluster C only needs k_i,in (edge
+           weight from i into C), k_i (i's degree) and Σ_tot(C):
+               gain = k_i,in − resolution · Σ_tot(C) · k_i / (2m)
+        2. Aggregation. Shrink every cluster to a single node (edge weights
+           summed, edges inside a cluster become a self-loop) and go back
+           to phase 1 on the smaller graph.
+
+        Stops when phase 1 moves nothing. Returns node -> cluster number.
+        """
+        # Weighted undirected adjacency on integer ids.
+        idx = {n: i for i, n in enumerate(self.nodes)}
+        adj: list[dict[int, float]] = [{} for _ in self.nodes]
+        for u in self.nodes:
+            for v in self.deps[u]:
+                a, b = idx[u], idx[v]
+                adj[a][b] = adj[a].get(b, 0) + 1
+                adj[b][a] = adj[b].get(a, 0) + 1
+        member = list(range(len(self.nodes)))  # original node -> current super-node
+        while True:
+            n = len(adj)
+            deg = [sum(w for w in nb.values()) for nb in adj]  # self-loops count twice below
+            two_m = sum(deg) or 1.0
+            comm = list(range(n))
+            tot = deg[:]
+            moved_any = False
+            improved = True
+            while improved:
+                improved = False
+                for i in range(n):
+                    ci = comm[i]
+                    links: dict[int, float] = {}
+                    for j, w in adj[i].items():
+                        if j != i:
+                            links[comm[j]] = links.get(comm[j], 0) + w
+                    tot[ci] -= deg[i]
+                    best, best_gain = ci, links.get(ci, 0) - resolution * tot[ci] * deg[i] / two_m
+                    for c, k_in in links.items():
+                        gain = k_in - resolution * tot[c] * deg[i] / two_m
+                        if gain > best_gain + 1e-12:
+                            best, best_gain = c, gain
+                    tot[best] += deg[i]
+                    if best != ci:
+                        comm[i] = best
+                        improved = moved_any = True
+            if not moved_any:
+                break
+            # Renumber clusters 0..k-1 and build the aggregated graph.
+            renum = {c: k for k, c in enumerate(sorted(set(comm)))}
+            member = [renum[comm[m]] for m in member]
+            new_adj: list[dict[int, float]] = [{} for _ in renum]
+            for i, nb in enumerate(adj):
+                for j, w in nb.items():
+                    a, b = renum[comm[i]], renum[comm[j]]
+                    new_adj[a][b] = new_adj[a].get(b, 0) + w
+            adj = new_adj
+        return {node: member[i] for i, node in enumerate(self.nodes)}
