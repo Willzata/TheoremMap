@@ -91,11 +91,18 @@ def main(argv: list[str] | None = None) -> int:
     gu.add_argument("graph", type=Path)
     gu.add_argument("--project", type=Path, help="include each declaration's Lean source")
     gu.add_argument("--blueprint", type=Path, help="include blueprint statements")
+    gu.add_argument("--root", help="main result the outline starts from (default: deepest theorem)")
     be = sub.add_parser("export-audit", help="audit a whole-environment graph from tools/export-graph")
     be.add_argument("graph", type=Path, help="jsonl from export-graph")
     be.add_argument("mathlib_names", type=Path, help="one upstream (Mathlib + core) name per line")
     be.add_argument("comparator", type=Path, help="comparator.json with theorem_names and permitted_axioms")
     be.add_argument("out", type=Path)
+    st = sub.add_parser("story", help="numbered walkthrough of how the main result is proved")
+    st.add_argument("graph", type=Path)
+    st.add_argument("--root", help="main result (default: deepest theorem)")
+    st.add_argument("--steps", type=int, default=8)
+    st.add_argument("--model", default=None)
+    st.add_argument("--dry-run", action="store_true", help="only print the chosen key steps")
     sub.add_parser("usage", help="subscription usage (5-hour and 7-day windows) for each account")
     args = p.parse_args(argv)
 
@@ -127,6 +134,8 @@ def main(argv: list[str] | None = None) -> int:
         run_gui(args)
     elif args.cmd == "export-audit":
         run_export_audit(args)
+    elif args.cmd == "story":
+        run_story(args)
     elif args.cmd == "usage":
         run_usage(args)
     return 0
@@ -435,7 +444,7 @@ def run_gui(args) -> None:
     if args.blueprint:
         from .blueprint import parse
         bp = parse(args.blueprint)
-    data = bundle(audit(load_graph(args.graph)), args.graph, args.project and args.project.resolve(), bp)
+    data = bundle(audit(load_graph(args.graph)), args.graph, args.project and args.project.resolve(), bp, args.root)
     out = Path(__file__).resolve().parent.parent / "web" / "public" / "data" / f"{args.graph.stem}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False))
@@ -462,3 +471,21 @@ def run_usage(args) -> None:
         for name, w in (info.get("unifiedWindows") or {}).items():
             reset = time.strftime("%a %H:%M", time.localtime(w.get("resetsAt", 0)))
             print(f"  {name:10} {w.get('utilization', 0):.0%} used, resets {reset}")
+
+
+def run_story(args) -> None:
+    from .audit import line_count
+    from .gui import ROUTINE_BLAST, ROUTINE_LINES, default_root
+    from .story import key_steps, write_story
+
+    r = audit(load_graph(args.graph))
+    root = args.root or default_root(r)
+    routine = lambda n: line_count(r.nodes[n]) < ROUTINE_LINES and r.blast[n] <= ROUTINE_BLAST
+    if args.dry_run:
+        print(root, "<-", key_steps(r, root, args.steps, routine))
+        return
+    cards = json.loads(summaries_path(args.graph).read_text())
+    story = write_story(r, root, cards, args.steps, args.model, routine)
+    path = args.graph.parent / f"{args.graph.stem}-story.json"
+    path.write_text(json.dumps(story, indent=1, ensure_ascii=False))
+    print(json.dumps(story, indent=1, ensure_ascii=False))

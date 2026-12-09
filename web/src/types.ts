@@ -27,9 +27,19 @@ export interface Decl {
   drift?: { verdict: string | null; reason: string };
   blueprint?: { kind?: string; title?: string; statement?: string };
   source?: string;
+  routine: boolean;
+}
+
+export interface Story {
+  title?: string;
+  overview?: string;
+  steps?: { names: string[]; text: string }[];
+  check?: { ok: boolean };
 }
 
 export interface Bundle {
   name: string;
+  root: string;
+  story: Story | null;
   nodes: Decl[];
 }

@@ -13,6 +13,7 @@ import {
 } from "@xyflow/react";
 import type { Bundle, Decl } from "./types";
 import Details from "./Details";
+import Outline from "./Outline";
 
 const COLOR = { red: "#d64545", amber: "#d99a1e", green: "#3f9b5a" };
 
@@ -79,6 +80,8 @@ export default function App() {
   const [focus, setFocus] = useState(false);
   const [highlight, setHighlight] = useState<Highlight>("none");
   const [query, setQuery] = useState("");
+  const [view, setView] = useState<"outline" | "map">("outline");
+  const [pending, setPending] = useState<string | null>(null);
   const flow = useReactFlow();
 
   useEffect(() => {
@@ -147,8 +150,13 @@ export default function App() {
   }, [bundle, byId, visible, focus, selected]);
 
   useEffect(() => {
-    flow.fitView({ duration: 300 });
-  }, [bundle, focus]);
+    if (view !== "map") return;
+    if (pending) {
+      const id = pending;
+      setPending(null);
+      setTimeout(() => go(id), 50);
+    } else flow.fitView({ duration: 300 });
+  }, [bundle, focus, view]);
 
   function go(id: string) {
     const d = byId.get(id);
@@ -182,9 +190,20 @@ export default function App() {
           <span className="counts">
             {bundle.nodes.length} declarations · <span style={{ color: COLOR.red }}>{counts.red} red</span> ·{" "}
             <span style={{ color: COLOR.amber }}>{counts.amber} amber</span> · {counts.compressed} compressed ·{" "}
-            {counts.drift} blueprint drift · {counts.summarised} summarised
+            {bundle.nodes.some((d) => d.blueprint) && `${counts.drift} differ from blueprint · `}
+            {counts.summarised} summarised
           </span>
         )}
+        <span className="tabs">
+          <button className={view === "outline" ? "on" : ""} onClick={() => setView("outline")}>
+            Outline
+          </button>
+          <button className={view === "map" ? "on" : ""} onClick={() => setView("map")}>
+            Map
+          </button>
+        </span>
+        {view === "map" && (
+          <>
         <label>
           highlight{" "}
           <select value={highlight} onChange={(e) => setHighlight(e.target.value as Highlight)}>
@@ -212,7 +231,23 @@ export default function App() {
             ))}
           </datalist>
         </form>
+          </>
+        )}
       </header>
+      {view === "outline" && bundle && (
+        <main className="outline-main">
+          <Outline
+            key={bundle.name}
+            bundle={bundle}
+            byId={byId}
+            showOnMap={(id) => {
+              setPending(id);
+              setView("map");
+            }}
+          />
+        </main>
+      )}
+      {view === "map" && (
       <main>
         <div className="graph">
           <ReactFlow
@@ -234,6 +269,7 @@ export default function App() {
         </div>
         {selected && byId.get(selected) && <Details decl={byId.get(selected)!} go={go} byId={byId} />}
       </main>
+      )}
     </div>
   );
 }

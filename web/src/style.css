@@ -23,3 +23,24 @@ a.red { color: #d64545; } a.amber { color: #b07a0a; }
 .decl.selected { outline: 2px solid #1a5fb4; }
 .decl-name { font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .decl-meta { font-size: 9px; color: #777; }
+.tabs button { border: 1px solid #bbb; background: #fff; padding: 3px 10px; cursor: pointer; }
+.tabs button.on { background: #1a5fb4; color: #fff; border-color: #1a5fb4; }
+.outline-main { overflow-y: auto; justify-content: center; }
+.outline { max-width: 900px; width: 100%; padding: 12px 20px 60px; }
+.outline h2 { font-size: 16px; margin: 18px 0 8px; }
+.story { background: #f7f5ef; border: 1px solid #e4dfd0; padding: 4px 16px 8px; border-radius: 6px; }
+.story ol { padding-left: 20px; } .story li { margin-bottom: 8px; }
+.step-ref { font-family: ui-monospace, monospace; font-size: 11px; margin-left: 6px; }
+.card { border: 1px solid #ddd; border-left: 5px solid #3f9b5a; border-radius: 4px; padding: 8px 10px; margin: 8px 0; background: #fff; }
+.card.amber { border-left-color: #d99a1e; } .card.red { border-left-color: #d64545; }
+.card-head { display: flex; justify-content: space-between; gap: 10px; }
+.card-title { font-weight: 600; font-size: 14px; }
+.card-badges { white-space: nowrap; }
+.badge { font-size: 11px; color: #555; background: #f0f0f0; border-radius: 8px; padding: 1px 6px; margin-left: 4px; }
+.card-stmt { margin: 6px 0; }
+.card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.card-actions button, .routine { font-size: 12px; border: 1px solid #ccc; background: #fafafa; border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+.card-name { font-family: ui-monospace, monospace; font-size: 10px; color: #999; margin-left: auto; }
+.card-idea { background: #f6f6f4; padding: 6px 8px; }
+.card-lean { font-size: 11px; }
+.card-kids { border-left: 1px dashed #ccc; margin-top: 6px; }

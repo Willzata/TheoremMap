@@ -1,0 +1,85 @@
+"""A short numbered walkthrough of how the main result is proved.
+
+Key steps are chosen from the graph, not by the model: start with the
+non-routine results the main theorem uses directly, then repeatedly open up
+the step with the most proof below it, until there are enough steps. The
+model only writes prose connecting the chosen steps' existing summaries, and
+every step it writes must cite those names and no others.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+from .audit import Report, line_count
+from .llm import ask
+
+SYSTEM = """You explain formal proofs to a reader who is learning the mathematics.
+You are given the main theorem and a few key intermediate results, each with a
+checked statement and a short summary. Write a walkthrough of how the main
+theorem is proved from them.
+
+Rules:
+- Use only the results given. Cite each by its exact name in "names".
+- Every given result must be cited by at least one step.
+- Plain English first; LaTeX in $...$ only where a formula is clearer.
+- Say what each step contributes and why it is needed, not how Lean proves it.
+- Do not claim anything the summaries do not support.
+
+Reply with one ```json block:
+{"title": "...", "overview": "<2-3 sentences: the strategy in plain English>",
+ "steps": [{"names": ["..."], "text": "<2-4 sentences>"}]}"""
+
+
+def key_steps(r: Report, root: str, k: int = 8, routine=None) -> list[str]:
+    routine = routine or (lambda n: False)
+    upstream = r.graph.upstream(root)
+    weight = {n: line_count(r.nodes[n]) + sum(line_count(r.nodes[m]) for m in r.graph.upstream(n))
+              for n in upstream | {root}}
+
+    def children(n):
+        return sorted((m for m in r.graph.deps[n] if m in weight and not routine(m)), key=lambda m: -weight[m])
+
+    chosen = children(root)[:k]
+    opened = set()
+    while len(chosen) < k:
+        candidates = [n for n in chosen if n not in opened and children(n)]
+        if not candidates:
+            break
+        n = max(candidates, key=lambda m: weight[m])
+        opened.add(n)
+        for m in children(n):
+            if m not in chosen and len(chosen) < k:
+                chosen.append(m)
+    order = {n: i for i, n in enumerate(r.graph.topo_order())}
+    return sorted(chosen, key=lambda n: order[n])
+
+
+def card_text(r: Report, n: str, cards: dict) -> str:
+    c = cards.get(n, {})
+    return (f"### {n}\nLean statement: {r.nodes[n]['type']}\n"
+            f"Statement: {c.get('statement_latex', '')}\nIntuition: {c.get('intuition', '')}\n"
+            f"Proof idea: {c.get('idea', '')}\n")
+
+
+def write_story(r: Report, root: str, cards: dict, k: int = 8, model: str | None = None,
+                routine=None) -> dict:
+    steps = key_steps(r, root, k, routine)
+    uses = {n: sorted(m for m in steps if m in r.graph.upstream(n)) for n in steps}
+    prompt = (f"## Main theorem\n{card_text(r, root, cards)}\n## Key results (dependencies first)\n"
+              + "\n".join(card_text(r, n, cards) + f"Uses (among these): {', '.join(uses[n]) or 'none'}\n"
+                          for n in steps))
+    reply = ask(prompt, SYSTEM, model)
+    blocks = re.findall(r"```json\s*\n(.*?)```", reply, re.S)
+    story = json.loads(blocks[-1]) if blocks else {}
+    allowed = set(steps) | {root}
+    cited = {n for s in story.get("steps", []) for n in s.get("names", [])}
+    story["root"] = root
+    story["key_steps"] = steps
+    story["check"] = {
+        "unknown names cited": sorted(cited - allowed),
+        "key steps never cited": sorted(set(steps) - cited),
+    }
+    story["check"]["ok"] = not story["check"]["unknown names cited"] and not story["check"]["key steps never cited"]
+    return story

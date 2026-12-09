@@ -2,7 +2,7 @@ import katex from "katex";
 import type { Decl } from "./types";
 
 // Render $..$, $$..$$, \(..\) and \[..\] with KaTeX; everything else is text.
-function TeX({ text }: { text: string }) {
+export function TeX({ text }: { text: string }) {
   const parts = text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/);
   return (
     <>

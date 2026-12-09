@@ -58,8 +58,20 @@ def best_proofs(attempts: Path) -> dict[str, str]:
     return {n: a["proof"] for n, a in best.items()}
 
 
+# A declaration is "routine" when its proof is short and little rests on it;
+# the outline hides these behind a "+N routine" link.
+ROUTINE_LINES = 10
+ROUTINE_BLAST = 3
+
+
+def default_root(r: Report) -> str:
+    """The theorem with the longest dependency chain: usually the main result."""
+    thms = [n for n, d in r.nodes.items() if d["kind"] == "theorem"] or list(r.nodes)
+    return max(thms, key=lambda n: (r.depth[n], r.blast[n] == 0, -len(n)))
+
+
 def bundle(r: Report, graph_path: Path, project: Path | None = None,
-           blueprint: dict[str, dict] | None = None) -> dict:
+           blueprint: dict[str, dict] | None = None, root: str | None = None) -> dict:
     stem, out_dir = graph_path.stem, graph_path.parent
     summaries = _load(out_dir / f"{stem}-summaries.json") or {}
     drift = (_load(out_dir / f"{stem}-drift.json") or {}).get("results", {})
@@ -78,6 +90,7 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
             "blast": r.blast[n], "depth": r.depth[n], "lines": line_count(d),
             "x": x, "y": y,
             "deps": sorted(r.graph.deps[n]), "users": sorted(r.graph.users[n]),
+            "routine": line_count(d) < ROUTINE_LINES and r.blast[n] <= ROUTINE_BLAST,
         }
         if n in summaries:
             node["summary"] = summaries[n]
@@ -94,7 +107,9 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
                 sources[d["module"]] = path.read_text().splitlines() if path.exists() else []
             node["source"] = "\n".join(sources[d["module"]][d["start_line"] - 1 : d["end_line"]])
         nodes.append(node)
-    return {"name": stem, "nodes": nodes}
+    root = root or default_root(r)
+    story = _load(out_dir / f"{stem}-story.json")
+    return {"name": stem, "root": root, "story": story, "nodes": nodes}
 
 
 def _load(path: Path):
