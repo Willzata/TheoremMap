@@ -173,9 +173,11 @@ def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_
     lib = set(Path(mathlib_names).read_text().split())
 
     def place(name):
+        """Source position of `name`, or of the nearest enclosing declaration
+        (a structure field has no lines of its own), and that declaration's name."""
         while name:
             if name in idx:
-                return idx[name]
+                return idx[name], name
             name = name.rpartition(".")[0]
         return None
 
@@ -200,7 +202,7 @@ def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_
     nodes = []
     for i in order:
         n = g.names[i]
-        mod, kw, s, e = place(n)
+        (mod, kw, s, e), owner = place(n)
         if mod not in files:
             files[mod] = (src_root / (mod.replace(".", "/") + ".lean")).read_text(errors="replace").splitlines()
         text = "\n".join(files[mod][s - 1 : min(e, s + 80)])
@@ -208,6 +210,8 @@ def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_
         head = re.sub(r"^(?:@\[[^\]]*\]\s*|/--.*?-/\s*)*", "", head, flags=re.S)
         head = re.sub(r"^\S.*?(theorem|lemma|def|abbrev|instance|structure|inductive|class|opaque)\s+\S+\s*", "", head, count=1, flags=re.S)
         stmt = " ".join(head.split())[:1500]
+        if owner != n:  # a field: do not reuse the structure's text as its statement
+            stmt = f"field `{n[len(owner) + 1:]}` of `{owner}`"
         deps = [g.names[j] for j in g.deps[i] if j in keep]
         nodes.append({
             "name": n, "kind": "theorem" if g.kind[i] == "theorem" else g.kind[i], "module": mod,
