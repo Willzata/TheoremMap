@@ -34,15 +34,35 @@ function matches(d: Decl, h: Highlight): boolean {
   }
 }
 
-type DeclNode = Node<{ decl: Decl; dim: boolean }, "decl">;
+type Role = "self" | "up" | "down" | null;
+type ColourBy = "status" | "topic";
+type DeclNode = Node<{ decl: Decl; dim: boolean; role: Role; colourBy: ColourBy }, "decl">;
+
+export function topicColour(t: number | null | undefined, light = true): string {
+  if (t == null) return light ? "#fff" : "#999";
+  const hue = (t * 137.508) % 360; // golden angle: neighbouring ids get distant hues
+  return light ? `hsl(${hue} 65% 90%)` : `hsl(${hue} 55% 45%)`;
+}
+
+// Width grows with how much rests on a declaration (log scale, capped so
+// boxes in a row do not overlap at the layout's 220px spacing).
+const widthOf = (d: Decl) => Math.min(210, 150 + 14 * Math.log2(1 + d.blast));
+
+const ROLE_RING = { self: "0 0 0 3px #1a5fb4", up: "0 0 0 3px #3b82f6", down: "0 0 0 3px #f08c00" };
 
 function DeclBox({ data, selected }: NodeProps<DeclNode>) {
   const d = data.decl;
   return (
     <div
       className={"decl" + (selected ? " selected" : "")}
-      style={{ borderLeftColor: COLOR[d.status], opacity: data.dim ? 0.15 : 1 }}
-      title={d.id}
+      style={{
+        borderLeftColor: COLOR[d.status],
+        opacity: data.dim ? 0.12 : 1,
+        width: widthOf(d),
+        background: data.colourBy === "topic" ? topicColour(d.cluster) : "#fff",
+        boxShadow: data.role ? ROLE_RING[data.role] : undefined,
+      }}
+      title={d.summary?.intuition ?? d.id}
     >
       <Handle type="target" position={Position.Top} />
       <div className="decl-name">{d.id}</div>
@@ -58,11 +78,12 @@ function DeclBox({ data, selected }: NodeProps<DeclNode>) {
 
 const nodeTypes = { decl: DeclBox };
 
-function upstream(byId: Map<string, Decl>, start: string): Set<string> {
+function reach(byId: Map<string, Decl>, start: string, dir: "deps" | "users" = "deps"): Set<string> {
   const seen = new Set([start]);
   const queue = [start];
   while (queue.length) {
-    for (const v of byId.get(queue.pop()!)!.deps) {
+    for (const v of byId.get(queue.pop()!)![dir]) {
+      if (!byId.has(v)) continue;
       if (!seen.has(v)) {
         seen.add(v);
         queue.push(v);
@@ -82,6 +103,8 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"outline" | "map">("outline");
   const [pending, setPending] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [colourBy, setColourBy] = useState<ColourBy>("status");
   const flow = useReactFlow();
 
   useEffect(() => {
@@ -108,22 +131,33 @@ export default function App() {
 
   const visible = useMemo(() => {
     if (!bundle) return new Set<string>();
-    if (focus && selected) return upstream(byId, selected);
+    if (focus && selected) return reach(byId, selected);
     return new Set(bundle.nodes.map((d) => d.id));
   }, [bundle, byId, focus, selected]);
+
+  // Hovering lights up what a declaration relies on (blue) and what relies
+  // on it (orange); everything else fades.
+  const lit = useMemo(() => {
+    if (!hovered || !byId.has(hovered)) return null;
+    return { up: reach(byId, hovered, "deps"), down: reach(byId, hovered, "users") };
+  }, [hovered, byId]);
 
   const nodes: DeclNode[] = useMemo(
     () =>
       (bundle?.nodes ?? [])
         .filter((d) => visible.has(d.id))
-        .map((d) => ({
-          id: d.id,
-          type: "decl",
-          position: { x: d.x, y: d.y },
-          data: { decl: d, dim: !matches(d, highlight) },
-          selected: d.id === selected,
-        })),
-    [bundle, visible, highlight, selected],
+        .map((d) => {
+          let role: Role = null;
+          if (lit) role = d.id === hovered ? "self" : lit.up.has(d.id) ? "up" : lit.down.has(d.id) ? "down" : null;
+          return {
+            id: d.id,
+            type: "decl" as const,
+            position: { x: d.x, y: d.y },
+            data: { decl: d, dim: lit ? role === null : !matches(d, highlight), role, colourBy },
+            selected: d.id === selected,
+          };
+        }),
+    [bundle, visible, highlight, selected, lit, hovered, colourBy],
   );
 
   // All edges inside a focused subgraph; otherwise only the selected node's,
@@ -215,6 +249,18 @@ export default function App() {
           </select>
         </label>
         <label>
+          colour{" "}
+          <select value={colourBy} onChange={(e) => setColourBy(e.target.value as ColourBy)}>
+            <option value="status">by audit status</option>
+            <option value="topic" disabled={!bundle?.clusters?.length}>
+              by topic
+            </option>
+          </select>
+        </label>
+        <span className="legend">
+          hover: <span style={{ color: "#3b82f6" }}>■ uses</span> <span style={{ color: "#f08c00" }}>■ used by</span>
+        </span>
+        <label>
           <input type="checkbox" checked={focus} disabled={!selected} onChange={(e) => setFocus(e.target.checked)} />{" "}
           only what the selection uses
         </label>
@@ -255,6 +301,8 @@ export default function App() {
             edges={edges}
             nodeTypes={nodeTypes}
             onNodeClick={(_, n) => setSelected(n.id)}
+            onNodeMouseEnter={(_, n) => setHovered(n.id)}
+            onNodeMouseLeave={() => setHovered(null)}
             onPaneClick={() => !focus && setSelected(null)}
             nodesDraggable={false}
             nodesConnectable={false}
@@ -264,7 +312,14 @@ export default function App() {
           >
             <Background />
             <Controls />
-            <MiniMap nodeColor={(n) => COLOR[(n as DeclNode).data.decl.status]} pannable zoomable />
+            <MiniMap
+              nodeColor={(n) => {
+                const d = (n as DeclNode).data.decl;
+                return colourBy === "topic" ? topicColour(d.cluster, false) : COLOR[d.status];
+              }}
+              pannable
+              zoomable
+            />
           </ReactFlow>
         </div>
         {selected && byId.get(selected) && <Details decl={byId.get(selected)!} go={go} byId={byId} />}

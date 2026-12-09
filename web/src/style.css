@@ -19,7 +19,7 @@ a.red { color: #d64545; } a.amber { color: #b07a0a; }
 .warn { background: #fff4dc; padding: 6px; } .ok { color: #3f9b5a; }
 .bp { background: #f2f6fb; padding: 8px; }
 .names { columns: 2; padding-left: 16px; font-size: 12px; word-break: break-all; }
-.decl { width: 180px; padding: 4px 6px; background: #fff; border: 1px solid #ccc; border-left: 5px solid; border-radius: 3px; }
+.decl { padding: 4px 6px; background: #fff; border: 1px solid #ccc; border-left: 5px solid; border-radius: 3px; }
 .decl.selected { outline: 2px solid #1a5fb4; }
 .decl-name { font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .decl-meta { font-size: 9px; color: #777; }
@@ -47,3 +47,7 @@ a.red { color: #d64545; } a.amber { color: #b07a0a; }
 .badge.topic { background: #e8eefc; color: #1a4d9b; }
 .topic-row { margin: 6px 0; }
 .topic-row > button { border: none; background: none; cursor: pointer; font-size: 13px; padding: 0; }
+.legend { font-size: 11px; color: #666; }
+.before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.before-after pre { max-height: 420px; overflow: auto; font-size: 10px; }
+aside:has(.before-after) { width: 760px; }

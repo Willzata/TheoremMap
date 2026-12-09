@@ -118,15 +118,24 @@ export default function Details({ decl: d, go, byId }: { decl: Decl; go: (id: st
         <>
           <h3>
             Compressed proof: {d.compressed.old_lines} → {d.compressed.new_lines} lines{" "}
-            <span className="muted">({d.compressed.source}, accepted by every gate)</span>
+            <span className="muted">({d.compressed.source === "duplicate" ? "reuses an identical lemma" : "AI rewrite"}, accepted by every Lean check)</span>
           </h3>
-          {d.compressed.proof && <pre>{d.compressed.proof}</pre>}
+          <div className="before-after">
+            <div>
+              <div className="muted">before</div>
+              <pre>{d.source ?? "(source not bundled)"}</pre>
+            </div>
+            <div>
+              <div className="muted">after (proof only)</div>
+              <pre>{d.compressed.proof ?? "(not recorded)"}</pre>
+            </div>
+          </div>
         </>
       )}
 
-      {d.source && (
+      {d.source && !d.compressed && (
         <details>
-          <summary>Original source</summary>
+          <summary>Source</summary>
           <pre>{d.source}</pre>
         </details>
       )}
