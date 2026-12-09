@@ -141,5 +141,5 @@ def shrink(project: Path, module: str, name: str, start: int, end: int, timeout:
     new_decl = f"{head}:={new_body}"
     if not removed:
         return Shrunk(name, decl, old_n, old_n, ws.n, 0, None, "nothing removable")
-    v = check(project, module, name, start, end, new_decl.rstrip("\n") + "\n", timeout=timeout * 3)
+    v = check(project, module, name, start, end, new_decl.rstrip("\n") + "\n", timeout=timeout * 3, source=source)
     return Shrunk(name, new_decl, old_n, proof_lines(new_body), ws.n, removed, v)

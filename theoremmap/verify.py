@@ -117,19 +117,24 @@ def lean_env(extra_path: Path | None = None) -> dict:
 
 def check(
     project: Path, module: str, decl: str, start: int, end: int, new_decl: str,
-    timeout: int = 900, keep: bool = False, deleted: tuple[str, ...] = (),
+    timeout: int = 900, keep: bool = False, deleted: tuple[str, ...] = (), source: str | None = None,
 ) -> Verdict:
-    """Run every gate on `new_decl` as a replacement for lines start..end."""
+    """Run every gate on `new_decl` as a replacement for lines start..end.
+
+    `source` replaces the module's text (e.g. an already compressed version,
+    to stack a second pass on the first). The gates still compare against
+    the module as built, so statements and axioms are checked against the
+    original."""
     project = project.resolve()
     gates: dict[str, bool | None] = {g: None for g in GATES}
     detail: dict = {}
 
-    old = decl_text(project, module, start, end)
+    lines = (source if source is not None else module_path(project, module).read_text()).splitlines(keepends=True)
+    old = "".join(lines[start - 1 : end])
     hits = scan(new_decl)
     gates["scan"] = not hits
     detail["scan_hits"] = hits
 
-    lines = module_path(project, module).read_text().splitlines(keepends=True)
     scratch_src = "".join(lines[: start - 1]) + new_decl.rstrip("\n") + "\n"
     tmp = Path(tempfile.mkdtemp(prefix="theoremmap-"))
     try:
