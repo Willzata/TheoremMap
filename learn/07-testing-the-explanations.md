@@ -113,3 +113,57 @@ Lean code, not summary errors:
 None of these is a soundness problem; the main theorem is still proved. But
 it shows the eval doing a second job: finding where an AI-written formalisation
 drifted from its human plan.
+
+## Blueprint drift: every tagged declaration in Strong PNT
+
+`prooflens drift` asks a judge model to compare each of the 616 Lean
+statements tagged in the blueprint with the blueprint's own statement, and
+answer one of: same, Lean stronger, Lean weaker, different, unclear.
+"Stronger" means Lean proves more (fewer hypotheses or a bigger
+conclusion); "weaker" means Lean proves less.
+
+Two controls run alongside:
+
+- **Other blueprint**: the Lean statement against a different blueprint
+  entry. The right answer is never "same".
+- **Mutated Lean**: the Lean statement with one change made by us (a `<`
+  turned into `≤`, a hypothesis dropped) against the true blueprint entry.
+  The right answer is never "same".
+
+| | same | Lean stronger | Lean weaker | different | unparsed |
+|---|---|---|---|---|---|
+| 616 real pairs | 498 | 55 | 38 | 24 | 1 |
+| 60 other-blueprint controls | 0 | 0 | 1 | 59 | 0 |
+| 46 mutated-Lean controls | 6 | 21 | 6 | 13 | 0 |
+
+How to read it:
+
+- The judge never called a wrong pair "same", so a "same" is not
+  produced by a lazy judge agreeing with everything.
+- It missed 6 of 46 planted changes (13%). So "same" on the real pairs is
+  not proof of agreement; about one in eight small differences slips past.
+- Running the same 616 comparisons twice changed 19 verdicts (3%). Single
+  verdicts near a boundary are not stable; counts are.
+- Three non-"same" verdicts checked by hand were all correct:
+  `lem_Z2bound` (Lean proves the bound only for |t| > 2, the blueprint
+  claims all real t), `If_diff_linearity` (Lean adds a hypothesis that the
+  corner point lies in the disc), `logDeriv_numerator_pre` (Lean takes R
+  real, the blueprint complex).
+
+### A false alarm that came from us
+
+The first run said the headline theorem `Strong_PNT` was trivial: in
+`Real.log x ^ (1 / 2)` it read `1 / 2` as natural-number division, which
+is 0, so the error term would collapse to `exp(-c)`. The source says
+`(1 : ℝ) / 2`. Lean's default pretty-printer drops the type of a numeral,
+so `(1 : ℝ) / 2` and `(1 / 2 : ℕ)` print the same, and the judge saw the
+printed version.
+
+The dangerous direction is the reverse: a statement that really did use
+`(1 / 2 : ℕ)` would also print as `1 / 2` and look correct. This is a known
+trap in AI-written Lean, since it is an easy way to make a theorem trivially
+true. The extractor now prints with `pp.numericTypes` and
+`pp.funBinderTypes`, so every numeral and bound variable shows its type:
+`Real.log x ^ (1 / 2 : ℝ)`. After the fix `Strong_PNT` is judged "same".
+
+The lesson for evals: check what the judge is shown, not only what it says.
