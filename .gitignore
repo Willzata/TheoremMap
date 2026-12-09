@@ -4,3 +4,4 @@ __pycache__/
 .lake/
 out/
 .context/
+tools/export-graph/target/

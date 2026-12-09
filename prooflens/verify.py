@@ -117,7 +117,7 @@ def lean_env(extra_path: Path | None = None) -> dict:
 
 def check(
     project: Path, module: str, decl: str, start: int, end: int, new_decl: str,
-    timeout: int = 900, keep: bool = False,
+    timeout: int = 900, keep: bool = False, deleted: tuple[str, ...] = (),
 ) -> Verdict:
     """Run every gate on `new_decl` as a replacement for lines start..end."""
     project = project.resolve()
@@ -148,7 +148,7 @@ def check(
         if gates["compiles"]:
             out = tmp / "compare.json"
             r = subprocess.run(
-                [lake(), "env", "lean", "--run", str(COMPARE), module, SCRATCH_MODULE, decl, str(out)],
+                [lake(), "env", "lean", "--run", str(COMPARE), module, SCRATCH_MODULE, decl, str(out), ",".join(deleted)],
                 cwd=project, env=lean_env(tmp), capture_output=True, text=True, timeout=timeout,
             )
             if r.returncode != 0 or not out.exists():
@@ -194,7 +194,8 @@ def with_proof(project: Path, module: str, start: int, end: int, proof: str) -> 
     return parts[0].rstrip() + " := " + normalize_proof(proof) + "\n"
 
 
-def check_module(project: Path, module: str, new_source: str, timeout: int = 1800) -> Verdict:
+def check_module(project: Path, module: str, new_source: str, timeout: int = 1800,
+                 deleted: tuple[str, ...] = ()) -> Verdict:
     """Every gate, for a whole rewritten module against the original.
 
     The text scan only counts forbidden tokens the rewrite added: the
@@ -204,7 +205,7 @@ def check_module(project: Path, module: str, new_source: str, timeout: int = 180
 
     original = module_path(project.resolve(), module).read_text()
     n = len(original.splitlines())
-    v = check(project, module, "*", 1, n, new_source, timeout=timeout)
+    v = check(project, module, "*", 1, n, new_source, timeout=timeout, deleted=deleted)
     added = Counter(m.group(0) for m in FORBIDDEN.finditer(new_source))
     added.subtract(Counter(m.group(0) for m in FORBIDDEN.finditer(original)))
     hits = sorted(k for k, c in added.items() if c > 0)

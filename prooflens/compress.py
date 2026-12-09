@@ -192,7 +192,11 @@ class Compressor:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futs = {pool.submit(self.run_one, n): n for n in names}
             for f in as_completed(futs):
-                o = f.result()
+                try:
+                    o = f.result()
+                except Exception as e:  # one bad target must not stop the run
+                    print(f"  {futs[f]}: error {e!r:.300}", flush=True)
+                    continue
                 best = f"{o.old_lines} -> {o.best.new_lines} lines ({o.best.source})" if o.best else "no accepted rewrite"
                 print(f"  {o.decl}: {best} after {len(o.attempts)} attempt(s)", flush=True)
                 out.append(o)

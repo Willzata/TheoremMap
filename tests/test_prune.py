@@ -1,0 +1,59 @@
+"""Removing declarations: duplicate merging and the removal gate."""
+
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from prooflens.cli import lake
+from prooflens.prune import merge_duplicates, prune
+from prooflens.verify import check_module, module_path
+
+FIX = Path(__file__).resolve().parent.parent / "fixtures"
+MOD = "Fixtures.Clean"
+
+
+def test_merge_duplicates_redirects_uses_not_own_body():
+    src = (
+        "theorem a : 1 = 1 := rfl\n"
+        "theorem b : 1 = 1 := rfl\n"
+        "theorem c : 1 = 1 := b\n"
+        "theorem b' : 1 = 1 := b\n"
+    )
+    node = lambda line, h: {"kind": "theorem", "type_hash": h, "type_deps": [], "start_line": line, "end_line": line}
+    r = SimpleNamespace(nodes={"a": node(1, 7), "b": node(2, 7), "c": node(3, 7), "b'": node(4, 9)})
+    new, redirect = merge_duplicates(src, r)
+    assert redirect == {"b": "a", "c": "a"}
+    assert new.splitlines() == [
+        "theorem a : 1 = 1 := rfl",
+        "theorem b : 1 = 1 := rfl",
+        "theorem c : 1 = 1 := a",
+        "theorem b' : 1 = 1 := a",
+    ]
+
+
+lean = pytest.mark.skipif(not Path(lake()).exists(), reason="Lean (elan) not installed")
+
+
+@pytest.fixture(scope="module")
+def built():
+    subprocess.run([lake(), "build"], cwd=FIX, check=True, capture_output=True)
+
+
+@lean
+def test_prune_deletes_only_what_is_unused(built):
+    src = module_path(FIX, MOD).read_text()
+    new, unused, v = prune(FIX, MOD, src, keep=["clean_uses"], merge=False)
+    assert unused == ["clean_double", "clean_double_eq", "clean_pow", "clean_pred"]
+    assert "clean_add_zero" in new and "clean_double" not in new
+    assert v.accepted, v.failed()
+    assert sorted(v.detail["compare"]["removed"]) == unused
+
+
+@lean
+def test_removal_must_be_declared(built):
+    src = module_path(FIX, MOD).read_text()
+    new = src.replace("theorem clean_pow : 2 ^ 8 = 256 := by decide\n", "")
+    assert not check_module(FIX, MOD, new).accepted
+    assert check_module(FIX, MOD, new, deleted=("clean_pow",)).accepted

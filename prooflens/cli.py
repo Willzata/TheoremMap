@@ -71,6 +71,19 @@ def main(argv: list[str] | None = None) -> int:
     gd.add_argument("--seed", type=int, default=0)
     gd.add_argument("--workers", type=int, default=3)
     gd.add_argument("--model", default=None)
+    dr = sub.add_parser("drift", help="compare every blueprint-tagged declaration with its blueprint statement")
+    dr.add_argument("project", type=Path)
+    dr.add_argument("graph", type=Path)
+    dr.add_argument("blueprint", type=Path)
+    dr.add_argument("--controls", type=int, default=60)
+    dr.add_argument("--seed", type=int, default=0)
+    dr.add_argument("--workers", type=int, default=3)
+    dr.add_argument("--model", default=None)
+    pr = sub.add_parser("prune", help="delete declarations the kept results no longer depend on")
+    pr.add_argument("project", type=Path)
+    pr.add_argument("module")
+    pr.add_argument("source", type=Path, help="current source of the module (e.g. after compress)")
+    pr.add_argument("--keep", nargs="+", required=True, help="results to keep, with everything they use")
     cf = sub.add_parser("counterfeit", help="eval: summaries of famous-named but weaker theorems")
     cf.add_argument("--model", default=None)
     cf.add_argument("--naive", action="store_true", help="ablation: summariser without the 'names can mislead' instruction")
@@ -96,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
         run_counterfeit(args)
     elif args.cmd == "gold":
         run_gold(args)
+    elif args.cmd == "drift":
+        run_drift(args)
+    elif args.cmd == "prune":
+        run_prune(args)
     return 0
 
 
@@ -304,3 +321,92 @@ def run_gold(args) -> None:
         g = res[n]["gold"]
         if g["verdict"] != "same":
             print(f"  {g['verdict']}: {n}: {g['discrepancies']}")
+
+
+def run_drift(args) -> None:
+    from collections import Counter
+
+    from . import drift
+    from .blueprint import parse
+
+    bp = parse(args.blueprint)
+    r = audit(load_graph(args.graph))
+    out = drift.run(args.project, r, bp, args.model, args.workers, args.controls, args.seed)
+    by_kind = Counter((r.nodes[n]["kind"], x["verdict"]) for n, x in out["results"].items())
+    report = {
+        "tagged declarations": len(out["results"]),
+        "verdicts": drift.tally(out["results"]),
+        "verdicts by kind": {f"{k}/{v}": c for (k, v), c in sorted(by_kind.items(), key=str)},
+        "control: other blueprint (should not be same)": drift.tally(out["decoy"]),
+        "control: mutated Lean (should not be same)": drift.tally(out["planted"]),
+    }
+    path = args.graph.parent / f"{args.graph.stem}-drift.json"
+    path.write_text(json.dumps({"report": report, **out}, indent=1, ensure_ascii=False))
+    print(json.dumps(report, indent=2))
+    for n, x in sorted(out["results"].items()):
+        if x["verdict"] not in ("same", None):
+            print(f"  {x['verdict']:14} {n}: {x['reason']}")
+
+
+def run_prune(args) -> None:
+    import difflib
+
+    from .prune import prune
+    from .verify import module_path
+
+    source = args.source.read_text()
+    new, removed, v = prune(args.project, args.module, source, args.keep)
+    out = args.source.with_suffix(".pruned.lean")
+    out.write_text(new)
+    original = module_path(args.project.resolve(), args.module).read_text()
+    diff = difflib.unified_diff(original.splitlines(keepends=True), new.splitlines(keepends=True),
+                                fromfile=f"a/{args.module}", tofile=f"b/{args.module}")
+    out.with_suffix(".diff").write_text("".join(diff))
+    print(json.dumps({
+        "removed": len(removed),
+        "lines": [len(source.splitlines()), len(new.splitlines())],
+        "original_lines": len(original.splitlines()),
+        "accepted": v.accepted,
+        "failed": v.failed(),
+    }, indent=2))
+    print("removed:", ", ".join(removed))
+
+
+def run_compress(args) -> None:
+    import difflib
+
+    from .compress import Compressor, apply_all
+    from .verify import check_module, module_path
+
+    r = audit(load_graph(args.graph))
+    stem = args.graph.stem
+    outdir = args.graph.parent / f"{stem}-compress"
+    outdir.mkdir(parents=True, exist_ok=True)
+    comp = Compressor(args.project, r, attempts=args.attempts, model=args.model, log=outdir / "attempts.jsonl")
+    names = args.only or comp.targets()
+    if args.limit:
+        names = names[: args.limit]
+    print(f"{len(names)} target(s)", flush=True)
+    outcomes = comp.run(names, workers=args.workers)
+    accepted = [o for o in outcomes if o.best]
+    summary_out = {
+        "targets": len(outcomes),
+        "accepted": len(accepted),
+        "lines_before": sum(o.old_lines for o in accepted),
+        "lines_after": sum(o.best.new_lines for o in accepted),
+        "per_decl": {o.decl: [o.old_lines, o.best.new_lines, o.best.source] for o in accepted},
+        "rejected": sorted(o.decl for o in outcomes if not o.best),
+    }
+    for mod, src in apply_all(args.project, outcomes).items():
+        path = module_path(args.project.resolve(), mod)
+        (outdir / f"{mod}.lean").write_text(src)
+        diff = difflib.unified_diff(
+            path.read_text().splitlines(keepends=True), src.splitlines(keepends=True),
+            fromfile=f"a/{mod}", tofile=f"b/{mod}")
+        (outdir / f"{mod}.diff").write_text("".join(diff))
+        n_mod = sum(1 for o in accepted if o.module == mod)
+        print(f"final check of {mod} with all {n_mod} rewrites applied ...", flush=True)
+        v = check_module(args.project, mod, src)
+        summary_out.setdefault("final_check", {})[mod] = {"accepted": v.accepted, "failed": v.failed()}
+    (outdir / "summary.json").write_text(json.dumps(summary_out, indent=2))
+    print(json.dumps({k: v for k, v in summary_out.items() if k != "per_decl"}, indent=2))

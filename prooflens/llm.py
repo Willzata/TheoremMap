@@ -43,12 +43,30 @@ def ask(prompt: str, system: str, model: str | None = None, timeout: int = 900) 
     if model:
         cmd += ["--model", model]
     # Run outside the repo so no project CLAUDE.md or settings leak in.
-    r = subprocess.run(cmd, cwd=tempfile.gettempdir(), capture_output=True, text=True, timeout=timeout)
-    if r.returncode != 0:
-        raise RuntimeError(f"claude -p failed: {r.stderr[-2000:] or r.stdout[-2000:]}")
-    out = json.loads(r.stdout)
-    if out.get("is_error"):
-        raise RuntimeError(f"claude -p error: {out.get('result')}")
+    # Retries with backoff cover rate limits and transient failures.
+    err = ""
+    for attempt in range(6):
+        if attempt:
+            time.sleep(min(600, 30 * 2 ** (attempt - 1)))
+        try:
+            r = subprocess.run(cmd, cwd=tempfile.gettempdir(), capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            err = "timeout"
+            continue
+        if r.returncode != 0:
+            err = r.stderr[-2000:] or r.stdout[-2000:]
+            continue
+        try:
+            out = json.loads(r.stdout)
+        except json.JSONDecodeError:
+            err = r.stdout[-2000:]
+            continue
+        if out.get("is_error"):
+            err = str(out.get("result"))
+            continue
+        break
+    else:
+        raise RuntimeError(f"claude -p failed after retries: {err}")
     text = out["result"]
     meta = {k: out.get(k) for k in ("duration_ms", "total_cost_usd", "modelUsage")}
     with _lock:
