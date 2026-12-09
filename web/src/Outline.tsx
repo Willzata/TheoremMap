@@ -141,6 +141,7 @@ export default function Outline({
   showOnMap: (id: string) => void;
 }) {
   const [open, setOpen] = useState<Set<string>>(new Set([`${bundle.root}|kids`]));
+  const [q, setQ] = useState("");
   const toggle = (k: string) =>
     setOpen((o) => {
       const n = new Set(o);
@@ -165,6 +166,10 @@ export default function Outline({
           queue.push(v);
         }
     }
+    if (target !== bundle.root && !parent.has(target)) {
+      showOnMap(target); // not under the main result: show it on the map instead
+      return;
+    }
     setOpen((o) => {
       const n = new Set(o);
       for (let v = target; parent.has(v); v = parent.get(v)!) {
@@ -176,8 +181,40 @@ export default function Outline({
     });
     setTimeout(() => document.getElementById(`card-${target}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   }
+  // Plain-English search: rank declarations by how many query words appear
+  // in their name, summary or statement.
+  const hits = (() => {
+    const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+    if (!words.length) return [];
+    const scored = bundle.nodes.map((d) => {
+      const s = d.summary;
+      const hay = `${d.id} ${s?.intuition ?? ""} ${s?.idea ?? ""} ${s?.statement_latex ?? ""}`.toLowerCase();
+      return { d, score: words.filter((w) => hay.includes(w)).length };
+    });
+    return scored
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score || b.d.blast - a.d.blast)
+      .slice(0, 15);
+  })();
+
   return (
     <div className="outline">
+      <input
+        className="search"
+        placeholder="search in plain English, e.g. zero-free region, Euler product, contradiction"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
+      {hits.length > 0 && (
+        <ul className="hits">
+          {hits.map(({ d }) => (
+            <li key={d.id}>
+              <a onClick={() => { setQ(""); reveal(d.id); }}>{headline(d)}</a>{" "}
+              <span className="card-name">{d.id}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {story?.steps?.length ? (
         <section className="story">
           <h2>{story.title ?? "How the proof works"}</h2>

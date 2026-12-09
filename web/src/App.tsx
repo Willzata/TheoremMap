@@ -76,7 +76,24 @@ function DeclBox({ data, selected }: NodeProps<DeclNode>) {
   );
 }
 
-const nodeTypes = { decl: DeclBox };
+type TopicNode = Node<{ title: string; size: number; id: number }, "topic">;
+
+function TopicBox({ data }: NodeProps<TopicNode>) {
+  const w = 160 + 12 * Math.sqrt(data.size);
+  return (
+    <div className="topicbox" style={{ width: w, background: topicColour(data.id), fontSize: 12 + Math.sqrt(data.size) / 2 }}>
+      <Handle type="target" position={Position.Top} />
+      {data.title}
+      <div style={{ fontWeight: 400, fontSize: 11 }}>{data.size} results</div>
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+// Below this zoom the map shows one box per topic instead of every declaration.
+const TOPIC_ZOOM = 0.18;
+
+const nodeTypes = { decl: DeclBox, topic: TopicBox };
 
 function reach(byId: Map<string, Decl>, start: string, dir: "deps" | "users" = "deps"): Set<string> {
   const seen = new Set([start]);
@@ -105,6 +122,7 @@ export default function App() {
   const [pending, setPending] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [colourBy, setColourBy] = useState<ColourBy>("status");
+  const [zoom, setZoom] = useState(1);
   const flow = useReactFlow();
 
   useEffect(() => {
@@ -141,6 +159,39 @@ export default function App() {
     if (!hovered || !byId.has(hovered)) return null;
     return { up: reach(byId, hovered, "deps"), down: reach(byId, hovered, "users") };
   }, [hovered, byId]);
+
+  const topicView = zoom < TOPIC_ZOOM && !focus && !!bundle?.clusters?.length;
+
+  const topicNodes: TopicNode[] = useMemo(() => {
+    if (!bundle?.clusters?.length) return [];
+    return bundle.clusters
+      .filter((t) => t.title !== "Other")
+      .map((t) => {
+        const ms = bundle.nodes.filter((d) => d.cluster === t.id);
+        const x = ms.reduce((a, d) => a + d.x, 0) / ms.length;
+        const y = ms.reduce((a, d) => a + d.y, 0) / ms.length;
+        return { id: `topic-${t.id}`, type: "topic" as const, position: { x, y }, data: { title: t.title, size: t.size, id: t.id } };
+      });
+  }, [bundle]);
+
+  const topicEdges: Edge[] = useMemo(() => {
+    if (!bundle?.clusters?.length) return [];
+    const w = new Map<string, number>();
+    for (const d of bundle.nodes)
+      for (const v of d.deps) {
+        const a = d.cluster, b = byId.get(v)?.cluster;
+        if (a == null || b == null || a === b) continue;
+        const k = `${a}->${b}`;
+        w.set(k, (w.get(k) ?? 0) + 1);
+      }
+    const named = new Set(bundle.clusters.filter((t) => t.title !== "Other").map((t) => t.id));
+    return [...w.entries()]
+      .filter(([k]) => k.split("->").every((x) => named.has(Number(x))))
+      .map(([k, n]) => {
+        const [a, b] = k.split("->");
+        return { id: `t${k}`, source: `topic-${a}`, target: `topic-${b}`, style: { strokeWidth: Math.min(8, 1 + Math.log2(n)), stroke: "#999" } };
+      });
+  }, [bundle, byId]);
 
   const nodes: DeclNode[] = useMemo(
     () =>
@@ -201,10 +252,15 @@ export default function App() {
   }
 
   const counts = useMemo(() => {
-    const c = { red: 0, amber: 0, green: 0, compressed: 0, drift: 0, summarised: 0 };
+    const c = { red: 0, amber: 0, green: 0, compressed: 0, drift: 0, summarised: 0, linesBefore: 0, linesAfter: 0, lines: 0 };
     for (const d of bundle?.nodes ?? []) {
       c[d.status]++;
-      if (d.compressed) c.compressed++;
+      c.lines += d.lines;
+      if (d.compressed) {
+        c.compressed++;
+        c.linesBefore += d.compressed.old_lines;
+        c.linesAfter += d.compressed.new_lines;
+      }
       if (d.drift && d.drift.verdict !== "same") c.drift++;
       if (d.summary) c.summarised++;
     }
@@ -226,6 +282,18 @@ export default function App() {
             <span style={{ color: COLOR.amber }}>{counts.amber} amber</span> · {counts.compressed} compressed ·{" "}
             {bundle.nodes.some((d) => d.blueprint) && `${counts.drift} differ from blueprint · `}
             {counts.summarised} summarised
+          </span>
+        )}
+        {bundle && (
+          <span className="progress" title="how much of this proof has been summarised and compressed">
+            summarised <span className="bar"><span style={{ width: `${(100 * counts.summarised) / bundle.nodes.length}%` }} /></span>
+            {Math.round((100 * counts.summarised) / bundle.nodes.length)}%
+            {counts.compressed > 0 && (
+              <>
+                {" "}· proof lines saved {(counts.linesBefore - counts.linesAfter).toLocaleString()} of{" "}
+                {counts.lines.toLocaleString()} ({Math.round((100 * (counts.linesBefore - counts.linesAfter)) / counts.lines)}%)
+              </>
+            )}
           </span>
         )}
         <span className="tabs">
@@ -297,11 +365,15 @@ export default function App() {
       <main>
         <div className="graph">
           <ReactFlow
-            nodes={nodes}
-            edges={edges}
+            nodes={topicView ? (topicNodes as unknown as DeclNode[]) : nodes}
+            edges={topicView ? topicEdges : edges}
+            onMove={(_, vp) => setZoom(vp.zoom)}
             nodeTypes={nodeTypes}
-            onNodeClick={(_, n) => setSelected(n.id)}
-            onNodeMouseEnter={(_, n) => setHovered(n.id)}
+            onNodeClick={(_, n) => {
+              if ((n.type as string) === "topic") flow.setCenter(n.position.x, n.position.y, { zoom: TOPIC_ZOOM * 2, duration: 400 });
+              else setSelected(n.id);
+            }}
+            onNodeMouseEnter={(_, n) => (n.type as string) !== "topic" && setHovered(n.id)}
             onNodeMouseLeave={() => setHovered(null)}
             onPaneClick={() => !focus && setSelected(null)}
             nodesDraggable={false}
@@ -314,6 +386,7 @@ export default function App() {
             <Controls />
             <MiniMap
               nodeColor={(n) => {
+                if ((n.type as string) === "topic") return topicColour((n as unknown as TopicNode).data.id, false);
                 const d = (n as DeclNode).data.decl;
                 return colourBy === "topic" ? topicColour(d.cluster, false) : COLOR[d.status];
               }}
