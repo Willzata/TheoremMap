@@ -12,6 +12,7 @@ would need that module rebuilt too.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -40,6 +41,56 @@ def graph_of_source(project: Path, source: str) -> dict:
         return json.loads(out.read_text())
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+TOKEN = re.compile(r"[^\s()\[\]{}⟨⟩,;:=<>+*/|^`\"@#$%&~←→↔∀∃λ·]+")
+
+
+def mentioned_in_kept_text(r, sources: dict[str, str], needed: set[str]) -> set[str]:
+    """Close `needed` under textual mention.
+
+    A proof can name a declaration that its final term does not use (a lemma
+    in a `simp [...]` list that simp did not need, a branch of `first` that
+    never ran). Deleting it still breaks compilation. So keep any declaration
+    whose full name or last component appears in the text that stays, plus
+    everything it depends on, and repeat until nothing changes.
+    """
+    needed = set(needed)
+    while True:
+        unused = {n for n, d in r.nodes.items() if n not in needed and d["start_line"]}
+        tokens: set[str] = set()
+        for mod, src in sources.items():
+            lines = src.splitlines()
+            drop = set()
+            for n in unused:
+                d = r.nodes[n]
+                if d["module"] == mod:
+                    drop.update(range(d["start_line"] - 1, d["end_line"]))
+            depth = 0  # inside /- ... -/ (comments do not keep anything)
+            for i, ln in enumerate(lines):
+                code = []
+                j = 0
+                while j < len(ln):
+                    if ln.startswith("/-", j):
+                        depth, j = depth + 1, j + 2
+                    elif depth and ln.startswith("-/", j):
+                        depth, j = depth - 1, j + 2
+                    elif not depth and ln.startswith("--", j):
+                        break
+                    else:
+                        if not depth:
+                            code.append(ln[j])
+                        j += 1
+                if i not in drop:
+                    for t in TOKEN.findall("".join(code)):
+                        tokens.add(t)
+                        tokens.add(t.split(".")[-1])
+        rescued = {n for n in unused if n in tokens or n.split(".")[-1] in tokens}
+        if not rescued:
+            return needed
+        needed |= rescued
+        for n in rescued:
+            needed |= r.graph.upstream(n)
 
 
 def merge_duplicates(source: str, r) -> tuple[str, dict[str, str]]:
@@ -89,6 +140,7 @@ def prune(project: Path, module: str, source: str, keep: list[str],
     if missing:
         raise ValueError(f"not found: {missing}")
     needed = set(keep).union(*(r.graph.upstream(k) for k in keep))
+    needed = mentioned_in_kept_text(r, {SCRATCH_MODULE: source}, needed)
     unused = sorted(n for n in r.nodes if n not in needed)
     lines = source.splitlines(keepends=True)
     for n in sorted(unused, key=lambda n: -r.nodes[n]["start_line"]):
@@ -167,6 +219,7 @@ def prune_project(project: Path, prefix: str, sources: dict[str, str], keep: lis
             log(f"merged {len(merged)} duplicate theorem(s); rebuilding ...")
             r = audit(_build_and_extract(ws, prefix, current))
         needed = set(keep).union(*(r.graph.upstream(k) for k in keep))
+        needed = mentioned_in_kept_text(r, current, needed)
         unused = sorted(n for n, d in r.nodes.items() if n not in needed and d["start_line"])
         by_mod: dict[str, list[str]] = {}
         for n in unused:

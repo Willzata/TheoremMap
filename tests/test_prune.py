@@ -68,3 +68,16 @@ def test_merge_skips_duplicates_with_different_binders():
                                "c": node(3, "1 = 1")})
     new, redirect = merge_duplicates(src, r)
     assert redirect == {} and new == src
+
+
+def test_textual_mentions_are_kept():
+    from theoremmap.graph import Graph
+    from theoremmap.prune import mentioned_in_kept_text
+
+    src = ("theorem helper : True := trivial\n"
+           "theorem main : 1 = 1 := by simp [helper]\n"
+           "theorem dead : True := trivial\n")
+    node = lambda line: {"module": "M", "start_line": line, "end_line": line}
+    r = SimpleNamespace(nodes={"helper": node(1), "main": node(2), "dead": node(3)},
+                        graph=Graph(["helper", "main", "dead"], {"helper": set(), "main": set(), "dead": set()}))
+    assert mentioned_in_kept_text(r, {"M": src}, {"main"}) == {"main", "helper"}
