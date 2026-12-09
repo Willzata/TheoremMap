@@ -15,3 +15,5 @@ folded into `clean_pred` rather than shown as a node. -/
 def clean_pred : Nat → Nat
   | 0 => 0
   | n + 1 => n
+
+theorem clean_pow : 2 ^ 8 = 256 := by decide

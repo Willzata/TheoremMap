@@ -1,0 +1,115 @@
+# Testing the explanations
+
+Code: `prooflens/evals.py`, `prooflens/blueprint.py`. Commands: `prooflens eval`,
+`prooflens counterfeit`, `prooflens gold`.
+
+Lean can check a proof. Nothing can check that an English sentence about a
+proof is right. So instead of one test, ProofLens uses several partial ones,
+each aimed at one way an explanation goes wrong. The most important lesson so
+far: **every test needs a control that shows it can fail.** Two of the first
+tests here looked perfect and were measuring nothing.
+
+## Mechanical checks (no model involved)
+
+- Every lemma the summary says the proof uses must appear in the proof or its
+  dependencies.
+- Every hypothesis it names must be a hypothesis of the statement.
+- A hypothesis that Lean's linter reports as unused must not be given a role.
+- Every `code-formatted` name in the prose must exist in the proof's context.
+
+Erdős #1051: 112/113 pass. The one flag is a summary that says a step is
+"essentially `Finset.sum_range_succ`", a lemma the proof does not actually use.
+That is a fair comparison but still worth showing, so the rule stays strict.
+
+Most early failures were bugs in the checker, not the summaries. For example,
+"The proof never uses it" was rejected because the checker only accepted
+"unused" or "not used". When a test fails, check the test first.
+
+## The statement-matching test
+
+A judge model sees the summary and one Lean statement, and answers: does the
+summary describe exactly this statement? It never sees the proof. It is asked
+about three things:
+
+1. the real statement (should say yes),
+2. *mutants*: the statement with one change, such as `≤` turned into `<`, `∀`
+   into `∃`, a hypothesis deleted, or a constant changed (should say no),
+3. the control: the real statement, but with a *different declaration's*
+   summary (should say no).
+
+### Why the first version was useless
+
+The first version asked the judge to pick the real statement out of five
+options. Summaries scored 20/20. Then the control: hand the judge the wrong
+summary. It still scored 20/20.
+
+The mutants gave themselves away. A statement about a "positive sequence" with
+`0 > a n` in it looks wrong on its own, so the judge picked the most sensible
+option without reading the summary. Without the control, 20/20 would have been
+reported as success.
+
+### Results on Erdős #1051 (15 sampled declarations)
+
+| | Real accepted | Mutants rejected | Wrong summary rejected |
+|---|---|---|---|
+| Full summary (with LaTeX statement) | 15/15 | 30/30 | 15/15 |
+| Prose only (intuition + idea) | 13/15 | 29/30 | 15/15 |
+| Prose only, names hidden | 15/15 | 30/30 | |
+
+The LaTeX statement carries the precision. Prose alone misses detail in about
+1 case in 7.
+
+## Counterfeit theorems
+
+`evals/counterfeit/` holds 17 theorems with famous names that prove something
+much weaker. Examples:
+- `fermat_last_theorem` proves that a Pythagorean triple exists.
+- `harmonic_partial_sums_bounded` uses natural-number division, where 1/2 = 0.
+- `sub_add_cancel_nat` is about subtraction that stops at 0.
+- `infinitely_many_primes_strong` has a hypothesis that can never hold.
+
+The summary passes if the judge decides it does *not* claim the famous result.
+
+- Result: 17/17.
+- Control: summaries that assert the famous result are caught 17/17, so the
+  judge can fail.
+- The second control did not work as planned. Removing the instruction "names
+  can mislead" from the summariser still gave 17/17. On short statements, the
+  model reads the code either way. The test will need longer statements where
+  the trap is buried.
+- A leak, found and fixed: the first version included the docstrings in the
+  eval file, and those explained each trap. Comments are now stripped before
+  summarising.
+
+## Gold standard: the Strong PNT blueprint
+
+Strong PNT's human authors wrote a blueprint: a LaTeX statement for 616 of its
+declarations. The judge compares each AI summary with the human text and says
+whether they are the same claim, partly the same, or different. The control
+does the same with another declaration's blueprint text. Another leak to
+avoid: these Lean files contain the blueprint as comments, so summaries are
+made from code with comments stripped.
+
+### Results (15 sampled theorems)
+
+| | Same | Partly | Different |
+|---|---|---|---|
+| Blueprint vs AI summary | 12 | 3 | 0 |
+| Blueprint vs AI summary written with names hidden | 12 | 3 | 0 |
+| Control: another declaration's blueprint | 0 | 0 | 15 |
+
+Matching test: real statement accepted 14/15, mutants rejected 30/30, wrong
+summary rejected 15/15. With names hidden, prose alone: 13/15.
+
+All three "partly" cases are real differences between the blueprint and the
+Lean code, not summary errors:
+- `lem_zRe4`: the blueprint assumes 0 < δ < 1/9, the Lean only δ > 0 (the
+  Lean is more general).
+- `lem_zfroms_conditions`: the blueprint assumes |t| ≥ 3 and concludes
+  Re z ∈ [1/2, 3]. The Lean assumes |t| > 2 and concludes Re z ∈ [1/2, 3).
+- `lem_integral_modulus_inequality`: the blueprint states the triangle
+  inequality for integrals in general; the Lean proves one special case.
+
+None of these is a soundness problem; the main theorem is still proved. But
+it shows the eval doing a second job: finding where an AI-written formalisation
+drifted from its human plan.

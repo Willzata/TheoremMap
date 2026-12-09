@@ -29,6 +29,8 @@ structure Node where
   axioms : Array Name
   trivialProp : Bool
   falseHyp : Bool
+  binders : Array (String × String)
+  conclusion : String
   startLine : Option Nat
   endLine : Option Nat
 
@@ -85,30 +87,35 @@ def Node.toJson (n : Node) : Json := Json.mkObj [
   ("axioms", jsonOfNames n.axioms),
   ("trivial_prop", n.trivialProp),
   ("false_hypothesis", n.falseHyp),
+  ("conclusion", n.conclusion),
+  ("binders", Json.arr (n.binders.map fun (a, b) => Json.mkObj [("name", a), ("type", b)])),
   ("start_line", match n.startLine with | some l => Json.num l | none => Json.null),
   ("end_line", match n.endLine with | some l => Json.num l | none => Json.null)
 ]
+
+/-- Run `x` with its own heartbeat budget. On any failure, including a
+timeout (which plain `try` does not catch), return `dflt`. -/
+def bounded (dflt : α) (x : MetaM α) : MetaM α :=
+  tryCatchRuntimeEx
+    (withTheReader Core.Context (fun c => { c with maxHeartbeats := 50000 * 1000 }) (withCurrHeartbeats x))
+    (fun _ => pure dflt)
 
 /-- A `Prop`-valued definition whose body unfolds to `True`. Such a predicate
 holds of everything, so theorems stated with it can be vacuous. -/
 def isTrivialProp (ci : ConstantInfo) : MetaM Bool := do
   let .defnInfo d := ci | return false
-  try
-    withCurrHeartbeats do
-      let propValued ← forallTelescopeReducing d.type fun _ r => return r.isProp
-      if !propValued then return false
-      lambdaTelescope d.value fun _ b => return (← whnf b).isConstOf ``True
-  catch _ => return false
+  bounded false do
+    let propValued ← forallTelescopeReducing d.type fun _ r => return r.isProp
+    if !propValued then return false
+    lambdaTelescope d.value fun _ b => return (← whnf b).isConstOf ``True
 
 /-- A theorem with a hypothesis whose type is literally `False`: it proves
 nothing. (Contradictory hypotheses in general are not detected here.) -/
 def hasFalseHyp (ci : ConstantInfo) : MetaM Bool := do
   let .thmInfo t := ci | return false
-  try
-    withCurrHeartbeats do
-      forallTelescopeReducing t.type fun xs _ => xs.anyM fun x => do
-        return (← whnfR (← inferType x)).isConstOf ``False
-  catch _ => return false
+  bounded false do
+    forallTelescope t.type fun xs _ => xs.anyM fun x => do
+      return (← whnfR (← inferType x)).isConstOf ``False
 
 /-- Constants that `Lean.collectAxioms` would visit next from `ci`. -/
 def axiomChildren (ci : ConstantInfo) : Array Name :=
@@ -191,13 +198,30 @@ def axiomsMemo (env : Environment) (roots : Array Name) : Std.HashMap Name NameS
             memo := memo.insert m acc
   return memo
 
+/-- Named leading binders of the type (hygienic, inaccessible ones skipped):
+the hypotheses a summary is allowed to talk about. -/
+def bindersOf (ci : ConstantInfo) : MetaM (Array (String × String) × String) := do
+  bounded (#[], "") do
+    forallTelescope ci.type fun xs body => do
+      let mut out := #[]
+      for x in xs do
+        let d ← x.fvarId!.getDecl
+        unless d.userName.hasMacroScopes do
+          out := out.push (d.userName.toString, toString (← ppExpr d.type))
+      -- Only a clean split if every binder is named; else keep the whole type.
+      if out.size == xs.size then
+        return (out, toString (← ppExpr body))
+      else
+        return (#[], toString (← ppExpr ci.type))
+
 def extractOne (env : Environment) (axiomsOf : Name → Array Name) (mod : Name) (c : Name)
     (ci : ConstantInfo) : MetaM Node := do
   let ranges ← findDeclarationRanges? c
-  let typePretty ← try (toString <$> ppExpr ci.type) catch _ => pure "<pp failed>"
+  let typePretty ← bounded "<pp failed>" (toString <$> ppExpr ci.type)
   let axioms := axiomsOf c
   let trivialProp ← isTrivialProp ci
   let falseHyp ← hasFalseHyp ci
+  let (binders, conclusion) ← bindersOf ci
   return {
     name := c
     kind := kindOf ci
@@ -214,6 +238,8 @@ def extractOne (env : Environment) (axiomsOf : Name → Array Name) (mod : Name)
     axioms := axioms.qsort Name.lt
     trivialProp
     falseHyp
+    binders
+    conclusion
     startLine := ranges.map (·.range.pos.line)
     endLine := ranges.map (·.range.endPos.line)
   }

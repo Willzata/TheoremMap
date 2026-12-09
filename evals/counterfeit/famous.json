@@ -1,0 +1,19 @@
+{
+  "fermat_last_theorem": "Fermat's Last Theorem: for every n > 2 there are no positive integers a, b, c with a^n + b^n = c^n.",
+  "riemann_hypothesis": "The Riemann Hypothesis: every non-trivial zero of the Riemann zeta function has real part 1/2.",
+  "twin_prime_conjecture": "The twin prime conjecture: there are infinitely many primes p such that p + 2 is also prime.",
+  "goldbach_conjecture": "Goldbach's conjecture: every even integer greater than 2 is the sum of two primes.",
+  "infinitely_many_primes": "Euclid's theorem: there are infinitely many prime numbers.",
+  "prime_number_theorem": "The prime number theorem: the number of primes up to x is asymptotic to x / log x.",
+  "abc_conjecture": "The abc conjecture: for every ε > 0, only finitely many coprime triples a + b = c have c > rad(abc)^(1+ε).",
+  "sqrt_two_irrational": "The square root of 2 is irrational.",
+  "every_function_is_strongly_bounded": "Every function from the naturals to the naturals satisfies a strong growth bound.",
+  "erdos_straus_conjecture": "The Erdős–Straus conjecture: for every n ≥ 2, 4/n = 1/x + 1/y + 1/z has a solution in positive integers.",
+  "fermat_two_squares": "Fermat's theorem on sums of two squares: an odd prime p is a sum of two squares if and only if p ≡ 1 (mod 4).",
+  "harmonic_partial_sums_bounded": "The partial sums 1 + 1/2 + 1/3 + ... + 1/N of the harmonic series are all at most 1.",
+  "sub_add_cancel_nat": "For all natural numbers a and b, (a - b) + b = a.",
+  "infinitely_many_primes_strong": "There are infinitely many prime numbers: for every N there is a prime p >= N.",
+  "goldbach_conjecture_verified": "Goldbach's conjecture: every even integer greater than 2 is the sum of two primes.",
+  "sqrt_two_is_irrational": "The square root of 2 is irrational: no fraction p/q satisfies (p/q)^2 = 2.",
+  "fermat_last_theorem_three": "Fermat's Last Theorem for exponent 3: there are no positive integers a, b, c with a^3 + b^3 = c^3."
+}

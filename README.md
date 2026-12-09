@@ -55,6 +55,11 @@ test suite requires an exact match (100% recall and precision).
 
 ### Stage 2: Proof compression (Lean-checked)
 
+`prooflens compress <project> <graph.json>`. Duplicates are first tried with a
+one-line proof that applies the earlier copy; long proofs go to the model,
+which gets Lean's error back on failure (up to 3 attempts). Checks run in a
+worker pool. See `learn/06-checking-a-rewrite.md`.
+
 An LLM proposes a shorter proof for a long or duplicated declaration. A
 rewrite is accepted only if all gates pass:
 
@@ -64,6 +69,8 @@ rewrite is accepted only if all gates pass:
 4. The whole project still builds, and an independent checker replays it (lean4checker or comparator).
 
 ### Stage 3: Bottom-up summaries (eval-scored)
+
+`prooflens summarize`, `prooflens eval`, `prooflens counterfeit`, `prooflens gold`.
 
 Walk the graph from the leaves up. Each declaration is summarised from its own
 formal statement plus its direct dependencies' formal statements *and*
@@ -89,7 +96,7 @@ declaration and its dependencies.
 | Ingredient check | Summary names a lemma or hypothesis the declaration does not use | Mechanical: every named item must be in the dependency set or binder list |
 | Name-blind invariance | Model summarises from the name, not the code | Rename all project declarations to `lemma_0417`, strip comments, summarise again, compare |
 | Counterfeit theorems | Model recites a famous result from memory | Declarations named like famous theorems but stating something else (or something vacuous) |
-| Mutant discrimination | Vague or wrong summaries | Make ~5 mutants of the statement (`≤`↔`<`, drop a hypothesis, `∀`↔`∃`); a separate judge sees only the summary and must pick the real one |
+| Statement matching | Vague or wrong summaries | A judge sees the summary and one statement: the real one, a mutant (`≤`↔`<`, dropped hypothesis, `∀`↔`∃`), or the real one with another declaration's summary (control). Multiple choice was dropped: it passed its control 20/20, i.e. measured nothing |
 | Back-translation | Wrong formal statement | Turn the summary's statement back into Lean and prove it equivalent to the original. A pass is a "statement-verified" badge |
 | Blueprint gold | Summary quality on real mathematics | Strong PNT: compare with the human blueprint text for the same declaration |
 | Hypothesis claims | Chat says a hypothesis is needed when it is not | Delete the hypothesis and recompile |
@@ -123,7 +130,13 @@ The target project must be built first (`lake exe cache get && lake build`).
 - [x] Stage 1 extractor and audit, fixture suite
 - [x] Erdős #1051 extracted and audited: 113 decls, standard axioms only, 8 pairs of duplicate lemmas, 13 proofs ≥ 50 lines
 - [x] Strong PNT extracted and audited (26 s): 1,129 decls, standard axioms only, 43 groups of duplicate statements, 114 proofs ≥ 50 lines, 295 decls (3.8k lines) not used by `Strong_PNT`
-- [ ] Stage 2 gates and compression loop
-- [ ] Stage 3 summariser and evals
+- [x] Stage 2 gates: 7 gates, 10 hand-written cheating rewrites each rejected by the intended gate (`tests/test_gates.py`)
+- [x] Stage 2 on Erdős #1051: 20 of 21 targets accepted, 978 → 224 proof lines, file 2,989 → 2,235 lines; whole module re-checked with all rewrites applied
+- [x] Stage 3 summariser (parallel bottom-up) and evals, all with controls; results in `learn/07-testing-the-explanations.md`
+  - Erdős: 113 summaries, 112 pass mechanical checks; statement matching 15/15 real, 30/30 mutants rejected, control 15/15
+  - Counterfeits: 17/17 (judge control 17/17)
+  - Strong PNT vs human blueprint: 12 same, 3 partly; the 3 are real blueprint/code differences; control 15/15 different
+- [ ] Remove helper lemmas made unused by compression (needs a delete-declaration gate)
+- [ ] Stage 3 on all of Strong PNT (1,129 declarations; spine-first)
 - [ ] RH: build plan for 1M declarations (bitset blast radius does not scale; see `learn/03-graph-algorithms.md`)
 - [ ] GUI

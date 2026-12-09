@@ -100,9 +100,18 @@ useful for a different question: "show me the shortest chain of lemmas from
 this helper up to the main theorem", which the GUI can use to explain why a
 lemma matters. BFS gives it directly, because the edges have no weights.
 
-## Coming next: parallel Lean checks
+## Parallel topological order (summaries)
+
+Stage 3 summarises a declaration only after everything it uses. That is
+Kahn's algorithm with a twist: instead of taking one ready node at a time,
+hand every ready node to a pool of workers. When a worker finishes, lower the
+count of each user; any that reach 0 join the ready list. See
+`Summarizer.run` in `prooflens/summarize.py`.
+
+## Parallel Lean checks
 
 Stage 2 runs many `lake env lean` checks. That is a worker pool: a fixed
-number of processes (one per core, memory permitting), a queue of jobs, and
-results gathered as they finish. In Python: `concurrent.futures` with a
-`ProcessPoolExecutor` or plain `subprocess` with a semaphore.
+number of workers, a queue of jobs, results gathered as they finish
+(`Compressor.run`, `ThreadPoolExecutor` + `as_completed`). Threads are enough
+because the heavy work happens in separate Lean processes; the limit is memory
+(each check loads Mathlib), not Python.
