@@ -8,7 +8,7 @@ Scheduling is Kahn's algorithm run in parallel: a declaration becomes ready
 when all its dependencies are summarised, and ready ones run on a pool.
 
 Every summary is labelled [AI Summary]. It becomes "eval-passed" only through
-prooflens/evals.py.
+theoremmap/evals.py.
 """
 
 from __future__ import annotations

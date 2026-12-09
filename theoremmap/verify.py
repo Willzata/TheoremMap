@@ -20,7 +20,7 @@ from pathlib import Path
 from .cli import lake
 
 COMPARE = Path(__file__).resolve().parent.parent / "extractor" / "Compare.lean"
-SCRATCH_MODULE = "ProofLensScratch"
+SCRATCH_MODULE = "TheoremMapScratch"
 
 # Text-level gate. Conservative on purpose: it may reject a harmless proof
 # (e.g. "sorry" inside a comment), never the other way round. The semantic
@@ -131,7 +131,7 @@ def check(
 
     lines = module_path(project, module).read_text().splitlines(keepends=True)
     scratch_src = "".join(lines[: start - 1]) + new_decl.rstrip("\n") + "\n"
-    tmp = Path(tempfile.mkdtemp(prefix="prooflens-"))
+    tmp = Path(tempfile.mkdtemp(prefix="theoremmap-"))
     try:
         src = tmp / f"{SCRATCH_MODULE}.lean"
         src.write_text(scratch_src)

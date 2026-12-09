@@ -3,7 +3,7 @@
 import ast
 from pathlib import Path
 
-import prooflens.cli as cli
+import theoremmap.cli as cli
 
 
 def test_dispatch_targets_exist():

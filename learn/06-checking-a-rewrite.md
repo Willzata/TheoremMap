@@ -1,6 +1,6 @@
 # How ProofLens checks a rewritten proof
 
-Code: `prooflens/verify.py`, `extractor/Compare.lean`. Tests: `tests/test_gates.py`.
+Code: `theoremmap/verify.py`, `extractor/Compare.lean`. Tests: `tests/test_gates.py`.
 
 A model proposes a shorter proof. "Lean accepts it" is not enough, because
 there are ways to make Lean accept something that is not what you wanted. Each

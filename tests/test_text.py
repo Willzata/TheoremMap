@@ -2,10 +2,10 @@
 
 import random
 
-from prooflens.compress import extract_proof
-from prooflens.evals import mutants, statement
-from prooflens.summarize import apply_renames, parse_card, strip_comments
-from prooflens.verify import normalize_proof, scan
+from theoremmap.compress import extract_proof
+from theoremmap.evals import mutants, statement
+from theoremmap.summarize import apply_renames, parse_card, strip_comments
+from theoremmap.verify import normalize_proof, scan
 
 
 def test_extract_proof_variants():

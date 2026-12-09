@@ -266,14 +266,14 @@ unsafe def main (args : List String) : IO UInt32 := do
   -- and `x ^ (1/2 : ℕ)` (which is `x ^ 0`) print identically, and so do
   -- `∃ u : S, _` and `∃ u : ℂ, _`. A reader or judge must see the difference.
   let opts := (({} : Options).setBool `pp.numericTypes true).setBool `pp.funBinderTypes true
-  let ctx : Core.Context := { fileName := "<prooflens>", fileMap := default, maxHeartbeats := 200000 * 1000, options := opts }
+  let ctx : Core.Context := { fileName := "<theoremmap>", fileMap := default, maxHeartbeats := 200000 * 1000, options := opts }
   let st : Core.State := { env }
   let memo := axiomsMemo env (targets.map (·.2.1))
   let axiomsOf := fun c => (memo.getD c {}).toArray
   let (nodes, _) ← (targets.mapM fun (m, c, ci) => extractOne env axiomsOf m c ci).run'.toIO ctx st
   let modules := Json.arr <| (modNames.filter (pfxName.isPrefixOf ·)).map (Json.str ·.toString)
   let out := Json.mkObj [
-    ("schema", "prooflens.graph/1"),
+    ("schema", "theoremmap.graph/1"),
     ("lean_version", Lean.versionString),
     ("module_prefix", pfx),
     ("modules", modules),

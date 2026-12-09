@@ -24,7 +24,7 @@ from .verify import SCRATCH_MODULE, Verdict, check_module, lean_env
 
 def graph_of_source(project: Path, source: str) -> dict:
     """Extract the declaration graph of `source` compiled as a scratch module."""
-    tmp = Path(tempfile.mkdtemp(prefix="prooflens-prune-"))
+    tmp = Path(tempfile.mkdtemp(prefix="theoremmap-prune-"))
     try:
         src = tmp / f"{SCRATCH_MODULE}.lean"
         src.write_text(source)

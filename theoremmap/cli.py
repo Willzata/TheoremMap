@@ -1,7 +1,7 @@
-"""prooflens command line.
+"""theoremmap command line.
 
-  prooflens extract <lean-project-dir> <ModulePrefix> <out.json>
-  prooflens audit <graph.json> [--flagged]
+  theoremmap extract <lean-project-dir> <ModulePrefix> <out.json>
+  theoremmap audit <graph.json> [--flagged]
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ def extract(project: Path, prefix: str, out: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="prooflens")
+    p = argparse.ArgumentParser(prog="theoremmap")
     sub = p.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("extract", help="dump the declaration graph of a built Lean project")
     e.add_argument("project", type=Path)

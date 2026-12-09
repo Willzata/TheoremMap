@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from prooflens.cli import lake
-from prooflens.prune import merge_duplicates, prune
-from prooflens.verify import check_module, module_path
+from theoremmap.cli import lake
+from theoremmap.prune import merge_duplicates, prune
+from theoremmap.verify import check_module, module_path
 
 FIX = Path(__file__).resolve().parent.parent / "fixtures"
 MOD = "Fixtures.Clean"

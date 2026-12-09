@@ -63,7 +63,7 @@ def moduleConsts (env : Environment) (mod : Name) : Array (Name × ConstantInfo)
   return out
 
 def axiomsIn (env : Environment) (c : Name) : IO (Array Name) := do
-  let ctx : Core.Context := { fileName := "<prooflens>", fileMap := default }
+  let ctx : Core.Context := { fileName := "<theoremmap>", fileMap := default }
   let (r, _) ← (collectAxioms c : CoreM _).toIO ctx { env }
   return r
 

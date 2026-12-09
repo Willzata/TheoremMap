@@ -1,12 +1,12 @@
 [project]
-name = "prooflens"
+name = "theoremmap"
 version = "0.1.0"
 description = "Audit, compress and explain large Lean 4 proofs"
 requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-prooflens = "prooflens.cli:main"
+theoremmap = "theoremmap.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

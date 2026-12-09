@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from prooflens.audit import audit, load_graph
-from prooflens.cli import extract, lake
+from theoremmap.audit import audit, load_graph
+from theoremmap.cli import extract, lake
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures"

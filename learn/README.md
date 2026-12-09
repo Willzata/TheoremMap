@@ -9,7 +9,7 @@ and check it against the code.
 
 1. [01-the-map.md](01-the-map.md): what Lean is, why a proof is a graph, and how the three targets connect.
 2. [02-erdos-1051.md](02-erdos-1051.md): the first target. One idea, the same one behind "e is irrational".
-3. [03-graph-algorithms.md](03-graph-algorithms.md): the algorithms in `prooflens/graph.py`, and the interview problems they match.
+3. [03-graph-algorithms.md](03-graph-algorithms.md): the algorithms in `theoremmap/graph.py`, and the interview problems they match.
 4. [04-primes-and-zeta.md](04-primes-and-zeta.md): the Prime Number Theorem, the zeta function, and the chapters of the Strong PNT proof.
 5. [05-riemann-hypothesis.md](05-riemann-hypothesis.md): the final boss. What was claimed, what is checked, what is disputed.
 6. [06-checking-a-rewrite.md](06-checking-a-rewrite.md): why "it compiles" is not enough, and the seven checks a shortened proof must pass.

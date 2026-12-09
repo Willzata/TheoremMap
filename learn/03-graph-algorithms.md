@@ -1,6 +1,6 @@
 # Graph algorithms in ProofLens
 
-All of these are in `prooflens/graph.py`, written without a graph library.
+All of these are in `theoremmap/graph.py`, written without a graph library.
 Tests are in `tests/test_graph.py`.
 
 Convention: an edge u → v means "u uses v".
@@ -106,7 +106,7 @@ Stage 3 summarises a declaration only after everything it uses. That is
 Kahn's algorithm with a twist: instead of taking one ready node at a time,
 hand every ready node to a pool of workers. When a worker finishes, lower the
 count of each user; any that reach 0 join the ready list. See
-`Summarizer.run` in `prooflens/summarize.py`.
+`Summarizer.run` in `theoremmap/summarize.py`.
 
 ## Parallel Lean checks
 

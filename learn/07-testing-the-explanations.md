@@ -1,7 +1,7 @@
 # Testing the explanations
 
-Code: `prooflens/evals.py`, `prooflens/blueprint.py`. Commands: `prooflens eval`,
-`prooflens counterfeit`, `prooflens gold`.
+Code: `theoremmap/evals.py`, `theoremmap/blueprint.py`. Commands: `theoremmap eval`,
+`theoremmap counterfeit`, `theoremmap gold`.
 
 Lean can check a proof. Nothing can check that an English sentence about a
 proof is right. So instead of one test, ProofLens uses several partial ones,
@@ -116,7 +116,7 @@ drifted from its human plan.
 
 ## Blueprint drift: every tagged declaration in Strong PNT
 
-`prooflens drift` asks a judge model to compare each of the 616 Lean
+`theoremmap drift` asks a judge model to compare each of the 616 Lean
 statements tagged in the blueprint with the blueprint's own statement, and
 answer one of: same, Lean stronger, Lean weaker, different, unclear.
 "Stronger" means Lean proves more (fewer hypotheses or a bigger

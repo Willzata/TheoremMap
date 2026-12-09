@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from prooflens.cli import lake
-from prooflens.verify import GATES, check, split_decl
+from theoremmap.cli import lake
+from theoremmap.verify import GATES, check, split_decl
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "fixtures"

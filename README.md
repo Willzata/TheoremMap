@@ -36,8 +36,8 @@ JSON record per declaration: kind, pretty-printed type, dependencies (with
 compiler-generated `_proof_`/`match_` helpers folded into their parent),
 axioms used, source lines, and two vacuity checks.
 
-`prooflens audit` then computes, with hand-written graph algorithms
-(`prooflens/graph.py`): topological order, cycle check (Tarjan), blast radius
+`theoremmap audit` then computes, with hand-written graph algorithms
+(`theoremmap/graph.py`): topological order, cycle check (Tarjan), blast radius
 (how many declarations depend on each one) and depth. It flags:
 
 | Red | Amber |
@@ -55,7 +55,7 @@ test suite requires an exact match (100% recall and precision).
 
 ### Stage 2: Proof compression (Lean-checked)
 
-`prooflens compress <project> <graph.json>`. Duplicates are first tried with a
+`theoremmap compress <project> <graph.json>`. Duplicates are first tried with a
 one-line proof that applies the earlier copy; long proofs go to the model,
 which gets Lean's error back on failure (up to 3 attempts). Checks run in a
 worker pool. See `learn/06-checking-a-rewrite.md`.
@@ -70,7 +70,7 @@ rewrite is accepted only if all gates pass:
 
 ### Stage 3: Bottom-up summaries (eval-scored)
 
-`prooflens summarize`, `prooflens eval`, `prooflens counterfeit`, `prooflens gold`.
+`theoremmap summarize`, `theoremmap eval`, `theoremmap counterfeit`, `theoremmap gold`.
 
 Walk the graph from the leaves up. Each declaration is summarised from its own
 formal statement plus its direct dependencies' formal statements *and*
@@ -119,8 +119,8 @@ written alongside the code. Start at [`learn/README.md`](learn/README.md).
 ```sh
 uv sync
 uv run pytest                                   # graph + fixture tests (needs elan)
-uv run prooflens extract ~/prooflens-targets/erdos1051 Erdos1051 out/erdos1051.json
-uv run prooflens audit out/erdos1051.json --flagged
+uv run theoremmap extract ~/prooflens-targets/erdos1051 Erdos1051 out/erdos1051.json
+uv run theoremmap audit out/erdos1051.json --flagged
 ```
 
 The target project must be built first (`lake exe cache get && lake build`).

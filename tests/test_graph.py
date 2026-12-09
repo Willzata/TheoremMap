@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from prooflens.graph import Graph
+from theoremmap.graph import Graph
 
 
 def diamond():
