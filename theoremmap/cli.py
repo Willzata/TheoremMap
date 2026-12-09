@@ -91,6 +91,11 @@ def main(argv: list[str] | None = None) -> int:
     gu.add_argument("graph", type=Path)
     gu.add_argument("--project", type=Path, help="include each declaration's Lean source")
     gu.add_argument("--blueprint", type=Path, help="include blueprint statements")
+    be = sub.add_parser("export-audit", help="audit a whole-environment graph from tools/export-graph")
+    be.add_argument("graph", type=Path, help="jsonl from export-graph")
+    be.add_argument("mathlib_names", type=Path, help="one upstream (Mathlib + core) name per line")
+    be.add_argument("comparator", type=Path, help="comparator.json with theorem_names and permitted_axioms")
+    be.add_argument("out", type=Path)
     args = p.parse_args(argv)
 
     if args.cmd == "extract":
@@ -119,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
         run_prune(args)
     elif args.cmd == "gui":
         run_gui(args)
+    elif args.cmd == "export-audit":
+        run_export_audit(args)
     return 0
 
 
@@ -431,3 +438,12 @@ def run_gui(args) -> None:
     out.write_text(json.dumps(data, ensure_ascii=False))
     (out.parent / "index.json").write_text(json.dumps(sorted(p.stem for p in out.parent.glob("*.json") if p.stem != "index")))
     print(f"{len(data['nodes'])} declarations -> {out} ({out.stat().st_size // 1024} KB)")
+
+
+def run_export_audit(args) -> None:
+    from .bigexport import analyse
+
+    cfg = json.loads(args.comparator.read_text())
+    out = analyse(args.graph, args.mathlib_names, cfg["theorem_names"], cfg["permitted_axioms"])
+    args.out.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if not k.startswith(("largest", "most used"))}, indent=1)[:6000])
