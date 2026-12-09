@@ -139,6 +139,8 @@ def analyse(graph: Path, mathlib_names: Path, targets: list[str], permitted: lis
     out["flags (project)"] = {k: {"count": len(v), "in a target's spine": sum(any_target[i] for i in v),
                                   "examples": [g.names[i] for i in v[:15]]} for k, v in flagged.items()}
     out["project declarations no target uses"] = {
+        "note": "lean4export writes only what the exported constants need; for an export of the "
+                "targets this is 0 by construction, and unused code must be counted from source",
         "count": len(unused),
         "by kind": dict(Counter(g.kind[i] for i in unused).most_common()),
         "largest": [(g.names[i], g.size[i]) for i in sorted(unused, key=lambda i: -g.size[i])[:20]],

@@ -67,6 +67,52 @@ Not settled:
 - Bottom-up summaries give the first map of the argument, scored by the same
   evals as the smaller targets.
 
+## First results from the whole-proof graph (2026-12-09)
+
+Input: the published export `solution.ndjson.zst` (7.7 GB, 61.6 GB unpacked,
+checksum verified). `tools/export-graph` turned it into a dependency graph
+in 10 minutes; `theoremmap export-audit` analysed it in 2 minutes.
+
+| | count |
+|---|---|
+| Declarations in the export | 1,484,733 |
+| From Lean core and Mathlib (names in Mathlib v4.33) | 214,549 |
+| From the RH project | 1,270,184 |
+| Project, excluding compiler-generated helpers | 804,632 (627k theorems, 167k definitions) |
+| Axioms reached by each of the 5 target theorems | `propext`, `Classical.choice`, `Quot.sound` only |
+
+For scale: all of Mathlib is 771k declarations. The RH project alone is
+larger than Mathlib.
+
+What these numbers mean, and what they do not:
+
+- **Axioms.** No `sorry`, no extra axiom, no native code anywhere in the
+  export. This only repeats what the official checkers already confirmed.
+- **Unused code.** The export contains only what the 5 targets need, so
+  every exported declaration is used by construction. Counting declaration
+  keywords in the source (17.4M lines) gives about 1.06M declarations
+  against 805k exported, so roughly a quarter of the source is not needed by
+  the main theorems. This is a regex count and only approximate.
+- **Trivially true definitions.** Exactly 10 project definitions have the
+  value `True`, and all 10 are on the path to the main theorems. Example:
+
+  ```lean
+  abbrev GlobalTheory.Published.UnusedSlot72 : Prop := True
+  ```
+
+  used as the field `siegelEisensteinSimplePole : UnusedSlot72` in a
+  structure that bundles published results. So a field named after a
+  published theorem (a simple pole of a Siegel Eisenstein series) asks for
+  `True`, and nothing is assumed there. This cannot make the final
+  statement false; the kernel and the axiom check settle that. It does mean
+  a reader cannot trust field and lemma names to say what is being used.
+  This detector only catches the literal value `True`, not predicates that
+  are always true for a less direct reason.
+- **Where the weight is.** The most-used project declarations are basic
+  structures (`Formalism.BasicNotions.D7` has 158k direct users). The
+  largest proof terms are over 5M expression nodes
+  (`GlobalTheory.HeightCounting.SideCopy.LamCopy.lam_copy`).
+
 ## Practical problems
 
 - **Building:** this Mac has 18 cores and 36 GB of RAM. The repo's estimate is
