@@ -45,6 +45,18 @@ def graph_of_source(project: Path, source: str) -> dict:
 
 TOKEN = re.compile(r"[^\s()\[\]{}⟨⟩,;:=<>+*/|^`\"@#$%&~←→↔∀∃λ·]+")
 
+DECL_START = re.compile(r"^\s*(@\[[^\]]*\]\s*)*((private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
+                        r"(theorem|lemma|def|abbrev|instance|structure|inductive|class|opaque)\b")
+
+
+def deletable(source: str, d: dict) -> bool:
+    """Only delete ranges that are an ordinary declaration. Notation, macros
+    and syntax also create constants (a named `notation` makes a parser
+    constant) that no proof term mentions, but deleting them breaks parsing."""
+    lines = source.splitlines()[d["start_line"] - 1 : d["end_line"]]
+    text = re.sub(r"/--.*?-/", "", "\n".join(lines), flags=re.S)
+    return any(DECL_START.match(ln) for ln in text.splitlines() if ln.strip())
+
 
 def mentioned_in_kept_text(r, sources: dict[str, str], needed: set[str]) -> set[str]:
     """Close `needed` under textual mention.
@@ -140,6 +152,7 @@ def prune(project: Path, module: str, source: str, keep: list[str],
     if missing:
         raise ValueError(f"not found: {missing}")
     needed = set(keep).union(*(r.graph.upstream(k) for k in keep))
+    needed |= {n for n, d in r.nodes.items() if d["start_line"] and not deletable(source, d)}
     needed = mentioned_in_kept_text(r, {SCRATCH_MODULE: source}, needed)
     unused = sorted(n for n in r.nodes if n not in needed)
     lines = source.splitlines(keepends=True)
@@ -219,6 +232,8 @@ def prune_project(project: Path, prefix: str, sources: dict[str, str], keep: lis
             log(f"merged {len(merged)} duplicate theorem(s); rebuilding ...")
             r = audit(_build_and_extract(ws, prefix, current))
         needed = set(keep).union(*(r.graph.upstream(k) for k in keep))
+        needed |= {n for n, d in r.nodes.items()
+                   if d["start_line"] and not deletable(current[d["module"]], d)}
         needed = mentioned_in_kept_text(r, current, needed)
         unused = sorted(n for n, d in r.nodes.items() if n not in needed and d["start_line"])
         by_mod: dict[str, list[str]] = {}

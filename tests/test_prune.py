@@ -81,3 +81,14 @@ def test_textual_mentions_are_kept():
     r = SimpleNamespace(nodes={"helper": node(1), "main": node(2), "dead": node(3)},
                         graph=Graph(["helper", "main", "dead"], {"helper": set(), "main": set(), "dead": set()}))
     assert mentioned_in_kept_text(r, {"M": src}, {"main"}) == {"main", "helper"}
+
+
+def test_only_ordinary_declarations_are_deletable():
+    from theoremmap.prune import deletable
+
+    src = ('local notation (name := z1) "ζ" => id\n'
+           '/-- doc -/\n@[simp] private theorem t : True := trivial\n'
+           'noncomputable def f : Nat := 0\n')
+    assert not deletable(src, {"start_line": 1, "end_line": 1})
+    assert deletable(src, {"start_line": 2, "end_line": 3})
+    assert deletable(src, {"start_line": 4, "end_line": 4})
