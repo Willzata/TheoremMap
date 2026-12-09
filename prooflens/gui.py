@@ -1,0 +1,101 @@
+"""Bundle a graph and every result about it into one JSON file for the viewer.
+
+Layout is computed here so the browser only draws. Each declaration sits in
+the row given by its depth (longest dependency chain below it), so
+dependencies are always in lower rows. Within a row, nodes are ordered by
+the barycentre heuristic: each node moves to the average position of its
+neighbours in the row already placed, which reduces edge crossings. One
+sweep up (by dependencies) and one down (by users) is enough for reading.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from .audit import Report, line_count
+
+X_GAP = 220
+Y_GAP = 140
+
+
+def layout(r: Report) -> dict[str, tuple[float, float]]:
+    rows: dict[int, list[str]] = defaultdict(list)
+    for n, d in r.depth.items():
+        rows[d].append(n)
+    top = max(rows, default=0)
+    rows[0].sort(key=lambda n: (r.nodes[n]["module"], r.nodes[n]["start_line"] or 0))
+    pos = {n: i for i, n in enumerate(rows[0])}
+
+    def order(level: int, neighbours) -> None:
+        def key(n):
+            ps = [pos[m] for m in neighbours(n) if m in pos]
+            return (sum(ps) / len(ps)) if ps else pos.get(n, 0)
+        rows[level].sort(key=key)
+        for i, n in enumerate(rows[level]):
+            pos[n] = i
+
+    for level in range(1, top + 1):
+        order(level, lambda n: r.graph.deps[n])
+    for level in range(top - 1, -1, -1):
+        order(level, lambda n: r.graph.users[n])
+
+    out = {}
+    for level, names in rows.items():
+        offset = -(len(names) - 1) / 2
+        for i, n in enumerate(names):
+            out[n] = ((offset + i) * X_GAP, (top - level) * Y_GAP)
+    return out
+
+
+def best_proofs(attempts: Path) -> dict[str, str]:
+    best: dict[str, dict] = {}
+    for line in attempts.read_text().splitlines():
+        a = json.loads(line)
+        if a["accepted"] and (a["decl"] not in best or a["new_lines"] < best[a["decl"]]["new_lines"]):
+            best[a["decl"]] = a
+    return {n: a["proof"] for n, a in best.items()}
+
+
+def bundle(r: Report, graph_path: Path, project: Path | None = None,
+           blueprint: dict[str, dict] | None = None) -> dict:
+    stem, out_dir = graph_path.stem, graph_path.parent
+    summaries = _load(out_dir / f"{stem}-summaries.json") or {}
+    drift = (_load(out_dir / f"{stem}-drift.json") or {}).get("results", {})
+    comp_dir = out_dir / f"{stem}-compress"
+    comp = (_load(comp_dir / "summary.json") or {}).get("per_decl", {})
+    proofs = best_proofs(comp_dir / "attempts.jsonl") if (comp_dir / "attempts.jsonl").exists() else {}
+    sources: dict[str, list[str]] = {}
+    pos = layout(r)
+
+    nodes = []
+    for n, d in r.nodes.items():
+        x, y = pos[n]
+        node = {
+            "id": n, "kind": d["kind"], "module": d["module"], "type": d["type"],
+            "status": r.status(n), "flags": sorted(r.flags[n]),
+            "blast": r.blast[n], "depth": r.depth[n], "lines": line_count(d),
+            "x": x, "y": y,
+            "deps": sorted(r.graph.deps[n]), "users": sorted(r.graph.users[n]),
+        }
+        if n in summaries:
+            node["summary"] = summaries[n]
+        if n in comp:
+            old, new, how = comp[n]
+            node["compressed"] = {"old_lines": old, "new_lines": new, "source": how, "proof": proofs.get(n)}
+        if n in drift:
+            node["drift"] = drift[n]
+        if blueprint and n in blueprint:
+            node["blueprint"] = {k: blueprint[n][k] for k in ("kind", "title", "statement") if k in blueprint[n]}
+        if project and d["start_line"]:
+            if d["module"] not in sources:
+                path = project / (d["module"].replace(".", "/") + ".lean")
+                sources[d["module"]] = path.read_text().splitlines() if path.exists() else []
+            node["source"] = "\n".join(sources[d["module"]][d["start_line"] - 1 : d["end_line"]])
+        nodes.append(node)
+    return {"name": stem, "nodes": nodes}
+
+
+def _load(path: Path):
+    return json.loads(path.read_text()) if path.exists() else None

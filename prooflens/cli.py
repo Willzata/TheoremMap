@@ -87,6 +87,10 @@ def main(argv: list[str] | None = None) -> int:
     cf = sub.add_parser("counterfeit", help="eval: summaries of famous-named but weaker theorems")
     cf.add_argument("--model", default=None)
     cf.add_argument("--naive", action="store_true", help="ablation: summariser without the 'names can mislead' instruction")
+    gu = sub.add_parser("gui", help="bundle a graph and its results for the web viewer")
+    gu.add_argument("graph", type=Path)
+    gu.add_argument("--project", type=Path, help="include each declaration's Lean source")
+    gu.add_argument("--blueprint", type=Path, help="include blueprint statements")
     args = p.parse_args(argv)
 
     if args.cmd == "extract":
@@ -113,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
         run_drift(args)
     elif args.cmd == "prune":
         run_prune(args)
+    elif args.cmd == "gui":
+        run_gui(args)
     return 0
 
 
@@ -410,3 +416,18 @@ def run_compress(args) -> None:
         summary_out.setdefault("final_check", {})[mod] = {"accepted": v.accepted, "failed": v.failed()}
     (outdir / "summary.json").write_text(json.dumps(summary_out, indent=2))
     print(json.dumps({k: v for k, v in summary_out.items() if k != "per_decl"}, indent=2))
+
+
+def run_gui(args) -> None:
+    from .gui import bundle
+
+    bp = None
+    if args.blueprint:
+        from .blueprint import parse
+        bp = parse(args.blueprint)
+    data = bundle(audit(load_graph(args.graph)), args.graph, args.project and args.project.resolve(), bp)
+    out = Path(__file__).resolve().parent.parent / "web" / "public" / "data" / f"{args.graph.stem}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False))
+    (out.parent / "index.json").write_text(json.dumps(sorted(p.stem for p in out.parent.glob("*.json") if p.stem != "index")))
+    print(f"{len(data['nodes'])} declarations -> {out} ({out.stat().st_size // 1024} KB)")

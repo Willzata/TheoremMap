@@ -262,7 +262,11 @@ unsafe def main (args : List String) : IO UInt32 := do
     let mod := modNames[idx.toNat]!
     if pfxName.isPrefixOf mod then
       targets := targets.push (mod, c, ci)
-  let ctx : Core.Context := { fileName := "<prooflens>", fileMap := default, maxHeartbeats := 200000 * 1000 }
+  -- Print the type of every numeral and binder: by default `x ^ ((1:ℝ)/2)`
+  -- and `x ^ (1/2 : ℕ)` (which is `x ^ 0`) print identically, and so do
+  -- `∃ u : S, _` and `∃ u : ℂ, _`. A reader or judge must see the difference.
+  let opts := (({} : Options).setBool `pp.numericTypes true).setBool `pp.funBinderTypes true
+  let ctx : Core.Context := { fileName := "<prooflens>", fileMap := default, maxHeartbeats := 200000 * 1000, options := opts }
   let st : Core.State := { env }
   let memo := axiomsMemo env (targets.map (·.2.1))
   let axiomsOf := fun c => (memo.getD c {}).toArray

@@ -38,3 +38,9 @@ def test_aux_declarations_are_folded(report):
 def test_sorry_blast_radius(report):
     # inherits_sorry uses planted_sorry and nothing uses inherits_sorry.
     assert report.graph.downstream("planted_sorry") == {"inherits_sorry"}
+
+
+def test_numerals_print_with_their_type(report):
+    # Without pp.numericTypes, `x ^ ((1:ℝ)/2)` and `x ^ (1/2 : ℕ)` print the
+    # same, and a judge reading the statement cannot tell them apart.
+    assert report.nodes["clean_pow"]["type"] == "(2 : Nat) ^ (8 : Nat) = (256 : Nat)"
