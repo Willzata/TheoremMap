@@ -58,3 +58,22 @@ def clusters(r: Report, cards: dict, min_size: int = 5, model: str | None = None
         for n in other:
             out["of"][n] = k
     return out
+
+
+def nmi(a: list, b: list) -> float:
+    """Normalised mutual information of two labelings of the same items.
+
+    I(A;B) = Σ p(x,y) log(p(x,y) / (p(x) p(y))) measures how much knowing an
+    item's label in A tells you about its label in B. Dividing by the mean of
+    the two entropies gives 0 for unrelated labelings and 1 for identical
+    ones (up to renaming).
+    """
+    import math
+    from collections import Counter
+
+    n = len(a)
+    pa, pb, pab = Counter(a), Counter(b), Counter(zip(a, b))
+    mi = sum(c / n * math.log(c * n / (pa[x] * pb[y])) for (x, y), c in pab.items())
+    ha = -sum(c / n * math.log(c / n) for c in pa.values())
+    hb = -sum(c / n * math.log(c / n) for c in pb.values())
+    return mi / ((ha + hb) / 2) if ha + hb else 1.0

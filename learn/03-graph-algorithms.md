@@ -115,3 +115,43 @@ number of workers, a queue of jobs, results gathered as they finish
 (`Compressor.run`, `ThreadPoolExecutor` + `as_completed`). Threads are enough
 because the heavy work happens in separate Lean processes; the limit is memory
 (each check loads Mathlib), not Python.
+
+## Finding topics: Louvain community detection
+
+`Graph.communities` groups declarations so that most dependency edges fall
+inside a group and few cross between groups. The score is *modularity*: the
+fraction of edges inside groups, minus the fraction you would expect if the
+same nodes were wired at random with the same number of edges each.
+
+The Louvain method raises modularity in two alternating phases:
+
+1. **Local moves.** Start with every node in its own group. Visit each node
+   and move it into the neighbouring group that raises modularity most. The
+   gain only needs three numbers (edges from the node into the group, the
+   node's degree, the group's total degree), so each move is cheap. Repeat
+   until no move helps.
+2. **Aggregation.** Shrink each group to a single node, summing edge
+   weights, and run phase 1 again on the smaller graph.
+
+It stops when phase 1 moves nothing. Interview relatives: union-find and
+connected components (grouping), and greedy local search.
+
+### Does it find real structure? Measuring against the human blueprint
+
+The Strong PNT blueprint, written by people, splits the proof into 4 chapters
+and 15 sections. Louvain never sees those labels, only the dependency edges.
+Agreement is measured with *normalised mutual information* (NMI): how much
+knowing a declaration's topic tells you about its chapter. NMI is 0 for
+unrelated labelings and 1 for identical ones. The control shuffles the topic
+labels at random and recomputes NMI 200 times.
+
+| Compared with | NMI | Shuffled control (mean) |
+|---|---|---|
+| Chapters | 0.51 | 0.03 |
+| Sections | 0.71 | 0.09 |
+
+84% of each topic's members sit in that topic's main chapter. The topics
+that span chapters are shared tools; "Cauchy formula for circle derivatives"
+is used in three of them. So the graph alone recovers most of the authors'
+own organisation, at about the level of sections, and the places where it
+disagrees are informative rather than noise.

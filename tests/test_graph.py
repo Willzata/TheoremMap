@@ -67,3 +67,10 @@ def test_communities_split_two_cliques():
     c = Graph(a + b, edges).communities()
     assert len({c[x] for x in a}) == 1 and len({c[x] for x in b}) == 1
     assert c["a0"] != c["b0"]
+
+
+def test_nmi():
+    from theoremmap.cluster import nmi
+
+    assert abs(nmi([0, 0, 1, 1], ["x", "x", "y", "y"]) - 1) < 1e-9
+    assert abs(nmi([0, 1, 0, 1], [0, 0, 1, 1])) < 1e-9

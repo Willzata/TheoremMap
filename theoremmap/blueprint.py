@@ -26,7 +26,9 @@ def parse(blueprint_dir: Path) -> dict[str, dict]:
     """Lean name -> {kind, title, statement, proof} for every tagged block."""
     out: dict[str, dict] = {}
     for f in sorted(Path(blueprint_dir).rglob("*.tex")):
-        for m in BLOCK.finditer(f.read_text()):
+        text = f.read_text()
+        sections = [(m.start(), m.group(1)) for m in re.finditer(r"\\(?:sub)?section\*?\{([^}]*)\}", text)]
+        for m in BLOCK.finditer(text):
             kind, title, body, _, proof = m.groups()
             tags = re.search(r"\\lean\{([^}]*)\}", body)
             if not tags:
@@ -37,6 +39,7 @@ def parse(blueprint_dir: Path) -> dict[str, dict]:
                 "statement": clean(body),
                 "proof": clean(proof or ""),
                 "file": f.name,
+                "section": f.name + " / " + next((t for pos, t in reversed(sections) if pos < m.start()), ""),
             }
             for name in tags.group(1).split(","):
                 out[name.strip()] = entry
