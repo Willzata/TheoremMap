@@ -1,66 +1,129 @@
 # ProofLens
-Refactors Lean Proofs 
 
-Stage 1: Static AST & Dependency Extraction (Zero Hallucination)
+Audit, compress and explain large AI-generated Lean 4 proofs.
 
-• How it works: Uses Lean 4’s built-in metaprogramming (or tools like LeanDojo / pantograph) to compile the target repository and extract the exact Directed Acyclic Graph (DAG) of every def, lemma, and theorem.
-• Metadata captured per node:
-	• Exact formal Lean 4 type signature and proof body.
-	• Line count, tactic count, and compile time.
-	• Blast radius (Centrality): How many downstream theorems depend on this lemma.
-	• Audit risk flags: Automatically flags sorrys, custom axioms, non-standard imports, or unusually bloated "brute-force" proofs (e.g., 400 lines of tactics for a 1-line statement).
+AI provers now produce Lean proofs that pass the kernel but that no human has
+read: thousands to millions of lines, no comments, duplicated lemmas, long
+tactic scripts. Lean tells you the proof is *correct*. It does not tell you
+what it *says*, how it works, or whether the statement means what its name
+suggests. ProofLens works backwards from the compiled proof to a map a
+mathematician can read.
 
-Stage 2: Verifier-in-the-Loop Proof Compression (The "Refactorer")
+The design rule: **every output carries the strongest check available for it,
+and says which check that was.** Facts read from the Lean environment are
+exact. Rewritten proofs are re-checked by Lean behind strict gates. English
+summaries cannot be checked by Lean, so they are scored by evals built to
+catch hallucination, and are labelled as eval-passed, not verified.
 
-• How it works: AI provers often write repetitive, winding proofs. ProofLens runs an iterative LLM + Lean compiler loop on bloated nodes:
-	1. Identifies dead hypotheses, redundant have blocks, and verbose tactic chains.
-	2. Prompts an LLM to propose a cleaner, idiomatic Mathlib4 replacement (e.g., swapping 40 lines of manual algebra for linarith or ring).
-	3. Runs lake env lean to verify the compressed proof compiles with zero errors and zero sorrys, keeping the shorter version only if it passes 100%.
+## Targets
 
-Stage 3: Bottom-Up Semantic Summarization (Topological Translation)
+A ladder of real AI-generated proofs, all in or near number theory.
 
-• How it works: Instead of feeding an LLM a 10,000-line file all at once (where it loses context), ProofLens walks the dependency graph from the bottom up (from basic helper lemmas to the main theorem):
-	• Each node is summarized using only its own formal statement + the verified summaries of its direct child dependencies.
-	• Outputs a 3-tier explanation for every node:
-		1. One-line intuition (plain English).
-		2. Mathematical move (e.g., "Applies Stepanov's method via iterated theta lifts to bound root multiplicity").
-		3. Formal statement (clean LaTeX + original Lean 4 code).
+| | Target | Size | Lean | Why |
+|---|---|---|---|---|
+| 1 | [Erdős #1051](https://github.com/ByteDance-Seed/Seed-Prover/tree/main/SeedProver-1.5) by Seed-Prover 1.5 | 2.9k lines, 113 decls | v4.22.0 | Small, fully AI-written, readable statement |
+| 2 | [Strong PNT](https://github.com/math-inc/strongpnt) by Math Inc's Gauss | 28k lines, ~1.1k decls | v4.21.0 | AI-written *and* has a human blueprint to score summaries against |
+| 3 | [Alpöge's Riemann Hypothesis release](https://github.com/tamnd/riemann-lean) | 17.4M lines, ~1.06M decls | v4.33.1 | The final boss: kernel-checked, not yet understood by humans |
 
-Stage 4: Semantic Concept Clustering (Auto-Tagging)
+Targets are cloned to `~/prooflens-targets/` (outside the repo).
 
-• Embeds node summaries and type signatures to automatically group thousands of helper lemmas into high-level mathematical "islands" (e.g., Analytic Bounds, Curve Geometry, Prime Sieve Helpers, Boilerplate Coercions).
+## Pipeline
 
-The Web GUI: An Interactive Mathematical Knowledge Graph
+### Stage 1: Extraction and audit (no LLM, exact)
 
-Instead of staring at a wall of .lean files in VS Code, a mathematician opens ProofLens in their browser and gets an interactive, Obsidian/Neo4j-style Knowledge Graph Explorer tailored specifically for formal proofs.
+`extractor/Extract.lean` loads a built project's environment and writes one
+JSON record per declaration: kind, pretty-printed type, dependencies (with
+compiler-generated `_proof_`/`match_` helpers folded into their parent),
+axioms used, source lines, and two vacuity checks.
 
-1. The Canvas (Left/Center — 70% of Screen)
+`prooflens audit` then computes, with hand-written graph algorithms
+(`prooflens/graph.py`): topological order, cycle check (Tarjan), blast radius
+(how many declarations depend on each one) and depth. It flags:
 
-• Semantic Zoom Levels:
-	• Macro View (Architecture Map): Zoomed all the way out, individual helper lemmas collapse into glowing Concept Clusters (colored islands showing major phases of the proof and how they feed into the final theorem at the top).
-	• Meso View (Theorem Flow): Zooming in splits clusters into key theorems and major lemmas, connected by directional arrows showing logical flow.
-	• Micro View (Tactic Anatomy): Zooming into a stubborn or suspicious lemma reveals its internal have sub-steps so you can inspect the exact micro-steps.
-• Visual Encoding (At-a-Glance Auditing):
-	• Node Size: Scales by downstream impact (how much of the proof collapses if this lemma is wrong).
-	• Node Color / Border:
-		• 🟢 Green: Verified, concise, idiomatic Mathlib proof.
-		• 🟡 Amber: Verified, but bloated/brute-force AI code (candidate for refactoring).
-		• 🔴 Red / Pulsing: Uses custom axioms, sorry, or non-standard definitions that require immediate human scrutiny.
-• Interactive "Blast Radius" & Path Highlighting:
-	• Hovering over any node dims the rest of the graph and illuminates upstream dependencies (what this lemma relies on) in blue, and downstream consequences (what breaks if this is wrong) in orange.
+| Red | Amber |
+|---|---|
+| `sorry`, `depends_on_sorry` | `duplicate_statement` (same type proved twice) |
+| `declared_axiom`, `nonstandard_axiom` | `uses_trivial_prop` |
+| `native_decide` | `long_proof` (≥ 50 lines) |
+| `implemented_by`, `unsafe`, `opaque` | |
+| `trivial_prop` (a `Prop` definition that unfolds to `True`) | |
+| `false_hypothesis` | |
 
-2. The Control Bar (Top Header)
+`fixtures/` plants one of each problem in a small Lean project;
+`fixtures/expected.json` lists the exact flags each declaration must get. The
+test suite requires an exact match (100% recall and precision).
 
-• Natural-Language & Symbolic Search: Search by English concept ("where does it bound prime gaps?"), Mathlib theorem name, or Lean type signature.
-• Filter Toggles: "Hide Boilerplate Coercions", "Show Only Custom Definitions" (crucial for inspecting brand-new definitions like "absolute shtuki"), or "Show Refactored Diffs Only".
-• Trust Score / Audit Progress Bar: Tracks what percentage of the graph has been human-reviewed or auto-compressed.
+### Stage 2: Proof compression (Lean-checked)
 
-3. The Inspector Drawer (Right Panel — 30% of Screen)
+An LLM proposes a shorter proof for a long or duplicated declaration. A
+rewrite is accepted only if all gates pass:
 
-Clicking any node slides open a clean, tabbed inspection drawer:
-• Tab 1: Human Intuition (Default)
-	• Displays the Plain-English Summary, rendered LaTeX math formula, and a bulleted list of "Key Ingredients Used" (clickable links to its direct dependencies).
-• Tab 2: Side-by-Side Diff (AI Bloat vs. Compressed)
-	• Shows the original raw AI Lean 4 code next to the ProofLens-compressed version (e.g., "Reduced from 184 lines → 22 lines; verified by Lean 4.14"), with a button to export a clean GitHub Pull Request.
-• Tab 3: "Ask This Lemma" (Grounded Mini-Chat)
-	• A tightly scoped AI assistant grounded strictly in that node’s formal AST and verified dependencies—allowing a mathematician to ask "Why did the AI need hypothesis h_pos here?" without the LLM hallucinating outside context.
+1. The elaborated type of the declaration is unchanged (compared as a Lean `Expr`, not as text).
+2. Its axioms are a subset of the original's (no `sorry`, no new axioms, no `native_decide`).
+3. No new declarations, no `set_option` that weakens checking, no `implemented_by`/`extern`/`unsafe`, no local instances or macros.
+4. The whole project still builds, and an independent checker replays it (lean4checker or comparator).
+
+### Stage 3: Bottom-up summaries (eval-scored)
+
+Walk the graph from the leaves up. Each declaration is summarised from its own
+formal statement plus its direct dependencies' formal statements *and*
+summaries. Output per declaration: a one-line intuition, the mathematical
+idea, and the statement in LaTeX. A summary that fails an eval is regenerated,
+and so are the summaries above it.
+
+### Stage 4: Concept clusters
+
+Group declarations into topics. Scored against the human blueprint chapters
+for Strong PNT and the library structure for RH.
+
+### GUI (later)
+
+Interactive graph: nodes sized by blast radius, coloured by audit status,
+with an inspector for summary, compression diff, and a chat limited to the
+declaration and its dependencies.
+
+## Hallucination evals
+
+| Eval | What it catches | How it is scored |
+|---|---|---|
+| Ingredient check | Summary names a lemma or hypothesis the declaration does not use | Mechanical: every named item must be in the dependency set or binder list |
+| Name-blind invariance | Model summarises from the name, not the code | Rename all project declarations to `lemma_0417`, strip comments, summarise again, compare |
+| Counterfeit theorems | Model recites a famous result from memory | Declarations named like famous theorems but stating something else (or something vacuous) |
+| Mutant discrimination | Vague or wrong summaries | Make ~5 mutants of the statement (`≤`↔`<`, drop a hypothesis, `∀`↔`∃`); a separate judge sees only the summary and must pick the real one |
+| Back-translation | Wrong formal statement | Turn the summary's statement back into Lean and prove it equivalent to the original. A pass is a "statement-verified" badge |
+| Blueprint gold | Summary quality on real mathematics | Strong PNT: compare with the human blueprint text for the same declaration |
+| Hypothesis claims | Chat says a hypothesis is needed when it is not | Delete the hypothesis and recompile |
+| Audit recall | Missed `sorry`/axiom/vacuity | Planted-fixture suite (already in `tests/`) |
+
+## LLM access
+
+There is no API budget yet. LLM calls run through the Claude Code
+subscription: headless `claude -p` from scripts, or agents in the Claude Code
+desktop app. Runs are rate-limited, so the pipeline caches every LLM result
+by input hash and must resume after interruption.
+
+## Learning notes
+
+`learn/` holds plain-English notes on the mathematics and the algorithms,
+written alongside the code. Start at [`learn/README.md`](learn/README.md).
+
+## Usage
+
+```sh
+uv sync
+uv run pytest                                   # graph + fixture tests (needs elan)
+uv run prooflens extract ~/prooflens-targets/erdos1051 Erdos1051 out/erdos1051.json
+uv run prooflens audit out/erdos1051.json --flagged
+```
+
+The target project must be built first (`lake exe cache get && lake build`).
+
+## Status
+
+- [x] Stage 1 extractor and audit, fixture suite
+- [x] Erdős #1051 extracted and audited: 113 decls, standard axioms only, 8 pairs of duplicate lemmas, 13 proofs ≥ 50 lines
+- [x] Strong PNT extracted and audited (26 s): 1,129 decls, standard axioms only, 43 groups of duplicate statements, 114 proofs ≥ 50 lines, 295 decls (3.8k lines) not used by `Strong_PNT`
+- [ ] Stage 2 gates and compression loop
+- [ ] Stage 3 summariser and evals
+- [ ] RH: build plan for 1M declarations (bitset blast radius does not scale; see `learn/03-graph-algorithms.md`)
+- [ ] GUI

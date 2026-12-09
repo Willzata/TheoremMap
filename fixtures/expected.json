@@ -1,0 +1,21 @@
+{
+  "clean_add_zero": ["duplicate_statement"],
+  "clean_uses": [],
+  "clean_double": [],
+  "clean_double_eq": [],
+  "clean_pred": [],
+  "planted_sorry": ["sorry"],
+  "inherits_sorry": ["depends_on_sorry"],
+  "planted_axiom": ["declared_axiom"],
+  "uses_axiom": ["nonstandard_axiom"],
+  "planted_native": ["native_decide"],
+  "planted_real_impl": [],
+  "planted_impl_by": ["implemented_by"],
+  "planted_opaque": ["opaque"],
+  "planted_unsafe": ["unsafe"],
+  "planted_partial": ["opaque"],
+  "planted_dup": ["duplicate_statement"],
+  "PlantedGoodBound": ["trivial_prop"],
+  "planted_trivial_use": ["uses_trivial_prop"],
+  "planted_false_hyp": ["false_hypothesis"]
+}

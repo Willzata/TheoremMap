@@ -1,0 +1,108 @@
+# Graph algorithms in ProofLens
+
+All of these are in `prooflens/graph.py`, written without a graph library.
+Tests are in `tests/test_graph.py`.
+
+Convention: an edge u → v means "u uses v".
+
+## Topological sort (Kahn's algorithm)
+
+**Problem:** order the declarations so every declaration comes after
+everything it uses. This is the order Stage 3 summarises in.
+
+**Idea:** count each node's unplaced dependencies. A node with count 0 can go
+next. Placing it lowers the count of every node that uses it. If nodes are
+left over at the end, there is a cycle.
+
+**Cost:** O(V + E): each node and edge is touched once.
+
+**Practice:** LeetCode 207 *Course Schedule* (is there a cycle?) and 210
+*Course Schedule II* (return the order). Same algorithm.
+
+## Strongly connected components (Tarjan)
+
+**Problem:** find groups of nodes that can all reach each other. In a Lean
+environment there should be none bigger than one node, so ProofLens uses this
+as a check that the extractor is right.
+
+**Idea:** depth-first search. Give each node a number when first visited
+(`index`) and track the smallest number reachable from below it (`low`). A
+node whose `low` equals its `index` is the root of a component; pop the stack
+down to it.
+
+**Why iterative:** Python stops recursion at about 1000 levels. The RH proof
+has import chains 203 modules deep and declaration chains far deeper.
+`test_tarjan_deep_chain_no_recursion_limit` checks a 5000-node chain.
+
+**Practice:** LeetCode 1192 *Critical Connections in a Network* uses the same
+`low`-link idea to find bridges.
+
+**Where it actually mattered.** The extractor needs the axioms behind every
+declaration. Lean's `collectAxioms` walks all of Mathlib again for each one:
+475 of the 482 seconds on Strong PNT. Caching the answer per constant (DP over
+the graph) should fix that, but the full constant graph is *not* acyclic: an
+inductive type lists its constructors, and each constructor's type mentions
+the inductive. A memoised DFS looped forever on the first fixture. The
+textbook fix is to run Tarjan, treat each component as one node (everything in
+a cycle reaches everything else, so they share one answer), and do the DP on
+that acyclic "condensation". `axiomsMemo` in `extractor/Extract.lean` does
+exactly this. Result: 26 seconds, identical output.
+
+## Reachability (BFS)
+
+**Problem:** everything a declaration relies on (upstream), or everything that
+relies on it (downstream). This is the hover highlight in the GUI.
+
+**Idea:** breadth-first search from the node with a queue and a seen-set.
+
+**Practice:** LeetCode 200 *Number of Islands*, 133 *Clone Graph*.
+
+## Blast radius for every node (DP with bitsets)
+
+**Problem:** for *every* declaration, how many declarations depend on it.
+
+BFS from each node costs O(V · (V + E)). Instead, use dynamic programming in
+topological order, users first:
+
+    down[v] = union over u that use v of ({u} ∪ down[u])
+
+Sets are stored as Python integers used as bitsets (bit i = node i), so union
+is `|` and size is `bit_count()`. A test checks it against BFS on random DAGs.
+
+Plain "count the users" does not work: in a diamond (main uses a and b; both
+use base) base has two paths up to main, and main must be counted once. Sets
+handle that; counting does not.
+
+**Practice:** LeetCode 329 *Longest Increasing Path in a Matrix* (DP over a
+DAG), 338 *Counting Bits* (bit tricks).
+
+**Limit:** each bitset has V bits. For Erdős (113) or Strong PNT (~1.1k) this is
+nothing. For RH (~1.06M declarations) it would be up to 10¹² bits. Options for
+later: exact BFS only for the nodes a user looks at, or an approximate count
+using a sketch (HyperLogLog / min-hash). Choosing one is a good exercise.
+
+## Depth (longest path in a DAG)
+
+**Problem:** the longest chain of dependencies below a declaration. A rough
+measure of how many layers of argument it rests on.
+
+Longest path is NP-hard in a general graph but linear in a DAG:
+
+    depth[u] = 1 + max(depth[v] for v that u uses), or 0 if u uses nothing
+
+computed in topological order.
+
+## A note on "shortest-path blast radius"
+
+Shortest paths answer "how far is A from B". Blast radius asks "how many
+nodes can reach B", which is a reachability count. Shortest paths become
+useful for a different question: "show me the shortest chain of lemmas from
+this helper up to the main theorem", which the GUI can use to explain why a
+lemma matters. BFS gives it directly, because the edges have no weights.
+
+## Coming next: parallel Lean checks
+
+Stage 2 runs many `lake env lean` checks. That is a worker pool: a fixed
+number of processes (one per core, memory permitting), a queue of jobs, and
+results gathered as they finish. In Python: `concurrent.futures` with a
+`ProcessPoolExecutor` or plain `subprocess` with a semaphore.
