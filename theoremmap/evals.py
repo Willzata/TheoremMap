@@ -86,10 +86,15 @@ def mechanical(project: Path, report: Report, name: str, card: dict, lint_cache:
     bad_hyps, unused_given_role = [], []
     for h in card.get("hypotheses", []):
         hn = h.get("name", "")
-        if binders and hn not in binders:
+        # One entry may list several ("ha, hb" or "ha / hb", with notes in
+        # brackets); each must be a binder. Unnamed binders have no name to
+        # check, so an entry that says so is not counted against the summary.
+        parts = [re.match(r"\s*([^\s(]*)", x).group(1) for x in re.split(r"[,/]", re.sub(r"\(.*?\)", "", hn))]
+        named = [x for x in parts if x]
+        if binders and not re.search(r"anonymous|unnamed", hn) and (not named or any(x not in binders for x in named)):
             bad_hyps.append(hn)
         role = h.get("role", "").lower()
-        if hn in unused and not re.search(
+        if any(x in unused for x in named) and not re.search(
             r"unused|not used|never used|never uses|does not use|doesn't use|isn't used|not needed|never needed"
             r"|redundant|no role|plays no", role
         ):

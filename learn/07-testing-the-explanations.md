@@ -167,3 +167,22 @@ true. The extractor now prints with `pp.numericTypes` and
 `Real.log x ^ (1 / 2 : ℝ)`. After the fix `Strong_PNT` is judged "same".
 
 The lesson for evals: check what the judge is shown, not only what it says.
+
+## Strong PNT: summaries of the whole main chain
+
+834 declarations summarised bottom-up. Statement matching on 30 sampled:
+
+| | real accepted | mutants rejected | decoy rejected |
+|---|---|---|---|
+| full card | 29/29 | 52/56 | 29/29 |
+| prose only | 26/29 | 51/56 | 29/29 |
+| blind (names and comments removed) | 27/29 | 48/56 | |
+
+Mutant rejection is lower than on Erdős (30/30): about 1 in 14 small
+changes to a statement goes unnoticed when matched against the summary.
+
+Mechanical checks pass 799/834. Of the 35 failures, the ones checked by hand
+are limits of the checker, not invented content: hypotheses introduced after
+a `let` or under an `∃` in the statement have no binder name the checker can
+see, so a summary that names them (as the proof's `intro` does) is counted
+as wrong. The checker reads only the leading `∀` binders.
