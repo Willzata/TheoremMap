@@ -154,3 +154,73 @@ def analyse(graph: Path, mathlib_names: Path, targets: list[str], permitted: lis
     out["Mathlib/core declarations used by the targets"] = sum(
         1 for i in range(n) if any_target[i] and not is_proj[i])
     return out
+
+
+def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_root: Path,
+           limit: int) -> tuple[dict, dict]:
+    """The top of the proof in the extractor's graph format.
+
+    Breadth-first from the targets over project declarations, keeping the
+    first `limit` that the source index can place (structure fields use
+    their structure's position). Dependencies leaving the subset are dropped,
+    so declarations at its edge are treated as leaves. Also returns counts
+    comparing the source index with the export (declarations written but not
+    needed by any target).
+    """
+    from .verify import split_decl
+
+    g = Big(graph)
+    lib = set(Path(mathlib_names).read_text().split())
+
+    def place(name):
+        while name:
+            if name in idx:
+                return idx[name]
+            name = name.rpartition(".")[0]
+        return None
+
+    def ok(i):
+        n = g.names[i]
+        return n not in lib and not GENERATED.search(n) and g.kind[i] in ("theorem", "def", "inductive", "opaque")
+
+    order, seen = [], bytearray(len(g.names))
+    q = deque(g.ids[t] for t in targets if t in g.ids)
+    for i in q:
+        seen[i] = 1
+    while q and len(order) < limit:
+        i = q.popleft()
+        if ok(i) and place(g.names[i]):
+            order.append(i)
+        for j in g.deps[i]:
+            if not seen[j] and g.names[j] not in lib:
+                seen[j] = 1
+                q.append(j)
+    keep = set(order)
+    files: dict[str, list[str]] = {}
+    nodes = []
+    for i in order:
+        n = g.names[i]
+        mod, kw, s, e = place(n)
+        if mod not in files:
+            files[mod] = (src_root / (mod.replace(".", "/") + ".lean")).read_text(errors="replace").splitlines()
+        text = "\n".join(files[mod][s - 1 : min(e, s + 80)])
+        head = (split_decl(text) or (text, ""))[0]
+        head = re.sub(r"^(?:@\[[^\]]*\]\s*|/--.*?-/\s*)*", "", head, flags=re.S)
+        head = re.sub(r"^\S.*?(theorem|lemma|def|abbrev|instance|structure|inductive|class|opaque)\s+\S+\s*", "", head, count=1, flags=re.S)
+        stmt = " ".join(head.split())[:1500]
+        deps = [g.names[j] for j in g.deps[i] if j in keep]
+        nodes.append({
+            "name": n, "kind": "theorem" if g.kind[i] == "theorem" else g.kind[i], "module": mod,
+            "is_unsafe": False, "is_partial": False, "implemented_by": None,
+            "type_hash": hash(stmt) & 0xFFFFFFFF, "type": stmt, "type_deps": [], "value_deps": deps,
+            "axioms": [], "trivial_prop": bool(g.trivial[i]), "false_hypothesis": bool(g.false_hyp[i]),
+            "conclusion": stmt, "binders": [], "start_line": s, "end_line": e,
+        })
+    exported = {n for n in g.names if n not in lib}
+    written = [n for n in idx if not GENERATED.search(n)]
+    stats = {"source declarations (indexed)": len(written),
+             "of those, in the export (needed by a target)": sum(1 for n in written if n in exported),
+             "subset size": len(nodes)}
+    stats["not needed by any target"] = stats["source declarations (indexed)"] - stats["of those, in the export (needed by a target)"]
+    return {"schema": "theoremmap.graph/1", "nodes": nodes, "modules": sorted(files),
+            "module_prefix": "", "lean_version": "v4.33.1"}, stats

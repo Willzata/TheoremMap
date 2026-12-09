@@ -113,6 +113,37 @@ What these numbers mean, and what they do not:
   largest proof terms are over 5M expression nodes
   (`GlobalTheory.HeightCounting.SideCopy.LamCopy.lam_copy`).
 
+
+### Unused source, measured from the source itself
+
+A scanner over the 175k source files (`theoremmap/leansource.py`) finds
+1,050,386 declarations. 743,335 of them are in the export, i.e. needed by at
+least one target. That leaves **307,051 declarations (29%) that no target
+needs**. Names are matched as text, so private and renamed declarations add
+some error, but the order of magnitude is clear.
+
+### "Open literature statements" that are not assumed
+
+The summaries of the top of the proof describe several theorems as
+"assuming a bundle of open literature statements". The bundle is a structure
+`UpperTheory.LiteratureTheorems.OpenLiteratureStatements` with three fields
+named after published results (Caraiani's local-global duality, existence of
+the local Langlands correspondence, Galois representations for polarized
+pairs). The export graph shows one place that builds it,
+`UpperTheory.FinalTheorems.everyCharacter_of_row`:
+
+```lean
+theorem everyCharacter_of_row (h : Row0b fun h rc => IsRecT h rc) : EveryCharacter :=
+  every_character_of_literature_of_vWin ⟨h, recTExists, h⟩ (vwin_of_row h)
+```
+
+Two of the three "literature" fields are filled with the same hypothesis
+`h` (a statement called `Row`), and the third with a theorem the project
+proves (`recTExists`). Nothing from the literature is assumed: the names
+describe what the authors had in mind, the content is one statement that
+must be proved further down. It took three hops through the graph to see
+this, which is the kind of question TheoremMap is for.
+
 ## Practical problems
 
 - **Building:** this Mac has 18 cores and 36 GB of RAM. The repo's estimate is
