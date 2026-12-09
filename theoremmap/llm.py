@@ -1,12 +1,24 @@
 """LLM calls through the Claude Code CLI (`claude -p`), on the user's
 subscription. Every response is cached in SQLite by a hash of its inputs, so
 an interrupted run resumes without repeating calls.
+
+Usage guard: every call reports the subscription's 5-hour and 7-day usage
+(a `rate_limit_event` in the stream). Before each call, if every account is
+at or above THEOREMMAP_MAX_UTIL (default 0.95) in some window, the call waits
+until that window resets instead of running into the limit.
+
+Several subscriptions: set THEOREMMAP_CLAUDE_CONFIG_DIRS to a colon-separated
+list of Claude config directories, each logged in to a different account
+(`CLAUDE_CONFIG_DIR=<dir> claude` then `/login`). Calls use the first
+account with room left. An empty entry means the default config.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
+import sys
 import sqlite3
 import subprocess
 import tempfile
@@ -16,6 +28,72 @@ from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent.parent / "out" / "llm-cache.sqlite"
 _lock = threading.Lock()
+MAX_UTIL = float(os.environ.get("THEOREMMAP_MAX_UTIL", "0.95"))
+ACCOUNTS = os.environ.get("THEOREMMAP_CLAUDE_CONFIG_DIRS", "").split(":")
+_usage: dict[str, dict] = {}  # account -> latest rate_limit_info
+
+
+def _blocked_until(info: dict) -> float:
+    """Unix time until which this account should not be used (0 if usable)."""
+    if not info:
+        return 0
+    now = time.time()
+    until = 0.0
+    windows = info.get("unifiedWindows") or {}
+    for w in windows.values():
+        if w.get("utilization", 0) >= MAX_UTIL and w.get("resetsAt", 0) > now:
+            until = max(until, w["resetsAt"])
+    if info.get("status") == "rejected" and info.get("resetsAt", 0) > now:
+        until = max(until, info["resetsAt"])
+    return until
+
+
+def _pick_account() -> str:
+    """First account with room left; if none, sleep until the earliest reset."""
+    while True:
+        with _lock:
+            blocked = {a: _blocked_until(_usage.get(a, {})) for a in ACCOUNTS}
+        for a in ACCOUNTS:
+            if not blocked[a]:
+                return a
+        wake = min(blocked.values()) + 60
+        print(f"[llm] usage at or above {MAX_UTIL:.0%} on every account; waiting until "
+              f"{time.strftime('%H:%M', time.localtime(wake))}", file=sys.stderr, flush=True)
+        time.sleep(max(60, wake - time.time()))
+
+
+def _run(cmd: list[str], account: str, timeout: int) -> tuple[dict | None, str]:
+    env = dict(os.environ)
+    if account:
+        env["CLAUDE_CONFIG_DIR"] = account
+    r = subprocess.run(cmd, cwd=tempfile.gettempdir(), capture_output=True, text=True,
+                       timeout=timeout, env=env)
+    result = None
+    for line in r.stdout.splitlines():
+        try:
+            j = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if j.get("type") == "rate_limit_event":
+            with _lock:
+                _usage[account] = j.get("rate_limit_info") or {}
+        elif j.get("type") == "result":
+            result = j
+    if r.returncode != 0 and result is None:
+        return None, r.stderr[-2000:] or r.stdout[-2000:]
+    if result is None:
+        return None, r.stdout[-2000:]
+    if result.get("is_error"):
+        return None, str(result.get("result"))
+    return result, ""
+
+
+def usage() -> dict[str, dict]:
+    """Current usage of every account (one tiny uncached call each)."""
+    for a in ACCOUNTS:
+        _run(["claude", "-p", "ok", "--output-format", "stream-json", "--verbose", "--tools", "",
+              "--no-session-persistence", "--strict-mcp-config"], a, 120)
+    return {a or "default": _usage.get(a, {}) for a in ACCOUNTS}
 
 
 def _db() -> sqlite3.Connection:
@@ -37,34 +115,25 @@ def ask(prompt: str, system: str, model: str | None = None, timeout: int = 900) 
     if row:
         return row[0]
     cmd = [
-        "claude", "-p", prompt, "--output-format", "json", "--tools", "",
+        "claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--tools", "",
         "--no-session-persistence", "--strict-mcp-config", "--system-prompt", system,
     ]
     if model:
         cmd += ["--model", model]
     # Run outside the repo so no project CLAUDE.md or settings leak in.
-    # Retries with backoff cover rate limits and transient failures.
+    # Retries with backoff cover transient failures; the usage guard in
+    # _pick_account covers subscription limits.
     err = ""
     for attempt in range(6):
         if attempt:
             time.sleep(min(600, 30 * 2 ** (attempt - 1)))
+        account = _pick_account()
         try:
-            r = subprocess.run(cmd, cwd=tempfile.gettempdir(), capture_output=True, text=True, timeout=timeout)
+            out, err = _run(cmd, account, timeout)
         except subprocess.TimeoutExpired:
-            err = "timeout"
-            continue
-        if r.returncode != 0:
-            err = r.stderr[-2000:] or r.stdout[-2000:]
-            continue
-        try:
-            out = json.loads(r.stdout)
-        except json.JSONDecodeError:
-            err = r.stdout[-2000:]
-            continue
-        if out.get("is_error"):
-            err = str(out.get("result"))
-            continue
-        break
+            out, err = None, "timeout"
+        if out is not None:
+            break
     else:
         raise RuntimeError(f"claude -p failed after retries: {err}")
     text = out["result"]

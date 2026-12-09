@@ -96,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     be.add_argument("mathlib_names", type=Path, help="one upstream (Mathlib + core) name per line")
     be.add_argument("comparator", type=Path, help="comparator.json with theorem_names and permitted_axioms")
     be.add_argument("out", type=Path)
+    sub.add_parser("usage", help="subscription usage (5-hour and 7-day windows) for each account")
     args = p.parse_args(argv)
 
     if args.cmd == "extract":
@@ -126,6 +127,8 @@ def main(argv: list[str] | None = None) -> int:
         run_gui(args)
     elif args.cmd == "export-audit":
         run_export_audit(args)
+    elif args.cmd == "usage":
+        run_usage(args)
     return 0
 
 
@@ -447,3 +450,15 @@ def run_export_audit(args) -> None:
     out = analyse(args.graph, args.mathlib_names, cfg["theorem_names"], cfg["permitted_axioms"])
     args.out.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in out.items() if not k.startswith(("largest", "most used"))}, indent=1)[:6000])
+
+
+def run_usage(args) -> None:
+    import time
+
+    from .llm import MAX_UTIL, usage
+
+    for account, info in usage().items():
+        print(f"{account}: status {info.get('status')}, pause threshold {MAX_UTIL:.0%}")
+        for name, w in (info.get("unifiedWindows") or {}).items():
+            reset = time.strftime("%a %H:%M", time.localtime(w.get("resetsAt", 0)))
+            print(f"  {name:10} {w.get('utilization', 0):.0%} used, resets {reset}")
