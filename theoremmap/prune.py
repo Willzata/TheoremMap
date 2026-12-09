@@ -51,10 +51,14 @@ def merge_duplicates(source: str, r) -> tuple[str, dict[str, str]]:
     import re
     from collections import defaultdict
 
+    # The audit's duplicate test ignores binder names and kinds, but a call
+    # site depends on both: `foo h` breaks if `foo`'s first argument becomes
+    # implicit, `foo (x := a)` if it is renamed. So redirect only between
+    # theorems whose printed statements are identical.
     groups = defaultdict(list)
     for n, d in r.nodes.items():
         if d["kind"] == "theorem":
-            groups[(d["type_hash"], tuple(d["type_deps"]))].append(n)
+            groups[(d["type_hash"], tuple(d["type_deps"]), d["type"])].append(n)
     redirect = {}
     for names in groups.values():
         if len(names) > 1:
@@ -93,3 +97,108 @@ def prune(project: Path, module: str, source: str, keep: list[str],
     new = "".join(lines)
     v = check_module(project, module, new, deleted=tuple(unused))
     return new, unused, v
+
+
+def _workspace(project: Path, sources: dict[str, str]) -> Path:
+    """A copy of `project` with some modules replaced. Mathlib and the other
+    packages are linked, not copied; the project's own build is copied so lake
+    only rebuilds what changed."""
+    ws = Path(tempfile.mkdtemp(prefix="theoremmap-ws-"))
+    for p in project.iterdir():
+        if p.name == ".lake":
+            continue
+        (shutil.copytree if p.is_dir() else shutil.copy2)(p, ws / p.name)
+    (ws / ".lake").mkdir()
+    (ws / ".lake" / "packages").symlink_to(project / ".lake" / "packages")
+    if (project / ".lake" / "build").exists():
+        shutil.copytree(project / ".lake" / "build", ws / ".lake" / "build", symlinks=True)
+    for mod, src in sources.items():
+        (ws / (mod.replace(".", "/") + ".lean")).write_text(src)
+    return ws
+
+
+def _build_and_extract(ws: Path, prefix: str, sources: dict[str, str]) -> dict:
+    for mod, src in sources.items():
+        (ws / (mod.replace(".", "/") + ".lean")).write_text(src)
+    r = subprocess.run([lake(), "build"], cwd=ws, env=lean_env(), capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"lake build failed:\n{(r.stdout + r.stderr)[-3000:]}")
+    out = ws / "theoremmap-graph.json"
+    subprocess.run([lake(), "env", "lean", "--run", str(EXTRACTOR), prefix, str(out)],
+                   cwd=ws, env=lean_env(), check=True, capture_output=True)
+    return json.loads(out.read_text())
+
+
+def prune_project(project: Path, prefix: str, sources: dict[str, str], keep: list[str],
+                  workers: int = 4, log=print) -> dict:
+    """Delete every declaration `keep` no longer depends on, across all modules.
+
+    `sources` are replacement module sources (e.g. from `compress`); other
+    modules keep their original text. Duplicate theorems are merged within a
+    module first. Every changed module is then checked against the original by
+    all gates (with its deletions declared), and finally the whole pruned
+    project is built and re-extracted to confirm the pieces fit together and
+    that `keep` still has its original statements and only standard axioms.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    from types import SimpleNamespace
+
+    from .audit import STANDARD_AXIOMS
+
+    project = project.resolve()
+    original = {}
+    for p in (project / prefix).rglob("*.lean"):
+        original[".".join(p.relative_to(project).with_suffix("").parts)] = p.read_text()
+    if (project / f"{prefix}.lean").exists():
+        original[prefix] = (project / f"{prefix}.lean").read_text()
+    current = {**original, **sources}
+    ws = _workspace(project, sources)
+    try:
+        log("building compressed project ...")
+        r = audit(_build_and_extract(ws, prefix, sources))
+        merged = {}
+        for mod in current:
+            nodes = {n: d for n, d in r.nodes.items() if d["module"] == mod}
+            src, redirect = merge_duplicates(current[mod], SimpleNamespace(nodes=nodes))
+            if redirect:
+                current[mod] = src
+                merged.update(redirect)
+        if merged:
+            log(f"merged {len(merged)} duplicate theorem(s); rebuilding ...")
+            r = audit(_build_and_extract(ws, prefix, current))
+        needed = set(keep).union(*(r.graph.upstream(k) for k in keep))
+        unused = sorted(n for n, d in r.nodes.items() if n not in needed and d["start_line"])
+        by_mod: dict[str, list[str]] = {}
+        for n in unused:
+            by_mod.setdefault(r.nodes[n]["module"], []).append(n)
+        for mod, names in by_mod.items():
+            lines = current[mod].splitlines(keepends=True)
+            for n in sorted(names, key=lambda n: -r.nodes[n]["start_line"]):
+                d = r.nodes[n]
+                del lines[d["start_line"] - 1 : d["end_line"]]
+            current[mod] = "".join(lines)
+        changed = [m for m in current if current[m] != original[m]]
+        log(f"deleting {len(unused)} declaration(s); checking {len(changed)} module(s) ...")
+
+        def gate(mod):
+            return mod, check_module(project, mod, current[mod], deleted=tuple(by_mod.get(mod, ())))
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            verdicts = dict(pool.map(gate, changed))
+        log("building the pruned project ...")
+        final = audit(_build_and_extract(ws, prefix, current))
+        orig_graph = {n["name"]: n for n in r.nodes.values()}
+        keep_ok = {k: k in final.nodes and final.nodes[k]["type_hash"] == orig_graph[k]["type_hash"]
+                   and set(final.nodes[k]["axioms"]) <= STANDARD_AXIOMS for k in keep}
+        return {
+            "sources": current,
+            "original": original,
+            "merged": merged,
+            "deleted": unused,
+            "modules": {m: {"accepted": v.accepted, "failed": v.failed()} for m, v in verdicts.items()},
+            "final_build": True,
+            "keep_ok": keep_ok,
+            "accepted": all(v.accepted for v in verdicts.values()) and all(keep_ok.values()),
+        }
+    finally:
+        shutil.rmtree(ws, ignore_errors=True)

@@ -21,7 +21,8 @@ def test_merge_duplicates_redirects_uses_not_own_body():
         "theorem c : 1 = 1 := b\n"
         "theorem b' : 1 = 1 := b\n"
     )
-    node = lambda line, h: {"kind": "theorem", "type_hash": h, "type_deps": [], "start_line": line, "end_line": line}
+    node = lambda line, h: {"kind": "theorem", "type_hash": h, "type_deps": [], "type": "1 = 1",
+                            "start_line": line, "end_line": line}
     r = SimpleNamespace(nodes={"a": node(1, 7), "b": node(2, 7), "c": node(3, 7), "b'": node(4, 9)})
     new, redirect = merge_duplicates(src, r)
     assert redirect == {"b": "a", "c": "a"}
@@ -57,3 +58,13 @@ def test_removal_must_be_declared(built):
     new = src.replace("theorem clean_pow : 2 ^ 8 = 256 := by decide\n", "")
     assert not check_module(FIX, MOD, new).accepted
     assert check_module(FIX, MOD, new, deleted=("clean_pow",)).accepted
+
+
+def test_merge_skips_duplicates_with_different_binders():
+    src = "theorem a {x : Nat} : x = x := rfl\ntheorem b (x : Nat) : x = x := rfl\ntheorem c : 1 = 1 := b 1\n"
+    node = lambda line, t: {"kind": "theorem", "type_hash": 5, "type_deps": [], "type": t,
+                            "start_line": line, "end_line": line}
+    r = SimpleNamespace(nodes={"a": node(1, "∀ {x : ℕ}, x = x"), "b": node(2, "∀ (x : ℕ), x = x"),
+                               "c": node(3, "1 = 1")})
+    new, redirect = merge_duplicates(src, r)
+    assert redirect == {} and new == src

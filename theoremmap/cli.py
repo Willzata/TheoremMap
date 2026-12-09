@@ -97,6 +97,18 @@ def main(argv: list[str] | None = None) -> int:
     be.add_argument("mathlib_names", type=Path, help="one upstream (Mathlib + core) name per line")
     be.add_argument("comparator", type=Path, help="comparator.json with theorem_names and permitted_axioms")
     be.add_argument("out", type=Path)
+    pp = sub.add_parser("prune-project", help="delete declarations the kept results no longer use, across all modules")
+    pp.add_argument("project", type=Path)
+    pp.add_argument("prefix", help="root module, e.g. StrongPNT")
+    pp.add_argument("sources", type=Path, help="directory of replacement <Module>.lean files (e.g. compress output)")
+    pp.add_argument("--keep", nargs="+", required=True)
+    pp.add_argument("--out", type=Path, required=True)
+    sh = sub.add_parser("shrink", help="delete proof steps Lean does not need (no model)")
+    sh.add_argument("project", type=Path)
+    sh.add_argument("graph", type=Path)
+    sh.add_argument("--only", nargs="*")
+    sh.add_argument("--min-lines", type=int, default=5, help="skip proofs shorter than this")
+    sh.add_argument("--workers", type=int, default=4)
     st = sub.add_parser("story", help="numbered walkthrough of how the main result is proved")
     st.add_argument("graph", type=Path)
     st.add_argument("--root", help="main result (default: deepest theorem)")
@@ -134,6 +146,10 @@ def main(argv: list[str] | None = None) -> int:
         run_gui(args)
     elif args.cmd == "export-audit":
         run_export_audit(args)
+    elif args.cmd == "prune-project":
+        run_prune_project(args)
+    elif args.cmd == "shrink":
+        run_shrink(args)
     elif args.cmd == "story":
         run_story(args)
     elif args.cmd == "usage":
@@ -489,3 +505,74 @@ def run_story(args) -> None:
     path = args.graph.parent / f"{args.graph.stem}-story.json"
     path.write_text(json.dumps(story, indent=1, ensure_ascii=False))
     print(json.dumps(story, indent=1, ensure_ascii=False))
+
+
+def run_prune_project(args) -> None:
+    import difflib
+
+    from .prune import prune_project
+
+    sources = {p.stem: p.read_text() for p in args.sources.glob(f"{args.prefix}*.lean")}
+    res = prune_project(args.project, args.prefix, sources, args.keep, log=lambda m: print(m, flush=True))
+    args.out.mkdir(parents=True, exist_ok=True)
+    before = after = 0
+    for mod, src in res["sources"].items():
+        orig = res["original"][mod]
+        before += len(orig.splitlines())
+        after += len(src.splitlines())
+        if src != orig:
+            (args.out / f"{mod}.lean").write_text(src)
+            diff = difflib.unified_diff(orig.splitlines(keepends=True), src.splitlines(keepends=True),
+                                        fromfile=f"a/{mod}", tofile=f"b/{mod}")
+            (args.out / f"{mod}.diff").write_text("".join(diff))
+    summary = {k: v for k, v in res.items() if k not in ("sources", "original")}
+    summary["lines"] = [before, after]
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=1))
+    print(json.dumps({k: v for k, v in summary.items() if k not in ("deleted", "merged")}, indent=1))
+    print(f"deleted {len(res['deleted'])}, merged {len(res['merged'])}")
+
+
+def run_shrink(args) -> None:
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    from .audit import line_count
+    from .shrink import shrink
+
+    r = audit(load_graph(args.graph))
+    names = args.only or sorted(
+        (n for n, d in r.nodes.items() if d["kind"] == "theorem" and d["start_line"]
+         and line_count(d) >= args.min_lines), key=lambda n: -line_count(r.nodes[n]))
+    outdir = args.graph.parent / f"{args.graph.stem}-shrink"
+    outdir.mkdir(parents=True, exist_ok=True)
+    log = (outdir / "results.jsonl").open("a")
+    done = {json.loads(l)["name"] for l in (outdir / "results.jsonl").read_text().splitlines()}
+    todo = [n for n in names if n not in done]
+    print(f"{len(todo)} theorem(s) to try ({len(done)} done before)", flush=True)
+
+    def one(n):
+        d = r.nodes[n]
+        return shrink(args.project, d["module"], n, d["start_line"], d["end_line"])
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futs = {pool.submit(one, n): n for n in todo}
+        for f in as_completed(futs):
+            try:
+                s = f.result()
+            except Exception as e:  # keep going; record the failure
+                print(f"  {futs[f]}: error {e}", flush=True)
+                continue
+            row = {"name": s.name, "old_lines": s.old_lines, "new_lines": s.new_lines, "removed": s.removed,
+                   "tries": s.tries, "note": s.note, "accepted": bool(s.verdict and s.verdict.accepted),
+                   "failed": s.verdict.failed() if s.verdict else None,
+                   "text": s.text if s.verdict and s.verdict.accepted else None}
+            log.write(json.dumps(row) + "\n")
+            log.flush()
+            print(f"  {s.name}: {s.old_lines} -> {s.new_lines} ({s.removed} steps, {s.tries} tries)"
+                  f"{' ACCEPTED' if row['accepted'] else ''} {s.note}", flush=True)
+    rows = [json.loads(l) for l in (outdir / "results.jsonl").read_text().splitlines()]
+    acc = [x for x in rows if x["accepted"]]
+    summary = {"tried": len(rows), "shrunk": len(acc), "lines_before": sum(x["old_lines"] for x in acc),
+               "lines_after": sum(x["new_lines"] for x in acc), "steps_removed": sum(x["removed"] for x in acc),
+               "notes": dict(__import__("collections").Counter(x["note"] for x in rows if x["note"]))}
+    (outdir / "summary.json").write_text(json.dumps(summary, indent=1))
+    print(json.dumps(summary, indent=1))
