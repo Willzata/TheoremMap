@@ -47,7 +47,7 @@ Checked by machine: the proof term is valid, and the statement is Mathlib's.
 
 Not settled:
 - **Nobody understands it yet.** The Lean blog asks the community to "help
-  explain the new ideas". This is exactly the gap ProofLens is for.
+  explain the new ideas". This is exactly the gap TheoremMap is for.
 - **The vacuous-witness objection.** A paper by J. L. Nielsen argues that the
   formalisation relies on vacuously true witnesses. Another paper's title asks
   "Does a trivially true predicate invalidate a kernel-checked proof?". The
@@ -57,7 +57,7 @@ Not settled:
   real argument lives somewhere else. Finding where it actually lives is a
   question about the graph.
 
-## What ProofLens can contribute
+## What TheoremMap can contribute
 
 - `trivial_prop` and `uses_trivial_prop` flags already detect the simplest
   form of vacuous predicate. Running them across 213k definitions is a direct,

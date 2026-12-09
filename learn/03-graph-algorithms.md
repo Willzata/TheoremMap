@@ -1,4 +1,4 @@
-# Graph algorithms in ProofLens
+# Graph algorithms in TheoremMap
 
 All of these are in `theoremmap/graph.py`, written without a graph library.
 Tests are in `tests/test_graph.py`.
@@ -22,7 +22,7 @@ left over at the end, there is a cycle.
 ## Strongly connected components (Tarjan)
 
 **Problem:** find groups of nodes that can all reach each other. In a Lean
-environment there should be none bigger than one node, so ProofLens uses this
+environment there should be none bigger than one node, so TheoremMap uses this
 as a check that the extractor is right.
 
 **Idea:** depth-first search. Give each node a number when first visited

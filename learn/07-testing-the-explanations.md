@@ -4,7 +4,7 @@ Code: `theoremmap/evals.py`, `theoremmap/blueprint.py`. Commands: `theoremmap ev
 `theoremmap counterfeit`, `theoremmap gold`.
 
 Lean can check a proof. Nothing can check that an English sentence about a
-proof is right. So instead of one test, ProofLens uses several partial ones,
+proof is right. So instead of one test, TheoremMap uses several partial ones,
 each aimed at one way an explanation goes wrong. The most important lesson so
 far: **every test needs a control that shows it can fail.** Two of the first
 tests here looked perfect and were measuring nothing.

@@ -18,7 +18,7 @@ follows from the axioms. Three things are not covered by that guarantee:
    Mathlib proof uses only `propext`, `Classical.choice` and `Quot.sound`.
 3. **What does the proof say?** Lean does not explain anything.
 
-ProofLens Stage 1 answers 2 exactly and part of 1. Stages 3 and 4 try to
+TheoremMap Stage 1 answers 2 exactly and part of 1. Stages 3 and 4 try to
 answer 3.
 
 ## Why a proof is a graph
@@ -33,7 +33,7 @@ because Lean only lets you use what was already declared.
 - The **blast radius** of a lemma is how many declarations sit above it. If
   that lemma were wrong, all of them would lose their proof.
 
-Reading bottom-up (helpers first) is how ProofLens summarises: when it reaches
+Reading bottom-up (helpers first) is how TheoremMap summarises: when it reaches
 a declaration, everything it uses has already been explained.
 
 ## The three targets and how they connect

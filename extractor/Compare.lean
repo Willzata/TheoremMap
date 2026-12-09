@@ -1,5 +1,5 @@
 /-
-ProofLens Stage 2 gate checker.
+TheoremMap Stage 2 gate checker.
 
   lake env lean --run Compare.lean <OrigModule> <ScratchModule> <Decl> <out.json> [<Deleted>]
 

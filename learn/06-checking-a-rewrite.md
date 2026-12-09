@@ -1,4 +1,4 @@
-# How ProofLens checks a rewritten proof
+# How TheoremMap checks a rewritten proof
 
 Code: `theoremmap/verify.py`, `extractor/Compare.lean`. Tests: `tests/test_gates.py`.
 

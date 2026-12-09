@@ -172,7 +172,7 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <strong>ProofLens</strong>
+        <strong>TheoremMap</strong>
         <select value={name} onChange={(e) => setName(e.target.value)}>
           {datasets.map((x) => (
             <option key={x}>{x}</option>

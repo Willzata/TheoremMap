@@ -1,5 +1,5 @@
 /-
-ProofLens Stage 1 extractor.
+TheoremMap Stage 1 extractor.
 
 Run from inside a built target project:
   lake env lean --run /path/to/Extract.lean <ModulePrefix> <out.json>

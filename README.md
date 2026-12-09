@@ -1,4 +1,4 @@
-# ProofLens
+# TheoremMap
 
 Audit, compress and explain large AI-generated Lean 4 proofs.
 
@@ -6,7 +6,7 @@ AI provers now produce Lean proofs that pass the kernel but that no human has
 read: thousands to millions of lines, no comments, duplicated lemmas, long
 tactic scripts. Lean tells you the proof is *correct*. It does not tell you
 what it *says*, how it works, or whether the statement means what its name
-suggests. ProofLens works backwards from the compiled proof to a map a
+suggests. TheoremMap works backwards from the compiled proof to a map a
 mathematician can read.
 
 The design rule: **every output carries the strongest check available for it,
