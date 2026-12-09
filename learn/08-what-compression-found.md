@@ -1,0 +1,63 @@
+# What compression found
+
+Three ways of making a proof shorter, all checked by the same Lean gates
+(`06-checking-a-rewrite.md`):
+
+1. **AI rewrite** (`theoremmap compress`): a model rewrites one long proof;
+   Lean decides whether to keep it.
+2. **Prune** (`theoremmap prune-project`): merge theorems with identical
+   statements, then delete every declaration the main theorem no longer
+   needs.
+3. **Step deletion** (`theoremmap shrink`): no model. Delete one proof step
+   at a time and keep the deletion if Lean still accepts the proof.
+
+## Strong PNT (Math Inc's Gauss, 28,407 lines)
+
+| Stage | Lines | Change |
+|---|---|---|
+| Original | 28,407 | |
+| After AI rewrites (134 of 151 long or duplicate proofs) | 21,206 | −25% |
+| After merging 26 duplicates and deleting 326 unused declarations | 17,432 | −39% overall |
+
+The final project was rebuilt from scratch, every changed file passed every
+gate, and `Strong_PNT` has the same statement and only the three standard
+axioms.
+
+## Erdős #1051 (Seed-Prover, 2,989 lines)
+
+| Method | Proofs shortened | Lines in those proofs |
+|---|---|---|
+| AI rewrite | 20 of 21 targets | 978 → 224 |
+| Step deletion, all 105 theorems | 35 | 1,511 → 1,389 |
+| Step deletion on the 20 the AI rewrote | 11 | 869 → 810 (AI: 869 → 189) |
+
+## What this says about AI-written proofs
+
+Almost none of the length is dead code. Deleting steps one at a time
+removes about 8%. The rest are steps that are each needed but are a long way
+round: 40 lines of manual inequalities where one call to `nlinarith` or a
+Mathlib lemma does the same job. Only a rewrite finds those.
+
+At the scale of whole files the picture is different: a quarter to a third
+of a project can be declarations the main theorem does not use at all, or
+second copies of the same lemma. Strong PNT had 326 such declarations. In
+the Riemann Hypothesis release, roughly a quarter of the 1.06M source
+declarations are not needed by the main theorems (`05-riemann-hypothesis.md`).
+
+## Three bugs the final build caught
+
+Each was caught by rebuilding the whole pruned project, which is why that
+check exists. None got into an accepted result.
+
+1. **Duplicates that are not interchangeable.** Two theorems with the same
+   statement, one taking `(a b : ℂ)` and the other `{a b : ℂ}`. Call sites
+   written for one break with the other. Now only theorems whose printed
+   statements are identical are merged.
+2. **Names used only in tactic text.** `simp [conj_norm_eq_norm]` can name a
+   lemma that the finished proof never uses, so the dependency graph says it
+   is unused, but deleting it breaks compilation. Now any declaration still
+   named in kept code is kept.
+3. **Notation is a declaration too.** `local notation (name := z1) "ζ" => riemannZeta`
+   creates a constant that no proof uses. Deleting its line broke every use
+   of `ζ` in the file. Now only `theorem`, `def`, `lemma`, `instance` and
+   similar are ever deleted.

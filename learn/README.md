@@ -13,6 +13,8 @@ and check it against the code.
 4. [04-primes-and-zeta.md](04-primes-and-zeta.md): the Prime Number Theorem, the zeta function, and the chapters of the Strong PNT proof.
 5. [05-riemann-hypothesis.md](05-riemann-hypothesis.md): the final boss. What was claimed, what is checked, what is disputed.
 6. [06-checking-a-rewrite.md](06-checking-a-rewrite.md): why "it compiles" is not enough, and the seven checks a shortened proof must pass.
+7. [07-testing-the-explanations.md](07-testing-the-explanations.md): how the AI summaries are tested for invented content, with controls.
+8. [08-what-compression-found.md](08-what-compression-found.md): how much shorter the proofs got, and why deleting steps is not enough.
 
 ## Reading list, easiest first
 
