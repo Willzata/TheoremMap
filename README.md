@@ -24,6 +24,7 @@ A ladder of real AI-generated proofs, all in or near number theory.
 | 1 | [Erdős #1051](https://github.com/ByteDance-Seed/Seed-Prover/tree/main/SeedProver-1.5) by Seed-Prover 1.5 | 2.9k lines, 113 decls | v4.22.0 | Small, fully AI-written, readable statement |
 | 2 | [Strong PNT](https://github.com/math-inc/strongpnt) by Math Inc's Gauss | 28k lines, ~1.1k decls | v4.21.0 | AI-written *and* has a human blueprint to score summaries against |
 | 3 | [Alpöge's Riemann Hypothesis release](https://github.com/tamnd/riemann-lean) | 17.4M lines, ~1.06M decls | v4.33.1 | The final boss: kernel-checked, not yet understood by humans |
+| + | [Seed-Prover IMO 2025](https://github.com/ByteDance-Seed/Seed-Prover/tree/main/SeedProver/imo2025) | 11k lines | v4.14.0 | More AI-written proofs of hard problems |
 
 Targets are cloned to `~/prooflens-targets/` (outside the repo).
 
@@ -80,14 +81,22 @@ and so are the summaries above it.
 
 ### Stage 4: Concept clusters
 
-Group declarations into topics. Scored against the human blueprint chapters
-for Strong PNT and the library structure for RH.
+`theoremmap cluster`: Louvain community detection on the dependency graph
+(written by hand in `graph.py`), then one model call names each group from
+its members' summaries. Scored against the Strong PNT blueprint: NMI 0.71
+against its 15 sections (shuffled control 0.09).
 
-### GUI (later)
+### Web viewer
 
-Interactive graph: nodes sized by blast radius, coloured by audit status,
-with an inspector for summary, compression diff, and a chat limited to the
-declaration and its dependencies.
+`theoremmap gui <graph>` bundles everything for `web/` (`npm run dev`).
+
+- **Outline** (default): an AI walkthrough of the proof (`theoremmap story`,
+  citations checked), topics, then the main result as a card you expand into
+  what it rests on; routine lemmas folded away; plain-English search.
+- **Map**: the whole graph in rows by depth. Hover lights up what a result
+  uses (blue) and what uses it (orange); size by impact; colour by audit
+  status or topic; zoomed out, one box per topic. Details panel with the
+  summary, blueprint statement, and compressed proof beside the original.
 
 ## Hallucination evals
 
@@ -118,25 +127,49 @@ written alongside the code. Start at [`learn/README.md`](learn/README.md).
 
 ```sh
 uv sync
-uv run pytest                                   # graph + fixture tests (needs elan)
+uv run pytest                                   # needs elan for the Lean tests
+uv run theoremmap usage                         # subscription usage, both windows
 uv run theoremmap extract ~/prooflens-targets/erdos1051 Erdos1051 out/erdos1051.json
 uv run theoremmap audit out/erdos1051.json --flagged
+uv run theoremmap compress ~/prooflens-targets/erdos1051 out/erdos1051.json
+uv run theoremmap prune-project <project> <Prefix> out/<name>-compress --keep <MainTheorem> --out out/<name>-pruned
+uv run theoremmap shrink <project> out/<name>.json          # step deletion, no model
+uv run theoremmap summarize <project> out/<name>.json
+uv run theoremmap eval <project> out/<name>.json
+uv run theoremmap story out/<name>.json && uv run theoremmap cluster out/<name>.json
+uv run theoremmap gui out/<name>.json --project <project>   # then: cd web && npm run dev
 ```
+
+For a project that cannot be built locally but has a lean4export dump (RH):
+`tools/export-graph` (Rust) turns the dump into a graph, `theoremmap
+export-audit` audits it, and `bigexport.subset` with `leansource.index`
+builds a graph of the top of the proof in the same format as the others.
 
 The target project must be built first (`lake exe cache get && lake build`).
 
+## Results so far
+
+| Target | Compression (every result passes all gates) | Summaries and evals |
+|---|---|---|
+| Erdős #1051 | AI rewrites: 20/21 long proofs, 978 → 224 lines. Step deletion alone: −8%. Prune: 10 declarations | 113 summaries; statement matching 15/15, mutants 30/30, control 15/15 |
+| Strong PNT | 28,407 → 17,432 lines (−39%): AI rewrites −25%, then 26 duplicates merged and 326 unused declarations deleted; whole project rebuilt | 834 summaries; matching 29/29, mutants 52/56, control 29/29; mechanical 799/834 |
+| RH | 29% of source declarations (307k of 1.05M) not needed by any target; only standard axioms | Top 1,500 declarations: summaries in progress |
+
+Other findings, with details in `learn/`:
+
+- Blueprint drift on Strong PNT: 616 statements compared, controls included
+  (`07`). One false alarm traced to Lean's printer hiding numeral types; the
+  extractor now prints them.
+- AI-proof bloat is mostly long-but-needed steps, not dead steps (`08`).
+- RH: 10 definitions equal to `True` on the path to the main theorems; a
+  structure of "open literature statements" is filled with one internal
+  statement used twice (`05`).
+
 ## Status
 
-- [x] Stage 1 extractor and audit, fixture suite
-- [x] Erdős #1051 extracted and audited: 113 decls, standard axioms only, 8 pairs of duplicate lemmas, 13 proofs ≥ 50 lines
-- [x] Strong PNT extracted and audited (26 s): 1,129 decls, standard axioms only, 43 groups of duplicate statements, 114 proofs ≥ 50 lines, 295 decls (3.8k lines) not used by `Strong_PNT`
-- [x] Stage 2 gates: 7 gates, 10 hand-written cheating rewrites each rejected by the intended gate (`tests/test_gates.py`)
-- [x] Stage 2 on Erdős #1051: 20 of 21 targets accepted, 978 → 224 proof lines, file 2,989 → 2,235 lines; whole module re-checked with all rewrites applied
-- [x] Stage 3 summariser (parallel bottom-up) and evals, all with controls; results in `learn/07-testing-the-explanations.md`
-  - Erdős: 113 summaries, 112 pass mechanical checks; statement matching 15/15 real, 30/30 mutants rejected, control 15/15
-  - Counterfeits: 17/17 (judge control 17/17)
-  - Strong PNT vs human blueprint: 12 same, 3 partly; the 3 are real blueprint/code differences; control 15/15 different
-- [ ] Remove helper lemmas made unused by compression (needs a delete-declaration gate)
-- [ ] Stage 3 on all of Strong PNT (1,129 declarations; spine-first)
-- [ ] RH: build plan for 1M declarations (bitset blast radius does not scale; see `learn/03-graph-algorithms.md`)
-- [ ] GUI
+- [x] Stages 1–4, gates, evals with controls, web viewer
+- [x] Erdős #1051, Strong PNT: extracted, compressed, pruned, summarised, evaluated, clustered
+- [x] RH: whole-proof graph from the export, audit, source index, top-of-proof subgraph
+- [ ] RH: summaries beyond the top 1,500 declarations
+- [ ] IMO 2025 (Seed-Prover) and PrimeNumberTheoremAnd (human-written, for comparison)
+- [ ] Back-translation eval (summary → Lean → proved equivalent)
