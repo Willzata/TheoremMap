@@ -1,0 +1,1166 @@
+{
+ "summaries": 113,
+ "mechanical_pass": "112/113",
+ "mechanical_failures": {
+  "round1_h_sum_split": {
+   "bad_identifiers": [
+    "Finset.sum_range_succ"
+   ]
+  }
+ },
+ "full: real accepted": "15/15",
+ "full: mutants rejected": "30/30",
+ "full: decoy rejected (control)": "15/15",
+ "prose: real accepted": "13/15",
+ "prose: mutants rejected": "29/30",
+ "prose: decoy rejected (control)": "15/15",
+ "blind prose: real accepted": "15/15",
+ "blind prose: mutants rejected": "30/30",
+ "sample": {
+  "round1_h_main_identity_a39d": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (k : ℕ) (m : ℕ) : have T := fun k m => (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + k)) * ↑(a (m + k + 1)));\nT (k + 2) m = T k m * (↑(a (m + k)) / ↑(a (m + k + 2)))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 ≤ a n) (k : ℕ) (m : ℕ) : have T := fun k m => (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + k)) * ↑(a (m + k + 1)));\nT (k + 1) m = T k m * (↑(a (m + k)) / ↑(a (m + k + 2)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (k : ℕ) (m : ℕ) : have T := fun k m => (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + k)) * ↑(a (m + k + 1)));\nT (k + 2) m = T k m * (↑(a (m + k)) / ↑(a (m + k + 2)))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 ≤ a n) (k : ℕ) (m : ℕ) : have T := fun k m => (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + k)) * ↑(a (m + k + 1)));\nT (k + 1) m = T k m * (↑(a (m + k)) / ↑(a (m + k + 2)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a sequence of positive whole numbers, take the product of its first m+2 terms divided by two consecutive terms a_{m+k}·a_{m+k+1}; moving that pair one step to the right multiplies the quantity by a_{m+k}/a_{m+k+2}.",
+    "idea": "After unfolding the local definition of T, the proof rewrites the indices m+(k+1) and m+(k+1)+1 as m+k+1 and m+k+2. It casts positivity of the three relevant terms to ℝ to get nonzero denominators, clears denominators with field_simp, and closes the remaining polynomial identity with ring. The identity is plain algebra: P/(a_{m+k+1}a_{m+k+2}) = (P/(a_{m+k}a_{m+k+1}))·(a_{m+k}/a_{m+k+2}).",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ with $a_n>0$ for all $n$, and let $k,m\\in\\mathbb{N}$. Define $T(k,m)=\\dfrac{\\prod_{i=0}^{m+1} a_i}{a_{m+k}\\,a_{m+k+1}}$ (computed in $\\mathbb{R}$). Then $T(k+1,m)=T(k,m)\\cdot\\dfrac{a_{m+k}}{a_{m+k+2}}$.",
+    "ingredients": [
+     {
+      "name": "exact_mod_cast",
+      "role": "Moves the positivity facts $0<a_n$ from ℕ to ℝ, giving h1, h2, h3."
+     },
+     {
+      "name": "omega",
+      "role": "Proves the index equalities $m+(k+1)=m+k+1$ and $m+(k+1)+1=m+k+2$."
+     },
+     {
+      "name": "ne'",
+      "role": "Turns $x>0$ into $x\\neq 0$ so field_simp can clear the denominators."
+     },
+     {
+      "name": "field_simp",
+      "role": "Clears all denominators, using that $a_{m+k}$, $a_{m+k+1}$, $a_{m+k+2}$ are nonzero."
+     },
+     {
+      "name": "ring",
+      "role": "Closes the resulting polynomial identity."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_pos",
+      "role": "Every term $a_n$ is positive. The proof uses it to show the three denominators $a_{m+k}, a_{m+k+1}, a_{m+k+2}$ are nonzero in ℝ. Without it, Lean's convention $x/0=0$ could make the identity fail, for example when $a_{m+k}=0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h1_988e"
+  },
+  "round1_h_pow_gt_id": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) : 2 ^ n ≥ n",
+     "(n : ℕ) : 3 ^ n > n"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) : 2 ^ n ≥ n",
+     "(n : ℕ) : 3 ^ n > n"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every natural number n, 2 raised to the power n is strictly larger than n.",
+    "idea": "Induction on n. The base case 2^0 = 1 > 0 is checked by computation. In the step, the case n = 0 (2^1 > 1) is checked directly. For n+1, `simp [pow_succ]` rewrites both the goal 2^(n+2) > n+2 and the induction hypothesis 2^(n+1) > n+1 in terms of 2^n. `omega` then treats 2^n as an unknown x and derives 4x > n+2 from 2x > n+1 by linear arithmetic.",
+    "statement_latex": "\\forall n \\in \\mathbb{N},\\quad 2^n > n",
+    "ingredients": [
+     {
+      "name": "pow_succ",
+      "role": "Rewrites a^(k+1) as a^k * a, so both the goal and the induction hypothesis are stated in terms of 2^n and become linear in that one quantity."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h1_251e"
+  },
+  "round1_contradiction_from_convergence": {
+   "named": {
+    "mutants": [
+     "(Q : ℕ) (hQ_pos : Q > 0) (x : ℕ → ℝ) (hx_ge : ∀ (m : ℕ), x m > 1 / ↑Q) (h_xm_converges_to_0 : ∀ ε > 0, ∃ N, ∀ m ≥ N, |x m - 0| < ε) : False",
+     "(Q : ℕ) (hQ_pos : Q > 0) (x : ℕ → ℝ) (hx_ge : ∀ (m : ℕ), x m ≥ 1 / ↑Q) (h_xm_converges_to_0 : ∀ ε > 0, ∀ N, ∀ m ≥ N, |x m - 0| < ε) : False"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(Q : ℕ) (hQ_pos : Q > 0) (x : ℕ → ℝ) (hx_ge : ∀ (m : ℕ), x m > 1 / ↑Q) (h_xm_converges_to_0 : ∀ ε > 0, ∃ N, ∀ m ≥ N, |x m - 0| < ε) : False",
+     "(Q : ℕ) (hQ_pos : Q > 0) (x : ℕ → ℝ) (hx_ge : ∀ (m : ℕ), x m ≥ 1 / ↑Q) (h_xm_converges_to_0 : ∀ ε > 0, ∀ N, ∀ m ≥ N, |x m - 0| < ε) : False"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "A sequence of reals that stays at or above the fixed positive number 1/Q at every index cannot converge to 0, so assuming both leads to a contradiction.",
+    "idea": "Apply the convergence hypothesis with ε = 1/Q, which is positive by L0019. Past some index N every term satisfies |x_m| < 1/Q, so x_m < 1/Q (via abs_lt). Taking m = N, this contradicts x_N ≥ 1/Q, and linarith closes the goal.",
+    "statement_latex": "Let $Q \\in \\mathbb{N}$ with $Q > 0$, and let $x : \\mathbb{N} \\to \\mathbb{R}$. Suppose $x_m \\ge \\tfrac{1}{Q}$ for all $m \\in \\mathbb{N}$, and $\\forall \\varepsilon > 0\\ \\exists N \\in \\mathbb{N}\\ \\forall m \\ge N,\\ |x_m - 0| < \\varepsilon$. Then $\\mathrm{False}$.",
+    "ingredients": [
+     {
+      "name": "L0019",
+      "role": "Gives 1/Q > 0 for Q > 0, so 1/Q is a valid ε in the convergence hypothesis."
+     },
+     {
+      "name": "abs_lt",
+      "role": "Turns |x_m| < 1/Q into -1/Q < x_m < 1/Q; the proof uses the upper bound."
+     },
+     {
+      "name": "linarith",
+      "role": "Derives the contradiction from x_m < 1/Q and x_m ≥ 1/Q; it also proves N ≥ N."
+     },
+     {
+      "name": "simpa",
+      "role": "Simplifies |x_m - 0| to |x_m|."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hQ_pos",
+      "role": "Makes 1/Q strictly positive via L0019. Without it Q = 0 and Lean's 1/0 = 0, so ε = 1/Q would not be positive."
+     },
+     {
+      "name": "hx_ge",
+      "role": "The lower bound x_m ≥ 1/Q at every index; applied at the index m ≥ N to contradict x_m < 1/Q."
+     },
+     {
+      "name": "h_xm_converges_to_0",
+      "role": "The ε–N definition of x_m → 0, used once with ε = 1/Q."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_not_rational_implies_irrational"
+  },
+  "round1_hS_pos": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ), 0 < 1 / (↑(a n) * ↑(a (n + 1)))) (h_summable : Summable fun n => 1 / (↑(a n) * ↑(a (n + 1)))) : 0 < ∑' (n : ℕ), 2 / (↑(a n) * ↑(a (n + 1)))",
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ), 0 < 1 / (↑(a n) * ↑(a (n + 1)))) : 0 < ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ), 0 < 1 / (↑(a n) * ↑(a (n + 1)))) (h_summable : Summable fun n => 1 / (↑(a n) * ↑(a (n + 1)))) : 0 < ∑' (n : ℕ), 2 / (↑(a n) * ↑(a (n + 1)))",
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ), 0 < 1 / (↑(a n) * ↑(a (n + 1)))) : 0 < ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If every term 1/(a_n a_{n+1}) of a series built from a sequence of natural numbers is strictly positive and the series converges, then its sum is strictly positive.",
+    "idea": "The terms are repackaged as nonnegative reals (NNReal). Summability carries over via NNReal.summable_mk, and NNReal.tsum_pos says a summable series of nonnegative terms with one positive term (here the term at n = 0) has positive sum. The result is cast back to ℝ, and simp identifies the two sums. This is a special case of a general fact about positive summable series; the particular form 1/(a_n a_{n+1}) plays no role.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$. Suppose $\\forall n\\in\\mathbb{N},\\ 0 < \\dfrac{1}{a_n\\,a_{n+1}}$ (computed in $\\mathbb{R}$), and suppose the series $\\sum_{n\\ge 0} \\dfrac{1}{a_n a_{n+1}}$ is summable in $\\mathbb{R}$. Then $0 < \\sum_{n=0}^{\\infty} \\dfrac{1}{a_n\\,a_{n+1}}$.",
+    "ingredients": [
+     {
+      "name": "le_of_lt",
+      "role": "Turns the strict positivity of each term into nonnegativity, which is needed to view the terms as elements of NNReal."
+     },
+     {
+      "name": "NNReal.summable_mk",
+      "role": "For nonnegative real terms, summability of the NNReal version is equivalent to summability of the real version; used to move h_summable to NNReal."
+     },
+     {
+      "name": "NNReal.tsum_pos",
+      "role": "A summable NNReal series with some strictly positive term has strictly positive sum; applied with the term at index 0."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h1",
+      "role": "Every term is strictly positive, which forces every a_n ≠ 0. Used to get nonnegativity of all terms and positivity of the term at n = 0."
+     },
+     {
+      "name": "h_summable",
+      "role": "The series converges. This is necessary because in Lean the tsum of a non-summable series is defined to be 0, so without it the conclusion could fail."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_hR_nonneg"
+  },
+  "round1_h_summable": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h2 : ∀ (n : ℕ), a n ≥ n + 1) : Summable fun n => 1 / (↑(a n) * ↑(a (n + 1)))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (h2 : ∀ (n : ℕ), a n ≥ n + 1) : Summable fun n => 2 / (↑(a n) * ↑(a (n + 1)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h2 : ∀ (n : ℕ), a n ≥ n + 1) : Summable fun n => 1 / (↑(a n) * ↑(a (n + 1)))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (h2 : ∀ (n : ℕ), a n ≥ n + 1) : Summable fun n => 2 / (↑(a n) * ↑(a (n + 1)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a sequence of positive whole numbers satisfies a(n) ≥ n+1 for every n, then the series of reciprocals of consecutive products, 1/(a(n)·a(n+1)), converges.",
+    "idea": "Each term is nonnegative and, since a(n) ≥ n+1 and a(n+1) ≥ n+2, it is at most 1/((n+1)(n+2)). That bound splits as 1/(n+1) − 1/(n+2), a telescoping series whose summability is the project lemma L0070, so the comparison test finishes the proof. The hypothesis h_pos is redundant, because a(n) ≥ n+1 already forces a(n) > 0.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ with $a(n)>0$ for all $n$ and $a(n)\\ge n+1$ for all $n$. Then $\\displaystyle\\sum_{n=0}^{\\infty} \\frac{1}{a(n)\\,a(n+1)}$ is summable in $\\mathbb{R}$.",
+    "ingredients": [
+     {
+      "name": "L0070",
+      "role": "Summability of the telescoping series 1/(n+1) − 1/(n+2), which is the comparison series."
+     },
+     {
+      "name": "one_div_le_one_div_of_le",
+      "role": "For 0 < x ≤ y it gives 1/y ≤ 1/x. Used to turn a(n)a(n+1) ≥ (n+1)(n+2) into the termwise upper bound."
+     },
+     {
+      "name": "Summable.of_nonneg_of_le",
+      "role": "Comparison test: a nonnegative series bounded termwise by a summable series is summable."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_pos",
+      "role": "Shows each a(n) is positive, so every term is nonnegative (h3). It is redundant given h2."
+     },
+     {
+      "name": "h2",
+      "role": "Gives a(n) ≥ n+1 and a(n+1) ≥ n+2. These yield a(n)a(n+1) ≥ (n+1)(n+2), which is the bound behind the comparison."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h_xn_nonneg"
+  },
+  "round1_h_sum_split_7870": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (n : ℕ) (N : ℕ) (hN : n > N) : ∑ i ∈ Finset.range (n + 1), Real.log ↑(a i) =\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) + ∑ i ∈ Finset.Ico N (n + 1), Real.log ↑(a i)",
+     "(a : ℕ → ℕ) (n : ℕ) (N : ℕ) (hN : n ≥ N) : ∑ i ∈ Finset.range (n + 1), Real.log ↑(a i) =\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) + ∑ i ∈ Finset.Ico N (n + 2), Real.log ↑(a i)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (n : ℕ) (N : ℕ) (hN : n > N) : ∑ i ∈ Finset.range (n + 1), Real.log ↑(a i) =\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) + ∑ i ∈ Finset.Ico N (n + 1), Real.log ↑(a i)",
+     "(a : ℕ → ℕ) (n : ℕ) (N : ℕ) (hN : n ≥ N) : ∑ i ∈ Finset.range (n + 1), Real.log ↑(a i) =\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) + ∑ i ∈ Finset.Ico N (n + 2), Real.log ↑(a i)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If N is at most n, the sum of log(a_i) over i = 0, …, n equals the sum over i = 0, …, N−1 plus the sum over i = N, …, n; this is just a sum split at index N.",
+    "idea": "The proof first shows that {0,…,n} is the union of {0,…,N−1} and {N,…,n}, checking membership pointwise with `omega`; this step uses N ≤ n. It then shows the two pieces are disjoint and rewrites the sum over the union as the sum of the two sums with `Finset.sum_union`. Nothing about logarithms or the sequence a is used, so the result is a routine bookkeeping lemma about splitting a finite sum.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ and $n, N \\in \\mathbb{N}$ with $n \\ge N$. Then\n$$\\sum_{i=0}^{n} \\log(a_i) \\;=\\; \\sum_{i=0}^{N-1} \\log(a_i) \\;+\\; \\sum_{i=N}^{n} \\log(a_i),$$\nwhere $a_i$ is cast to $\\mathbb{R}$ and $\\log$ is Mathlib's real logarithm, which takes the value $\\log 0 = 0$. The middle sum is over $\\{i : i < N\\}$, which is empty when $N = 0$. The last sum is over $\\{i : N \\le i < n+1\\}$.",
+    "ingredients": [
+     {
+      "name": "Finset.mem_range",
+      "role": "Unfolds membership in `range k` to `x < k`, used when proving the set equality and the disjointness."
+     },
+     {
+      "name": "Finset.mem_Ico",
+      "role": "Unfolds membership in `Ico N (n+1)` to `N ≤ x ∧ x < n+1`, used in the same two places."
+     },
+     {
+      "name": "Finset.disjoint_left",
+      "role": "Reduces disjointness of the two index sets to: no x lies in both."
+     },
+     {
+      "name": "Finset.sum_union",
+      "role": "Splits a sum over a union of disjoint finite sets into the sum of the two sums."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hN",
+      "role": "N ≤ n. It is needed for the set equality range(n+1) = range N ∪ Ico N (n+1). If N > n+1, the union would be range N, which is strictly larger than range(n+1), and the identity could fail. It is not needed for the disjointness step."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_lemma_tsum_relation"
+  },
+  "round1_h_main_ineq_5c86": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (T : ℕ → ℕ → ℝ) (h_ineq : ∀ k > 1, T (k + 1) m < 1 / 2 * T k m) (k : ℕ) : T (k + 3) m < (1 / 2) ^ (k + 1) * T 2 m",
+     "(m : ℕ) (T : ℕ → ℕ → ℝ) (h_ineq : ∀ k ≥ 1, T (k + 1) m < 1 / 2 * T k m) (k : ℕ) : T (k + 3) m ≤ (1 / 2) ^ (k + 1) * T 2 m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (T : ℕ → ℕ → ℝ) (h_ineq : ∀ k > 1, T (k + 1) m < 1 / 2 * T k m) (k : ℕ) : T (k + 3) m < (1 / 2) ^ (k + 1) * T 2 m",
+     "(m : ℕ) (T : ℕ → ℕ → ℝ) (h_ineq : ∀ k ≥ 1, T (k + 1) m < 1 / 2 * T k m) (k : ℕ) : T (k + 3) m ≤ (1 / 2) ^ (k + 1) * T 2 m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a sequence of real numbers (indexed by k, with a second index m held fixed) drops below half its previous value at every step from k = 1 on, then the term k+1 steps after T(2) is below (1/2)^(k+1) times T(2).",
+    "idea": "Induction on k. The base case k = 0 is the hypothesis applied at k = 2, which gives T(3) < (1/2)T(2). For the step, apply the hypothesis at k+3 to get T(k+4) < (1/2)T(k+3). Then multiply the induction hypothesis by the positive constant 1/2 (gcongr) and simplify (1/2)·(1/2)^(k+1) = (1/2)^(k+2) (ring).",
+    "statement_latex": "Let $m \\in \\mathbb{N}$ and $T : \\mathbb{N} \\times \\mathbb{N} \\to \\mathbb{R}$. Assume $\\forall k \\in \\mathbb{N},\\ k \\ge 1 \\Rightarrow T(k+1, m) < \\tfrac12\\, T(k, m)$. Then $\\forall k \\in \\mathbb{N},\\ T(k+3, m) < \\left(\\tfrac12\\right)^{k+1} T(2, m)$.",
+    "ingredients": [
+     {
+      "name": "h_ineq",
+      "role": "The one-step halving inequality. It is used at k = 2 for the base case and at k+3 for the inductive step."
+     },
+     {
+      "name": "gcongr",
+      "role": "Tactic that multiplies the strict induction-hypothesis inequality by the positive constant 1/2."
+     },
+     {
+      "name": "linarith",
+      "role": "Tactic that closes the base case after normalization, and checks the side condition k+3 ≥ 1."
+     },
+     {
+      "name": "norm_num",
+      "role": "Tactic that simplifies the numerals in the base case, e.g. 2+1 = 3 and (1/2)^1 = 1/2."
+     },
+     {
+      "name": "ring",
+      "role": "Tactic that rewrites T(k+4) as T((k+3)+1) and proves (1/2)·(1/2)^(k+1)·T(2) = (1/2)^(k+2)·T(2)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_ineq",
+      "role": "Says each value is strictly less than half the previous one, for indices k ≥ 1. The proof only uses it for k ≥ 2; the case k = 1 is never needed. No positivity of T is assumed, and the argument does not need it, because multiplying an inequality by 1/2 preserves it whatever the sign of T."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h1_d500"
+  },
+  "round1_h_main": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) (n : ℕ) (h : n ≤ m) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a n) * ↑(a (n + 1))) = ∏ i ∈ Finset.range (m + 3) \\ {n, n + 1}, ↑(a i)",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) (n : ℕ) (h : n ≤ m) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a n) * ↑(a (n + 1))) ≠ ∏ i ∈ Finset.range (m + 2) \\ {n, n + 1}, ↑(a i)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) (n : ℕ) (h : n ≤ m) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a n) * ↑(a (n + 1))) = ∏ i ∈ Finset.range (m + 3) \\ {n, n + 1}, ↑(a i)",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) (n : ℕ) (h : n ≤ m) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a n) * ↑(a (n + 1))) ≠ ∏ i ∈ Finset.range (m + 2) \\ {n, n + 1}, ↑(a i)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If you multiply the first m+2 positive terms a_0, …, a_{m+1} together and divide by the two neighbouring terms a_n and a_{n+1}, where n ≤ m, you get the product of the remaining terms.",
+    "idea": "Split the index set {0,…,m+1} into the disjoint pieces {n, n+1} and its complement S. The hypothesis n ≤ m guarantees that both n and n+1 lie in the range. The full product then factors as (a_n·a_{n+1})·∏_S a_i. Positivity makes a_n·a_{n+1} nonzero, so this factor cancels against the denominator.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ with $a(k)>0$ for all $k$, and let $m,n\\in\\mathbb{N}$ with $n\\le m$. Then, computing in $\\mathbb{R}$,\n$$\\frac{\\prod_{i=0}^{m+1} a_i}{a_n\\,a_{n+1}} \\;=\\; \\prod_{i\\in\\{0,\\dots,m+1\\}\\setminus\\{n,n+1\\}} a_i.$$",
+    "ingredients": [
+     {
+      "name": "Finset.disjoint_left",
+      "role": "Shows that {n, n+1} and the complement S share no elements."
+     },
+     {
+      "name": "Finset.prod_union",
+      "role": "Splits the product over the disjoint union {n,n+1} ∪ S into the product over {n,n+1} times the product over S."
+     },
+     {
+      "name": "Finset.prod_insert",
+      "role": "Together with prod_singleton, evaluates the product over {n, n+1} as a_n · a_{n+1}."
+     },
+     {
+      "name": "Finset.prod_singleton",
+      "role": "Evaluates the product over a one-element set."
+     },
+     {
+      "name": "mul_ne_zero",
+      "role": "Shows a_n · a_{n+1} ≠ 0 from the fact that each factor is nonzero."
+     },
+     {
+      "name": "field_simp",
+      "role": "Cancels the nonzero factor a_n · a_{n+1} in the final division."
+     },
+     {
+      "name": "omega",
+      "role": "Proves {n,n+1} ∪ S = range(m+2). This is where n ≤ m is used, to get n+1 < m+2."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_pos",
+      "role": "Every a(k) is positive. This makes a_n·a_{n+1} nonzero, so the division cancels and does not collapse to 0 (in Lean, division by zero gives 0)."
+     },
+     {
+      "name": "h",
+      "role": "n ≤ m ensures n and n+1 both lie in {0,…,m+1}. Without it, removing {n,n+1} would not remove the factors being divided out."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h_main_5367"
+  },
+  "round1_h_sum_split": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (m : ℕ) : ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑ n ∈ Finset.range m, 1 / (↑(a n) * ↑(a (n + 1))) + 2 / (↑(a m) * ↑(a (m + 1)))",
+     "(a : ℕ → ℕ) (m : ℕ) : ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑ n ∈ Finset.range m, 2 / (↑(a n) * ↑(a (n + 1))) + 1 / (↑(a m) * ↑(a (m + 1)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (m : ℕ) : ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑ n ∈ Finset.range m, 1 / (↑(a n) * ↑(a (n + 1))) + 2 / (↑(a m) * ↑(a (m + 1)))",
+     "(a : ℕ → ℕ) (m : ℕ) : ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑ n ∈ Finset.range m, 2 / (↑(a n) * ↑(a (n + 1))) + 1 / (↑(a m) * ↑(a (m + 1)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For any sequence of natural numbers a, the sum of 1/(a_n a_{n+1}) over n = 0..m equals the same sum over n = 0..m-1 plus the last term 1/(a_m a_{m+1}).",
+    "idea": "Rewrite {0,…,m} as {0,…,m-1} ∪ {m} (checked elementwise with `Finset.mem_range` and `omega`), then split the sum over this union of disjoint sets with `Finset.sum_union` and evaluate the singleton sum with `Finset.sum_singleton`; `simp` discharges the disjointness side goal. This is a special case of the generic 'split off the last term' rule for finite sums and says nothing specific about the summand. It needs no hypothesis on a: if some a_n = 0, Lean's convention 1/0 = 0 applies on both sides equally.",
+    "statement_latex": "For every $a : \\mathbb{N} \\to \\mathbb{N}$ and $m \\in \\mathbb{N}$:\\[ \\sum_{n=0}^{m} \\frac{1}{a_n\\, a_{n+1}} = \\sum_{n=0}^{m-1} \\frac{1}{a_n\\, a_{n+1}} + \\frac{1}{a_m\\, a_{m+1}}, \\]computed in $\\mathbb{R}$ (with Lean's convention $1/0 = 0$; the sum over $n<0$ is empty when $m=0$).",
+    "ingredients": [
+     {
+      "name": "Finset.mem_range",
+      "role": "Unfolds membership in range so the set identity range(m+1) = range m ∪ {m} reduces to x < m+1 ↔ x < m ∨ x = m, which omega proves."
+     },
+     {
+      "name": "Finset.sum_union",
+      "role": "Splits the sum over range m ∪ {m} into the sum over range m plus the sum over {m}, given the two sets are disjoint."
+     },
+     {
+      "name": "Finset.sum_singleton",
+      "role": "Evaluates the sum over {m} as the single term 1/(a_m a_{m+1})."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h1_251e"
+  },
+  "round1_h_main_826e": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (m : ℕ) : ∑' (n : ℕ), 2 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑' (k : ℕ), 1 / (↑(a (m + 1 + k)) * ↑(a (m + 1 + k + 1)))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 2 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (m : ℕ) : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑' (k : ℕ), 1 / (↑(a (m + 1 + k)) * ↑(a (m + 1 + k + 1)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (m : ℕ) : ∑' (n : ℕ), 2 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑' (k : ℕ), 1 / (↑(a (m + 1 + k)) * ↑(a (m + 1 + k + 1)))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 2 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (m : ℕ) : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) =\n  ∑' (k : ℕ), 1 / (↑(a (m + 1 + k)) * ↑(a (m + 1 + k + 1)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the infinite sum of 1/(a_n a_{n+1}) equals a positive fraction P/Q, then removing the first m+1 terms leaves exactly the sum of the remaining terms, starting from index m+1.",
+    "idea": "L0073 shows the series is summable: its sum equals P/Q > 0, and in Mathlib a non-summable series is assigned the value 0. For a summable series, `Summable.sum_add_tsum_nat_add` splits the full sum into the first m+1 terms plus the shifted tail. Subtracting the finite part with `add_sub_cancel_left` leaves the tail, and `add_comm` matches the index k+(m+1) to (m+1)+k. The hypothesis h_pos is never used, and the content is the standard 'total minus head equals tail' identity.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ with $a_n>0$ for all $n$, and let $P,Q\\in\\mathbb{N}$ with $Q>0$, $P>0$ and $\\sum_{n=0}^{\\infty}\\frac{1}{a_n a_{n+1}}=\\frac{P}{Q}$ (as a real tsum). Then for every $m\\in\\mathbb{N}$:\n$$\\sum_{n=0}^{\\infty}\\frac{1}{a_n a_{n+1}}-\\sum_{n=0}^{m}\\frac{1}{a_n a_{n+1}}=\\sum_{k=0}^{\\infty}\\frac{1}{a_{m+1+k}\\,a_{m+1+k+1}}.$$",
+    "ingredients": [
+     {
+      "name": "L0073",
+      "role": "Gives summability of n ↦ 1/(a_n a_{n+1}) from the fact that its tsum equals P/Q with P, Q > 0."
+     },
+     {
+      "name": "Summable.sum_add_tsum_nat_add",
+      "role": "For a summable series, the sum of the first m+1 terms plus the tsum of the shifted tail equals the full tsum."
+     },
+     {
+      "name": "add_sub_cancel_left",
+      "role": "Simplifies (head + tail) − head to tail."
+     },
+     {
+      "name": "add_comm",
+      "role": "Rewrites the index k + (m+1) as (m+1) + k so both sides match."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_pos",
+      "role": "Positivity of every a_n. It is not used in the proof."
+     },
+     {
+      "name": "hQ_pos",
+      "role": "Q > 0. Passed to L0073 to get summability."
+     },
+     {
+      "name": "hP_pos",
+      "role": "P > 0, so the tsum is nonzero. Passed to L0073 to get summability."
+     },
+     {
+      "name": "h_sum_eq",
+      "role": "The series sums to P/Q. Used only through L0073, to show the series is summable."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_get_contradiction_3f85"
+  },
+  "round1_lemma3_6abf": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (x : ℕ → ℝ) (hx_def : ∀ (m : ℕ),\n  x m =\n    (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n      (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))))) (R : ℝ) (hR_pos : R > 0) (h_log_a_n_converges : ∀ ε > 0, ∃ N, ∀ n ≥ N, |Real.log ↑(a n) / 2 ^ n - R / 2| < ε) : ∃ N₀,\n  ∀ m ≥ N₀,\n    x m ≤\n      (∏ i ∈ Finset.range (m + 1), ↑(a i)) / ↑(a (m + 2)) +\n        2 * ((∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + 2)) * ↑(a (m + 4))))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (x : ℕ → ℝ) (hx_def : ∀ (m : ℕ),\n  x m =\n    (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n      (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))))) (R : ℝ) (hR_pos : R > 0) (h_log_a_n_converges : ∀ ε > 0, ∃ N, ∀ n ≥ N, |Real.log ↑(a n) / 2 ^ n - R / 2| < ε) : ∃ N₀,\n  ∃ m ≥ N₀,\n    x m ≤\n      (∏ i ∈ Finset.range (m + 1), ↑(a i)) / ↑(a (m + 2)) +\n        2 * ((∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + 2)) * ↑(a (m + 3))))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (x : ℕ → ℝ) (hx_def : ∀ (m : ℕ),\n  x m =\n    (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n      (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))))) (R : ℝ) (hR_pos : R > 0) (h_log_a_n_converges : ∀ ε > 0, ∃ N, ∀ n ≥ N, |Real.log ↑(a n) / 2 ^ n - R / 2| < ε) : ∃ N₀,\n  ∀ m ≥ N₀,\n    x m ≤\n      (∏ i ∈ Finset.range (m + 1), ↑(a i)) / ↑(a (m + 2)) +\n        2 * ((∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + 2)) * ↑(a (m + 4))))",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (P : ℕ) (Q : ℕ) (hQ_pos : Q > 0) (hP_pos : P > 0) (h_sum_eq : ∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) = ↑P / ↑Q) (x : ℕ → ℝ) (hx_def : ∀ (m : ℕ),\n  x m =\n    (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n      (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))))) (R : ℝ) (hR_pos : R > 0) (h_log_a_n_converges : ∀ ε > 0, ∃ N, ∀ n ≥ N, |Real.log ↑(a n) / 2 ^ n - R / 2| < ε) : ∃ N₀,\n  ∃ m ≥ N₀,\n    x m ≤\n      (∏ i ∈ Finset.range (m + 1), ↑(a i)) / ↑(a (m + 2)) +\n        2 * ((∏ i ∈ Finset.range (m + 2), ↑(a i)) / (↑(a (m + 2)) * ↑(a (m + 3))))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a sequence of positive integers grows so fast that log(a_n)/2^n tends to a positive limit, and the series of 1/(a_n a_{n+1}) sums to a positive rational P/Q, then for all large m the scaled tail x_m of that series is at most its first term plus twice its second term.",
+    "idea": "The growth hypothesis gives a_n/a_{n+2} < 1/2 for n ≥ N0 (L0079 with ε = 1/2). For m ≥ N0, x_m is written as the series Σ_{k≥1} T_k(m), where T_k(m) = (∏_{i<m+2} a_i)/(a_{m+k} a_{m+k+1}) (L0108). The terms are positive and satisfy T_{k+1} < ½ T_k for k ≥ 1 (L0100), so the tail beyond the second term is at most T_2 (L0110). Splitting off T_1 and T_2 (L0106) gives x_m ≤ T_1 + 2T_2, and L0003 and L0004 rewrite T_1 and T_2 in the closed forms of the statement.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ with $a_n>0$ for all $n$. Let $P,Q\\in\\mathbb{N}$ with $Q>0$, $P>0$, and $\\sum_{n=0}^{\\infty}\\frac{1}{a_n a_{n+1}} = \\frac{P}{Q}$ (as a real \\texttt{tsum}). Let $x:\\mathbb{N}\\to\\mathbb{R}$ with $x_m = \\Big(\\prod_{i=0}^{m+1} a_i\\Big)\\Big(\\sum_{n=0}^{\\infty}\\frac{1}{a_na_{n+1}} - \\sum_{n=0}^{m}\\frac{1}{a_na_{n+1}}\\Big)$ for all $m$. Let $R\\in\\mathbb{R}$, $R>0$, and suppose $\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N:\\ \\big|\\frac{\\log a_n}{2^n}-\\frac{R}{2}\\big|<\\varepsilon$. Then $\\exists N_0\\ \\forall m\\ge N_0:\\ x_m \\le \\frac{\\prod_{i=0}^{m} a_i}{a_{m+2}} + 2\\,\\frac{\\prod_{i=0}^{m+1} a_i}{a_{m+2}\\,a_{m+3}}.$",
+    "ingredients": [
+     {
+      "name": "L0079",
+      "role": "From the growth condition, a_n/a_{n+2} eventually drops below any ε > 0. It is used with ε = 1/2 to get N0."
+     },
+     {
+      "name": "L0108",
+      "role": "Rewrites x_m as the series Σ_{k≥0} T_{k+1}(m)."
+     },
+     {
+      "name": "L0100",
+      "role": "For m ≥ N0 and k ≥ 1, T_{k+1}(m) < ½ T_k(m)."
+     },
+     {
+      "name": "L0110",
+      "role": "Given the halving ratio and positive terms, Σ_{k≥0} T_{k+3}(m) ≤ T_2(m)."
+     },
+     {
+      "name": "L0106",
+      "role": "Splits the series as T_1 + T_2 + Σ_{k≥0} T_{k+3}."
+     },
+     {
+      "name": "L0003",
+      "role": "Closed form T_1(m) = ∏_{i≤m} a_i / a_{m+2}."
+     },
+     {
+      "name": "L0004",
+      "role": "Closed form T_2(m) = ∏_{i≤m+1} a_i / (a_{m+2} a_{m+3})."
+     },
+     {
+      "name": "Finset.prod_pos",
+      "role": "Shows the product ∏ a_i is positive, which is needed for T_k > 0."
+     },
+     {
+      "name": "div_pos",
+      "role": "Shows T_k(m) > 0 as a quotient of positive reals."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_pos",
+      "role": "All a_n are positive. This gives positivity of T_k and is passed to every lemma that needs nonzero denominators."
+     },
+     {
+      "name": "hQ_pos",
+      "role": "Passed to L0108. It makes P/Q a genuine positive value."
+     },
+     {
+      "name": "hP_pos",
+      "role": "Passed to L0108. Because P/Q > 0, the tsum is nonzero, which forces the series to actually converge. The rationality of the sum plays no further role in this bound."
+     },
+     {
+      "name": "h_sum_eq",
+      "role": "The series equals P/Q. It is used only through L0108 to rewrite x_m as a series."
+     },
+     {
+      "name": "hx_def",
+      "role": "Defines x_m. It is used through L0108."
+     },
+     {
+      "name": "hR_pos",
+      "role": "R > 0. It is needed by L0079 and L0106 so that the growth is doubly exponential."
+     },
+     {
+      "name": "h_log_a_n_converges",
+      "role": "log(a_n)/2^n → R/2. This is the growth condition behind a_n/a_{n+2} < 1/2 eventually, via L0079. It is also passed to L0106."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_tail_bound"
+  },
+  "round1_h3": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_mono : StrictMono a) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n    (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 2)))) >\n  0",
+     "(a : ℕ → ℕ) (h_mono : StrictMono a) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n    (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 2 / (↑(a n) * ↑(a (n + 1)))) >\n  0"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_mono : StrictMono a) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n    (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 2)))) >\n  0",
+     "(a : ℕ → ℕ) (h_mono : StrictMono a) (h_pos : ∀ (n : ℕ), 0 < a n) (m : ℕ) : (∏ i ∈ Finset.range (m + 2), ↑(a i)) *\n    (∑' (n : ℕ), 1 / (↑(a n) * ↑(a (n + 1))) - ∑ n ∈ Finset.range (m + 1), 2 / (↑(a n) * ↑(a (n + 1)))) >\n  0"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a strictly increasing sequence of positive whole numbers, the part of the series sum of 1/(a_n a_{n+1}) left over after its first m+1 terms is strictly positive, and stays positive when multiplied by the product a_0 a_1 ... a_{m+1}.",
+    "idea": "The terms 1/(a_n a_{n+1}) are positive (L0015) and summable, because strict monotonicity gives a_n ≥ n+1 (L0020, L0072). The full sum splits as the first m+1 terms plus the shifted tail sum Σ_i f(i+m+1). The tail is a summable series of positive terms, so it is positive; this is proved by moving to NNReal and applying NNReal.tsum_pos. The product of the positive a_i is positive, and the product of two positives is positive. The positivity of the whole sum from L0034 is computed but never used. The product factor adds nothing: the content of the statement is only that the tail of a positive convergent series is positive.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ be strictly increasing with $a_n>0$ for all $n$. Then for every $m\\in\\mathbb{N}$,\n$$\\Big(\\prod_{i=0}^{m+1} a_i\\Big)\\left(\\sum_{n=0}^{\\infty}\\frac{1}{a_n a_{n+1}} \\;-\\; \\sum_{n=0}^{m}\\frac{1}{a_n a_{n+1}}\\right) > 0,$$\nwhere the infinite sum is the Lean `tsum` in $\\mathbb{R}$.",
+    "ingredients": [
+     {
+      "name": "L0015",
+      "role": "Each term 1/(a_n a_{n+1}) is positive."
+     },
+     {
+      "name": "L0020",
+      "role": "Strict monotonicity and positivity give a_n ≥ n+1."
+     },
+     {
+      "name": "L0072",
+      "role": "Summability of the series, using a_n ≥ n+1."
+     },
+     {
+      "name": "L0034",
+      "role": "Positivity of the full sum. Invoked, but the result is unused."
+     },
+     {
+      "name": "Finset.prod_pos",
+      "role": "The finite product of the positive a_i is positive."
+     },
+     {
+      "name": "Summable.comp_injective",
+      "role": "The shifted tail sequence n ↦ f(n+m+1) is summable."
+     },
+     {
+      "name": "NNReal.summable_mk",
+      "role": "Transfers summability of the tail to NNReal."
+     },
+     {
+      "name": "NNReal.tsum_pos",
+      "role": "A summable NNReal series with a positive term has a positive sum."
+     },
+     {
+      "name": "Summable.sum_add_tsum_nat_add'",
+      "role": "Splits the full sum into the first m+1 terms plus the tail sum."
+     },
+     {
+      "name": "mul_pos",
+      "role": "The product of a positive product and a positive difference is positive."
+     },
+     {
+      "name": "le_of_lt",
+      "role": "Turns strict positivity of the terms into nonnegativity, needed for the NNReal coercion."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_mono",
+      "role": "Strict monotonicity of a. Used only through L0020 to get a_n ≥ n+1, which gives summability; without summability the Lean tsum would be 0."
+     },
+     {
+      "name": "h_pos",
+      "role": "Positivity of every a_n. Gives positive terms, positivity of the finite product, and is an input to L0020 and L0072."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h_main_75b9"
+  },
+  "round1_h_sum_upper_bound": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (R : ℝ) (N : ℕ) (hN : ∀ n ≥ N, Real.log ↑(a n) < 5 * R / 8 * 2 ^ n) (m : ℕ) (hm : m ≥ N) : ∑ i ∈ Finset.range (m + 1), Real.log ↑(a i) <\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) - 5 * R / 8 * 3 ^ N + 5 * R / 8 * 2 ^ (m + 1)",
+     "(a : ℕ → ℕ) (R : ℝ) (N : ℕ) (hN : ∀ n ≥ N, Real.log ↑(a n) < 5 * R / 8 * 2 ^ n) (m : ℕ) (hm : m ≥ N) : ∑ i ∈ Finset.range (m + 1), Real.log ↑(a i) ≤\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) - 5 * R / 8 * 2 ^ N + 5 * R / 8 * 2 ^ (m + 1)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (R : ℝ) (N : ℕ) (hN : ∀ n ≥ N, Real.log ↑(a n) < 5 * R / 8 * 2 ^ n) (m : ℕ) (hm : m ≥ N) : ∑ i ∈ Finset.range (m + 1), Real.log ↑(a i) <\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) - 5 * R / 8 * 3 ^ N + 5 * R / 8 * 2 ^ (m + 1)",
+     "(a : ℕ → ℕ) (R : ℝ) (N : ℕ) (hN : ∀ n ≥ N, Real.log ↑(a n) < 5 * R / 8 * 2 ^ n) (m : ℕ) (hm : m ≥ N) : ∑ i ∈ Finset.range (m + 1), Real.log ↑(a i) ≤\n  ∑ i ∈ Finset.range N, Real.log ↑(a i) - 5 * R / 8 * 2 ^ N + 5 * R / 8 * 2 ^ (m + 1)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If from index N onward each log a_n is below (5R/8)·2^n, then the sum of log a_0, …, log a_m (for any m ≥ N) is below the untouched first N terms plus (5R/8)(2^{m+1} − 2^N).",
+    "idea": "Split the range {0,…,m} into {0,…,N−1} and {N,…,m}. On the second block, bound each term strictly by (5R/8)·2^i using hN; the inequality of sums stays strict because that block is nonempty (it contains N, since N ≤ m). Pull out the constant 5R/8, evaluate the geometric sum ∑_{i=N}^{m} 2^i = 2^{m+1} − 2^N with L0065, and finish with linear arithmetic.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$, $R\\in\\mathbb{R}$, $N\\in\\mathbb{N}$. Assume $\\forall n\\ge N,\\ \\log(a_n) < \\tfrac{5R}{8}\\,2^n$. Then for every $m\\in\\mathbb{N}$ with $m\\ge N$,\n$$\\sum_{i=0}^{m}\\log(a_i) \\;<\\; \\sum_{i=0}^{N-1}\\log(a_i) \\;-\\; \\tfrac{5R}{8}\\,2^N \\;+\\; \\tfrac{5R}{8}\\,2^{m+1}.$$\n(Here $\\log$ is Lean's \\texttt{Real.log} applied to $a_i$ cast to $\\mathbb{R}$, with the convention $\\log 0 = 0$.)",
+    "ingredients": [
+     {
+      "name": "Finset.sum_union",
+      "role": "Splits the sum over range (m+1) into the sum over range N plus the sum over Ico N (m+1), using that these index sets are disjoint (h₃)."
+     },
+     {
+      "name": "Finset.disjoint_left",
+      "role": "Used to prove that range N and Ico N (m+1) are disjoint."
+     },
+     {
+      "name": "Finset.sum_lt_sum_of_nonempty",
+      "role": "Turns the termwise strict bound from hN into a strict bound on the tail sum. It needs the index set to be nonempty, which holds because N lies in Ico N (m+1)."
+     },
+     {
+      "name": "Finset.mul_sum",
+      "role": "Pulls the constant 5R/8 out of the tail sum."
+     },
+     {
+      "name": "L0065",
+      "role": "Evaluates the geometric sum ∑_{i=N}^{m} 2^i = 2^{m+1} − 2^N, given N ≤ m+1. As displayed, L0065 is stated in ℕ, but here it is used for the real-valued sum, so its actual statement is presumably over ℝ or more general."
+     },
+     {
+      "name": "Finset.mem_Ico",
+      "role": "Extracts N ≤ i from the fact that i lies in the tail index set, so that hN applies to i."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hN",
+      "role": "The termwise bound log a_n < (5R/8)·2^n for n ≥ N. It is applied to every index in the tail block {N,…,m}."
+     },
+     {
+      "name": "hm",
+      "role": "m ≥ N. It gives m+1 ≥ N, which is needed for the range split and for L0065. It also makes the tail block nonempty, which is why the conclusion can be strict."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h_sum_lower_bound"
+  },
+  "round1_h1_988e": {
+   "named": {
+    "mutants": [
+     "(f : ℕ → ℝ) (K : ℕ) (h_ratio : ∀ n ≥ K, f (n + 1) < 1 / 2 * f n) (m : ℕ) : f (K + m) ≤ f K * (1 / 3) ^ m",
+     "(f : ℕ → ℝ) (K : ℕ) (h_ratio : ∀ n ≥ K, f (n + 1) < 2 / 2 * f n) (m : ℕ) : f (K + m) ≤ f K * (1 / 2) ^ m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℕ → ℝ) (K : ℕ) (h_ratio : ∀ n ≥ K, f (n + 1) < 1 / 2 * f n) (m : ℕ) : f (K + m) ≤ f K * (1 / 3) ^ m",
+     "(f : ℕ → ℝ) (K : ℕ) (h_ratio : ∀ n ≥ K, f (n + 1) < 2 / 2 * f n) (m : ℕ) : f (K + m) ≤ f K * (1 / 2) ^ m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If from index K onward each term of a real sequence is strictly less than half the previous one, then the term m steps after K is at most the K-th term times (1/2)^m.",
+    "idea": "Induction on m. The base case m = 0 reads f K ≤ f K · 1 and is closed by norm_num. For the step, apply the ratio hypothesis at index K + m to get f(K+m+1) ≤ ½·f(K+m). Then multiply the induction hypothesis by the nonnegative constant ½ (gcongr) and rearrange the powers (ring). simpa with add_assoc matches K + m + 1 to K + (m+1).",
+    "statement_latex": "Let $f:\\mathbb{N}\\to\\mathbb{R}$ and $K\\in\\mathbb{N}$. Suppose $\\forall n\\ge K,\\ f(n+1) < \\tfrac12 f(n)$. Then $\\forall m\\in\\mathbb{N},\\ f(K+m) \\le f(K)\\left(\\tfrac12\\right)^m$.",
+    "ingredients": [
+     {
+      "name": "le_of_lt",
+      "role": "Weakens the strict inequality f(K+m+1) < ½ f(K+m) from h_ratio to ≤, so it can be chained in the calc."
+     },
+     {
+      "name": "gcongr",
+      "role": "Multiplies the induction hypothesis f(K+m) ≤ f(K)(½)^m by the nonnegative factor ½."
+     },
+     {
+      "name": "ring",
+      "role": "Rewrites ½·(f(K)(½)^m) as f(K)(½)^{m+1}."
+     },
+     {
+      "name": "linarith",
+      "role": "Discharges the side condition K + m ≥ K needed to apply h_ratio."
+     },
+     {
+      "name": "norm_num",
+      "role": "Closes the base case f(K+0) ≤ f(K)·(½)^0."
+     },
+     {
+      "name": "add_assoc",
+      "role": "Identifies K + m + 1 with K + (m + 1) so the proved inequality matches the goal."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_ratio",
+      "role": "Strict halving from index K on: for n ≥ K, f(n+1) < ½ f(n). It is used once per induction step at n = K + m. The conclusion only keeps the non-strict ≤. The hypothesis puts no sign condition on f, and the result holds for negative values as well."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_lemma1_sum_log"
+  },
+  "round1_h_final": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (m : ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (k : ℕ → ℕ) (hk : ∀ n ∈ Finset.range (m + 1), ∏ i ∈ Finset.range (m + 2), a i = a n * a (n + 1) * k n) : ∃ Im, (∏ i ∈ Finset.range (m + 2), ↑(a i)) * ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 2))) = ↑Im",
+     "(a : ℕ → ℕ) (m : ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (k : ℕ → ℕ) (hk : ∀ n ∈ Finset.range (m + 1), ∏ i ∈ Finset.range (m + 2), a i = a n * a (n + 2) * k n) : ∃ Im, (∏ i ∈ Finset.range (m + 2), ↑(a i)) * ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) = ↑Im"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (m : ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (k : ℕ → ℕ) (hk : ∀ n ∈ Finset.range (m + 1), ∏ i ∈ Finset.range (m + 2), a i = a n * a (n + 1) * k n) : ∃ Im, (∏ i ∈ Finset.range (m + 2), ↑(a i)) * ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 2))) = ↑Im",
+     "(a : ℕ → ℕ) (m : ℕ) (h_pos : ∀ (n : ℕ), 0 < a n) (k : ℕ → ℕ) (hk : ∀ n ∈ Finset.range (m + 1), ∏ i ∈ Finset.range (m + 2), a i = a n * a (n + 2) * k n) : ∃ Im, (∏ i ∈ Finset.range (m + 2), ↑(a i)) * ∑ n ∈ Finset.range (m + 1), 1 / (↑(a n) * ↑(a (n + 1))) = ↑Im"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the product P = a_0 a_1 ⋯ a_{m+1} of positive whole numbers is a whole-number multiple of each adjacent product a_n a_{n+1} (for n = 0, …, m), then P times the sum of the reciprocals 1/(a_n a_{n+1}) is a whole number.",
+    "idea": "Write P for the product. For each n, the hypothesis gives P = a_n a_{n+1} k_n, and the positivity of a_n and a_{n+1} lets us cancel, so P · 1/(a_n a_{n+1}) = k_n. Distributing P over the sum turns the whole expression into Σ k_n, a natural number, which is the witness. The statement is close to a tautology: the divisibility that does the real work is assumed outright through the cofactors k_n.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$, $m\\in\\mathbb{N}$, $k:\\mathbb{N}\\to\\mathbb{N}$. Assume $a_n>0$ for all $n$, and $\\prod_{i=0}^{m+1} a_i = a_n\\,a_{n+1}\\,k_n$ for every $n\\in\\{0,\\dots,m\\}$. Then there exists $I\\in\\mathbb{N}$ with $\\displaystyle\\Big(\\prod_{i=0}^{m+1} a_i\\Big)\\cdot\\sum_{n=0}^{m}\\frac{1}{a_n a_{n+1}} = I$, where the equation is taken in $\\mathbb{R}$.",
+    "ingredients": [
+     {
+      "name": "Finset.mul_sum",
+      "role": "Distributes the factor P over the finite sum: P·Σ x_n = Σ P·x_n."
+     },
+     {
+      "name": "Finset.sum_congr",
+      "role": "Replaces each summand P/(a_n a_{n+1}) by k_n, one term at a time."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_pos",
+      "role": "Makes a_n and a_{n+1} positive as reals, so a_n a_{n+1} ≠ 0 and the cancellation P/(a_n a_{n+1}) = k_n is valid."
+     },
+     {
+      "name": "hk",
+      "role": "States that P = a_n a_{n+1} k_n for each n ≤ m. It gives the integer value k_n of each term; the witness is I = Σ k_n."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "round1_h1_251e"
+  }
+ }
+}

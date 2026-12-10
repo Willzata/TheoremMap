@@ -1,0 +1,182 @@
+--- a/StrongPNT.PNT3_RiemannZeta
++++ b/StrongPNT.PNT3_RiemannZeta
+@@ -4631,148 +4631,35 @@
+     ‖logDerivZeta z - ∑ ρ ∈ hfin.toFinset,
+       ((analyticOrderAt riemannZeta ρ).toNat : ℂ) / (z - ρ)‖ ≤
+       C * (1 / (r - r1)^3 + 1) * Real.log |t| := by
+-  -- Introduce the universal constants from Zeta1_Zeta_Expand
+   obtain ⟨A, hAgt1, b, hbgt1, hmain⟩ := Zeta1_Zeta_Expand
+-  -- Fix numeric radii
+-  let R1 : ℝ := 5 / 6
+-  let R  : ℝ := 8 / 9
+-  have hR1_pos : 0 < R1 := by norm_num [R1]
+-  have hR1_lt_R : R1 < R := by norm_num [R1, R]
+-  have hR_lt_1  : R < 1 := by norm_num [R]
+-  have hr_pos : 0 < r := lt_trans hr1_pos hr1_lt_r
+-  -- Define some shorthand constants
+-  let d : ℝ := (r - r1) ^ 3
+-  have hd_pos : 0 < d := by
+-    have : 0 < r - r1 := sub_pos.mpr hr1_lt_r
+-    simpa [d] using pow_pos this 3
+-  let A0 : ℝ := 1 / ((R^2 / R1 - R1) * Real.log (R / R1))
+-  have hA0_pos : 0 < A0 := by
+-    have hx1 : 0 < R^2 / R1 - R1 := by
+-      --  (8/9)^2 / (5/6) - (5/6) = 31/270 > 0
+-      norm_num [R, R1]
+-    have hx2 : 0 < Real.log (R / R1) := by
+-      -- R/R1 = 16/15 > 1
+-      have : (1 : ℝ) < R / R1 := by norm_num [R, R1]
+-      exact Real.log_pos this
+-    have hxden : 0 < (R^2 / R1 - R1) * Real.log (R / R1) := mul_pos hx1 hx2
+-    simpa [A0] using (one_div_pos.mpr hxden)
+-  -- Coefficient K in Zeta1_Zeta_Expand specialized to our R1,R
+-  let K : ℝ := 16 * r^2 / d + A0
+-  -- S := log b + A (positive)
+-  let S : ℝ := Real.log b + A
+-  have hS_pos : 0 < S := by
+-    have hbpos : 0 < Real.log b := Real.log_pos hbgt1
+-    have hApos : 0 < A := lt_trans (by norm_num) hAgt1
+-    exact add_pos hbpos hApos
+-  -- Choose a constant C large enough so K ≤ C * (1/d + 1) and (L + S) ≤ (1 + S/log 3) * L
+-  let Kcoeff : ℝ := max (16 * r^2) A0
+-  have hK_le : K ≤ Kcoeff * (1 / d + 1) := by
+-    have hx_nonneg : 0 ≤ 1 / d := by
+-      exact le_of_lt (one_div_pos.mpr hd_pos)
+-    have hα_le : 16 * r^2 / d ≤ Kcoeff * (1 / d) := by
+-        have hα : 16 * r^2 ≤ Kcoeff := le_max_left _ _
+-        have : (16 * r^2) * (1 / d) ≤ Kcoeff * (1 / d) :=
+-          mul_le_mul_of_nonneg_right hα hx_nonneg
+-        simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this
+-    have hβ_le : A0 ≤ Kcoeff * 1 := by
+-      have hβ : A0 ≤ Kcoeff := le_max_right _ _
+-      simpa using hβ
+-    have : 16 * r^2 / d + A0 ≤ Kcoeff * (1 / d) + Kcoeff * 1 :=
+-      add_le_add hα_le hβ_le
+-    simpa [K, mul_add, mul_one, add_comm, add_left_comm, add_assoc] using this
+-  -- Build the final constant C (independent of t)
+-  let C : ℝ := max (Kcoeff * (1 + S / Real.log 3)) 2
+-  have hC_gt1 : 1 < C := by
+-    have : (1 : ℝ) < 2 := by norm_num
+-    exact lt_of_lt_of_le this (le_max_right _ _)
+-  refine ⟨C, hC_gt1, ?_⟩
+-  -- Now fix t, apply the expansion lemma and chain bounds
+-  intro t ht
+-  -- Unfold the let-binding c in the goal
+-  simp only
+-  intro hfin z hz
+-  -- Apply Zeta1_Zeta_Expand specialized to R1,R
+-  have ht2 : |t| > 2 := by linarith [ht]
+-  have hineq0 :=
+-    hmain t ht2 r1 r R1 R hr1_pos hr1_lt_r (lt_trans hr1_pos hr1_lt_r) hr_lt_R1 hR1_pos hR1_lt_R hR_lt_1
+-  have hineq1 := hineq0 hfin z hz
+-  -- Rewrite RHS with our K and S
+-  have hK_eq : (16 * r^2 / (r - r1)^3 + 1 / ((R^2 / R1 - R1) * Real.log (R / R1))) = K := by
+-    simp [K, A0, d, R1, R]
+-  have hLS_eq : Real.log |t| + Real.log b + A = Real.log |t| + S := by
+-    simp [S, add_comm, add_left_comm, add_assoc]
+-  have hineq2 : ‖logDerivZeta z - ∑ ρ ∈ hfin.toFinset,
+-        ((analyticOrderAt riemannZeta ρ).toNat : ℂ) / (z - ρ)‖
+-        ≤ K * (Real.log |t| + S) := by
+-    rw [← hK_eq, ← hLS_eq]
+-    exact hineq1
+-  -- Bound (Real.log |t| + S) by (1 + S/log 3) * Real.log |t|
+-  have hlog3pos : 0 < Real.log (3 : ℝ) := by
+-    have : (1 : ℝ) < 3 := by norm_num
+-    exact Real.log_pos this
+-  -- Since |t| > 3, we have log 3 ≤ log |t|
+-  have hpos_t : 0 < |t| := lt_trans (by norm_num) ht
+-  have hL_ge_log3' : Real.log 3 ≤ Real.log |t| := by
+-    have hge : (3 : ℝ) ≤ |t| := le_of_lt ht
+-    exact Real.log_le_log (by norm_num) hge
+-  have hratio_nonneg : 0 ≤ S / Real.log 3 := le_of_lt (div_pos hS_pos hlog3pos)
+-  have hneq : Real.log 3 ≠ 0 := ne_of_gt hlog3pos
+-
+-  -- Key inequality: S ≤ (S / log 3) * log |t|
+-  have hS_le : S ≤ (S / Real.log 3) * Real.log |t| := by
+-    -- Since log 3 ≤ log |t| and S/log 3 ≥ 0, we have (S/log 3) * log 3 ≤ (S/log 3) * log |t|
+-    -- But (S/log 3) * log 3 = S, so S ≤ (S/log 3) * log |t|
+-    calc S
+-      = (S / Real.log 3) * Real.log 3 := by simp [div_mul_cancel, hneq]
+-      _ ≤ (S / Real.log 3) * Real.log |t| := mul_le_mul_of_nonneg_left hL_ge_log3' hratio_nonneg
+-
+-  have hsum_bound : Real.log |t| + S ≤ (1 + S / Real.log 3) * Real.log |t| := by
+-    have hstep : Real.log |t| + S ≤ Real.log |t| + (S / Real.log 3) * Real.log |t| :=
+-      add_le_add_left hS_le (Real.log |t|)
+-    -- Real.log |t| + (S / Real.log 3) * Real.log |t| = (1 + S / Real.log 3) * Real.log |t|
+-    have h_factor : Real.log |t| + (S / Real.log 3) * Real.log |t| = (1 + S / Real.log 3) * Real.log |t| := by ring
+-    rw [← h_factor]
+-    exact hstep
+-  -- Chain: ≤ K*(1 + S/log 3) * log|t|
+-  have hineq3 : ‖logDerivZeta z - ∑ ρ ∈ hfin.toFinset,
+-        ((analyticOrderAt riemannZeta ρ).toNat : ℂ) / (z - ρ)‖
+-        ≤ K * ((1 + S / Real.log 3) * Real.log |t|) :=
+-    le_trans hineq2 (mul_le_mul_of_nonneg_left hsum_bound (by
+-      have hr2_nonneg : 0 ≤ r^2 := by
+-        have : 0 ≤ r * r := mul_nonneg (le_of_lt hr_pos) (le_of_lt hr_pos)
+-        simpa [pow_two] using this
+-      have hterm1 : 0 ≤ 16 * r^2 / d :=
+-        div_nonneg (mul_nonneg (by norm_num) hr2_nonneg) (le_of_lt hd_pos)
+-      have : 0 ≤ K := add_nonneg hterm1 (le_of_lt hA0_pos)
+-      exact this))
+-  -- Replace K by Kcoeff * (1/d + 1)
+-  have hKcoeff : K * ((1 + S / Real.log 3) * Real.log |t|)
+-      ≤ (Kcoeff * (1 / d + 1)) * ((1 + S / Real.log 3) * Real.log |t|) :=
+-    mul_le_mul_of_nonneg_right hK_le (by
+-      have hLpos : 0 < Real.log |t| :=
+-        Real.log_pos (lt_trans (by norm_num) ht)
+-      have hcoef_pos : 0 < 1 + S / Real.log 3 :=
+-        add_pos_of_pos_of_nonneg (by norm_num) (le_of_lt (div_pos hS_pos hlog3pos))
+-      have : 0 ≤ (1 + S / Real.log 3) * Real.log |t| :=
+-        le_of_lt (mul_pos hcoef_pos hLpos)
+-      simpa using this)
+-  -- Put everything together and rewrite into the target form using C
+-  have hfinal := le_trans hineq3 hKcoeff
+-  -- C was chosen so that C ≥ Kcoeff * (1 + S/log 3)
+-  have hC_ge : Kcoeff * (1 + S / Real.log 3) ≤ C := by
+-    exact le_max_left _ _
+-  -- Therefore RHS ≤ C * (1/d + 1) * log|t|
+-  have : (Kcoeff * (1 / d + 1)) * ((1 + S / Real.log 3) * Real.log |t|)
+-      ≤ C * (1 / d + 1) * Real.log |t| := by
+-    have hnonneg_term : 0 ≤ (1 / d + 1) * Real.log |t| := by
+-      have h1 : 0 ≤ 1 / d := le_of_lt (one_div_pos.mpr hd_pos)
+-      have h2 : 0 ≤ Real.log |t| := le_of_lt (Real.log_pos (lt_trans (by norm_num) ht))
+-      have : 0 ≤ (1 / d + 1) := add_nonneg h1 (by norm_num)
+-      exact mul_nonneg this h2
+-    have hstep := mul_le_mul_of_nonneg_left hC_ge hnonneg_term
+-    -- rewrite both sides to match target
+-    simpa [mul_comm, mul_left_comm, mul_assoc] using hstep
+-  -- Substitute d = (r - r1)^3 to get the final form
+-  have hfinal_le := le_trans hfinal this
+-  simp only [d] at hfinal_le
+-  exact hfinal_le
++  have hA0 : 0 < 1 / (((8/9:ℝ)^2 / (5/6) - 5/6) * Real.log ((8/9:ℝ) / (5/6))) :=
++    one_div_pos.mpr (mul_pos (by norm_num) (Real.log_pos (by norm_num)))
++  set A0 := 1 / (((8/9:ℝ)^2 / (5/6) - 5/6) * Real.log ((8/9:ℝ) / (5/6))) with hA0e
++  have hd : 0 < (r - r1)^3 := pow_pos (sub_pos.mpr hr1_lt_r) 3
++  have hS : 0 < Real.log b + A := by have := Real.log_pos hbgt1; linarith
++  have hl3 : 0 < Real.log 3 := Real.log_pos (by norm_num)
++  refine ⟨max (max (16 * r^2) A0 * (1 + (Real.log b + A) / Real.log 3)) 2,
++    lt_of_lt_of_le (by norm_num) (le_max_right _ _), ?_⟩
++  intro t ht c hfin z hz
++  refine le_trans (hmain t (by linarith) r1 r (5/6) (8/9) hr1_pos hr1_lt_r (by linarith)
++    hr_lt_R1 (by norm_num) (by norm_num) (by norm_num) hfin z hz) ?_
++  have hL : Real.log 3 ≤ Real.log |t| := Real.log_le_log (by norm_num) ht.le
++  have hK : 16 * r^2 / (r - r1)^3 + A0 ≤ max (16 * r^2) A0 * (1 / (r - r1)^3 + 1) := by
++    rw [mul_add, mul_one, div_eq_mul_one_div (16 * r^2)]
++    exact add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) (one_div_pos.mpr hd).le)
++      (le_max_right _ _)
++  have hsum : Real.log |t| + Real.log b + A
++      ≤ (1 + (Real.log b + A) / Real.log 3) * Real.log |t| := by
++    have : Real.log b + A ≤ (Real.log b + A) / Real.log 3 * Real.log |t| := by
++      rw [div_mul_eq_mul_div, le_div_iff₀ hl3]
++      exact mul_le_mul_of_nonneg_left hL hS.le
++    linarith
++  calc (16 * r^2 / (r - r1)^3 + A0) * (Real.log |t| + Real.log b + A)
++      ≤ max (16 * r^2) A0 * (1 / (r - r1)^3 + 1)
++          * ((1 + (Real.log b + A) / Real.log 3) * Real.log |t|) :=
++        mul_le_mul hK hsum (by linarith)
++          (le_trans (add_nonneg (div_nonneg (by positivity) hd.le) hA0.le) hK)
++    _ = max (16 * r^2) A0 * (1 + (Real.log b + A) / Real.log 3)
++          * (1 / (r - r1)^3 + 1) * Real.log |t| := by ring
++    _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _)
++          (add_nonneg (one_div_pos.mpr hd).le zero_le_one)) (by linarith)

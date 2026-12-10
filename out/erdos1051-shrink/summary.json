@@ -1,0 +1,11 @@
+{
+ "tried": 105,
+ "shrunk": 35,
+ "lines_before": 1511,
+ "lines_after": 1389,
+ "steps_removed": 103,
+ "notes": {
+  "not a tactic proof": 3,
+  "nothing removable": 67
+ }
+}

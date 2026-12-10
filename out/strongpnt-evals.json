@@ -1,0 +1,2586 @@
+{
+ "summaries": 834,
+ "mechanical_pass": "799/834",
+ "mechanical_failures": {
+  "helper_fin_zero_g_is_image": {
+   "bad_ingredients": [
+    "used",
+    "as"
+   ]
+  },
+  "ZetaZerosNearPoint": {
+   "bad_identifiers": [
+    "riemannZeta"
+   ]
+  },
+  "tendsto_finprod_coe_iff_tendsto_coe_finprod": {
+   "bad_identifiers": [
+    "finprod"
+   ]
+  },
+  "log_pow_over_xsq_integral_bounded": {
+   "bad_hypotheses": [
+    "T > 3 (introduced as hT / Tgt3)"
+   ]
+  },
+  "lem_mod_of_prod2": {
+   "bad_hypotheses": [
+    "ha",
+    "ih"
+   ]
+  },
+  "lem_fracs": {
+   "unused_given_role": [
+    "ha"
+   ]
+  },
+  "lem_seriespos": {
+   "bad_identifiers": [
+    "vonMangoldt_apply"
+   ]
+  },
+  "helper_aestronglyMeasurable_kernel_Ioc": {
+   "bad_identifiers": [
+    "AEStronglyMeasurable.mul"
+   ]
+  },
+  "helper_aestronglyMeasurable_kernel_Icc": {
+   "bad_identifiers": [
+    "AEStronglyMeasurable.mul"
+   ]
+  },
+  "f_zero_ne_zero": {
+   "bad_identifiers": [
+    "variable"
+   ]
+  },
+  "lem_m_rho_ge_1": {
+   "unused_given_role": [
+    "h_rho_in_KfR1"
+   ]
+  },
+  "abs_of_tprod": {
+   "bad_identifiers": [
+    "abs"
+   ]
+  },
+  "abs_of_inv": {
+   "bad_identifiers": [
+    "abs"
+   ]
+  },
+  "abs_p_pow_s": {
+   "bad_hypotheses": [
+    "hx"
+   ]
+  },
+  "Z0bound_aux": {
+   "bad_identifiers": [
+    "IsBigO.comp_tendsto"
+   ]
+  },
+  "If_taxicab": {
+   "bad_ingredients": [
+    "notation",
+    "a..b"
+   ]
+  },
+  "zeta_lower_bound": {
+   "bad_hypotheses": [
+    "hs"
+   ]
+  },
+  "I": {
+   "bad_identifiers": [
+    "notation",
+    "abbrev",
+    "Complex.I_sq"
+   ]
+  },
+  "complex_re_of_real_add_imag": {
+   "bad_identifiers": [
+    "Complex.I"
+   ]
+  },
+  "lem_sum_m_rho_zeta": {
+   "unused_given_role": [
+    "ht"
+   ]
+  },
+  "log_Deriv_Expansion_Zeta": {
+   "bad_hypotheses": [
+    "hB (B > 1)",
+    "h_bound",
+    "hfin",
+    "hzmem"
+   ]
+  },
+  "Zeta1_Zeta_Expand": {
+   "unused_given_role": [
+    "ht",
+    "hr1_pos",
+    "hr1_lt_r",
+    "hr_lt_R1",
+    "hR1_pos",
+    "hR1_lt_R",
+    "hR_lt_1"
+   ]
+  },
+  "Zeta1_Zeta_Expansion": {
+   "bad_hypotheses": [
+    "ht",
+    "hfin"
+   ],
+   "unused_given_role": [
+    "ht"
+   ]
+  },
+  "Z341bounds_const": {
+   "unused_given_role": [
+    "hδ (hδpos in proof)",
+    "hδ1"
+   ]
+  },
+  "lem_triangle_ZFR": {
+   "bad_hypotheses": [
+    "hfin",
+    "hz_cond"
+   ]
+  },
+  "lem_deltarhotodeltat": {
+   "bad_hypotheses": [
+    "hρK"
+   ]
+  },
+  "lem_ZFRinD": {
+   "bad_hypotheses": [
+    "h (split into h_low, h_high, him)"
+   ]
+  },
+  "lem_Rerhotodeltat": {
+   "bad_hypotheses": [
+    "h_rho_in"
+   ]
+  },
+  "lem_RezRerho": {
+   "bad_hypotheses": [
+    "h_rho_mem",
+    "h_z"
+   ]
+  },
+  "lem_abszrhodelta": {
+   "bad_hypotheses": [
+    "h_rho_in_K",
+    "h_z_conditions"
+   ]
+  },
+  "lem_1abszrho": {
+   "bad_hypotheses": [
+    "hρ",
+    "hz"
+   ]
+  },
+  "lem_sumK1abs": {
+   "bad_hypotheses": [
+    "hfin",
+    "hzcond"
+   ]
+  },
+  "lem_sumKdeltatlogt": {
+   "unused_given_role": [
+    "ht"
+   ]
+  },
+  "lem_sumKlogt2": {
+   "unused_given_role": [
+    "ht"
+   ]
+  },
+  "lem_logDerivZetalogt0": {
+   "unused_given_role": [
+    "ht"
+   ]
+  }
+ },
+ "full: real accepted": "29/29",
+ "full: mutants rejected": "52/56",
+ "full: decoy rejected (control)": "29/29",
+ "prose: real accepted": "26/29",
+ "prose: mutants rejected": "51/56",
+ "prose: decoy rejected (control)": "29/29",
+ "blind prose: real accepted": "27/29",
+ "blind prose: mutants rejected": "48/56",
+ "sample": {
+  "lem_ineqmultr": {
+   "named": {
+    "mutants": [
+     "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (0 : ℝ) ≤ a) (hab : a < b) : a / c ≤ b / c",
+     "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (0 : ℝ) ≤ a) (hab : a ≤ b) : a / c < b / c"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (0 : ℝ) ≤ a) (hab : a < b) : a / c ≤ b / c",
+     "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (0 : ℝ) ≤ a) (hab : a ≤ b) : a / c < b / c"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Dividing both sides of an inequality a ≤ b by the same positive number c keeps the inequality: a/c ≤ b/c.",
+    "idea": "The proof applies the library lemma `div_le_div_of_nonneg_right`, which leaves two goals. The first is a ≤ b, closed by `hab`. The second is 0 ≤ c, closed by `linarith` from c > 0. The hypothesis 0 ≤ a is never used, and c > 0 is stronger than needed, since 0 ≤ c suffices (in Lean, division by 0 gives 0, so the inequality also holds when c = 0).",
+    "statement_latex": "For all $a, b, c \\in \\mathbb{R}$: if $c > 0$, $0 \\le a$, and $a \\le b$, then $\\dfrac{a}{c} \\le \\dfrac{b}{c}$.",
+    "ingredients": [
+     {
+      "name": "div_le_div_of_nonneg_right",
+      "role": "Library lemma: from a ≤ b and 0 ≤ c, conclude a / c ≤ b / c. It does all the mathematical work."
+     },
+     {
+      "name": "linarith",
+      "role": "Tactic that derives the side condition 0 ≤ c from c > 0."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hc",
+      "role": "c > 0. Passed to linarith to get the weaker fact 0 ≤ c, which is all the lemma needs."
+     },
+     {
+      "name": "ha",
+      "role": "0 ≤ a. Not used by the proof; the statement holds without it."
+     },
+     {
+      "name": "hab",
+      "role": "a ≤ b. The inequality being divided through by c; it closes the first goal directly."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_nonnegative_product5"
+  },
+  "lem_modulus_of_f_prime0": {
+   "named": {
+    "mutants": [
+     "(f : ℂ → ℂ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_z_lt_r_int : r_z < r_int) (h_r_int_lt_R_analytic : r_int < R_analytic) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ =\n  ‖(1 : ℂ) / ((3 : ℂ) * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc (0 : ℝ) ((2 : ℝ) * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) /\n          (↑r_int * Complex.exp (I * ↑t) - z) ^ (2 : ℕ)‖",
+     "(f : ℂ → ℂ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_z_lt_r_int : r_z < r_int) (h_r_int_lt_R_analytic : r_int < R_analytic) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ =\n  ‖(2 : ℂ) / ((2 : ℂ) * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc (0 : ℝ) ((2 : ℝ) * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) /\n          (↑r_int * Complex.exp (I * ↑t) - z) ^ (2 : ℕ)‖"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℂ → ℂ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_z_lt_r_int : r_z < r_int) (h_r_int_lt_R_analytic : r_int < R_analytic) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ =\n  ‖(1 : ℂ) / ((3 : ℂ) * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc (0 : ℝ) ((2 : ℝ) * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) /\n          (↑r_int * Complex.exp (I * ↑t) - z) ^ (2 : ℕ)‖",
+     "(f : ℂ → ℂ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_z_lt_r_int : r_z < r_int) (h_r_int_lt_R_analytic : r_int < R_analytic) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ =\n  ‖(2 : ℂ) / ((2 : ℂ) * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc (0 : ℝ) ((2 : ℝ) * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) /\n          (↑r_int * Complex.exp (I * ↑t) - z) ^ (2 : ℕ)‖"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If f is complex-differentiable on an open set containing the closed disc of radius R_analytic, then for any point z with |z| ≤ r_z the size of f'(z) equals the size of a specific integral over the circle of radius r_int, where 0 < r_z < r_int < R_analytic.",
+    "idea": "The proof is one rewrite. Lemma L0485 already states that deriv f z equals the integral expression itself, so substituting it on the left makes both sides identical. This lemma is strictly weaker than L0485: it only records that the two sides have the same norm, which follows at once from their being equal.",
+    "statement_latex": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ and $R, r_z, r \\in \\mathbb{R}$. Suppose there is an open $U \\subseteq \\mathbb{C}$ with $\\overline{B}(0,R) \\subseteq U$ and $f$ complex-differentiable on $U$. Suppose $0 < r_z$, $r_z < r$, $r < R$, and $z \\in \\mathbb{C}$ with $|z| \\le r_z$. Then\n$$\\bigl|f'(z)\\bigr| = \\left| \\frac{1}{2\\pi} \\int_{[0,2\\pi]} \\frac{r e^{c t}\\, f\\!\\left(r e^{c t}\\right)}{\\left(r e^{c t} - z\\right)^2}\\, dt \\right|,$$\nwhere $c$ is the fixed complex constant \\texttt{L0039}, $f'(z)$ is Lean's \\texttt{deriv f z}, and the integral is the set integral over $\\mathrm{Icc}\\,0\\,(2\\pi)$ with respect to Lebesgue measure.",
+    "ingredients": [
+     {
+      "name": "L0485",
+      "role": "Gives the equality deriv f z = (1/(2π)) · ∫ … under exactly the same hypotheses. Rewriting the left-hand side with it closes the goal."
+     },
+     {
+      "name": "L0039",
+      "role": "A fixed complex constant used in the exponent that parametrises the circle. Its value is not shown here. The formula reads as a Cauchy formula for f' only if L0039 is i."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hf_domain",
+      "role": "Says f is holomorphic on an open neighbourhood of the closed disc of radius R_analytic. It is passed directly to L0485."
+     },
+     {
+      "name": "h_r_z_pos",
+      "role": "Requires 0 < r_z. It is passed to L0485."
+     },
+     {
+      "name": "h_r_z_lt_r_int",
+      "role": "Requires r_z < r_int, so z lies strictly inside the integration circle. It is passed to L0485."
+     },
+     {
+      "name": "h_r_int_lt_R_analytic",
+      "role": "Requires r_int < R_analytic, so the integration circle lies inside the region where f is holomorphic. It is passed to L0485."
+     },
+     {
+      "name": "hz",
+      "role": "Requires |z| ≤ r_z, which places z at the point where the formula is evaluated. It is passed to L0485."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_abs_im_bound"
+  },
+  "lem_AnalOntoWithin": {
+   "named": {
+    "mutants": [
+     "(V : Set ℂ) (h : ℂ → ℂ) (hh : AnalyticOn ℂ h V) (z : ℂ) : AnalyticWithinAt ℂ h V z",
+     "(V : Set ℂ) (h : ℂ → ℂ) (z : ℂ) (hz : z ∈ V) : AnalyticWithinAt ℂ h V z"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(V : Set ℂ) (h : ℂ → ℂ) (hh : AnalyticOn ℂ h V) (z : ℂ) : AnalyticWithinAt ℂ h V z",
+     "(V : Set ℂ) (h : ℂ → ℂ) (z : ℂ) (hz : z ∈ V) : AnalyticWithinAt ℂ h V z"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a complex function is analytic on a set V, then it is analytic (relative to V) at each individual point of V.",
+    "idea": "In Mathlib, `AnalyticOn ℂ h V` is defined as \"for every z ∈ V, h is analytic within V at z\". The proof applies that definition to the given point z and membership proof hz. The statement unfolds a definition and is trivial.",
+    "statement_latex": "Let $V \\subseteq \\mathbb{C}$ and $h : \\mathbb{C} \\to \\mathbb{C}$. If $h$ is analytic on $V$ (i.e. $\\mathrm{AnalyticOn}_{\\mathbb{C}}(h, V)$), then for every $z \\in V$, $h$ is analytic within $V$ at $z$: $\\mathrm{AnalyticWithinAt}_{\\mathbb{C}}(h, V, z)$.",
+    "ingredients": [],
+    "hypotheses": [
+     {
+      "name": "hh",
+      "role": "Says h is analytic on V. By definition this is a function taking a point of V to analyticity-within-V at that point; it is applied directly to z and hz."
+     },
+     {
+      "name": "hz",
+      "role": "Membership z ∈ V, the second argument passed to hh."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "helper_limit_scaled_cpow"
+  },
+  "limit_of_Err_ratio_is_zero": {
+   "named": {
+    "mutants": [
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r1) : Filter.Tendsto (fun (h : ℂ) => Err hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf z h / h) (nhds (0 : ℂ)) (nhds (0 : ℂ))",
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R ≤ R0) (hR0_lt_one : R0 < (1 : ℝ)) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r1) : Filter.Tendsto (fun (h : ℂ) => Err hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf z h / h) (nhds (0 : ℂ)) (nhds (0 : ℂ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r1) : Filter.Tendsto (fun (h : ℂ) => Err hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf z h / h) (nhds (0 : ℂ)) (nhds (0 : ℂ))",
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R ≤ R0) (hR0_lt_one : R0 < (1 : ℝ)) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r1) : Filter.Tendsto (fun (h : ℂ) => Err hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf z h / h) (nhds (0 : ℂ)) (nhds (0 : ℂ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a fixed point z in the closed disc of radius r1, the project quantity L0025(…, z, h) divided by h tends to 0 as h tends to 0; L0025 is opaque here, but this is the usual form of saying a remainder term is o(h).",
+    "idea": "It is a squeeze argument. Pick an intermediate radius R' = r1 + (R - r1)/2, so r1 < R' < R and z lies strictly inside the disc of radius R'. By L0297, for all small h the points z+h and Re(z+h) + i·Im z stay in the disc of radius R'. L0215, applied with radius R', then gives ‖L0025(…,z,h)/h‖ ≤ 2·L0113(z,h,f) for h ≠ 0; the case h = 0 is trivial because Lean defines x/0 = 0. L0887 gives L0113(z,h,f) → 0, so 0 ≤ ‖g(h)‖ ≤ |2·L0113(z,h,f)| → 0 forces g(h) → 0.",
+    "statement_latex": "Let $0<r_1<R<R_0<1$, let $f:\\mathbb{C}\\to\\mathbb{C}$ be analytic on a neighbourhood of each point of $\\overline{B}(0,R)$, and let $z\\in\\mathbb{C}$ with $|z|\\le r_1$. Then $\\displaystyle \\lim_{h\\to 0}\\frac{L_{0025}(r_1,R,R_0,f;\\,z,h)}{h}=0$, where the quotient is read as $0$ at $h=0$ (Lean convention $x/0=0$).",
+    "ingredients": [
+     {
+      "name": "L0887",
+      "role": "Gives L0113(z,h,f) → 0 as h → 0, the decay of the upper bound."
+     },
+     {
+      "name": "L0215",
+      "role": "Pointwise bound ‖L0025(…,z,h)/h‖ ≤ 2·L0113(z,h,f) for h ≠ 0, valid when z, z+h and Re(z+h)+i·Im z lie in the disc. It is applied with radius R' in place of r1. The `simpa [g, norm, L0025]` step matches its L0025 term with the goal's term even though the radius arguments differ, which suggests that after unfolding, L0025's value does not depend on that radius argument."
+     },
+     {
+      "name": "L0297",
+      "role": "If |z| < R', then for all h near 0 both z+h and Re(z+h)+i·Im z lie in the closed disc of radius R'."
+     },
+     {
+      "name": "Filter.Tendsto.squeeze'",
+      "role": "Squeeze theorem: 0 ≤ ‖g h‖ ≤ |2·L0113| eventually, and both bounds tend to 0."
+     },
+     {
+      "name": "tendsto_iff_dist_tendsto_zero",
+      "role": "Converts ‖g h − 0‖ → 0 into g h → 0."
+     },
+     {
+      "name": "dist_eq_norm",
+      "role": "Rewrites dist(g h, 0) as ‖g h‖."
+     },
+     {
+      "name": "continuous_const",
+      "role": "Used to show x ↦ |2x| is continuous, so |2·L0113| → |2·0| = 0."
+     },
+     {
+      "name": "half_pos",
+      "role": "Shows δ = (R − r1)/2 > 0."
+     },
+     {
+      "name": "half_lt_self",
+      "role": "Shows δ < R − r1, hence R' < R."
+     },
+     {
+      "name": "le_abs_self",
+      "role": "Turns the bound 2·L0113 into the bound |2·L0113|."
+     },
+     {
+      "name": "norm_nonneg",
+      "role": "Lower bound 0 ≤ ‖g h‖ for the squeeze."
+     },
+     {
+      "name": "abs_nonneg",
+      "role": "Handles the h = 0 case, where g 0 = 0."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr1_pos",
+      "role": "0 < r1. Needed to form L0025 and to show R' > 0, which L0215 requires."
+     },
+     {
+      "name": "hr1_lt_R",
+      "role": "r1 < R. Makes δ > 0, so r1 < R' < R and z lies strictly inside the disc of radius R'."
+     },
+     {
+      "name": "hR_lt_R0",
+      "role": "R < R0. Only passed through to L0025, L0215 and L0887."
+     },
+     {
+      "name": "hR0_lt_one",
+      "role": "R0 < 1. Only passed through to L0025, L0215 and L0887."
+     },
+     {
+      "name": "hf",
+      "role": "Analyticity of f near the closed disc of radius R. Passed to L0025, L0215 and L0887."
+     },
+     {
+      "name": "hz",
+      "role": "|z| ≤ r1. Gives |z| < R', which L0297 needs, and is passed to L0887."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "norm_sub_comm'"
+  },
+  "lem_sumrho2ge": {
+   "named": {
+    "mutants": [
+     "(t : ℝ) (delta : ℝ) (hdelta : delta > (0 : ℝ)) (hdelta_lt_1 : delta < (1 : ℝ)) : ∑ rho1 ∈ ⋯.toFinset,\n    (↑(analyticOrderAt riemannZeta rho1).toNat / ((2 : ℂ) + ↑delta + (2 : ℂ) * ↑t * Complex.I - rho1)).re ≥\n  (0 : ℝ)",
+     "(t : ℝ) (delta : ℝ) (hdelta : delta > (0 : ℝ)) (hdelta_lt_1 : delta < (2 : ℝ)) : ∑ rho1 ∈ ⋯.toFinset,\n    (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + (2 : ℂ) * ↑t * Complex.I - rho1)).re ≥\n  (0 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(t : ℝ) (delta : ℝ) (hdelta : delta > (0 : ℝ)) (hdelta_lt_1 : delta < (1 : ℝ)) : ∑ rho1 ∈ ⋯.toFinset,\n    (↑(analyticOrderAt riemannZeta rho1).toNat / ((2 : ℂ) + ↑delta + (2 : ℂ) * ↑t * Complex.I - rho1)).re ≥\n  (0 : ℝ)",
+     "(t : ℝ) (delta : ℝ) (hdelta : delta > (0 : ℝ)) (hdelta_lt_1 : delta < (2 : ℝ)) : ∑ rho1 ∈ ⋯.toFinset,\n    (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + (2 : ℂ) * ↑t * Complex.I - rho1)).re ≥\n  (0 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For any real t and any 0 < δ < 1, if you add up the real parts of m(ρ)/(1 + δ + 2ti − ρ) over the finite set of points ρ in L0154(2t), where m(ρ) is the order of vanishing of the Riemann zeta function at ρ, the total is nonnegative.",
+    "idea": "The sum is shown nonnegative term by term (Finset.sum_nonneg). Each point of the finset lies in the set L0154(2t) (Set.Finite.mem_toFinset), and the lemma L0527 already says each individual term has nonnegative real part. This is therefore an immediate corollary of L0527 with no new mathematical content; all of the analytic work (presumably that each ρ in L0154(2t) has real part at most 1 < 1+δ) is inside L0527, and the code does not show what L0154 is.",
+    "statement_latex": "For all $t, \\delta \\in \\mathbb{R}$ with $0 < \\delta < 1$: $$\\sum_{\\rho \\in L0154(2t)} \\operatorname{Re}\\left( \\frac{m(\\rho)}{1 + \\delta + 2t\\,i - \\rho} \\right) \\ge 0,$$ where $L0154(2t) \\subset \\mathbb{C}$ is the finite set given by $L0155(2t)$, and $m(\\rho) \\in \\mathbb{N}$ is the order of vanishing of $\\zeta$ at $\\rho$ (`analyticOrderAt riemannZeta rho`, converted with `toNat`, so an infinite order would count as $0$).",
+    "ingredients": [
+     {
+      "name": "Finset.sum_nonneg",
+      "role": "Reduces the claim about the sum to showing that every term is nonnegative."
+     },
+     {
+      "name": "Set.Finite.mem_toFinset",
+      "role": "Turns membership in the finset built from L0155 (2t) back into membership in the set L0154 (2t)."
+     },
+     {
+      "name": "L0155",
+      "role": "Says L0154 (2t) is finite, so it can be turned into a finset and summed over."
+     },
+     {
+      "name": "L0527",
+      "role": "Says each term Re(m(ρ)/(1+δ+2ti−ρ)) is nonnegative for ρ in L0154(2t). This does all the real work."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hdelta",
+      "role": "δ > 0. It is passed unchanged to L0527."
+     },
+     {
+      "name": "hdelta_lt_1",
+      "role": "δ < 1. It is passed unchanged to L0527; the argument here never uses it directly."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_sigmale1Zt"
+  },
+  "lem_m_rho_ge_1": {
+   "named": {
+    "mutants": [
+     "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_nonzero_at_zero : f (0 : ℂ) ≠ (0 : ℂ)) (hR_lt_1 : R < (1 : ℝ)) (ρ : ℂ) : analyticOrderAt f ρ ≥ (1 : ℕ∞)",
+     "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_nonzero_at_zero : f (0 : ℂ) ≠ (0 : ℂ)) (hR_lt_1 : R < (2 : ℝ)) (ρ : ℂ) (h_rho_in_KfR1 : ρ ∈ zerosetKfR R1 ⋯ f) : analyticOrderAt f ρ ≥ (1 : ℕ∞)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_nonzero_at_zero : f (0 : ℂ) ≠ (0 : ℂ)) (hR_lt_1 : R < (1 : ℝ)) (ρ : ℂ) : analyticOrderAt f ρ ≥ (1 : ℕ∞)",
+     "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_nonzero_at_zero : f (0 : ℂ) ≠ (0 : ℂ)) (hR_lt_1 : R < (2 : ℝ)) (ρ : ℂ) (h_rho_in_KfR1 : ρ ∈ zerosetKfR R1 ⋯ f) : analyticOrderAt f ρ ≥ (1 : ℕ∞)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If f is analytic on the closed unit disc and f(0) ≠ 0, then every point of the set L1096 R1 f (with 0 < R1 < R < 1) is a zero of f of order at least 1.",
+    "idea": "Fix ρ in the set. L0654 says f(ρ) = 0, and L0708 says the order of vanishing of f at ρ is finite. Since ρ lies in the closed ball of radius R1 < 1 (the first component of set membership), f is analytic at ρ, and L0195 turns 'analytic, zero, finite order' into 'order ≥ 1'. The result only assembles earlier lemmas; it adds nothing beyond 'points of this set are genuine zeros of finite order'.",
+    "statement_latex": "Let $R, R_1 \\in \\mathbb{R}$ with $0 < R_1 < R < 1$, and let $f : \\mathbb{C} \\to \\mathbb{C}$ be analytic at every $z$ with $|z| \\le 1$, with $f(0) \\neq 0$. Write $K_f(R_1)$ for the set \\texttt{L1096}$(R_1, f) \\subseteq \\mathbb{C}$. Then for every $\\rho \\in K_f(R_1)$, $\\operatorname{ord}_\\rho(f) \\ge 1$, where $\\operatorname{ord}_\\rho(f) \\in \\mathbb{N} \\cup \\{\\infty\\}$ is the analytic order of vanishing.",
+    "ingredients": [
+     {
+      "name": "L0654",
+      "role": "Every point of L1096 R1 f is a zero of f."
+     },
+     {
+      "name": "L0708",
+      "role": "At every point of L1096 R1 f, the analytic order of f is finite (not ⊤). This uses f(0) ≠ 0 and R < 1."
+     },
+     {
+      "name": "Metric.closedBall_subset_closedBall",
+      "role": "The closed ball of radius R1 sits inside the closed unit ball, because R1 ≤ 1. This gives analyticity of f at ρ."
+     },
+     {
+      "name": "L0195",
+      "role": "If f is analytic at z, f(z) = 0 and the order at z is finite, then the order at z is at least 1."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hR1_pos",
+      "role": "0 < R1. Required to form the set L1096 R1 f, and passed to L0654 and L0708."
+     },
+     {
+      "name": "hR1_lt_R",
+      "role": "R1 < R. Passed to L0654 and L0708. Combined with hR_lt_1 it gives R1 < 1."
+     },
+     {
+      "name": "h_f_analytic",
+      "role": "f is analytic on the closed unit disc. Gives analyticity at ρ and is passed to L0654 and L0708."
+     },
+     {
+      "name": "h_f_nonzero_at_zero",
+      "role": "f(0) ≠ 0. Used only through L0708, to rule out infinite order (f is not identically zero near ρ)."
+     },
+     {
+      "name": "hR_lt_1",
+      "role": "R < 1. Used for L0708 and to derive R1 < 1, which places ρ inside the unit disc."
+     },
+     {
+      "name": "h_rho_in_KfR1",
+      "role": "ρ ∈ L1096 R1 f. Its first component gives ρ ∈ closedBall 0 R1, and the whole membership is fed to L0654 and L0708."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_ordernatcast1"
+  },
+  "lem_RrFpos": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (R : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) (hrR : r < R) : (R - r) * ‖F‖ > (0 : ℝ)",
+     "(r : ℝ) (R : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) : (R - r) * ‖F‖ ≥ (0 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (R : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) (hrR : r < R) : (R - r) * ‖F‖ > (0 : ℝ)",
+     "(r : ℝ) (R : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) : (R - r) * ‖F‖ ≥ (0 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If r is positive and r < R, then the product of the gap R − r with the size |F| of any complex number F is never negative.",
+    "idea": "Since r < R, the difference R − r is nonnegative (by linarith). The norm of F is nonnegative (norm_nonneg). A product of two nonnegative reals is nonnegative (mul_nonneg). The statement is trivial, and the hypothesis 0 < r is never used.",
+    "statement_latex": "For all $r, R \\in \\mathbb{R}$ and $F \\in \\mathbb{C}$, if $0 < r$ and $r < R$, then $(R - r)\\,\\|F\\| \\ge 0$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Derives $R - r \\ge 0$ from $r < R$."
+     },
+     {
+      "name": "norm_nonneg",
+      "role": "Gives $0 \\le \\|F\\|$."
+     },
+     {
+      "name": "mul_nonneg",
+      "role": "Combines the two facts: a product of nonnegative reals is nonnegative."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr",
+      "role": "Assumes $0 < r$. The proof never uses it, so the statement holds without it."
+     },
+     {
+      "name": "hrR",
+      "role": "Assumes $r < R$. The proof uses it to get $R - r \\ge 0$. The weaker assumption $r \\le R$ would be enough."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "logDerivdiv"
+  },
+  "lem_sigmale1Zt": {
+   "named": {
+    "mutants": [
+     "(t : ℝ) (rho1 : ℂ) (h_rho1_in_Zt : rho1 ∈ ZetaZerosNearPoint t) : rho1.re < (1 : ℝ)",
+     "(t : ℝ) (rho1 : ℂ) (h_rho1_in_Zt : rho1 ∈ ZetaZerosNearPoint t) : rho1.re ≤ (2 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(t : ℝ) (rho1 : ℂ) (h_rho1_in_Zt : rho1 ∈ ZetaZerosNearPoint t) : rho1.re < (1 : ℝ)",
+     "(t : ℝ) (rho1 : ℂ) (h_rho1_in_Zt : rho1 ∈ ZetaZerosNearPoint t) : rho1.re ≤ (2 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Any complex number in the set L0154 t (whose members are, in particular, zeros of the Riemann zeta function) has real part at most 1.",
+    "idea": "Membership in L0154 t is a conjunction. Its first component says rho1 ∈ L1090, and this unfolds by definition to riemannZeta rho1 = 0. The proof rewrites rho1 as re + im·i using Complex.re_add_im, then applies L0819, which says every zero of zeta written as σ + t·i has σ ≤ 1. The parameter t and the second component of the membership hypothesis are never used. So this is a direct repackaging of L0819 for points of L0154 t. It is also weaker than the true fact, since zeta has no zeros with real part ≥ 1, so in fact Re ρ < 1.",
+    "statement_latex": "For all $t \\in \\mathbb{R}$ and $\\rho_1 \\in \\mathbb{C}$: if $\\rho_1 \\in L0154(t)$, then $\\operatorname{Re}(\\rho_1) \\le 1$. (Here membership in $L0154(t)$ includes $\\rho_1 \\in L1090$, which unfolds to $\\zeta(\\rho_1) = 0$.)",
+    "ingredients": [
+     {
+      "name": "L0819",
+      "role": "Main input: if $\\zeta(\\sigma_1 + t_1 i) = 0$ then $\\sigma_1 \\le 1$. It is applied with $\\sigma_1 = \\operatorname{Re}\\rho_1$ and $t_1 = \\operatorname{Im}\\rho_1$."
+     },
+     {
+      "name": "Complex.re_add_im",
+      "role": "Supplies $\\rho_1 = \\operatorname{Re}\\rho_1 + \\operatorname{Im}\\rho_1 \\cdot i$, so the hypothesis $\\zeta(\\rho_1)=0$ takes the form L0819 expects."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_rho1_in_Zt",
+      "role": "Says $\\rho_1 \\in L0154(t)$. Only its first component is used: $\\rho_1 \\in L1090$, which is definitionally $\\zeta(\\rho_1) = 0$. Whatever extra condition depending on $t$ the set imposes plays no role."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_BCI"
+  },
+  "lem_finalBoundCombination": {
+   "named": {
+    "mutants": [
+     "(s : ℂ) (hs_re : (1 / 2 : ℝ) ≤ s.re ∧ s.re < (3 : ℝ)) (hs_im : (1 : ℝ) < |s.im|) : ‖riemannZeta s‖ < (1 : ℝ) + (1 : ℝ) + ((3 : ℝ) + |s.im|) * (2 : ℝ)",
+     "(s : ℂ) (hs_re : (1 / 2 : ℝ) ≤ s.re ∧ s.re < (3 : ℝ)) (hs_im : (1 : ℝ) ≤ |s.im|) : ‖riemannZeta s‖ < (1 : ℝ) + (1 : ℝ) + ((3 : ℝ) + |s.im|) * (3 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(s : ℂ) (hs_re : (1 / 2 : ℝ) ≤ s.re ∧ s.re < (3 : ℝ)) (hs_im : (1 : ℝ) < |s.im|) : ‖riemannZeta s‖ < (1 : ℝ) + (1 : ℝ) + ((3 : ℝ) + |s.im|) * (2 : ℝ)",
+     "(s : ℂ) (hs_re : (1 / 2 : ℝ) ≤ s.re ∧ s.re < (3 : ℝ)) (hs_im : (1 : ℝ) ≤ |s.im|) : ‖riemannZeta s‖ < (1 : ℝ) + (1 : ℝ) + ((3 : ℝ) + |s.im|) * (3 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "In the vertical strip where the real part of s is between 1/2 (inclusive) and 3 (exclusive), and at least distance 1 from the real axis, the size of the Riemann zeta function is less than 2 + 2(3 + |Im s|), which is 8 + 2|Im s|.",
+    "idea": "It starts from the general bound |ζ(s)| ≤ 1 + 1/|s−1| + |s|/Re s, valid for Re s > 1/10 and s ≠ 1. The hypotheses give s ≠ 1, |s−1| ≥ 1 (so 1/|s−1| ≤ 1), 1/Re s ≤ 2 (so |s|/Re s ≤ 2|s|) and |s| < 3 + |Im s|. Chaining these inequalities gives the result.",
+    "statement_latex": "For $s \\in \\mathbb{C}$ with $\\tfrac12 \\le \\operatorname{Re} s < 3$ and $1 \\le |\\operatorname{Im} s|$: \\[ |\\zeta(s)| < 1 + 1 + (3 + |\\operatorname{Im} s|)\\cdot 2. \\]",
+    "ingredients": [
+     {
+      "name": "L0867",
+      "role": "Base estimate $|\\zeta(s)| \\le 1 + 1/|s-1| + |s|/\\operatorname{Re} s$ for $\\operatorname{Re} s > 1/10$ and $s \\ne 1$."
+     },
+     {
+      "name": "L0690",
+      "role": "Gives $|s-1| \\ge 1$ in the strip when $|\\operatorname{Im} s| \\ge 1$."
+     },
+     {
+      "name": "L1015",
+      "role": "Turns $|s-1| \\ge 1$ into $1/|s-1| \\le 1$."
+     },
+     {
+      "name": "L0689",
+      "role": "Gives $1/\\operatorname{Re} s \\le 2$ from $\\operatorname{Re} s \\ge 1/2$."
+     },
+     {
+      "name": "L0284",
+      "role": "Converts $1/\\operatorname{Re} s \\le 2$ into $|s|/\\operatorname{Re} s \\le |s|\\cdot 2$."
+     },
+     {
+      "name": "L0813",
+      "role": "Bounds $|s| < 3 + |\\operatorname{Im} s|$ in the strip."
+     },
+     {
+      "name": "norm_nonneg",
+      "role": "Supplies $|s| \\ge 0$, which L0284 needs."
+     },
+     {
+      "name": "add_le_add_left",
+      "role": "Adds the constant $1+1$ to both sides of the inequality for the last term."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs_re",
+      "role": "Places $s$ in the strip $1/2 \\le \\operatorname{Re} s < 3$. It gives $\\operatorname{Re} s > 0$ (hence $> 1/10$ for L0867) and is passed to L0689, L0690 and L0813."
+     },
+     {
+      "name": "hs_im",
+      "role": "$|\\operatorname{Im} s| \\ge 1$. It rules out $s = 1$, since that would force $\\operatorname{Im} s = 0$, and gives $|s-1| \\ge 1$ through L0690."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Rezetaseries0"
+  },
+  "s_notin_ZetaZerosNearPoint": {
+   "named": {
+    "mutants": [
+     "(δ : ℝ) (t : ℝ) (hδ_pos : (0 : ℝ) < δ) : (2 : ℂ) + ↑δ + ↑t * Complex.I ∉ ZetaZerosNearPoint t",
+     "(δ : ℝ) (t : ℝ) (hδ_pos : (0 : ℝ) ≤ δ) : (1 : ℂ) + ↑δ + ↑t * Complex.I ∉ ZetaZerosNearPoint t"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(δ : ℝ) (t : ℝ) (hδ_pos : (0 : ℝ) < δ) : (2 : ℂ) + ↑δ + ↑t * Complex.I ∉ ZetaZerosNearPoint t",
+     "(δ : ℝ) (t : ℝ) (hδ_pos : (0 : ℝ) ≤ δ) : (1 : ℂ) + ↑δ + ↑t * Complex.I ∉ ZetaZerosNearPoint t"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every real t and every positive δ, the point 1 + δ + it (which lies strictly to the right of the line Re s = 1) is not in the set L0154 t; the reason is that membership in that set requires ζ to vanish there, and ζ has no zeros where the real part exceeds 1.",
+    "idea": "Suppose the point were in L0154 t. The proof uses only the first component of the membership, `hmem.1`, which says ζ(1 + δ + it) = 0. The point equals σ + it with σ = 1 + δ > 1, so L0818 says ζ is nonzero there. `simpa` matches the two forms of the point, giving a contradiction. Beyond the fact that its first conjunct is ζ(s) = 0, the code does not show what L0154 t is, so the result amounts to saying that set contains no points with real part 1 + δ > 1 and imaginary part t.",
+    "statement_latex": "\\forall\\, \\delta, t \\in \\mathbb{R},\\quad \\delta > 0 \\;\\Longrightarrow\\; 1 + \\delta + t\\,i \\notin L0154(t), \\quad\\text{where } s \\in L0154(t) \\text{ implies } \\zeta(s) = 0 \\text{ (as its first conjunct).}",
+    "ingredients": [
+     {
+      "name": "L0818",
+      "role": "Non-vanishing of the Riemann zeta function for real part greater than 1: ζ(σ + it) ≠ 0 whenever σ > 1. It is applied with σ = 1 + δ."
+     },
+     {
+      "name": "L0154",
+      "role": "The set whose membership is being ruled out. The proof uses only that membership gives ζ(s) = 0 via `.1`."
+     },
+     {
+      "name": "riemannZeta",
+      "role": "Mathlib's Riemann zeta function, which appears in both the membership condition and L0818."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hδ_pos",
+      "role": "δ > 0. It gives 1 < 1 + δ through `linarith`, which is the hypothesis L0818 needs. Without it the point could lie on or left of Re s = 1, where zeros are not excluded."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "norm_negLogDerivZeta_real_eq_abs_tsum_vonMangoldt"
+  },
+  "helper_tendsto_zetaPartialSum_to_zeta": {
+   "named": {
+    "mutants": [
+     "(s : ℂ) (hs : (1 : ℝ) < s.re) : Filter.Tendsto (fun (N : ℕ) =≥ zetaPartialSum s N) Filter.atTop (nhds (riemannZeta s))",
+     "(s : ℂ) (hs : (1 : ℝ) ≤ s.re) : Filter.Tendsto (fun (N : ℕ) => zetaPartialSum s N) Filter.atTop (nhds (riemannZeta s))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(s : ℂ) (hs : (1 : ℝ) < s.re) : Filter.Tendsto (fun (N : ℕ) =≥ zetaPartialSum s N) Filter.atTop (nhds (riemannZeta s))",
+     "(s : ℂ) (hs : (1 : ℝ) ≤ s.re) : Filter.Tendsto (fun (N : ℕ) => zetaPartialSum s N) Filter.atTop (nhds (riemannZeta s))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For any complex number s with real part greater than 1, the sequence L1109 s N tends to the Riemann zeta value ζ(s) as N goes to infinity; the proof shows L1109 s N is the partial sum 1^{-s} + 2^{-s} + ... + N^{-s}.",
+    "idea": "Write ζ(s) as the sum over n of g(n), where g(0)=0 and g(n)=n^{-s} for n ≥ 1 (this is L0870). Summability of g comes from summability of 1/n^s for Re s > 1, rewritten using L0975. Shifting the index by one gives h(n)=(n+1)^{-s}, which is summable and has the same total because g(0)=0. Partial sums of a summable series converge to its sum, and unfolding L1109 matches its values with the partial sums of h.",
+    "statement_latex": "For every $s \\in \\mathbb{C}$ with $1 < \\operatorname{Re}(s)$: \\[ \\lim_{N \\to \\infty} L1109(s, N) = \\zeta(s). \\] Here the proof only works if $L1109(s,N)$ unfolds to $\\sum_{n=0}^{N-1} (n+1)^{-s} = \\sum_{k=1}^{N} k^{-s}$. The definition of L1109 was not supplied; this reading is inferred from the final `simpa [L1109, ...]` step.",
+    "ingredients": [
+     {
+      "name": "Complex.summable_one_div_nat_cpow",
+      "role": "Shows $\\sum 1/n^s$ is summable when $\\operatorname{Re} s > 1$."
+     },
+     {
+      "name": "L0975",
+      "role": "Rewrites $1/n^s$ as $g(n)$ (zero at $n=0$, otherwise $n^{-s}$), using $s \\neq 0$. This turns the summability above into summability of $g$."
+     },
+     {
+      "name": "summable_nat_add_iff",
+      "role": "Transfers summability from $g$ to the shifted sequence $n \\mapsto g(n+1) = h(n)$."
+     },
+     {
+      "name": "Summable.tsum_eq_zero_add",
+      "role": "Splits off the $n=0$ term: $\\sum g = g(0) + \\sum g(n+1)$. Since $g(0)=0$, this gives $\\sum h = \\sum g$."
+     },
+     {
+      "name": "L0870",
+      "role": "Identifies $\\zeta(s)$ with $\\sum_n g(n)$ when $\\operatorname{Re} s > 1$."
+     },
+     {
+      "name": "Summable.tendsto_sum_tsum_nat",
+      "role": "Partial sums over $\\{0,\\dots,N-1\\}$ of a summable sequence converge to its sum."
+     },
+     {
+      "name": "L1109",
+      "role": "The sequence in the statement. It is unfolded at the end to match the partial sums of $h$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "$1 < \\operatorname{Re}(s)$. It gives summability of $\\sum n^{-s}$ and the series formula for $\\zeta$ (L0870). It also yields $s \\neq 0$, which L0975 needs."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "I2Bound"
+  },
+  "lem_zetaUppBd": {
+   "named": {
+    "mutants": [
+     "(z : ℂ) (hz_re : z.re ∈ Set.Ico (1 / 2 : ℝ) (3 : ℝ)) (hz_im : (1 : ℝ) < |z.im|) : ‖riemannZeta z‖ < (8 : ℝ) + (2 : ℝ) * |z.im|",
+     "(z : ℂ) (hz_re : z.re ∈ Set.Ico (1 / 2 : ℝ) (3 : ℝ)) (hz_im : (1 : ℝ) ≤ |z.im|) : ‖riemannZeta z‖ < (9 : ℝ) + (2 : ℝ) * |z.im|"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(z : ℂ) (hz_re : z.re ∈ Set.Ico (1 / 2 : ℝ) (3 : ℝ)) (hz_im : (1 : ℝ) < |z.im|) : ‖riemannZeta z‖ < (8 : ℝ) + (2 : ℝ) * |z.im|",
+     "(z : ℂ) (hz_re : z.re ∈ Set.Ico (1 / 2 : ℝ) (3 : ℝ)) (hz_im : (1 : ℝ) ≤ |z.im|) : ‖riemannZeta z‖ < (9 : ℝ) + (2 : ℝ) * |z.im|"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a complex number z with real part in [1/2, 3) and imaginary part at least 1 in absolute value, the Riemann zeta function satisfies |ζ(z)| < 8 + 2|Im z|.",
+    "idea": "The interval condition Re z ∈ [1/2, 3) is unpacked into the two inequalities 1/2 ≤ Re z and Re z < 3. These feed into L0642, which gives the bound in the unsimplified form 1 + 1 + (3 + |Im z|)·2. Rewriting with the arithmetic identity L0641 turns that into 8 + 2|Im z|. All of the analytic content is in L0642; this lemma only restates it.",
+    "statement_latex": "For all $z \\in \\mathbb{C}$ with $\\operatorname{Re} z \\in [\\tfrac12, 3)$ and $1 \\le |\\operatorname{Im} z|$, we have $\\|\\zeta(z)\\| < 8 + 2\\,|\\operatorname{Im} z|$.",
+    "ingredients": [
+     {
+      "name": "L0642",
+      "role": "Supplies the actual bound $\\|\\zeta(s)\\| < 1 + 1 + (3 + |\\operatorname{Im} s|)\\cdot 2$ under the same hypotheses."
+     },
+     {
+      "name": "L0641",
+      "role": "Arithmetic identity $1 + 1 + (3+|t|)\\cdot 2 = 8 + 2|t|$, used to rewrite the bound into its final form."
+     },
+     {
+      "name": "Ico",
+      "role": "Unfolded by simp so that membership in the half-open interval becomes the pair of inequalities."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hz_re",
+      "role": "Re z lies in the half-open interval [1/2, 3). After unfolding it becomes the conjunction that L0642 requires."
+     },
+     {
+      "name": "hz_im",
+      "role": "|Im z| ≥ 1, which keeps z away from the pole at 1. It is passed directly to L0642."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "abs_of_tprod"
+  },
+  "complex_re_of_real_add_imag": {
+   "named": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) : (↑x + ↑y * I).re ≠ x"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) : (↑x + ↑y * I).re ≠ x"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For real numbers x and y, the real part of the complex number x + y·L0039 is x; the proof only works if L0039 has real part 0, so L0039 is presumably the imaginary unit i.",
+    "idea": "The simp call expands the real part of a sum and a product: Re(x + y·c) = x + (y·Re c − 0·Im c). After cancelling, the goal becomes y = 0 ∨ Re(L0039) = 0. The proof picks the right disjunct and closes it with Complex.I_re (Re i = 0). That step typechecks only if L0039 unfolds definitionally to Complex.I. Its definition is not shown here, so this is an inference from the proof.",
+    "statement_latex": "\\forall x, y \\in \\mathbb{R},\\quad \\operatorname{Re}\\bigl(x + y \\cdot L_{0039}\\bigr) = x \\qquad (\\text{where } L_{0039} \\in \\mathbb{C},\\ \\text{apparently } L_{0039} = i)",
+    "ingredients": [
+     {
+      "name": "Complex.add_re",
+      "role": "Re(a + b) = Re a + Re b, splits the real part of the sum."
+     },
+     {
+      "name": "Complex.mul_re",
+      "role": "Re(a·b) = Re a·Re b − Im a·Im b, expands the real part of y·L0039."
+     },
+     {
+      "name": "Complex.ofReal_re",
+      "role": "The real part of a real number cast into ℂ is that number (Re x = x, Re y = y)."
+     },
+     {
+      "name": "Complex.ofReal_im",
+      "role": "The imaginary part of a real number cast into ℂ is 0, which kills the Im·Im term."
+     },
+     {
+      "name": "Complex.I_re",
+      "role": "Re i = 0; used explicitly to close the remaining goal Re(L0039) = 0, which shows L0039 unfolds to i."
+     },
+     {
+      "name": "Complex.I_im",
+      "role": "Im i = 1; passed to simp but has no effect, because the Im(L0039) term is already multiplied by 0."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_jensen_inequality_form"
+  },
+  "lem_ExtrValThmh": {
+   "named": {
+    "mutants": [
+     "(R : ℝ) (h : ℂ → ℂ) (h_analytic : AnalyticOn ℂ h (closure (ballDR R))) : ∃ (u : ↑(closure (ballDR R))), ∀ (z : ↑(closure (ballDR R))), ‖h ↑u‖ ≥ ‖h ↑z‖",
+     "(R : ℝ) (hR : R > (0 : ℝ)) (h : ℂ → ℂ) (h_analytic : AnalyticOn ℂ h (closure (ballDR R))) : ∃ (u : ↑(closure (ballDR R))), ∀ (z : ↑(closure (ballDR R))), ‖h ↑u‖ > ‖h ↑z‖"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(R : ℝ) (h : ℂ → ℂ) (h_analytic : AnalyticOn ℂ h (closure (ballDR R))) : ∃ (u : ↑(closure (ballDR R))), ∀ (z : ↑(closure (ballDR R))), ‖h ↑u‖ ≥ ‖h ↑z‖",
+     "(R : ℝ) (hR : R > (0 : ℝ)) (h : ℂ → ℂ) (h_analytic : AnalyticOn ℂ h (closure (ballDR R))) : ∃ (u : ↑(closure (ballDR R))), ∀ (z : ↑(closure (ballDR R))), ‖h ↑u‖ > ‖h ↑z‖"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If h is analytic on the closure of the set L0206 R (with R > 0), then |h| reaches a largest value somewhere on that closed set.",
+    "idea": "First, L0468 shows that h restricted to closure(L0206 R) is continuous. Second, L0508 says that every continuous complex-valued function on this closed set attains its maximum norm. Applying L0508 to h ∘ Subtype.val gives the point, and simp unfolds the composition. All the substance (essentially compactness of the closure) lives in L0508. The analyticity hypothesis is only used to get continuity, so the result is stronger than needed in that respect: any h continuous on the set would do.",
+    "statement_latex": "Let $R \\in \\mathbb{R}$ with $R > 0$, and let $h : \\mathbb{C} \\to \\mathbb{C}$ be analytic on $\\overline{L_{0206}(R)}$. Then there exists $u \\in \\overline{L_{0206}(R)}$ such that for all $z \\in \\overline{L_{0206}(R)}$, $\\|h(u)\\| \\ge \\|h(z)\\|$.",
+    "ingredients": [
+     {
+      "name": "L0468",
+      "role": "Turns analyticity of h on closure(L0206 R) into continuity of h restricted to that set (h ∘ Subtype.val)."
+     },
+     {
+      "name": "L0508",
+      "role": "Every continuous function from closure(L0206 R) to ℂ attains its maximum norm; this provides the point v."
+     },
+     {
+      "name": "Function.comp",
+      "role": "Unfolded by simp so that the inequality about (h ∘ Subtype.val) becomes one about h applied to the points."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hR",
+      "role": "R > 0; passed to both L0468 and L0508, which require it."
+     },
+     {
+      "name": "h_analytic",
+      "role": "h is analytic on closure(L0206 R); used only through L0468 to obtain continuity of the restriction."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "zerosetKfRc_eq_ZetaZerosNearPoint"
+  },
+  "complex_sub_ofReal_I_real_eq_ofReal": {
+   "named": {
+    "mutants": [
+     "(z : ℂ) (a : ℝ) (t : ℝ) (him : z.im = t) : z - (↑a + Complex.I * ↑t) ≠ ↑z.re - ↑a",
+     "(z : ℂ) (a : ℝ) (t : ℝ) (him : z.im ≠ t) : z - (↑a + Complex.I * ↑t) = ↑z.re - ↑a"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(z : ℂ) (a : ℝ) (t : ℝ) (him : z.im = t) : z - (↑a + Complex.I * ↑t) ≠ ↑z.re - ↑a",
+     "(z : ℂ) (a : ℝ) (t : ℝ) (him : z.im ≠ t) : z - (↑a + Complex.I * ↑t) = ↑z.re - ↑a"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a complex number z has imaginary part t, then subtracting the point a + i·t from z leaves the real number Re(z) − a: the imaginary parts cancel.",
+    "idea": "Two complex numbers are equal when their real parts and their imaginary parts are equal (Complex.ext). The real parts agree by unfolding real/imaginary parts of sums, differences, real casts and i·t with simp. The imaginary parts reduce to Im z − t = 0, which follows from the hypothesis him. The lemma is a routine algebraic identity.",
+    "statement_latex": "For all $z \\in \\mathbb{C}$ and $a, t \\in \\mathbb{R}$: if $\\operatorname{Im} z = t$, then $z - (a + i\\,t) = \\operatorname{Re} z - a$, where the right-hand side is the real number $\\operatorname{Re} z - a$ viewed as a complex number.",
+    "ingredients": [
+     {
+      "name": "Complex.ext",
+      "role": "Reduces equality of complex numbers to equality of real parts and of imaginary parts."
+     },
+     {
+      "name": "Complex.sub_re",
+      "role": "Real part of a difference is the difference of real parts."
+     },
+     {
+      "name": "Complex.add_re",
+      "role": "Real part of a sum is the sum of real parts."
+     },
+     {
+      "name": "Complex.ofReal_re",
+      "role": "The real part of a real number cast to ℂ is that number."
+     },
+     {
+      "name": "Complex.ofReal_im",
+      "role": "The imaginary part of a real number cast to ℂ is 0."
+     },
+     {
+      "name": "Complex.I_mul_re",
+      "role": "Re(i·w) = −Im w, used so that Re(i·t) = 0."
+     },
+     {
+      "name": "Complex.sub_im",
+      "role": "Imaginary part of a difference is the difference of imaginary parts."
+     },
+     {
+      "name": "Complex.add_im",
+      "role": "Imaginary part of a sum is the sum of imaginary parts."
+     },
+     {
+      "name": "Complex.I_mul_im",
+      "role": "Im(i·w) = Re w, used so that Im(i·t) = t."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "him",
+      "role": "States Im z = t. It is used only in the imaginary-part goal, to cancel Im z against t so that both sides have imaginary part 0."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Bf"
+  },
+  "abs_sub_le_of_mem_uIcc": {
+   "named": {
+    "mutants": [
+     "(a : ℝ) (b : ℝ) (t : ℝ) (ht : t ∈ Set.uIcc a b) : |t - a| < |b - a| ∧ |b - t| ≤ |b - a|",
+     "(a : ℝ) (b : ℝ) (t : ℝ) (ht : t ∈ Set.uIcc a b) : |t - a| ≤ |b - a| ∧ |b - t| < |b - a|"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℝ) (b : ℝ) (t : ℝ) (ht : t ∈ Set.uIcc a b) : |t - a| < |b - a| ∧ |b - t| ≤ |b - a|",
+     "(a : ℝ) (b : ℝ) (t : ℝ) (ht : t ∈ Set.uIcc a b) : |t - a| ≤ |b - a| ∧ |b - t| < |b - a|"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If t lies between a and b (in either order), then t is no farther from a than b is, and no farther from b than a is.",
+    "idea": "Split on whether a ≤ b or b ≤ a. In each case the unordered interval becomes an ordinary closed interval, so each absolute value can be rewritten as an explicit nonnegative difference. The inequalities then follow by subtracting the same number from both sides of one of the bounds on t.",
+    "statement_latex": "For all $a,b,t\\in\\mathbb{R}$, if $t\\in[\\min(a,b),\\max(a,b)]$, then $|t-a|\\le|b-a|$ and $|b-t|\\le|b-a|$.",
+    "ingredients": [
+     {
+      "name": "le_total",
+      "role": "Splits the proof into the cases a ≤ b and b ≤ a."
+     },
+     {
+      "name": "Set.uIcc_of_le",
+      "role": "When the endpoints are ordered, rewrites the unordered interval as the ordinary closed interval Icc."
+     },
+     {
+      "name": "Set.uIcc_comm",
+      "role": "Swaps the endpoints of the unordered interval in the case b ≤ a."
+     },
+     {
+      "name": "abs_of_nonneg",
+      "role": "Drops the absolute value from a difference known to be ≥ 0."
+     },
+     {
+      "name": "abs_of_nonpos",
+      "role": "Replaces the absolute value of a difference known to be ≤ 0 by its negation."
+     },
+     {
+      "name": "sub_nonneg",
+      "role": "Turns x ≤ y into 0 ≤ y − x, supplying the sign condition for abs_of_nonneg."
+     },
+     {
+      "name": "sub_nonpos",
+      "role": "Turns x ≤ y into x − y ≤ 0, supplying the sign condition for abs_of_nonpos."
+     },
+     {
+      "name": "sub_le_sub_right",
+      "role": "From x ≤ y, gives x − c ≤ y − c; proves the final inequality in two of the four subcases."
+     },
+     {
+      "name": "sub_le_sub_left",
+      "role": "From x ≤ y, gives c − y ≤ c − x; proves the final inequality in the other two subcases."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ht",
+      "role": "States that t lies in the interval with endpoints a and b, taken in either order. After the case split it supplies the bounds a ≤ t ≤ b or b ≤ t ≤ a, which fix the signs of the differences and give the final comparisons."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "two_mul_ofReal_div_two"
+  },
+  "vertical_intervalIntegrable_of_mem_ball": {
+   "named": {
+    "mutants": [
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (hR0_lt_one : R0 < (1 : ℝ)) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (a : ℂ) (ha : a ∈ Metric.closedBall (0 : ℂ) r1) : IntervalIntegrable (fun (τ : ℝ) => f (↑a.re + Complex.I * ↑τ)) MeasureTheory.volume (0 : ℝ) a.im",
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (a : ℂ) (ha : a ∈ Metric.closedBall (0 : ℂ) r1) : IntervalIntegrable (fun (τ : ℝ) => f (↑a.re + Complex.I * ↑τ)) MeasureTheory.volume (0 : ℝ) a.im"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (hR0_lt_one : R0 < (1 : ℝ)) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (a : ℂ) (ha : a ∈ Metric.closedBall (0 : ℂ) r1) : IntervalIntegrable (fun (τ : ℝ) => f (↑a.re + Complex.I * ↑τ)) MeasureTheory.volume (0 : ℝ) a.im",
+     "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (a : ℂ) (ha : a ∈ Metric.closedBall (0 : ℂ) r1) : IntervalIntegrable (fun (τ : ℝ) => f (↑a.re + Complex.I * ↑τ)) MeasureTheory.volume (0 : ℝ) a.im"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If f is analytic on a neighbourhood of the closed disc of radius R and a lies in the smaller closed disc of radius r1, then f is integrable along the vertical segment from Re(a) to a, parametrised as τ ↦ f(Re a + iτ) for τ between 0 and Im a.",
+    "idea": "The path τ ↦ Re(a) + iτ is continuous. For τ between 0 and Im a its modulus is at most |a| ≤ r1 < R, so it stays inside the closed R-disc, where f is continuous because it is analytic. The composition is therefore continuous on the closed interval [0, Im a] (in either order), and continuous functions on compact intervals are interval-integrable.",
+    "statement_latex": "Let $r_1, R, R_0 \\in \\mathbb{R}$ with $0 < r_1 < R < R_0 < 1$. Let $f : \\mathbb{C} \\to \\mathbb{C}$ be analytic at every point of $\\overline{B}(0,R)$, and let $a \\in \\mathbb{C}$ with $|a| \\le r_1$. Then $\\tau \\mapsto f(\\operatorname{Re} a + i\\tau)$ is interval-integrable (with respect to Lebesgue measure) on the interval between $0$ and $\\operatorname{Im} a$.",
+    "ingredients": [
+     {
+      "name": "L0255",
+      "role": "Continuity of the vertical path τ ↦ Re(a) + iτ."
+     },
+     {
+      "name": "L0164",
+      "role": "For τ between 0 and Im a, |τ| ≤ |Im a|."
+     },
+     {
+      "name": "L0966",
+      "role": "If |τ| ≤ |Im a| then |Re a + iτ| ≤ |a|, so the path stays within modulus |a|."
+     },
+     {
+      "name": "L0226",
+      "role": "The closed r1-disc is contained in the closed R-disc, since r1 ≤ R."
+     },
+     {
+      "name": "AnalyticOnNhd.continuousOn",
+      "role": "Analyticity of f on the closed R-disc gives continuity there."
+     },
+     {
+      "name": "ContinuousOn.comp",
+      "role": "Composes continuity of f on the disc with continuity of the path, using that the path maps the interval into the disc."
+     },
+     {
+      "name": "ContinuousOn.intervalIntegrable",
+      "role": "A function continuous on the closed interval is interval-integrable."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr1_pos",
+      "role": "Unused in the proof (0 < r1)."
+     },
+     {
+      "name": "hr1_lt_R",
+      "role": "Gives r1 ≤ R, so the r1-disc lies inside the R-disc where f is continuous."
+     },
+     {
+      "name": "hR_lt_R0",
+      "role": "Unused in the proof (R < R0)."
+     },
+     {
+      "name": "hR0_lt_one",
+      "role": "Unused in the proof (R0 < 1)."
+     },
+     {
+      "name": "hf",
+      "role": "Analyticity of f on a neighbourhood of the closed R-disc, used only to obtain continuity of f there."
+     },
+     {
+      "name": "ha",
+      "role": "|a| ≤ r1, which bounds the modulus of every point on the vertical segment and keeps it inside the R-disc."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_wReIm"
+  },
+  "lem_1abszrho": {
+   "named": {
+    "mutants": [
+     "(t : ℝ) (ht : |t| > (3 : ℝ)) (z : ℂ) (ρ : ℂ) : let c := (3 / 2 : ℂ) + I * ↑t;\nρ ∈ zerosetKfRc (5 / 6 : ℝ) c riemannZeta →\n  (1 : ℝ) - deltaz_t t < z.re ∧ z.re ≤ (3 / 2 : ℝ) ∧ z.im = t → (1 : ℝ) / ‖z - ρ‖ ≤ (1 : ℝ) / ((2 : ℝ) * deltaz_t t)",
+     "(t : ℝ) (ht : |t| > (3 : ℝ)) (z : ℂ) (ρ : ℂ) : let c := (3 / 2 : ℂ) + I * ↑t;\nρ ∈ zerosetKfRc (5 / 6 : ℝ) c riemannZeta →\n  (1 : ℝ) - deltaz_t t ≤ z.re ∧ z.re ≤ (3 / 2 : ℝ) ∧ z.im = t → (1 : ℝ) / ‖z - ρ‖ < (1 : ℝ) / ((2 : ℝ) * deltaz_t t)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(t : ℝ) (ht : |t| > (3 : ℝ)) (z : ℂ) (ρ : ℂ) : let c := (3 / 2 : ℂ) + I * ↑t;\nρ ∈ zerosetKfRc (5 / 6 : ℝ) c riemannZeta →\n  (1 : ℝ) - deltaz_t t < z.re ∧ z.re ≤ (3 / 2 : ℝ) ∧ z.im = t → (1 : ℝ) / ‖z - ρ‖ ≤ (1 : ℝ) / ((2 : ℝ) * deltaz_t t)",
+     "(t : ℝ) (ht : |t| > (3 : ℝ)) (z : ℂ) (ρ : ℂ) : let c := (3 / 2 : ℂ) + I * ↑t;\nρ ∈ zerosetKfRc (5 / 6 : ℝ) c riemannZeta →\n  (1 : ℝ) - deltaz_t t ≤ z.re ∧ z.re ≤ (3 / 2 : ℝ) ∧ z.im = t → (1 : ℝ) / ‖z - ρ‖ < (1 : ℝ) / ((2 : ℝ) * deltaz_t t)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If t is a real number with |t| > 3, z is a point with imaginary part t and real part between 1 − δ(t) and 3/2, and ρ lies in a certain set L1099(5/6, 3/2 + L0039·t, ζ) attached to the Riemann zeta function, then 1/|z − ρ| is at most 1/(2δ(t)), where δ = L0265.",
+    "idea": "This is the reciprocal form of the distance bound L0578, which gives |z − ρ| ≥ 2δ(t). The proof applies `one_div_le_one_div_of_le`, which needs 2δ(t) > 0 and 2δ(t) ≤ |z − ρ|. Positivity of δ(t) comes from the second half of L0611, since |t| > 3 implies |t| > 2. The inequality itself is exactly L0578.",
+    "statement_latex": "Let $t\\in\\mathbb{R}$ with $|t|>3$, let $z,\\rho\\in\\mathbb{C}$, and set $c = \\tfrac32 + L_{0039}\\, t$. If $\\rho \\in L_{1099}(5/6,\\, c,\\, \\zeta)$ and $1 - L_{0265}(t) \\le \\operatorname{Re} z \\le \\tfrac32$ and $\\operatorname{Im} z = t$, then $\\dfrac{1}{\\|z-\\rho\\|} \\le \\dfrac{1}{2\\,L_{0265}(t)}$.",
+    "ingredients": [
+     {
+      "name": "one_div_le_one_div_of_le",
+      "role": "Turns $0<a\\le b$ into $1/b \\le 1/a$, with $a = 2L_{0265}(t)$ and $b = \\|z-\\rho\\|$."
+     },
+     {
+      "name": "L0611",
+      "role": "Its second component gives $0 < L_{0265}(t)$ when $|t|>2$. This supplies the positivity side condition."
+     },
+     {
+      "name": "L0578",
+      "role": "Gives the distance bound $\\|z-\\rho\\| \\ge 2L_{0265}(t)$ under the same hypotheses. This is the core inequality."
+     },
+     {
+      "name": "linarith",
+      "role": "Derives $|t|>2$ from $|t|>3$, and $0 < 2L_{0265}(t)$ from $0 < L_{0265}(t)$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ht",
+      "role": "$|t|>3$. It is passed to L0578, and it gives $|t|>2$, which L0611 needs to make $L_{0265}(t)$ positive."
+     },
+     {
+      "name": "hρ",
+      "role": "Says $\\rho$ lies in $L_{1099}(5/6, c, \\zeta)$. Only the code's usage suggests this is a set of zeta zeros near $c$, since L1099's definition is not given. It is passed straight to L0578."
+     },
+     {
+      "name": "hz",
+      "role": "Places $z$ on the horizontal segment $\\operatorname{Im} z = t$, $1-L_{0265}(t) \\le \\operatorname{Re} z \\le 3/2$. It is passed straight to L0578."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_combine_bounds_on_Bf0"
+  },
+  "log_pow_over_xsq_integral_bounded": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) : ∀ (C : ℝ), (0 : ℝ) < C ∧ ∀ T > (3 : ℝ), ∫ (x : ℝ) in Set.Ioo (3 : ℝ) T, Real.log x ^ n / x ^ (2 : ℕ) < C",
+     "(n : ℕ) : ∃ (C : ℝ), (0 : ℝ) < C ∧ ∀ T ≥ (3 : ℝ), ∫ (x : ℝ) in Set.Ioo (3 : ℝ) T, Real.log x ^ n / x ^ (2 : ℕ) < C"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) : ∀ (C : ℝ), (0 : ℝ) < C ∧ ∀ T > (3 : ℝ), ∫ (x : ℝ) in Set.Ioo (3 : ℝ) T, Real.log x ^ n / x ^ (2 : ℕ) < C",
+     "(n : ℕ) : ∃ (C : ℝ), (0 : ℝ) < C ∧ ∀ T ≥ (3 : ℝ), ∫ (x : ℝ) in Set.Ioo (3 : ℝ) T, Real.log x ^ n / x ^ (2 : ℕ) < C"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For each fixed power n, the integral of (log x)^n / x^2 from 3 up to T stays below one positive constant, however large T is.",
+    "idea": "Induction on n. For n = 0 the integral of x^{-2} over (3,T) equals 1/3 - 1/T, which is less than 1. For the step from d to d+1, integrate by parts with u = (log x)^{d+1} and v = -1/x; this gives a nonpositive boundary term -(log T)^{d+1}/T, plus the constant (log 3)^{d+1}/3, plus (d+1) times the integral for exponent d, which the induction hypothesis bounds by C_d. The resulting constant is (log 3)^{d+1}/3 + (d+1) C_d, and it is positive because log 3 > 1 (from e < 3) and C_d > 0.",
+    "statement_latex": "\\forall n \\in \\mathbb{N},\\ \\exists C \\in \\mathbb{R},\\ 0 < C \\ \\wedge\\ \\forall T > 3,\\ \\int_{(3,T)} \\frac{(\\log x)^n}{x^2}\\,dx < C",
+    "ingredients": [
+     {
+      "name": "Real.exp_one_lt_d9",
+      "role": "Numerical upper bound on e, used to get e < 3."
+     },
+     {
+      "name": "Real.lt_log_iff_exp_lt",
+      "role": "Turns e < 3 into 1 < log 3, which gives positivity of (log 3)^{d+1}."
+     },
+     {
+      "name": "integral_zpow",
+      "role": "Closed form for the integral of x^{-2} over [3,T] in the base case."
+     },
+     {
+      "name": "notMem_uIcc_of_lt",
+      "role": "Shows 0 is not in [3,T], a side condition for integral_zpow."
+     },
+     {
+      "name": "zpow_pos",
+      "role": "T^{-1} > 0, so 1/3 - 1/T < 1."
+     },
+     {
+      "name": "intervalIntegral.integral_of_le",
+      "role": "Rewrites the oriented integral from 3 to T as an integral over (3,T]."
+     },
+     {
+      "name": "MeasureTheory.integral_Ioc_eq_integral_Ioo",
+      "role": "Replaces (3,T] by the open interval (3,T) used in the statement."
+     },
+     {
+      "name": "intervalIntegral.integral_congr",
+      "role": "Swaps an integrand for an equal expression on [3,T]."
+     },
+     {
+      "name": "intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivAt",
+      "role": "Integration by parts formula used in the inductive step."
+     },
+     {
+      "name": "Real.hasDerivAt_log",
+      "role": "Derivative of log, used to differentiate (log x)^{d+1}."
+     },
+     {
+      "name": "hasDerivAt_inv",
+      "role": "Derivative of 1/x, used to differentiate -1/x."
+     },
+     {
+      "name": "continuousAt_log",
+      "role": "Continuity of log away from 0, needed for the continuity hypotheses of integration by parts."
+     },
+     {
+      "name": "ContinuousOn.intervalIntegrable",
+      "role": "Gives integrability of u' and v' from their continuity on [3,T]."
+     },
+     {
+      "name": "intervalIntegral.integral_const_mul",
+      "role": "Pulls the factor -(d+1) out of the integral."
+     },
+     {
+      "name": "log_nonneg",
+      "role": "log T >= 0, so the boundary term (log T)^{d+1}/T is nonnegative and can be dropped."
+     },
+     {
+      "name": "mul_le_mul_of_nonneg_left",
+      "role": "Multiplies the induction-hypothesis bound by d >= 0."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "T > 3 (introduced as hT / Tgt3)",
+      "role": "The statement has no named hypotheses; the only one is this binder. It keeps the interval away from 0, so log and 1/x are continuous and differentiable there. It also gives log T >= 0 and fixes the orientation of the interval, so the oriented integral can be converted to the integral over (3,T)."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "kernel_ae_bound_on_Ioi"
+  },
+  "tendsto_natCast_cpow_zero_of_neg_re": {
+   "named": {
+    "mutants": [
+     "(w : ℂ) (hw : w.re < (0 : ℝ)) : Filter.Tendsto (fun (N : ℕ) => ↑N ^ w) Filter.atTop (nhds (1 : ℂ))",
+     "(w : ℂ) (hw : w.re < (0 : ℝ)) : Filter.Tendsto (fun (N : ℕ) =≥ ↑N ^ w) Filter.atTop (nhds (0 : ℂ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(w : ℂ) (hw : w.re < (0 : ℝ)) : Filter.Tendsto (fun (N : ℕ) => ↑N ^ w) Filter.atTop (nhds (1 : ℂ))",
+     "(w : ℂ) (hw : w.re < (0 : ℝ)) : Filter.Tendsto (fun (N : ℕ) =≥ ↑N ^ w) Filter.atTop (nhds (0 : ℂ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the complex exponent w has negative real part, then N^w goes to 0 as the natural number N grows without bound.",
+    "idea": "Convergence of a complex sequence to 0 is reduced to convergence of its norm to 0 (L0248). For N > 0 the norm of N^w is the real power N^{Re w} (L0244), so the problem becomes the real fact that x^{-c} → 0 as x → ∞ for c = -Re w > 0, composed with the fact that the cast ℕ → ℝ tends to infinity.",
+    "statement_latex": "Let $w \\in \\mathbb{C}$ with $\\operatorname{Re} w < 0$. Then $\\displaystyle \\lim_{N \\to \\infty,\\, N \\in \\mathbb{N}} N^{w} = 0$ in $\\mathbb{C}$, where $N^w$ is the complex power of $N$ viewed as a complex number.",
+    "ingredients": [
+     {
+      "name": "L0248",
+      "role": "Rewrites 'f → 0 in ℂ' as '‖f‖ → 0 in ℝ'."
+     },
+     {
+      "name": "L0244",
+      "role": "For N > 0, gives ‖N^w‖ = N^{Re w}, used to replace the norm eventually."
+     },
+     {
+      "name": "eventually_gt_atTop",
+      "role": "Supplies that N > 0 holds for all large N, so L0244 applies eventually."
+     },
+     {
+      "name": "tendsto_congr'",
+      "role": "Lets the limit statement be transferred between sequences that agree eventually."
+     },
+     {
+      "name": "neg_pos",
+      "role": "Turns Re w < 0 into 0 < -Re w."
+     },
+     {
+      "name": "tendsto_natCast_atTop_atTop",
+      "role": "The cast N ↦ (N : ℝ) tends to +∞."
+     },
+     {
+      "name": "tendsto_rpow_neg_atTop",
+      "role": "For c > 0, x^{-c} → 0 as real x → +∞."
+     },
+     {
+      "name": "Tendsto.comp",
+      "role": "Composes the real-power limit with the cast limit."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hw",
+      "role": "Re w < 0; gives the positive constant c = -Re w so that N^{Re w} = N^{-c} decays to 0. Without it the statement is false (e.g. w = 0 gives the constant 1)."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_ballDR"
+  },
+  "continuous_vertical_line": {
+   "named": {
+    "mutants": [
+     "(a : ℂ) : Continuous fun (τ : ℝ) =≥ ↑a.re + Complex.I * ↑τ"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℂ) : Continuous fun (τ : ℝ) =≥ ↑a.re + Complex.I * ↑τ"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For any fixed complex number a, the map sending a real number τ to the complex number Re(a) + iτ is continuous; it traces the vertical line through Re(a) in the complex plane.",
+    "idea": "The map is the sum of a constant function, τ ↦ Re(a) viewed as a complex number, and the function τ ↦ i·τ. The second is a constant times the continuous inclusion of ℝ into ℂ. Sums and products of continuous functions are continuous, and `simpa` matches the combined function to the goal. The statement is routine: it is the continuity of an affine parametrisation of a vertical line.",
+    "statement_latex": "For every $a \\in \\mathbb{C}$, the function $\\mathbb{R} \\to \\mathbb{C}$, $\\tau \\mapsto \\operatorname{Re}(a) + i\\,\\tau$, is continuous.",
+    "ingredients": [
+     {
+      "name": "continuous_const",
+      "role": "Constant functions are continuous. It is used for τ ↦ Re(a) and for the constant factor i."
+     },
+     {
+      "name": "Complex.continuous_ofReal",
+      "role": "The inclusion of ℝ into ℂ, τ ↦ (τ : ℂ), is continuous."
+     },
+     {
+      "name": "Continuous.mul",
+      "role": "A product of continuous functions is continuous, which gives continuity of τ ↦ i·τ."
+     },
+     {
+      "name": "Continuous.add",
+      "role": "A sum of continuous functions is continuous, which gives continuity of τ ↦ Re(a) + iτ."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Rezetaseries2t"
+  },
+  "lem_Z1split": {
+   "named": {
+    "mutants": [
+     "(delta : ℝ) (_hdelta : delta > (0 : ℝ)) (hdelta : delta < (1 : ℝ)) (rho : ℂ) (_h_rho_in_zeroZ : rho ∈ zeroZ) (h_rho_in_Zt : rho ∈ ZetaZerosNearPoint rho.im) : ∑ rho1 ∈ ⋯.toFinset, (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re =\n  (↑(analyticOrderAt riemannZeta rho).toNat / ((2 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho)).re +\n    ∑ rho1 ∈ ⋯.toFinset.erase rho,\n      (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re",
+     "(delta : ℝ) (_hdelta : delta > (0 : ℝ)) (hdelta : delta < (1 : ℝ)) (rho : ℂ) (_h_rho_in_zeroZ : rho ∈ zeroZ) : ∑ rho1 ∈ ⋯.toFinset, (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re =\n  (↑(analyticOrderAt riemannZeta rho).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho)).re +\n    ∑ rho1 ∈ ⋯.toFinset.erase rho,\n      (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(delta : ℝ) (_hdelta : delta > (0 : ℝ)) (hdelta : delta < (1 : ℝ)) (rho : ℂ) (_h_rho_in_zeroZ : rho ∈ zeroZ) (h_rho_in_Zt : rho ∈ ZetaZerosNearPoint rho.im) : ∑ rho1 ∈ ⋯.toFinset, (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re =\n  (↑(analyticOrderAt riemannZeta rho).toNat / ((2 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho)).re +\n    ∑ rho1 ∈ ⋯.toFinset.erase rho,\n      (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re",
+     "(delta : ℝ) (_hdelta : delta > (0 : ℝ)) (hdelta : delta < (1 : ℝ)) (rho : ℂ) (_h_rho_in_zeroZ : rho ∈ zeroZ) : ∑ rho1 ∈ ⋯.toFinset, (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re =\n  (↑(analyticOrderAt riemannZeta rho).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho)).re +\n    ∑ rho1 ∈ ⋯.toFinset.erase rho,\n      (↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑rho.im * Complex.I - rho1)).re"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "In a finite sum over the set L0154(Im ρ), the single term belonging to ρ can be pulled out, leaving the sum over the other elements; this is pure bookkeeping, nothing about zeta is used.",
+    "idea": "Write the finite set as ρ inserted into (set minus ρ) using Finset.insert_erase. Then apply Finset.sum_insert, which needs ρ to be absent from the erased set (Finset.notMem_erase). Membership of ρ in the finset comes from h_rho_in_Zt via Set.Finite.mem_toFinset.",
+    "statement_latex": "Let $\\delta\\in\\mathbb{R}$ with $\\delta>0$ and $\\delta<1$, and let $\\rho\\in\\mathbb{C}$ with $\\rho\\in L1090$ and $\\rho\\in Z_t$, where $t=\\operatorname{Im}\\rho$ and $Z_t := L0154(t)$, a finite set by L0155. Put $s = 1+\\delta+i t$ and $m(z) = \\operatorname{toNat}(\\operatorname{ord}_z \\zeta)$, where the analytic order is $\\infty \\mapsto 0$ under toNat. Then\n$$\\sum_{\\rho_1\\in Z_t} \\operatorname{Re}\\frac{m(\\rho_1)}{s-\\rho_1} \\;=\\; \\operatorname{Re}\\frac{m(\\rho)}{s-\\rho} \\;+\\; \\sum_{\\rho_1\\in Z_t\\setminus\\{\\rho\\}} \\operatorname{Re}\\frac{m(\\rho_1)}{s-\\rho_1}.$$",
+    "ingredients": [
+     {
+      "name": "L0155",
+      "role": "Shows L0154 (Im ρ) is finite, so it can be turned into a Finset to sum over."
+     },
+     {
+      "name": "Set.Finite.mem_toFinset",
+      "role": "Converts membership in the set L0154(Im ρ) to membership in its Finset."
+     },
+     {
+      "name": "Finset.insert_erase",
+      "role": "Rewrites the finset s as insert ρ (s.erase ρ), using ρ ∈ s."
+     },
+     {
+      "name": "Finset.sum_insert",
+      "role": "Splits the sum over insert ρ (s.erase ρ) into the ρ term plus the remaining sum."
+     },
+     {
+      "name": "Finset.notMem_erase",
+      "role": "Supplies the side condition ρ ∉ s.erase ρ needed by Finset.sum_insert."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "_hdelta",
+      "role": "δ > 0. Not used in the proof (the underscore prefix marks it unused)."
+     },
+     {
+      "name": "hdelta",
+      "role": "δ < 1. Not used in the proof either; the identity holds for every real δ."
+     },
+     {
+      "name": "_h_rho_in_zeroZ",
+      "role": "ρ ∈ L1090. Unused."
+     },
+     {
+      "name": "h_rho_in_Zt",
+      "role": "ρ ∈ L0154(Im ρ). The only hypothesis used: it puts ρ in the finset, which is needed to split its term off."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "helper_cpow_mul_cpow_neg_eq_cpow_sub"
+  },
+  "abs_zeta_inequality": {
+   "named": {
+    "mutants": [
+     "(t : ℝ) : ∏' (p : ℙ), ((1 : ℝ) + ↑↑p ^ (-(3 / 2 : ℝ)))⁻¹ ≤\n  ∏' (p : ℙ), ‖(1 : ℂ) - ↑↑p ^ (-(↑(3 : ℝ) / (3 : ℂ) + ↑t * Complex.I))‖⁻¹",
+     "(t : ℝ) : ∏' (p : ℙ), ((1 : ℝ) + ↑↑p ^ (-(3 / 2 : ℝ)))⁻¹ ≤\n  ∏' (p : ℙ), ‖(2 : ℂ) - ↑↑p ^ (-(↑(3 : ℝ) / (2 : ℂ) + ↑t * Complex.I))‖⁻¹"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(t : ℝ) : ∏' (p : ℙ), ((1 : ℝ) + ↑↑p ^ (-(3 / 2 : ℝ)))⁻¹ ≤\n  ∏' (p : ℙ), ‖(1 : ℂ) - ↑↑p ^ (-(↑(3 : ℝ) / (3 : ℂ) + ↑t * Complex.I))‖⁻¹",
+     "(t : ℝ) : ∏' (p : ℙ), ((1 : ℝ) + ↑↑p ^ (-(3 / 2 : ℝ)))⁻¹ ≤\n  ∏' (p : ℙ), ‖(2 : ℂ) - ↑↑p ^ (-(↑(3 : ℝ) / (2 : ℂ) + ↑t * Complex.I))‖⁻¹"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every real number t, the infinite product over the index set L1128 (a set of positive natural numbers p; by the Euler-product fact L1108 these are evidently the primes) of 1/(1 + p^{-3/2}) is at most the infinite product of 1/|1 - p^{-(3/2 + i t)}|.",
+    "idea": "The proof first shows that every factor on both sides is strictly positive, using L0250 for the right side, and that both products converge. Convergence on the left comes from L0947 with r = 3/2. Convergence on the right comes from the Euler-product fact L1108 at s = 3/2 + it, transferred to norms by L0945. It then repackages the factors as nonnegative reals (NNReal), compares them factor by factor with L0176, multiplies the inequalities with L0987, and converts back to ℝ with L0955.",
+    "statement_latex": "For all $t \\in \\mathbb{R}$: $\\displaystyle \\prod_{p \\in L1128} \\bigl(1 + p^{-3/2}\\bigr)^{-1} \\;\\le\\; \\prod_{p \\in L1128} \\bigl|\\,1 - p^{-(3/2 + i t)}\\bigr|^{-1}$, where both products are Lean unconditional infinite products (\\texttt{tprod}) in $\\mathbb{R}$, $p$ ranges over the elements of L1128 viewed as natural numbers, and $p^{-3/2}$ is the real power.",
+    "ingredients": [
+     {
+      "name": "L0176",
+      "role": "Pointwise inequality for each p: (1 + p^{-3/2})^{-1} ≤ |1 - p^{-(3/2+it)}|^{-1}."
+     },
+     {
+      "name": "L0250",
+      "role": "Each factor 1 - p^{-(3/2+it)} is nonzero. This gives positivity of the right-hand factors and is a hypothesis of L0945."
+     },
+     {
+      "name": "L0947",
+      "role": "Convergence (multipliability) of the left product ∏(1+p^{-r})^{-1}, applied with r = 3/2 > 1."
+     },
+     {
+      "name": "L1108",
+      "role": "Euler-product statement for Re s > 1. Only its first part, convergence of ∏(1 - p^{-s})^{-1} at s = 3/2 + it, is used."
+     },
+     {
+      "name": "L0945",
+      "role": "Turns convergence of the complex product ∏(1 - g_i)^{-1} into convergence of the product of norms ∏|1 - g_i|^{-1}."
+     },
+     {
+      "name": "L0948",
+      "role": "Transfers convergence of a positive real product to the same product viewed in NNReal."
+     },
+     {
+      "name": "L0987",
+      "role": "Monotonicity: if a(p) ≤ b(p) for all p and both NNReal products converge, then ∏a ≤ ∏b."
+     },
+     {
+      "name": "L0955",
+      "role": "Turns the inequality between NNReal products into the same inequality between their real coercions."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "re_tsum_ofReal"
+  },
+  "SmoothedChebyshevDirichlet_aux_integrable": {
+   "named": {
+    "mutants": [
+     "(SmoothingF : ℝ → ℝ) (diffSmoothingF : ContDiff ℝ (1 : WithTop ℕ∞) SmoothingF) (SmoothingFpos : ∀ x > (0 : ℝ), (0 : ℝ) ≤ SmoothingF x) (suppSmoothingF : Function.support SmoothingF ⊆ Set.Icc (1 / 2 : ℝ) (2 : ℝ)) (mass_one : ∫ (x : ℝ) in Set.Ioi (1 : ℝ), SmoothingF x / x = (1 : ℝ)) (ε : ℝ) (εpos : (0 : ℝ) < ε) (ε_lt_one : ε < (1 : ℝ)) (σ : ℝ) (σ_gt : (1 : ℝ) < σ) (σ_le : σ ≤ (2 : ℝ)) : MeasureTheory.Integrable\n  (fun (y : ℝ) => MellinTransform (fun (x : ℝ) => ↑(Smooth1 SmoothingF ε x)) (↑σ + ↑y * Complex.I)) MeasureTheory.volume",
+     "(SmoothingF : ℝ → ℝ) (diffSmoothingF : ContDiff ℝ (1 : WithTop ℕ∞) SmoothingF) (SmoothingFpos : ∀ x > (0 : ℝ), (0 : ℝ) ≤ SmoothingF x) (suppSmoothingF : Function.support SmoothingF ⊆ Set.Icc (1 / 2 : ℝ) (2 : ℝ)) (ε : ℝ) (εpos : (0 : ℝ) < ε) (ε_lt_one : ε < (1 : ℝ)) (σ : ℝ) (σ_gt : (1 : ℝ) < σ) (σ_le : σ ≤ (2 : ℝ)) : MeasureTheory.Integrable\n  (fun (y : ℝ) => MellinTransform (fun (x : ℝ) => ↑(Smooth1 SmoothingF ε x)) (↑σ + ↑y * Complex.I)) MeasureTheory.volume"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(SmoothingF : ℝ → ℝ) (diffSmoothingF : ContDiff ℝ (1 : WithTop ℕ∞) SmoothingF) (SmoothingFpos : ∀ x > (0 : ℝ), (0 : ℝ) ≤ SmoothingF x) (suppSmoothingF : Function.support SmoothingF ⊆ Set.Icc (1 / 2 : ℝ) (2 : ℝ)) (mass_one : ∫ (x : ℝ) in Set.Ioi (1 : ℝ), SmoothingF x / x = (1 : ℝ)) (ε : ℝ) (εpos : (0 : ℝ) < ε) (ε_lt_one : ε < (1 : ℝ)) (σ : ℝ) (σ_gt : (1 : ℝ) < σ) (σ_le : σ ≤ (2 : ℝ)) : MeasureTheory.Integrable\n  (fun (y : ℝ) => MellinTransform (fun (x : ℝ) => ↑(Smooth1 SmoothingF ε x)) (↑σ + ↑y * Complex.I)) MeasureTheory.volume",
+     "(SmoothingF : ℝ → ℝ) (diffSmoothingF : ContDiff ℝ (1 : WithTop ℕ∞) SmoothingF) (SmoothingFpos : ∀ x > (0 : ℝ), (0 : ℝ) ≤ SmoothingF x) (suppSmoothingF : Function.support SmoothingF ⊆ Set.Icc (1 / 2 : ℝ) (2 : ℝ)) (ε : ℝ) (εpos : (0 : ℝ) < ε) (ε_lt_one : ε < (1 : ℝ)) (σ : ℝ) (σ_gt : (1 : ℝ) < σ) (σ_le : σ ≤ (2 : ℝ)) : MeasureTheory.Integrable\n  (fun (y : ℝ) => MellinTransform (fun (x : ℝ) => ↑(Smooth1 SmoothingF ε x)) (↑σ + ↑y * Complex.I)) MeasureTheory.volume"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a fixed C^1 bump function F supported in [1/2, 2] with total multiplicative mass 1, and a fixed scale 0 < ε < 1, the Mellin transform of the smoothed function `Smooth1 F ε`, restricted to a vertical line Re s = σ with 1 < σ ≤ 2, is absolutely integrable along that line.",
+    "idea": "The lemma `MellinOfSmooth1b` gives a constant c > 0 with |𝓜(Smooth1 F ε)(s)| ≤ (c/ε)·1/|s|² on vertical strips. On the line s = σ + i t this is c/(ε(σ² + t²)), which is at most c/(ε(1 + t²)) because σ > 1, and t ↦ 1/(1 + t²) is integrable on ℝ. Measurability comes from continuity of the integrand, which follows from complex differentiability of the Mellin transform (`Smooth1MellinDifferentiable`), and dominated integrability (`Integrable.mono'`) then closes the proof. Note: `L0039`, `𝓜` and `Smooth1` are not defined in the code given. The simp steps (using `I_re`, `I_im`) treat `L0039` as the imaginary unit i, so y·L0039 = i y. `𝓜` appears to be the Mellin transform.",
+    "statement_latex": "Let $F:\\mathbb{R}\\to\\mathbb{R}$ be $C^1$, with $F(x)\\ge 0$ for all $x>0$, $\\operatorname{supp}F\\subseteq[1/2,2]$, and $\\int_{(0,\\infty)} \\frac{F(x)}{x}\\,dx = 1$. Let $0<\\varepsilon<1$ and $1<\\sigma\\le 2$. Then the function $y \\mapsto \\mathcal{M}\\big(x\\mapsto \\mathrm{Smooth1}(F,\\varepsilon,x)\\big)(\\sigma + y\\, i)$ is Lebesgue integrable on $\\mathbb{R}$. (Here $i$ stands for the undefined constant \\texttt{L0039}, which the proof treats as the imaginary unit.)",
+    "ingredients": [
+     {
+      "name": "MellinOfSmooth1b",
+      "role": "Supplies c > 0 with |𝓜(Smooth1 F ε)(s)| ≤ (c/ε)/|s|², valid for σ₁ ≤ Re s ≤ 2 (σ₁ > 0) and 0 < ε < 1. This is the decay bound used as the dominating function."
+     },
+     {
+      "name": "Integrable.mono'",
+      "role": "Reduces integrability to an a.e. norm bound by an integrable function, plus a.e.-strong measurability."
+     },
+     {
+      "name": "Integrable.const_mul",
+      "role": "The dominating function c/ε · 1/(1+t²) is integrable, being a constant multiple of an integrable function."
+     },
+     {
+      "name": "integrable_inv_one_add_sq",
+      "role": "States that t ↦ 1/(1+t²) is integrable on ℝ."
+     },
+     {
+      "name": "Continuous.aestronglyMeasurable",
+      "role": "Turns continuity of the integrand into the measurability needed by Integrable.mono'."
+     },
+     {
+      "name": "continuous_iff_continuousAt",
+      "role": "Reduces continuity to pointwise continuity at each t."
+     },
+     {
+      "name": "Smooth1MellinDifferentiable",
+      "role": "The Mellin transform of Smooth1 F ε is differentiable at s = σ + i t (Re s = σ > 1), hence continuous there."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "diffSmoothingF",
+      "role": "C^1 regularity of F. Needed by MellinOfSmooth1b for the 1/|s|² decay, and by Smooth1MellinDifferentiable."
+     },
+     {
+      "name": "SmoothingFpos",
+      "role": "Nonnegativity of F on (0,∞). Used only in Smooth1MellinDifferentiable."
+     },
+     {
+      "name": "suppSmoothingF",
+      "role": "Compact support in [1/2, 2]. Used in MellinOfSmooth1b and Smooth1MellinDifferentiable."
+     },
+     {
+      "name": "mass_one",
+      "role": "Normalization ∫ F(x)/x dx = 1. Used only in Smooth1MellinDifferentiable."
+     },
+     {
+      "name": "εpos",
+      "role": "ε > 0. Needed for the decay bound hc and for differentiability."
+     },
+     {
+      "name": "ε_lt_one",
+      "role": "ε < 1. Needed for the decay bound hc and for differentiability."
+     },
+     {
+      "name": "σ_gt",
+      "role": "σ > 1. Gives σ/2 > 0 and σ/2 ≤ σ for applying hc, supplies the Re s condition for differentiability, and gives σ² + t² ≥ 1 + t² for the final comparison."
+     },
+     {
+      "name": "σ_le",
+      "role": "σ ≤ 2. Supplies the upper bound Re s ≤ 2 required by hc."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "horizontal_line_in_segment"
+  },
+  "lem_calc_R_minus_r_prime": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (R : ℝ) (h_r_lt_R : r < R) : R - (r + R) / (2 : ℝ) = (R - r) / (2 : ℝ)",
+     "(r : ℝ) (R : ℝ) (h_r_pos : (0 : ℝ) < r) (h_r_lt_R : r < R) : R - (r + R) / (2 : ℝ) = (R - r) / (3 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (R : ℝ) (h_r_lt_R : r < R) : R - (r + R) / (2 : ℝ) = (R - r) / (2 : ℝ)",
+     "(r : ℝ) (R : ℝ) (h_r_pos : (0 : ℝ) < r) (h_r_lt_R : r < R) : R - (r + R) / (2 : ℝ) = (R - r) / (3 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For any real numbers r and R, the distance from R down to the midpoint of r and R is half the distance from r to R.",
+    "idea": "This is a pure algebraic identity: R - (r+R)/2 = (2R - r - R)/2 = (R - r)/2. `field_simp` clears the denominator 2 and `ring` checks the resulting polynomial identity. The hypotheses 0 < r and r < R are never used; the identity holds for all real r, R.",
+    "statement_latex": "For all $r, R \\in \\mathbb{R}$ with $0 < r$ and $r < R$: \\[ R - \\frac{r + R}{2} = \\frac{R - r}{2}. \\]",
+    "ingredients": [
+     {
+      "name": "field_simp",
+      "role": "Tactic that multiplies out the division by 2 so the goal becomes a denominator-free equation."
+     },
+     {
+      "name": "ring",
+      "role": "Tactic that proves the remaining identity by normalizing both sides as commutative-ring expressions."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_r_pos",
+      "role": "Assumes 0 < r. Not used in the proof; the identity holds without it."
+     },
+     {
+      "name": "h_r_lt_R",
+      "role": "Assumes r < R. Not used in the proof; the identity holds without it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "interval_membership"
+  },
+  "lem_rtriangle6": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (R : ℝ) (M : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) (hrR : r < R) (hM : M > (0 : ℝ)) (h_hyp : (R - r) * ‖F‖ ≤ (2 : ℝ) * M * r) : ‖F‖ < (2 : ℝ) * M * r / (R - r)",
+     "(r : ℝ) (R : ℝ) (M : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) (hrR : r < R) (hM : M > (0 : ℝ)) (h_hyp : (R - r) * ‖F‖ ≤ (3 : ℝ) * M * r) : ‖F‖ ≤ (2 : ℝ) * M * r / (R - r)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (R : ℝ) (M : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) (hrR : r < R) (hM : M > (0 : ℝ)) (h_hyp : (R - r) * ‖F‖ ≤ (2 : ℝ) * M * r) : ‖F‖ < (2 : ℝ) * M * r / (R - r)",
+     "(r : ℝ) (R : ℝ) (M : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) (hrR : r < R) (hM : M > (0 : ℝ)) (h_hyp : (R - r) * ‖F‖ ≤ (3 : ℝ) * M * r) : ‖F‖ ≤ (2 : ℝ) * M * r / (R - r)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If (R − r) times the size of a complex number F is at most 2Mr, and R is bigger than r, then the size of F is at most 2Mr divided by (R − r).",
+    "idea": "Since R − r > 0, divide both sides of the hypothesis (R − r)‖F‖ ≤ 2Mr by R − r using L0676; that lemma also needs the left side to be nonnegative, which L0542 supplies. The left side (R − r)‖F‖/(R − r) is then simplified to ‖F‖ with mul_div_cancel_left₀. This is a one-step algebraic rearrangement. The hypothesis hM (M > 0) is never used, and hr (r > 0) is used only to call L0542, although nonnegativity of (R − r)‖F‖ already follows from r < R.",
+    "statement_latex": "For all $r, R, M \\in \\mathbb{R}$ and $F \\in \\mathbb{C}$: if $0 < r$, $r < R$, $M > 0$, and $(R - r)\\,\\|F\\| \\le 2Mr$, then $\\|F\\| \\le \\dfrac{2Mr}{R - r}$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Derives R − r > 0 from r < R."
+     },
+     {
+      "name": "L0542",
+      "role": "Gives 0 ≤ (R − r)‖F‖, the nonnegativity side condition for L0676."
+     },
+     {
+      "name": "L0676",
+      "role": "Monotonicity of division by a positive number: from 0 ≤ a ≤ b and c > 0 it gives a/c ≤ b/c. Applied with c = R − r."
+     },
+     {
+      "name": "mul_div_cancel_left₀",
+      "role": "Rewrites (R − r)‖F‖/(R − r) to ‖F‖, given R − r ≠ 0."
+     },
+     {
+      "name": "ne_of_gt",
+      "role": "Converts R − r > 0 into R − r ≠ 0 for the cancellation lemma."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr",
+      "role": "0 < r. Used only as an argument to L0542. It is not mathematically needed, since r < R already gives the required nonnegativity."
+     },
+     {
+      "name": "hrR",
+      "role": "r < R. Gives R − r > 0, which is needed both to divide and to cancel."
+     },
+     {
+      "name": "hM",
+      "role": "M > 0. Unused in the proof; the result holds without it."
+     },
+     {
+      "name": "h_hyp",
+      "role": "The bound (R − r)‖F‖ ≤ 2Mr, which is divided by R − r to get the conclusion."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "complex_vonMangoldt_real_part_eq"
+  },
+  "poisson_kernel_integrable": {
+   "named": {
+    "mutants": [
+     "(x : ℝ) (hx : x = (0 : ℝ)) : MeasureTheory.Integrable (fun (t : ℝ) => (‖↑x + ↑t * Complex.I‖ ^ (2 : ℕ))⁻¹) MeasureTheory.volume",
+     "(x : ℝ) (hx : x ≠ (0 : ℝ)) : MeasureTheory.Integrable (fun (t : ℝ) => (‖↑x + ↑t * Complex.I‖ ^ (3 : ℕ))⁻¹) MeasureTheory.volume"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(x : ℝ) (hx : x = (0 : ℝ)) : MeasureTheory.Integrable (fun (t : ℝ) => (‖↑x + ↑t * Complex.I‖ ^ (2 : ℕ))⁻¹) MeasureTheory.volume",
+     "(x : ℝ) (hx : x ≠ (0 : ℝ)) : MeasureTheory.Integrable (fun (t : ℝ) => (‖↑x + ↑t * Complex.I‖ ^ (3 : ℕ))⁻¹) MeasureTheory.volume"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a nonzero real number x, the function t ↦ 1/|x + t·i|², that is t ↦ 1/(x² + t²), has a finite Lebesgue integral over the whole real line.",
+    "idea": "First rewrite |x + t·i|² as x² + t². Then split ℝ into (-∞,-1], [-1,1] and [1,∞). On [-1,1] the function is continuous, because x ≠ 0 keeps the denominator positive, so it is integrable there. On the two tails it is bounded by 1/t², which is integrable on [1,∞) via the power-function lemma for t^{-2} and on (-∞,-1] by reflecting t ↦ -t. The tail bounds come from L0967 and L0968, and the three pieces are glued back together with the union lemma for integrability.",
+    "statement_latex": "Let $x\\in\\mathbb{R}$ with $x\\neq 0$. Then $t\\mapsto \\bigl(\\lVert x + t\\cdot L0039\\rVert^2\\bigr)^{-1}$ is Lebesgue-integrable on $\\mathbb{R}$. Since the proof rewrites with \\texttt{Complex.norm\\_add\\_mul\\_I}, $L0039$ must be $i$, so this says $\\int_{\\mathbb{R}} \\frac{dt}{x^2+t^2}<\\infty$.",
+    "ingredients": [
+     {
+      "name": "Complex.norm_add_mul_I",
+      "role": "Gives |x + t i| = √(x² + t²). Combined with Real.sq_sqrt, this yields |x + t i|² = x² + t²."
+     },
+     {
+      "name": "Real.sq_sqrt",
+      "role": "Removes the square root once the radicand is known to be nonnegative."
+     },
+     {
+      "name": "sq_pos_of_ne_zero",
+      "role": "Gives x² > 0 from x ≠ 0, so the denominator x² + t² is never zero."
+     },
+     {
+      "name": "Continuous.inv₀",
+      "role": "Shows that 1/(x² + t²) is continuous on all of ℝ."
+     },
+     {
+      "name": "ContinuousOn.integrableOn_Icc",
+      "role": "A continuous function is integrable on a compact interval; applied to [-1,1]."
+     },
+     {
+      "name": "inv_le_inv₀",
+      "role": "Used to prove the pointwise bound 1/(x²+t²) ≤ 1/t² for t ≠ 0."
+     },
+     {
+      "name": "L0967",
+      "role": "Gives the tail bound 1/|x²+t²| ≤ 1/|t|² for t ≤ -1, stated with nonnegative-real norms."
+     },
+     {
+      "name": "L0968",
+      "role": "Gives the same tail bound for t ≥ 1."
+     },
+     {
+      "name": "integrableOn_Ioi_rpow_of_lt",
+      "role": "Shows t^{-2} is integrable on (1,∞), because -2 < -1."
+     },
+     {
+      "name": "MeasureTheory.IntegrableOn.comp_neg",
+      "role": "Reflects t ↦ -t to move integrability of 1/t² from (1,∞) to (-∞,-1)."
+     },
+     {
+      "name": "integrableOn_Iic_iff_integrableOn_Iio'",
+      "role": "Adds the single endpoint, turning (-∞,-1) into (-∞,-1]; a point has measure zero."
+     },
+     {
+      "name": "integrableOn_Ici_iff_integrableOn_Ioi'",
+      "role": "Adds the single endpoint, turning (1,∞) into [1,∞)."
+     },
+     {
+      "name": "Continuous.aestronglyMeasurable",
+      "role": "Provides the measurability part of integrability on each tail."
+     },
+     {
+      "name": "MeasureTheory.HasFiniteIntegral.mono'_enorm",
+      "role": "Comparison test: a function dominated by an integrable function has a finite integral."
+     },
+     {
+      "name": "MeasureTheory.IntegrableOn.union",
+      "role": "Combines integrability on (-∞,-1], [-1,1] and [1,∞)."
+     },
+     {
+      "name": "integrableOn_univ",
+      "role": "Identifies integrability on the whole space with plain integrability."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hx",
+      "role": "x ≠ 0 makes x² + t² > 0 for every t. This gives continuity, hence integrability on [-1,1]. Without it the function would be 1/t², which is not integrable near 0."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "nnreal_coe_tprod_eq_tprod_coe"
+  },
+  "abs_zeta_prod_prime": {
+   "named": {
+    "mutants": [
+     "(s : ℂ) (hs : (1 : ℝ) < s.re) : ‖riemannZeta s‖ = ∏' (p : ℙ), ‖(2 : ℂ) - ↑↑p ^ (-s)‖⁻¹",
+     "(s : ℂ) (hs : (1 : ℝ) ≤ s.re) : ‖riemannZeta s‖ = ∏' (p : ℙ), ‖(1 : ℂ) - ↑↑p ^ (-s)‖⁻¹"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(s : ℂ) (hs : (1 : ℝ) < s.re) : ‖riemannZeta s‖ = ∏' (p : ℙ), ‖(2 : ℂ) - ↑↑p ^ (-s)‖⁻¹",
+     "(s : ℂ) (hs : (1 : ℝ) ≤ s.re) : ‖riemannZeta s‖ = ∏' (p : ℙ), ‖(1 : ℂ) - ↑↑p ^ (-s)‖⁻¹"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a complex number s with real part greater than 1, the size of the Riemann zeta function at s equals the product, over the index type L1128, of the reciprocals of the sizes of 1 − p^(−s).",
+    "idea": "Start from L0180, which writes ‖ζ(s)‖ as the product of ‖(1 − p^(−s))⁻¹‖. Inside the product, replace each factor using L0169 (the norm of an inverse is the inverse of the norm). L0169 needs the factor to be nonzero, and L0977 supplies that.",
+    "statement_latex": "For all $s \\in \\mathbb{C}$ with $1 < \\operatorname{Re}(s)$: \\[ \\|\\zeta(s)\\| = \\prod'_{p : \\mathtt{L1128}} \\big\\|1 - (p:\\mathbb{N}:\\mathbb{C})^{-s}\\big\\|^{-1}, \\] where $\\prod'$ is Lean's unconditional infinite product `tprod` (it is defined to be 1 when the product does not converge) and $p$ is coerced from L1128 to $\\mathbb{N}$ and then to $\\mathbb{C}$.",
+    "ingredients": [
+     {
+      "name": "L0180",
+      "role": "Gives ‖ζ(s)‖ as the product of ‖(1 − p^(−s))⁻¹‖ when Re s > 1. This is the starting rewrite."
+     },
+     {
+      "name": "L0169",
+      "role": "Says ‖z⁻¹‖ = ‖z‖⁻¹ for z ≠ 0. It is applied to each factor of the product."
+     },
+     {
+      "name": "L0977",
+      "role": "Says 1 − p^(−s) ≠ 0 when Re s > 1, which is the side condition L0169 needs."
+     },
+     {
+      "name": "L1128",
+      "role": "The index type of the product. It is presumably the primes, but the code only shows that it coerces to ℕ."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "The condition Re s > 1. It is passed to L0180 to get the product formula and to L0977 to get that each factor is nonzero."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "lem_postrig"
+  },
+  "lem_f_prime_bound": {
+   "named": {
+    "mutants": [
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : (0 : ℝ) < M) (hR_analytic_pos : (0 : ℝ) < R_analytic) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_int_lt_R_analytic : r_int < R_analytic) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f (0 : ℂ) = (0 : ℂ)) (hRe_f_le_M : ∀ w ∈ Metric.closedBall (0 : ℂ) R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ ≤ (2 : ℝ) * r_int ^ (2 : ℕ) * M / ((R_analytic - r_int) * (r_int - r_z) ^ (2 : ℕ))",
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : (0 : ℝ) < M) (hR_analytic_pos : (0 : ℝ) < R_analytic) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_z_lt_r_int : r_z < r_int) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f (0 : ℂ) = (0 : ℂ)) (hRe_f_le_M : ∀ w ∈ Metric.closedBall (0 : ℂ) R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ ≤ (2 : ℝ) * r_int ^ (2 : ℕ) * M / ((R_analytic - r_int) * (r_int - r_z) ^ (2 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : (0 : ℝ) < M) (hR_analytic_pos : (0 : ℝ) < R_analytic) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_int_lt_R_analytic : r_int < R_analytic) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f (0 : ℂ) = (0 : ℂ)) (hRe_f_le_M : ∀ w ∈ Metric.closedBall (0 : ℂ) R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ ≤ (2 : ℝ) * r_int ^ (2 : ℕ) * M / ((R_analytic - r_int) * (r_int - r_z) ^ (2 : ℕ))",
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : (0 : ℝ) < M) (hR_analytic_pos : (0 : ℝ) < R_analytic) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_z_lt_r_int : r_z < r_int) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f (0 : ℂ) = (0 : ℂ)) (hRe_f_le_M : ∀ w ∈ Metric.closedBall (0 : ℂ) R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r_z) : ‖deriv f z‖ ≤ (2 : ℝ) * r_int ^ (2 : ℕ) * M / ((R_analytic - r_int) * (r_int - r_z) ^ (2 : ℕ))"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function is complex-differentiable on a neighbourhood of the closed disk of radius R_analytic, vanishes at 0, and has real part at most M on that disk, then its derivative is bounded by an explicit constant at every point of the smaller closed disk of radius r_z.",
+    "idea": "The proof is a single call to the project lemma L0638, which has exactly the same statement; every hypothesis is passed through unchanged. L0637 is therefore a verbatim restatement of L0638 and adds no mathematical content. The bound has the shape of a Borel–Carathéodory estimate (bounding |f| on the intermediate disk of radius r_int using only the upper bound on Re f) combined with a Cauchy estimate for f' on disks of radius r_int − r_z around points z with |z| ≤ r_z. The code does not show how L0638 is proved.",
+    "statement_latex": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ and $M, R, r_z, r_{\\mathrm{int}} \\in \\mathbb{R}$ with $0 < M$, $0 < R$, $0 < r_z < r_{\\mathrm{int}} < R$. Suppose there is an open set $U \\subseteq \\mathbb{C}$ with $\\overline{D}(0,R) \\subseteq U$ such that $f$ is complex-differentiable on $U$. Suppose also that $f(0) = 0$ and $\\operatorname{Re} f(w) \\le M$ for all $w$ with $|w| \\le R$. Then for every $z \\in \\mathbb{C}$ with $|z| \\le r_z$,\n$$|f'(z)| \\le \\frac{2\\, r_{\\mathrm{int}}^2\\, M}{(R - r_{\\mathrm{int}})\\,(r_{\\mathrm{int}} - r_z)^2}.$$",
+    "ingredients": [
+     {
+      "name": "L0638",
+      "role": "Has the identical statement. The whole proof is `exact L0638 ...` with all hypotheses forwarded."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM_pos",
+      "role": "Requires M > 0. It is forwarded to L0638. Since Re f(0) = 0 ≤ M, the hypotheses already force M ≥ 0, so this only rules out M = 0."
+     },
+     {
+      "name": "hR_analytic_pos",
+      "role": "Requires R_analytic > 0. It is forwarded to L0638. It is redundant, because it follows from 0 < r_z < r_int < R_analytic."
+     },
+     {
+      "name": "h_r_z_pos",
+      "role": "Requires r_z > 0, so the disk where the derivative is bounded is nondegenerate. Forwarded to L0638."
+     },
+     {
+      "name": "h_r_z_lt_r_int",
+      "role": "Requires r_z < r_int, so the denominator factor (r_int − r_z)^2 is positive. This leaves room for a Cauchy-type estimate around each point z. Forwarded to L0638."
+     },
+     {
+      "name": "h_r_int_lt_R_analytic",
+      "role": "Requires r_int < R_analytic, so the factor R_analytic − r_int is positive. This leaves room for a Borel–Carathéodory-type bound on the intermediate disk. Forwarded to L0638."
+     },
+     {
+      "name": "hf_domain",
+      "role": "Requires f to be complex-differentiable on an open set containing the closed disk of radius R_analytic. This makes f holomorphic there and its derivative meaningful. Forwarded to L0638."
+     },
+     {
+      "name": "hf0",
+      "role": "Requires the normalization f(0) = 0, which is needed for a bound in terms of M alone. Forwarded to L0638."
+     },
+     {
+      "name": "hRe_f_le_M",
+      "role": "Requires the one-sided bound Re f ≤ M on the closed disk of radius R_analytic. This is the only size control on f. Forwarded to L0638."
+     },
+     {
+      "name": "hz",
+      "role": "Places the evaluation point z in the closed disk of radius r_z. Forwarded to L0638."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "abs_le_abs_of_mem_uIcc_zero"
+  }
+ }
+}

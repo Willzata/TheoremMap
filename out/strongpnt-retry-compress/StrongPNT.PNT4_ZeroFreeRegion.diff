@@ -1,0 +1,278 @@
+--- a/StrongPNT.PNT4_ZeroFreeRegion
++++ b/StrongPNT.PNT4_ZeroFreeRegion
+@@ -4807,148 +4807,41 @@
+     ∀ (hfin : (zerosetKfRc (5 / (6 : ℝ)) c riemannZeta).Finite),
+       ∑ ρ ∈ hfin.toFinset, ((analyticOrderAt riemannZeta ρ).toNat : ℝ) ≤ C_2 * Real.log |t| := by
+   classical
+-  -- Constants from auxiliary bounds
+   obtain ⟨b, hb_gt1, hb_bound⟩ := zeta32upper
+   obtain ⟨a, ha_pos, ha_bound⟩ := zeta_low_332
+-  -- Radii
+-  let R1 : ℝ := 5 / 6
+-  let R : ℝ := 8 / 9
+-  let logRatio : ℝ := Real.log (R / R1)
+-  -- Define constant from b and a
+-  let u : ℝ := Real.log (b / a)
+-  let C2 : ℝ := max 2 ((1 + |u|) / logRatio)
+-  have hC2_gt_one : 1 < C2 := by
+-    have htwo_lt : (1 : ℝ) < 2 := by norm_num
+-    have hle : (2 : ℝ) ≤ C2 := by
+-      have := le_max_left (2 : ℝ) ((1 + |u|) / logRatio)
+-      simp [C2]
+-    exact lt_of_lt_of_le htwo_lt hle
+-  refine ⟨C2, hC2_gt_one, ?_⟩
++  have hL : 0 < Real.log ((8/9 : ℝ) / (5/6)) := Real.log_pos (by norm_num)
++  refine ⟨max 2 ((1 + |Real.log (b / a)|) / Real.log ((8/9 : ℝ) / (5/6))),
++    lt_max_of_lt_left (by norm_num), ?_⟩
+   intro t ht c hfin
+-  -- Numeric facts about radii
+-  have hR1_pos : 0 < R1 := by dsimp [R1]; norm_num
+-  have hR1_lt_R : R1 < R := by dsimp [R1, R]; norm_num
+-  have hR_lt_1 : R < 1 := by dsimp [R]; norm_num
+-  have hR_le_one : R ≤ (1 : ℝ) := by dsimp [R]; norm_num
+-  -- Analyticity on closedBall c 1: ζ is analytic off {1}, and the ball avoids 1 for |t|>1
+-  have ht1 : |t| > 1 := lt_trans (by norm_num) ht
+-  have h_f_analytic : ∀ z ∈ Metric.closedBall c 1, AnalyticAt ℂ riemannZeta z := by
+-    intro z hz
+-    have hz_ne_one : z ≠ (1 : ℂ) := (D1cinTt_pre t ht1) z (by simpa [c] using hz)
+-    exact zetaanalOnnot1 z hz_ne_one
+-  -- Nonzero at center
++  have ht1 : |t| > 1 := by linarith
++  have hb : 0 < b := by linarith
+   have h_nonzero : riemannZeta c ≠ 0 := by simpa [c] using zetacnot0 t
+-  -- Upper bound on |ζ| on closedBall c R with B = b * |t|
+-  have ht2 : |t| > 2 := by linarith
+-  have h_upper_on_ball1 : ∀ z ∈ Metric.closedBall c 1, ‖riemannZeta z‖ < b * |t| := by
+-    have h := hb_bound t ht2
+-    intro z hz; simpa [c] using h z (by simpa [c] using hz)
+-  have hf_le_B : ∀ z ∈ Metric.closedBall c R, ‖riemannZeta z‖ ≤ b * |t| := by
+-    intro z hz
+-    have hz1 : z ∈ Metric.closedBall c 1 :=
+-      (Metric.closedBall_subset_closedBall hR_le_one) hz
+-    exact le_of_lt (h_upper_on_ball1 z hz1)
+-  -- Show B = b * |t| > 1
+-  have hb_pos : 0 < b := lt_trans (by norm_num) hb_gt1
+-  have htabove1 : (1 : ℝ) ≤ |t| := le_of_lt ht1
+-  have hb_le_B : b ≤ b * |t| := by
+-    have := mul_le_mul_of_nonneg_left htabove1 (le_of_lt hb_pos)
+-    simpa [one_mul] using this
+-  have hBpos : 1 < b * |t| := lt_of_lt_of_le hb_gt1 hb_le_B
+-  -- Apply the Jensen-type bound centered at c, with R1=5/6, R=8/9
+-  have h_sum_bound :=
+-    lem_sum_m_rho_bound_c (B := b * |t|) (R := R) (R1 := R1)
+-      (hB := hBpos)
+-      (hR1_pos := hR1_pos)
+-      (hR1_lt_R := hR1_lt_R)
+-      (hR_lt_1 := hR_lt_1)
+-      (f := riemannZeta) (c := c)
+-      (h_f_analytic := h_f_analytic)
+-      (h_f_nonzero_at_zero := h_nonzero)
+-      (hf_le_B := hf_le_B)
+-      (hfin := hfin)
+-  -- Positivity of logRatio
+-  have hlogRatio_pos : 0 < logRatio := by
+-    have : 1 < R / R1 := by dsimp [R, R1]; norm_num
+-    exact Real.log_pos this
+-  -- Lower bound for |ζ c|
+-  have h_zeta_ge_a : a ≤ ‖riemannZeta c‖ := by
+-    simpa [c, mul_comm] using ha_bound t
+-  -- Now convert RHS to a multiple of log |t|
+-  -- First, bound the log of the quotient using a ≤ ‖ζ c‖
+-  have ht_abs_pos : 0 < |t| := lt_trans (by norm_num) ht
+-  have hζ_norm_pos : 0 < ‖riemannZeta c‖ := norm_pos_iff.mpr h_nonzero
+-  have hb_ne : (b : ℝ) ≠ 0 := ne_of_gt hb_pos
+-  have ht_abs_ne : (|t| : ℝ) ≠ 0 := ne_of_gt ht_abs_pos
+-  have ha_ne : a ≠ 0 := ne_of_gt ha_pos
+-  have hlog_split1 :
+-      Real.log ((b * |t|) / ‖riemannZeta c‖)
+-        = (Real.log b + Real.log |t|) - Real.log ‖riemannZeta c‖ := by
+-    have : Real.log (b * |t|) = Real.log b + Real.log |t| :=
+-      Real.log_mul hb_ne ht_abs_ne
+-    have :
+-        Real.log ((b * |t|) / ‖riemannZeta c‖)
+-          = Real.log (b * |t|) - Real.log ‖riemannZeta c‖ :=
+-      Real.log_div (by exact mul_ne_zero hb_ne ht_abs_ne) (ne_of_gt hζ_norm_pos)
+-    simp [this, Real.log_mul hb_ne ht_abs_ne]
+-  have hlog_div_eq : Real.log (b / a) = Real.log b - Real.log a :=
+-    Real.log_div hb_ne ha_ne
+-  have hlog_a_le : Real.log a ≤ Real.log ‖riemannZeta c‖ :=
+-    Real.log_le_log (by exact ha_pos) (by exact h_zeta_ge_a)
+-  have hneg : -(Real.log ‖riemannZeta c‖) ≤ -Real.log a := by
+-    simpa using (neg_le_neg hlog_a_le)
+-  have hRHS_le_const :
+-      Real.log ((b * |t|) / ‖riemannZeta c‖)
+-        ≤ Real.log |t| + Real.log (b / a) := by
+-    -- Rewrite LHS and RHS and use hneg
+-    have :
+-        (Real.log b + Real.log |t|) - Real.log ‖riemannZeta c‖
+-          ≤ (Real.log b + Real.log |t|) - Real.log a := by
+-      simpa [sub_eq_add_neg] using add_le_add_left hneg (Real.log b + Real.log |t|)
+-    simpa [hlog_split1, sub_eq_add_neg, add_comm, add_left_comm, add_assoc, hlog_div_eq]
+-      using this
+-  -- Divide by positive logRatio
+-  have hRHS1 :
+-      Real.log ((b * |t|) / ‖riemannZeta c‖) / logRatio
+-        ≤ (Real.log |t| + Real.log (b / a)) / logRatio := by
+-    exact div_le_div_of_nonneg_right hRHS_le_const (le_of_lt hlogRatio_pos)
+-  -- Bound additive constant by |u|
+-  have hlogt_ge_one : (1 : ℝ) ≤ Real.log |t| := by
+-    -- log |t| ≥ log 3 ≥ 1
+-    have h3le : (3 : ℝ) ≤ |t| := le_of_lt ht
+-    have hlog3_le : Real.log 3 ≤ Real.log |t| := Real.log_le_log (by norm_num) h3le
+-    have h_exp_le : Real.exp (1 : ℝ) ≤ 3 := le_of_lt lem_three_gt_e
+-    have hlog3_ge_one : (1 : ℝ) ≤ Real.log 3 :=
+-      (Real.le_log_iff_exp_le (by norm_num : 0 < (3 : ℝ))).mpr h_exp_le
+-    exact le_trans hlog3_ge_one hlog3_le
+-  have hadd_le : Real.log |t| + Real.log (b / a) ≤ (1 + |u|) * Real.log |t| := by
+-    have haux1 : Real.log (b / a) ≤ |u| := by simpa [u] using le_abs_self (Real.log (b / a))
+-    have haux2 : |u| ≤ |u| * Real.log |t| := by
+-      have hnonneg : 0 ≤ |u| := abs_nonneg _
+-      have h1le : (1 : ℝ) ≤ Real.log |t| := hlogt_ge_one
+-      simpa [one_mul] using (mul_le_mul_of_nonneg_left h1le hnonneg)
+-    calc
+-      Real.log |t| + Real.log (b / a)
+-          ≤ Real.log |t| + |u| := by exact add_le_add_left haux1 _
+-      _ ≤ Real.log |t| + (|u| * Real.log |t|) := by exact add_le_add_left haux2 _
+-      _ = (1 + |u|) * Real.log |t| := by ring
+-  have hRHS2 :
+-      (Real.log |t| + Real.log (b / a)) / logRatio
+-        ≤ ((1 + |u|) / logRatio) * Real.log |t| := by
+-    have := div_le_div_of_nonneg_right hadd_le (le_of_lt hlogRatio_pos)
+-    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this
+-  have hfinal :
+-      (∑ ρ ∈ hfin.toFinset, ((analyticOrderAt riemannZeta ρ).toNat : ℝ))
+-        ≤ ((1 + |u|) / logRatio) * Real.log |t| := by
+-    have := le_trans h_sum_bound hRHS1
+-    exact le_trans this hRHS2
+-  -- Compare with C2 * log |t|
+-  have hC2_ge : ((1 + |u|) / logRatio) ≤ C2 := by
+-    have := le_max_right (2 : ℝ) ((1 + |u|) / logRatio)
+-    simp [C2]
+-  have hlogt_nonneg : 0 ≤ Real.log |t| := le_trans (by norm_num) hlogt_ge_one
+-  have hscale := mul_le_mul_of_nonneg_right hC2_ge hlogt_nonneg
+-  exact le_trans hfinal hscale
++  have h_up := hb_bound t (by linarith)
++  have h_sum_bound := lem_sum_m_rho_bound_c (b * |t|) (8/9) (5/6) (by nlinarith)
++    (by norm_num) (by norm_num) (by norm_num) riemannZeta c
++    (fun z hz => zetaanalOnnot1 z ((D1cinTt_pre t ht1) z (by simpa [c] using hz))) h_nonzero
++    (by
++      intro z hz
++      have hz1 : z ∈ Metric.closedBall c 1 :=
++        Metric.closedBall_subset_closedBall (by norm_num : (8/9 : ℝ) ≤ 1) hz
++      exact (by simpa [c] using h_up z (by simpa [c] using hz1) : ‖riemannZeta z‖ < b * |t|).le)
++    hfin
++  have ha : a ≤ ‖riemannZeta c‖ := by simpa [c, mul_comm] using ha_bound t
++  have hlogt : 1 ≤ Real.log |t| := by
++    rw [Real.le_log_iff_exp_le (by linarith)]; linarith [lem_three_gt_e]
++  have hkey : Real.log (b * |t| / ‖riemannZeta c‖)
++      ≤ (1 + |Real.log (b / a)|) * Real.log |t| := by
++    rw [Real.log_div (mul_ne_zero hb.ne' (by linarith : (0:ℝ) < |t|).ne')
++      (norm_ne_zero_iff.mpr h_nonzero),
++      Real.log_mul hb.ne' (by linarith : (0:ℝ) < |t|).ne']
++    nlinarith [mul_le_mul_of_nonneg_left hlogt (abs_nonneg (Real.log (b / a))),
++      le_abs_self (Real.log (b / a)), Real.log_div hb.ne' ha_pos.ne',
++      Real.log_le_log ha_pos ha]
++  calc _ ≤ _ := h_sum_bound
++    _ ≤ (1 + |Real.log (b / a)|) * Real.log |t| / Real.log ((8/9 : ℝ) / (5/6)) :=
++        div_le_div_of_nonneg_right hkey hL.le
++    _ = (1 + |Real.log (b / a)|) / Real.log ((8/9 : ℝ) / (5/6)) * Real.log |t| := by ring
++    _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (by linarith)
+ 
+ lemma lem_sumKdeltatlogt :
+   ∃ C_3 > 1, ∀ (t : ℝ) (ht : |t| > 3),
+@@ -5010,77 +4903,25 @@
+     ∀ z : ℂ, 1 - deltaz_t t ≤ z.re ∧ z.re ≤ 3/2 ∧ z.im = t →
+       (∑ ρ ∈ hfin.toFinset, ((analyticOrderAt riemannZeta ρ).toNat : ℝ) / ‖z - ρ‖) ≤
+       C_4 * Real.log |t|^2 := by
+-  -- Apply lem_sumKdeltatlogt to get C_3
+   obtain ⟨C_3, hC_3_gt, hC_3⟩ := lem_sumKdeltatlogt
+-
+-  -- Define C_4 large enough to absorb constant factors
+-  use max (100 * C_3 / zerofree_constant) 2
+-
+-  constructor
+-  · exact lt_max_of_lt_right (by norm_num : (2 : ℝ) > 1)
+-
+-  · intro t ht c hfin z hz
+-    -- Apply the bound from lem_sumKdeltatlogt
+-    have h_bound := hC_3 t ht hfin z hz
+-
+-    -- Essential positivity conditions
+-    have h_t_pos : 0 < |t| := by linarith [ht, abs_nonneg t]
+-    have h_log_t_pos : 0 < Real.log |t| := Real.log_pos (by linarith [ht] : (1 : ℝ) < |t|)
+-    have hC_3_pos : 0 < C_3 := lt_trans zero_lt_one hC_3_gt
+-    have h_zerofree_pos : 0 < zerofree_constant := zerofree_constant_pos
+-
+-    -- Key bound: log(|t| + 2) ≤ 2 * log|t| for |t| > 3
+-    have h_log_bound : Real.log (|t| + 2) ≤ 2 * Real.log |t| := by
+-      have h_ineq : |t| + 2 ≤ 2 * |t| := by linarith [ht]
+-      have h_log_ineq := Real.log_le_log (by linarith [abs_nonneg t] : 0 < |t| + 2) h_ineq
+-      rw [Real.log_mul (by norm_num) (ne_of_gt h_t_pos)] at h_log_ineq
+-      have h_log2_bound : Real.log 2 ≤ Real.log |t| :=
+-        Real.log_le_log (by norm_num) (by linarith [ht] : (2 : ℝ) ≤ |t|)
+-      linarith [h_log_ineq]
+-
+-    -- Use the definition of deltaz_t to bound the key ratio
+-    have h_deltaz_eq : deltaz_t t = (zerofree_constant / 20) / Real.log (|t| + 2) := by
+-      simp [deltaz_t, deltaz, Complex.mul_I_im]
+-
+-    -- The key insight: bound C_3 / deltaz_t t * log|t| using the definition and log bound
+-    have h_main_bound : C_3 / deltaz_t t * Real.log |t| ≤
+-                        40 * C_3 / zerofree_constant * (Real.log |t|)^2 := by
+-      -- Substitute deltaz_t definition
+-      rw [h_deltaz_eq]
+-
+-      -- Use basic division properties to rewrite
+-      have h_div_rewrite : C_3 / ((zerofree_constant / 20) / Real.log (|t| + 2)) =
+-                          C_3 * Real.log (|t| + 2) * 20 / zerofree_constant := by
+-        field_simp [ne_of_gt h_zerofree_pos, ne_of_gt (Real.log_pos (by linarith [abs_nonneg t] : (1 : ℝ) < |t| + 2))]
+-        ring
+-
+-      rw [h_div_rewrite]
+-      -- Now bound using the logarithm inequality
+-      have h_pos_factor : 0 ≤ C_3 * 20 / zerofree_constant :=
+-        div_nonneg (mul_nonneg (le_of_lt hC_3_pos) (by norm_num)) (le_of_lt h_zerofree_pos)
+-
+-      calc C_3 * Real.log (|t| + 2) * 20 / zerofree_constant * Real.log |t|
+-          = C_3 * 20 / zerofree_constant * Real.log (|t| + 2) * Real.log |t| := by ring
+-      _ ≤ C_3 * 20 / zerofree_constant * (2 * Real.log |t|) * Real.log |t| := by
+-          exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h_log_bound h_pos_factor)
+-                (le_of_lt h_log_t_pos)
+-      _ = 40 * C_3 / zerofree_constant * (Real.log |t|)^2 := by simp [pow_two]; ring
+-
+-    -- Final bound using C_4 definition
+-    calc (∑ ρ ∈ hfin.toFinset, ((analyticOrderAt riemannZeta ρ).toNat : ℝ) / ‖z - ρ‖)
+-        ≤ C_3 / deltaz_t t * Real.log |t| := h_bound
+-    _ ≤ 40 * C_3 / zerofree_constant * (Real.log |t|)^2 := h_main_bound
+-    _ ≤ max (100 * C_3 / zerofree_constant) 2 * (Real.log |t|)^2 := by
+-        have h_factor_bound : 40 * C_3 / zerofree_constant ≤ max (100 * C_3 / zerofree_constant) 2 := by
+-          have h_coeff_ineq : 40 * C_3 ≤ 100 * C_3 := by
+-            -- Use mul_le_mul_of_nonneg_right: if a ≤ b and 0 ≤ c, then a * c ≤ b * c
+-            have h_coeff : (40 : ℝ) ≤ 100 := by norm_num
+-            exact mul_le_mul_of_nonneg_right h_coeff (le_of_lt hC_3_pos)
+-          have h_div_ineq : 40 * C_3 / zerofree_constant ≤ 100 * C_3 / zerofree_constant := by
+-            -- Apply division monotonicity
+-            exact div_le_div_of_nonneg_right h_coeff_ineq (le_of_lt h_zerofree_pos)
+-          exact le_trans h_div_ineq (le_max_left _ _)
+-        exact mul_le_mul_of_nonneg_right h_factor_bound (sq_nonneg _)
++  refine ⟨max (100 * (C_3 / zerofree_constant)) 2, lt_max_of_lt_right (by norm_num), ?_⟩
++  intro t ht c hfin z hz
++  refine (hC_3 t ht hfin z hz).trans ?_
++  have hL : 0 < Real.log |t| := Real.log_pos (by linarith)
++  have h_log_bound : Real.log (|t| + 2) ≤ 2 * Real.log |t| := by
++    have := Real.log_le_log (by positivity) (show |t| + 2 ≤ 2 * |t| by linarith)
++    rw [Real.log_mul (by norm_num) (ne_of_gt (by linarith))] at this
++    linarith [Real.log_le_log (by norm_num) (show (2:ℝ) ≤ |t| by linarith)]
++  have hk : 0 ≤ C_3 / zerofree_constant := div_nonneg (by linarith) zerofree_constant_pos.le
++  have e : C_3 / deltaz_t t = 20 * (C_3 / zerofree_constant) * Real.log (|t| + 2) := by
++    rw [show deltaz_t t = zerofree_constant / 20 / Real.log (|t| + 2) by
++      simp [deltaz_t, deltaz, Complex.mul_I_im], div_div_eq_mul_div, div_div_eq_mul_div]
++    ring
++  rw [e]
++  have hm := le_max_left (100 * (C_3 / zerofree_constant)) 2
++  nlinarith [mul_le_mul_of_nonneg_left h_log_bound (mul_nonneg hk hL.le),
++    mul_le_mul_of_nonneg_right hm (sq_nonneg (Real.log |t|)),
++    mul_nonneg hk (sq_nonneg (Real.log |t|))]
+ 
+ 
+ lemma lem_logDerivZetalogt0 :

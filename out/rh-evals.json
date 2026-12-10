@@ -1,0 +1,4118 @@
+{
+ "summaries": 1500,
+ "mechanical_pass": "903/1500",
+ "mechanical_failures": {
+  "UpperTheory.Zero.LLC.Pr.dual": {
+   "bad_identifiers": [
+    "LanglandsDataDualGL"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.OpenLiteratureStatements": {
+   "bad_ingredients": [
+    "UpperTheory.One.M.Row",
+    "UpperTheory.Zero.LLC.RecTExists"
+   ],
+   "bad_identifiers": [
+    "UpperTheory.One.M.Row",
+    "UpperTheory.Zero.LLC.RecTExists",
+    "UpperTheory.One.M.Row",
+    "M.Row",
+    "LLC.RecTExists"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.OpenImageCondition": {
+   "bad_ingredients": [
+    "UpperTheory.V.Z.Win.RowT"
+   ],
+   "bad_identifiers": [
+    "UpperTheory.V.Z.Win.RowT",
+    "UpperTheory.V.Z.Win.RowT",
+    "RowT",
+    "RowT"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.ab_mul_n_st_of_literature": {
+   "bad_identifiers": [
+    "AbMulNSt",
+    "AbMulNSt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.good_chern_weil_of_literature": {
+   "bad_identifiers": [
+    "GoodChernWeil",
+    "GoodChernWeil"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.unitary_irreducible_admissible_of_literature": {
+   "bad_identifiers": [
+    "UnitaryIrreducibleAdmissible"
+   ]
+  },
+  "UpperTheory.EveryCharacter": {
+   "bad_identifiers": [
+    "LFunction"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.nadel_vanishing_and_non_klt_divisor_of_literature": {
+   "bad_identifiers": [
+    "NadelVanishingAndNonKltDivisor"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.principalisation_of_literature": {
+   "bad_identifiers": [
+    "Principalisation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.weil_theta_convergence_of_literature": {
+   "bad_identifiers": [
+    "WeilThetaConvergence"
+   ]
+  },
+  "UpperTheory.One.Join.cm_abelian_inputs_from_literature": {
+   "bad_ingredients": [
+    "UpperTheory.LiteratureTheorems.grothendieck_deformation_of_open",
+    "UpperTheory.LiteratureTheorems.abelian_de_rham_of_open",
+    "UpperTheory.LiteratureTheorems.dual_abelian_scheme_of_open",
+    "UpperTheory.LiteratureTheorems.elliptic_main_theorem_cm_of_open",
+    "UpperTheory.LiteratureTheorems.hilbert_class_field_j_of_open",
+    "UpperTheory.LiteratureTheorems.siegel_klingen_deligne_ribet_of_open",
+    "UpperTheory.LiteratureTheorems.partial_zeta_functional_equation_of_open",
+    "UpperTheory.LiteratureTheorems.hecke_tate_functional_equation_of_open"
+   ],
+   "bad_identifiers": [
+    "UpperTheory.V.Z.Win.RowT",
+    "LiteratureCMHypothesis",
+    "LiteratureCMHypothesis"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.formal_algebraisation_of_literature": {
+   "bad_identifiers": [
+    "FormalAlgebraisation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.gelfand_kazhdan_dual_of_literature": {
+   "bad_ingredients": [
+    "UpperTheory.LiteratureTheorems.jacquet_shalika_rigidity_of_literature",
+    "UpperTheory.LiteratureTheorems.cusp_forms_bounded_gl_of_literature"
+   ],
+   "bad_identifiers": [
+    "jacquet_shalika_rigidity_of_literature",
+    "cusp_forms_bounded_gl_of_literature",
+    "gelfandKazhdanDual_of_rigidity",
+    "GelfandKazhdanDual"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.local_tate_duality_k_of_literature": {
+   "bad_identifiers": [
+    "LocalTateDualityK",
+    "LocalTateDualityK"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.ht_card_of_literature": {
+   "bad_identifiers": [
+    "HtCard",
+    "HtCardProof.htCard",
+    "HtCard"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.arith_hilbert_samuel_of_literature": {
+   "bad_identifiers": [
+    "GlobalTheory.Published.Principalisation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.abelian_lifting_of_literature": {
+   "bad_identifiers": [
+    "AbelianLifting"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.landherr_st_of_literature": {
+   "bad_identifiers": [
+    "LandherrSt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hasse_norm_st_of_literature": {
+   "bad_identifiers": [
+    "HasseNormSt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.clozel_purity_of_literature": {
+   "bad_identifiers": [
+    "ClozelPurity"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.vol_nef_of_literature": {
+   "bad_identifiers": [
+    "ArithHilbertSamuel",
+    "ArithHilbertSamuel.volNef",
+    "VolNef",
+    "VolNef"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.local_finiteness_k_of_literature": {
+   "bad_identifiers": [
+    "LocalFinitenessK",
+    "top_locfin",
+    "LocalFinitenessK",
+    "LocalFinitenessK"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.fontaine_bcris_of_literature": {
+   "bad_identifiers": [
+    "FontaineBcris"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.semistable_reduction_st_of_literature": {
+   "bad_identifiers": [
+    "SemistableReductionSt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.dual_abelian_scheme_of_literature": {
+   "bad_identifiers": [
+    "DualAbelianScheme"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.induced_simple_lowest_alcove_of_literature": {
+   "bad_identifiers": [
+    "InducedSimpleLowestAlcove"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.local_euler_char_k_of_literature": {
+   "bad_identifiers": [
+    "LocalEulerCharK",
+    "top_euler",
+    "LocalEulerCharK"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.semi_abelian_hom_extension_of_literature": {
+   "bad_identifiers": [
+    "semiAbelianHomExtension_holds"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.flath_tensor_product_of_literature": {
+   "bad_identifiers": [
+    "FlathTensorProduct"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.heckeTateFunctionalEquation'": {
+   "bad_identifiers": [
+    "HeckeTateFunctionalEquation",
+    "heckeTateFE",
+    "HeckeTateFunctionalEquation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.bhatt_scholze_integral_of_literature": {
+   "bad_identifiers": [
+    "BhattScholzeIntegral"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.toroidal_compactification_of_literature": {
+   "bad_identifiers": [
+    "ToroidalCompactification"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.bloch_kato_local_of_literature": {
+   "bad_identifiers": [
+    "BlochKatoLocal"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.principal_polarisation_one_section_of_literature": {
+   "bad_identifiers": [
+    "principalPolarisationOneSection"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.join_out_of_literature": {
+   "bad_ingredients": [
+    "UpperTheory.LiteratureTheorems.ellipticMainTheoremCM'",
+    "UpperTheory.LiteratureTheorems.hilbertClassFieldJ'",
+    "UpperTheory.LiteratureTheorems.siegel_klingen_deligne_ribet_of_literature",
+    "UpperTheory.LiteratureTheorems.partial_zeta_functional_equation_of_literature"
+   ],
+   "bad_identifiers": [
+    "JoinOut",
+    "JoinOut"
+   ]
+  },
+  "GlobalTheory.VB.det": {
+   "bad_ingredients": [
+    "detUnit"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso": {
+   "bad_ingredients": [
+    "IsGen"
+   ]
+  },
+  "GlobalTheory.IsNef": {
+   "bad_ingredients": [
+    "IsLB"
+   ],
+   "bad_identifiers": [
+    "IsLB",
+    "IsLB"
+   ]
+  },
+  "Reformulated.AlgebraicInfinityType.InfinityType.IsAlgebraic": {
+   "bad_identifiers": [
+    "sub_int"
+   ]
+  },
+  "Reformulated.AlgebraicInfinityType.InfinityType.IsRegular": {
+   "bad_identifiers": [
+    "Multiset.Nodup"
+   ]
+  },
+  "GlobalTheory.Published.ChernDegree": {
+   "bad_ingredients": [
+    "inter"
+   ],
+   "bad_identifiers": [
+    "Dv",
+    "inter"
+   ]
+  },
+  "GlobalTheory.IsBig": {
+   "bad_ingredients": [
+    "LB.IsLB"
+   ],
+   "bad_identifiers": [
+    "IsLB"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Out.nonzeroLocus": {
+   "bad_ingredients": [
+    "supremum",
+    "of",
+    "opens"
+   ]
+  },
+  "GlobalTheory.LB.secAddCommGroup": {
+   "bad_ingredients": [
+    "addCommGroup"
+   ],
+   "bad_identifiers": [
+    "f",
+    "f"
+   ]
+  },
+  "GlobalTheory.secToPow": {
+   "bad_ingredients": [
+    "Sec.compat"
+   ]
+  },
+  "GlobalTheory.IsAmpleLB": {
+   "bad_ingredients": [
+    "LB.IsLB"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Semi.LB.isLB_pull": {
+   "bad_identifiers": [
+    "abbrev"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.GR.ZarhinStatement": {
+   "bad_identifiers": [
+    "KTriv"
+   ]
+  },
+  "PositivityTheory.HtPt.Narrow.zarhin": {
+   "bad_identifiers": [
+    "DualAbelianScheme"
+   ]
+  },
+  "GlobalTheory.CechPic.cls_pull": {
+   "bad_identifiers": [
+    "LB.pull"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.zarhin_statement": {
+   "bad_identifiers": [
+    "GlobalTheory.Published.DualAbelianScheme"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Rec.eventually_sec_of_ample_add": {
+   "bad_ingredients": [
+    "IsAmpleLB.eventually_exists_mem_nonzeroLocus_le"
+   ],
+   "bad_identifiers": [
+    "eventually_exists_mem_nonzeroLocus_le"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Gaga.gagaSections": {
+   "bad_identifiers": [
+    "GagaSections",
+    "holomorphic_local_sections_compatible"
+   ]
+  },
+  "GlobalTheory.strHom": {
+   "bad_ingredients": [
+    "Scheme.toSpecΓ"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Level": {
+   "bad_ingredients": [
+    "Ideal.map"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.SAB.G": {
+   "bad_ingredients": [
+    "Host.bar",
+    "Host.w0",
+    "IsSymmetric"
+   ],
+   "bad_identifiers": [
+    "rt",
+    "rt0"
+   ]
+  },
+  "GlobalTheory.Published.SerreHolomorphicSections": {
+   "bad_ingredients": [
+    "AnRead.secVal_mem_holSec"
+   ]
+  },
+  "GlobalTheory.Published.KawamataViehweg": {
+   "bad_identifiers": [
+    "N.IsLB",
+    "IsLB"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.serre_holomorphic_sections_of_literature": {
+   "bad_identifiers": [
+    "serreHolomorphicSections_holds"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum": {
+   "bad_ingredients": [
+    "LinearMap.BilinForm.baseChange",
+    "IsCMField.complexConj"
+   ]
+  },
+  "GlobalTheory.Discrepancy.KltAt": {
+   "bad_ingredients": [
+    "DivOver.Through",
+    "Scheme.functionField"
+   ],
+   "bad_identifiers": [
+    "Through"
+   ]
+  },
+  "GlobalTheory.HermLB.B": {
+   "bad_ingredients": [
+    "IsLB"
+   ],
+   "bad_identifiers": [
+    "IsLB",
+    "IsLB"
+   ]
+  },
+  "GlobalTheory.HermLB.IsSelfInter": {
+   "bad_ingredients": [
+    "IsArithHeight"
+   ],
+   "bad_identifiers": [
+    "IsArithHeight"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum.q": {
+   "bad_ingredients": [
+    "LinearMap.BilinForm.baseChange"
+   ]
+  },
+  "GlobalTheory.HermLB.shift": {
+   "bad_identifiers": [
+    "Weight"
+   ]
+  },
+  "GlobalTheory.Published.ArBirational": {
+   "bad_ingredients": [
+    "HermLB.pull"
+   ],
+   "bad_identifiers": [
+    "HermLB.pull",
+    "IsArithHeight"
+   ]
+  },
+  "GlobalTheory.CompHS.TorFlag": {
+   "bad_identifiers": [
+    "Snc"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum.p": {
+   "bad_ingredients": [
+    "LinearMap.BilinForm.baseChange"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Moduli.XF": {
+   "bad_ingredients": [
+    "Coeff.le",
+    "Moduli.s"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum.mult": {
+   "bad_identifiers": [
+    "dom"
+   ]
+  },
+  "GlobalTheory.CompHt.dimFlag": {
+   "bad_identifiers": [
+    "dimFl",
+    "dimFl",
+    "rank"
+   ]
+  },
+  "GlobalTheory.AllWt.Weight": {
+   "bad_identifiers": [
+    "rank"
+   ]
+  },
+  "Formalism.L2.Pj.FlagVar": {
+   "bad_identifiers": [
+    "Dw.p"
+   ]
+  },
+  "Formalism.L2.Pj.genPt": {
+   "bad_identifiers": [
+    "IsIrreducible.genericPoint"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.YY": {
+   "bad_ingredients": [
+    "TopEigen",
+    "Lies"
+   ],
+   "bad_identifiers": [
+    "TopEigen",
+    "Lies",
+    "TopEigen"
+   ]
+  },
+  "Formalism.L2.Pj.Ix": {
+   "bad_identifiers": [
+    "none"
+   ]
+  },
+  "GlobalTheory.CompHS.TorFlag.Y": {
+   "bad_identifiers": [
+    "Snc"
+   ]
+  },
+  "Formalism.L2.Pj.algKap": {
+   "bad_ingredients": [
+    "toAlgebra"
+   ],
+   "bad_identifiers": [
+    "toAlgebra"
+   ]
+  },
+  "Formalism.L2.Pj.ex_add": {
+   "bad_identifiers": [
+    "none"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.multAt": {
+   "bad_ingredients": [
+    "primeCompl"
+   ]
+  },
+  "PositivityTheory.ResPlug.GBnd.gBoundary": {
+   "bad_ingredients": [
+    "List.Nodup.getElem_inj_iff"
+   ],
+   "bad_identifiers": [
+    "Finset.toList"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.IsSmoothHerm": {
+   "bad_identifiers": [
+    "pos"
+   ]
+  },
+  "GlobalTheory.LogKS.interior": {
+   "bad_ingredients": [
+    "opensRange"
+   ],
+   "bad_identifiers": [
+    "opensRange",
+    "j",
+    "jQ"
+   ]
+  },
+  "GlobalTheory.T.nonempty_integralFlagModel_of_smooth_coefficientField": {
+   "bad_identifiers": [
+    "FieldFlag",
+    "FlagCover"
+   ]
+  },
+  "GlobalTheory.Toroidal.genι": {
+   "bad_identifiers": [
+    "ab_gen"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.π": {
+   "bad_identifiers": [
+    "TopEigen",
+    "Lies"
+   ]
+  },
+  "GlobalTheory.Toroidal.genBd": {
+   "bad_ingredients": [
+    "isOpenEmbedding",
+    "isOpen_range"
+   ]
+  },
+  "GlobalTheory.LogKS.coe_interior": {
+   "bad_ingredients": [
+    "ab_gen"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.proper": {
+   "bad_ingredients": [
+    "TopEigen",
+    "Lies"
+   ],
+   "bad_identifiers": [
+    "TopEigen"
+   ]
+  },
+  "GlobalTheory.ThetaNormal.hasTheta_of_smooth": {
+   "bad_identifiers": [
+    "HasTheta",
+    "HasTheta",
+    "HasTheta"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.F": {
+   "bad_identifiers": [
+    "Lies",
+    "TopEigen"
+   ]
+  },
+  "GlobalTheory.CompHS.TorFlagEx.pushInvertible_of_hasTheta": {
+   "bad_identifiers": [
+    "Y.m0",
+    "HasTheta",
+    "allSixLaws"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.genDeg": {
+   "bad_ingredients": [
+    "Ideal.map"
+   ],
+   "bad_identifiers": [
+    "intNum",
+    "intNum"
+   ]
+  },
+  "GlobalTheory.CompHS.commonLL": {
+   "bad_identifiers": [
+    "tr"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.IsHorizontal": {
+   "bad_ingredients": [
+    "Ideal.comap"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.IsSmallH": {
+   "bad_identifiers": [
+    "A.smul"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.ptsIntegral": {
+   "bad_ingredients": [
+    "Exists.choose"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.ArithKleiman.Statement": {
+   "bad_identifiers": [
+    "IsIntersectionFamily"
+   ]
+  },
+  "PositivityTheory.MbAis.DenseCurves.main": {
+   "bad_identifiers": [
+    "DenseBoundedHeight.main",
+    "HeightComparison.main",
+    "heightRecR_full"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.ptY": {
+   "bad_ingredients": [
+    "GlobalTheory.FlagMod.FlagCover.rep",
+    "field",
+    "rep",
+    "of",
+    "FlagCover"
+   ],
+   "bad_identifiers": [
+    "rep",
+    "choose"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.LL": {
+   "bad_identifiers": [
+    "Frames.LL",
+    "Frames.LL"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.pt": {
+   "bad_ingredients": [
+    "lies_ptY"
+   ]
+  },
+  "ReciprocityTheory.AnForm.R.FinalTheorems.EffCartier": {
+   "bad_ingredients": [
+    "Scheme.IdealSheafData.ideal"
+   ]
+  },
+  "PositivityTheory.ResPlug.FromRes.resK": {
+   "bad_identifiers": [
+    "ResKStatement",
+    "resK_of_weak",
+    "ResKStatement"
+   ]
+  },
+  "Neutral.B1.Ideles": {
+   "bad_ingredients": [
+    "Units"
+   ]
+  },
+  "PositivityTheory.HtPt.Ah.quot": {
+   "bad_identifiers": [
+    "Hypotheses₂",
+    "FreeQuotientScheme_holds"
+   ]
+  },
+  "MassDataIdxSteps.charZero_adicCompletion": {
+   "bad_ingredients": [
+    "via"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.ar_calc_of_literature": {
+   "bad_identifiers": [
+    "ArCalc",
+    "arCalc_direct",
+    "ArCalc"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.ProjCycle": {
+   "bad_ingredients": [
+    "Finsupp"
+   ],
+   "bad_identifiers": [
+    "Finsupp"
+   ]
+  },
+  "Formalism.L2.Host.hcharSub": {
+   "bad_ingredients": [
+    "Continuous.mul",
+    "Continuous.inv"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.IsProjPrime": {
+   "bad_ingredients": [
+    "Ideal.IsPrime"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.SW.siegelWeilUnitaryConvergent": {
+   "bad_identifiers": [
+    "SiegelWeilAt",
+    "sorry"
+   ]
+  },
+  "PositivityTheory.MbHsUse.HSUse": {
+   "bad_identifiers": [
+    "ArithmeticHilbertSamuelUpperBound"
+   ]
+  },
+  "PositivityTheory.Pf1.HilbertSamuelMoriwaki.HSUse": {
+   "bad_identifiers": [
+    "ArithKleiman.Statement",
+    "G7.Statement",
+    "ArithmeticVolumeNef.Statement",
+    "ArithmeticHilbertSamuelUpperBound"
+   ]
+  },
+  "PositivityTheory.Pf1.HilbertSamuelMoriwaki.moriwakiBig_of_classicalTheorems": {
+   "bad_identifiers": [
+    "ArithKleiman.Statement",
+    "ArithmeticVolumeNef.Statement",
+    "G7.Statement"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.heckeLEntireAndNonzeroAtOne": {
+   "bad_identifiers": [
+    "IsHeckeL",
+    "IsContAtOne",
+    "IsHeckeL",
+    "IsContAtOne"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.ChowFormSection.full": {
+   "bad_identifiers": [
+    "ChowFormSection.Statement",
+    "ChowFormSection.proof",
+    "ConeDimOfChowForm.full",
+    "ConeDimComponent.full",
+    "ChowFormExists.full",
+    "IncIdealPrime.full",
+    "SectionOrder.full",
+    "ChowFormSection.Statement"
+   ]
+  },
+  "GlobalTheory.structureModule": {
+   "bad_ingredients": [
+    "Scheme.ringCatSheaf",
+    "Scheme.Modules"
+   ]
+  },
+  "GlobalTheory.algebraΓOfHom": {
+   "bad_ingredients": [
+    "appTop",
+    "toAlgebra"
+   ]
+  },
+  "GlobalTheory.hilbertDegree": {
+   "bad_ingredients": [
+    "Nat.factorial",
+    "Nat.floor"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.heckeLPartialContinuation": {
+   "bad_identifiers": [
+    "HeckeLPartialContinuation_holds",
+    "Published"
+   ]
+  },
+  "GlobalTheory.WeilM.SB": {
+   "bad_ingredients": [
+    "IsLocallyConstant.add",
+    "HasCompactSupport.add",
+    "IsLocallyConstant.comp",
+    "HasCompactSupport.comp_left"
+   ]
+  },
+  "GlobalTheory.ZM.SFam": {
+   "bad_identifiers": [
+    "Principal"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.chow_form_exists_of_literature": {
+   "bad_identifiers": [
+    "IsChowForm",
+    "chowFormExists_holds"
+   ]
+  },
+  "GlobalTheory.T.arith_intersection_system_of_poincare_lelong": {
+   "bad_identifiers": [
+    "PoincareLelong",
+    "ResKStatement",
+    "ArithIntersectionSystemStatement"
+   ]
+  },
+  "GlobalTheory.ZM.SFam.X": {
+   "bad_ingredients": [
+    "Principal"
+   ]
+  },
+  "PositivityTheory.Pf1.HilbertSamuelMoriwaki.moriwakiBig_outright": {
+   "bad_identifiers": [
+    "DenseCurves.main"
+   ]
+  },
+  "PositivityTheory.Pf1.HilbertSamuelMoriwaki.hsUse_outright": {
+   "bad_identifiers": [
+    "DenseCurves.main"
+   ]
+  },
+  "GlobalTheory.SmGL.stdBlocks": {
+   "bad_ingredients": [
+    "Equiv.trans"
+   ],
+   "bad_identifiers": [
+    "Equiv"
+   ]
+  },
+  "GlobalTheory.kudlaSplittingSplitUnitary": {
+   "bad_identifiers": [
+    "exists_weil_representation_split_unitary_schwartzBruhat",
+    "unitaryCharacterAbsScalar_basic_properties"
+   ]
+  },
+  "GlobalTheory.SmGL.IsSubquotient": {
+   "bad_ingredients": [
+    "Subrepresentation.toRepresentation",
+    "Representation.IntertwiningMap"
+   ]
+  },
+  "GlobalTheory.SmGL.leviProj": {
+   "bad_identifiers": [
+    "MonoidHom.toHomUnits"
+   ]
+  },
+  "GlobalTheory.Published.UnusedSlot72": {
+   "bad_identifiers": [
+    "trivial"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.siegel_eisenstein_simple_pole": {
+   "bad_identifiers": [
+    "True",
+    "True",
+    "True"
+   ]
+  },
+  "GlobalTheory.SmGL.IrrRep.det": {
+   "bad_identifiers": [
+    "ofChar"
+   ]
+  },
+  "PositivityTheory.Prw.weberRayFieldSt_holds": {
+   "bad_identifiers": [
+    "weberSet"
+   ]
+  },
+  "GlobalTheory.Published.StoneVonNeumann": {
+   "bad_ingredients": [
+    "LinearMap.BilinForm.IsAlt",
+    "LinearMap.BilinForm.Nondegenerate"
+   ],
+   "bad_identifiers": [
+    "IsIrrSmoothOf"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.stoneVonNeumann": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.schurOrthogonalitySquareIntegrable": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.stone_von_neumann_of_literature": {
+   "bad_identifiers": [
+    "_of_literature"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.rayClassFieldSt": {
+   "bad_identifiers": [
+    "GlobalTheory.NT.RayField",
+    "globalArtin",
+    "sorry"
+   ]
+  },
+  "GlobalTheory.UnramDoublingProof.unramifiedDoublingGL": {
+   "bad_identifiers": [
+    "dosetSwap",
+    "cosetIntegral_holds"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.ray_class_field_st_of_literature": {
+   "bad_identifiers": [
+    "GlobalTheory.NT.RayField"
+   ]
+  },
+  "GlobalTheory.SmGL.IrrRep.cl": {
+   "bad_identifiers": [
+    "IrrRep.setoid"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.nef_numerics_of_literature": {
+   "bad_identifiers": [
+    "nefNumerics_outright"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.quadraticClassFieldTheory": {
+   "bad_identifiers": [
+    "Published",
+    "quadraticClassFieldTheory_holds"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.vol_ge_of_literature": {
+   "bad_identifiers": [
+    "VolGe",
+    "ArithHilbertSamuel",
+    "ArCalc",
+    "NefNumerics",
+    "VolGe",
+    "volGe_of_hilbertSamuel",
+    "VolGe"
+   ]
+  },
+  "GlobalTheory.Published.ZelevinskyPolynomialRing": {
+   "bad_identifiers": [
+    "Segment.d"
+   ]
+  },
+  "UpperTheory.Lit.linnik": {
+   "bad_identifiers": [
+    "linnik_iff_exists_prime"
+   ]
+  },
+  "GlobalTheory.LocGL.cl_eq_iff_rep": {
+   "bad_ingredients": [
+    "IrrCl.cl_rep"
+   ]
+  },
+  "GlobalTheory.LocGL.clTwist": {
+   "bad_identifiers": [
+    "IrrRep.cl"
+   ]
+  },
+  "GlobalTheory.Published.L2ExtensionLogCanonical": {
+   "bad_identifiers": [
+    "leviAt",
+    "ph",
+    "sqn",
+    "nsq",
+    "kap",
+    "pick",
+    "mu"
+   ]
+  },
+  "GlobalTheory.metaplecticRepresentation_holds": {
+   "bad_identifiers": [
+    "rho"
+   ]
+  },
+  "PositivityTheory.AdelicQuotientData.jacquetShalika": {
+   "bad_identifiers": [
+    "JacquetShalikaRigidity",
+    "JacquetShalikaBound"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.l2_extension_log_canonical_of_literature": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.LocGL.IrrGL.nu": {
+   "bad_identifiers": [
+    "IrrGL.tw"
+   ]
+  },
+  "GlobalTheory.Published.HeckeLAdicCharacterAbove": {
+   "bad_identifiers": [
+    "CharAbove",
+    "CharAbove",
+    "True"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Hypotheses₂.harishChandra_analyticity_density": {
+   "bad_identifiers": [
+    "AdmissibleCoefficientsAnalytic",
+    "LeviSubmoduleDense"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.harishChandraModules": {
+   "bad_identifiers": [
+    "KFiniteAnalyticUJ",
+    "HarishChandraModulesOn",
+    "KFiniteAnalyticUJ"
+   ]
+  },
+  "GlobalTheory.Published.HermitianLocalGlobal": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.hermitianHassePrinciple": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.hermitianLocalGlobal": {
+   "bad_identifiers": [
+    "hermitianLocalGlobal_holds",
+    "sorry"
+   ]
+  },
+  "GlobalTheory.Published.GreenSeriesSt": {
+   "bad_identifiers": [
+    "IsSeries",
+    "IsSeries"
+   ]
+  },
+  "GlobalTheory.geometricLemmaFiltration_holds": {
+   "bad_identifiers": [
+    "JacquetOfInducedFiltration",
+    "JacquetOfInducedFiltration"
+   ]
+  },
+  "GlobalTheory.Published.GKGlobalisation": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.GeoLink.geometricLemma": {
+   "bad_identifiers": [
+    "T."
+   ]
+  },
+  "PositivityTheory.Stage1.PM.gLHoweDuality": {
+   "bad_identifiers": [
+    "DualAlong",
+    "DualAlong",
+    "unitaryIncl"
+   ]
+  },
+  "GlobalTheory.gkGlobalisation_holds": {
+   "bad_identifiers": [
+    "AdmissibleClosure",
+    "InfinitesimalEquivalence",
+    "AdmissibleClosure",
+    "InfinitesimalEquivalence",
+    "gKSubmodule",
+    "unitaryGroupPQ"
+   ]
+  },
+  "PositivityTheory.RgGu.segmentRepresentation": {
+   "bad_identifiers": [
+    "bernsteinZelevinskyFiniteness",
+    "geometricLemmaFiltration",
+    "geometricLemma_of_filtration",
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.segment_representation_of_literature": {
+   "bad_identifiers": [
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.grothendieck_ring_polynomial_of_literature": {
+   "bad_identifiers": [
+    "GrothendieckRingPolynomial"
+   ]
+  },
+  "GlobalTheory.Published.FormalDegreeCompactDual": {
+   "bad_identifiers": [
+    "muG",
+    "UJ"
+   ]
+  },
+  "PositivityTheory.RgFd.B.formalDegreeCompactDual": {
+   "bad_identifiers": [
+    "cd"
+   ]
+  },
+  "GlobalTheory.Published.DiscreteSeriesHermitianUnique": {
+   "bad_identifiers": [
+    "IsDS",
+    "IsHCParam",
+    "IsDS",
+    "IsDS",
+    "IsHCParam",
+    "UH",
+    "IsDS",
+    "IsDS"
+   ]
+  },
+  "CompanionTheory.RgDs.B.discreteSeriesCoverExists": {
+   "bad_identifiers": [
+    "IsParam",
+    "HasParam"
+   ]
+  },
+  "CompanionTheory.RgDs.B.discreteSeriesExists": {
+   "bad_identifiers": [
+    "DiscreteSeriesUpqExists",
+    "DiscreteSeriesUpqExists"
+   ]
+  },
+  "PositivityTheory.Prw.discreteSeriesHermitianUnique_holds": {
+   "bad_identifiers": [
+    "IsDS",
+    "Published"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.discrete_series_exists_of_literature": {
+   "bad_identifiers": [
+    "DiscreteSeriesUpqExists"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.discrete_series_cover_exists_of_literature": {
+   "bad_identifiers": [
+    "IsParam",
+    "HasParam"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.discrete_series_hermitian_unique_of_literature": {
+   "bad_identifiers": [
+    "IsDS"
+   ]
+  },
+  "CompanionTheory.RgExh.discreteSeriesCover": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.cuspidalMirabolic_holds": {
+   "bad_identifiers": [
+    "CuspidalExists",
+    "CuspidalRestrictsToInduced",
+    "sorry"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.cuspidal_mirabolic_of_literature": {
+   "bad_identifiers": [
+    "CuspidalExists",
+    "CuspidalRestrictsToInduced"
+   ]
+  },
+  "GlobalTheory.Published.ComplexMultiplicationJSt": {
+   "bad_ingredients": [
+    "IntermediateField.adjoin"
+   ]
+  },
+  "GlobalTheory.Published.DiscreteSeriesClassification": {
+   "bad_ingredients": [
+    "Matrix.submatrix"
+   ]
+  },
+  "GlobalTheory.Published.chevalleyUnits'": {
+   "bad_identifiers": [
+    "core",
+    "combine"
+   ]
+  },
+  "CompanionTheory.RgExh.discreteSeriesClassification": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "PositivityTheory.Prw.zelevinskyPolynomialRing_of": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "GrothendieckRingPolynomial",
+    "GrothendieckRingPolynomial"
+   ]
+  },
+  "GlobalTheory.Published.BaseChangeDefiniteUnitaryGroup": {
+   "bad_identifiers": [
+    "DefiniteN"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.totally_disjoint_product_irreducible_of_literature": {
+   "bad_identifiers": [
+    "totallyDisjointProductIrreducible_of_parts",
+    "geometricLemma_of_filtration",
+    "geometricLemmaFiltration",
+    "grothendieckRingPolynomial_of_seg"
+   ]
+  },
+  "GlobalTheory.PRep.smoothPart": {
+   "bad_ingredients": [
+    "Subgroup.isOpen_of_mem_nhds",
+    "IsOpen.inter"
+   ]
+  },
+  "GlobalTheory.LocGL.IrrGL.equivOf": {
+   "bad_identifiers": [
+    "IrrRep"
+   ]
+  },
+  "GlobalTheory.PDivGroup.Tate": {
+   "bad_identifiers": [
+    "mulP"
+   ]
+  },
+  "GlobalTheory.PDivGroup.muTate": {
+   "bad_identifiers": [
+    "muT",
+    "mulP"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.borelCasselman": {
+   "bad_identifiers": [
+    "sorry",
+    "iwahoriProj"
+   ]
+  },
+  "DiscreteGroups.sglob.LConv.localConverseGL": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.NRows.GeometricGaloisRepCompatibility": {
+   "bad_ingredients": [
+    "GlobalTheory.Published.DoublingMethodLocalZetaIntegrals"
+   ]
+  },
+  "PositivityTheory.RgUd.All.bernsteinUnitaryProductIrreducible": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.PDivGroup.TateOver.instSMulPadicInt": {
+   "bad_ingredients": [
+    "GlobalTheory.PDivGroup.mulP"
+   ]
+  },
+  "UpperTheory.Zero.LLC.clBasic": {
+   "bad_ingredients": [
+    "IrrGL.twEquiv"
+   ],
+   "bad_identifiers": [
+    "dualCl_dualCl"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.unlinked_product_irreducible_of_literature": {
+   "bad_identifiers": [
+    "TotDisjUnlinked.main"
+   ]
+  },
+  "GlobalTheory.PDivGroup.hodgeTateLinear": {
+   "bad_ingredients": [
+    "bidual"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.NonEndoscopicHypothesesAlt.fe": {
+   "bad_ingredients": [
+    "GlobalTheory.Mem.LiteralAutomorphy.LocalRepresentationTheoryHypothesesAlt",
+    "GlobalTheory.Mem.LiteralAutomorphy.GlobalAutomorphicGaloisHypotheses'"
+   ],
+   "bad_identifiers": [
+    "h.loc",
+    "h.aut",
+    "h.coh",
+    "h.join",
+    "h.fe"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.NonEndoscopicHypothesesAlt.join": {
+   "bad_ingredients": [
+    "GlobalTheory.Mem.LiteralAutomorphy.LocalRepresentationTheoryHypothesesAlt",
+    "GlobalTheory.Mem.LiteralAutomorphy.GlobalAutomorphicGaloisHypotheses'"
+   ]
+  },
+  "GlobalTheory.Mem.Cols0.Tup": {
+   "bad_identifiers": [
+    "rhoDet",
+    "rhoDet'"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.depth_zero_induction_of_literature": {
+   "bad_identifiers": [
+    "GeometricLemma",
+    "BernsteinZelevinskyFiniteness",
+    "ZelevinskyPolynomialRing"
+   ]
+  },
+  "GlobalTheory.LogDerOneProof.logDerOne_holds": {
+   "bad_identifiers": [
+    "logDeriv_LFunction_strip"
+   ]
+  },
+  "GlobalTheory.Mem.Top.TwDat": {
+   "bad_identifiers": [
+    "E"
+   ]
+  },
+  "GlobalTheory.PolFan.restr": {
+   "bad_ingredients": [
+    "LinearMap.restrictScalars"
+   ]
+  },
+  "GlobalTheory.Mem.Base.LL": {
+   "bad_identifiers": [
+    "ramOrder",
+    "ramOrder"
+   ]
+  },
+  "GlobalTheory.LocM.InvFun.toFun": {
+   "bad_ingredients": [
+    "LinearMap"
+   ]
+  },
+  "GlobalTheory.TorRef.IsTwInv": {
+   "bad_identifiers": [
+    "inv",
+    "inv"
+   ]
+  },
+  "GlobalTheory.Mem.Base.toPre": {
+   "bad_identifiers": [
+    "ramOrder"
+   ]
+  },
+  "GlobalTheory.Mem.Cols.toCols0": {
+   "bad_identifiers": [
+    "Pre",
+    "embLL",
+    "places",
+    "hcW"
+   ]
+  },
+  "GlobalTheory.Mem.Base.places": {
+   "bad_identifiers": [
+    "B.places",
+    "placesOf"
+   ]
+  },
+  "PositivityTheory.Gud.Fin.genericUnitaryDualGL_holds": {
+   "bad_identifiers": [
+    "genUnitCCOf",
+    "expBound",
+    "genericUnlinkedGL_holds"
+   ]
+  },
+  "GlobalTheory.Nef.semiAbelianLieSeminegative": {
+   "bad_identifiers": [
+    "semiNegative_descends_fieldExtension_curve",
+    "lieSheaf_semiAbelian_semiNeg_of_isAlgClosed",
+    "lieBaseIso",
+    "semiNeg_of_iso",
+    "isIntegral_curve"
+   ]
+  },
+  "PositivityTheory.Exh.standardCosocleGL_of_seg": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.standard_cosocle_gl_of_literature": {
+   "bad_identifiers": [
+    "SegmentRepresentation"
+   ]
+  },
+  "PositivityTheory.Exh.langlandsExhaustionGL_of_seg": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "IsL",
+    "SegmentRepresentation",
+    "lUnlinkedComm"
+   ]
+  },
+  "GlobalTheory.LocGL.single_spec": {
+   "bad_ingredients": [
+    "isZ",
+    "isL"
+   ]
+  },
+  "PositivityTheory.Exh.langlandsExhaustionGL_holds": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.langlands_exhaustion_gl_of_literature": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.Zero.LLC.goodSeg": {
+   "bad_identifiers": [
+    "hasSupport_unique",
+    "geometricLemmaGL",
+    "Pr.bz"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Chars.Good": {
+   "bad_ingredients": [
+    "Chars.T"
+   ],
+   "bad_identifiers": [
+    "Chars.T",
+    "T"
+   ]
+  },
+  "GlobalTheory.HSCore.Quoted": {
+   "bad_identifiers": [
+    "KawamataViehweg",
+    "L2ExtensionLogCanonical",
+    "SerreHolomorphicSections",
+    "NefNumerics",
+    "ChowFormExists",
+    "ChowFormIntExists",
+    "ChowFormHyperplaneSection",
+    "ProperIntersectionLength"
+   ]
+  },
+  "PositivityTheory.Exh.langlandsMultisegments_of_seg": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.langlands_multisegments_of_literature": {
+   "bad_identifiers": [
+    "SegmentRepresentation"
+   ]
+  },
+  "PositivityTheory.Exh.langlandsMultisegments_holds": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Spc.IsHerm": {
+   "bad_ingredients": [
+    "Submodule.IsLattice"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Spc.IsSkew": {
+   "bad_ingredients": [
+    "Submodule.IsLattice",
+    "Matrix.map"
+   ]
+  },
+  "UpperTheory.TP.W.GoodK": {
+   "bad_identifiers": [
+    "mα",
+    "mβ",
+    "v₁"
+   ]
+  },
+  "GlobalTheory.LocLanglands.LExtInj.eq_of_isL": {
+   "bad_ingredients": [
+    "IsSubquotient.trans",
+    "IsSubquotient.nonempty_equiv",
+    "cl_rep"
+   ]
+  },
+  "GlobalTheory.GLq.IsPrimeLab": {
+   "bad_ingredients": [
+    "Polynomial.Monic",
+    "Polynomial.coeff",
+    "Polynomial.natDegree"
+   ]
+  },
+  "GlobalTheory.GLq.IsIrr": {
+   "bad_ingredients": [
+    "FDRep.character"
+   ]
+  },
+  "GlobalTheory.GLp.inc": {
+   "bad_identifiers": [
+    "map"
+   ]
+  },
+  "GlobalTheory.ThK.Dbl.hgtEx_of_k": {
+   "bad_ingredients": [
+    "GlobalTheory.ThK.Dbl.Hgt.hgtEx_core_k",
+    "GlobalTheory.ThK.Dbl.Stab2Cpt_k"
+   ],
+   "bad_identifiers": [
+    "Stab2Cpt_k",
+    "HgtEx_k",
+    "HgtEx_k",
+    "hgtEx_core_k",
+    "hgtEx_core_k"
+   ]
+  },
+  "GlobalTheory.GreenRegularCharactersInertiaEigenvalues.isPrimeLab_pos": {
+   "bad_identifiers": [
+    "degree",
+    "natDegree"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses": {
+   "bad_identifiers": [
+    "UnusedSlot72",
+    "True"
+   ]
+  },
+  "GlobalTheory.EffCartierData.lb": {
+   "bad_identifiers": [
+    "D.assoc"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.rayClassFieldSt": {
+   "bad_identifiers": [
+    "UnusedSlot72",
+    "CuspUAlt",
+    "TwSys.Cheb"
+   ]
+  },
+  "GlobalTheory.GreenRegularCharactersInertiaEigenvalues.family": {
+   "bad_identifiers": [
+    "monicIrreducible_inject_regularCharacterOrbits"
+   ]
+  },
+  "GlobalTheory.EffCartierData.isLB_lb": {
+   "bad_identifiers": [
+    "trans_spec_on",
+    "eq_trans_on",
+    "trans_spec_on"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.litN": {
+   "bad_ingredients": [
+    "GlobalTheory.Published.UnusedSlot72"
+   ],
+   "bad_identifiers": [
+    "UnusedSlot72"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.casselmanWallach": {
+   "bad_ingredients": [
+    "GlobalTheory.Published.UnusedSlot72"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.Published.UnusedSlot72",
+    "UpperTheory.GalS.CarUAlt"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.nLink": {
+   "bad_identifiers": [
+    "artin",
+    "SiegelWeilUnitaryConvergent",
+    "tate",
+    "euler",
+    "fin",
+    "UnusedSlot72"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.discreteSeriesCover": {
+   "bad_identifiers": [
+    "UnusedSlot72",
+    "UpperTheory.GalS.CarUAlt"
+   ]
+  },
+  "GlobalTheory.GreenRegularCharactersInertiaEigenvalues.count": {
+   "bad_ingredients": [
+    "Set.InjOn.leftInvOn_invFunOn"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.greenRegularCharacters": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.Published.ToroidalForFanKS.exists_model": {
+   "bad_ingredients": [
+    "SiegelToroidalIntegral.exists_fan",
+    "as",
+    "ToroidalForFanKS.exists_model_of_fan",
+    "as"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.greenRegularCharacters": {
+   "bad_ingredients": [
+    "GlobalTheory.Published.UnusedSlot72"
+   ],
+   "bad_identifiers": [
+    "UnusedSlot72"
+   ]
+  },
+  "GlobalTheory.toroidalChartsForFan_of_toroidalForFanKS": {
+   "bad_ingredients": [
+    "ToroidalForFanKS.toroidalChartsForFan",
+    "used",
+    "as"
+   ]
+  },
+  "GlobalTheory.ContraPair.DualIsConjBy": {
+   "bad_identifiers": [
+    "CuspSub.twist"
+   ]
+  },
+  "GlobalTheory.Published.GrothendieckDeformation": {
+   "bad_identifiers": [
+    "Canonical",
+    "LiftObj",
+    "LiftHom"
+   ]
+  },
+  "GlobalTheory.CovTop.PublishedHodgeBundleTheorems": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.CovTop.HypothesesX.ks": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "GlobalTheory.CovHt.HypothesesH.sieg": {
+   "bad_identifiers": [
+    "h.sieg",
+    "h.fan",
+    "h.charts",
+    "h.deg"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.grothendieck_deformation_of_literature": {
+   "bad_identifiers": [
+    "AbelianDeRham",
+    "AbelianLifting"
+   ]
+  },
+  "GlobalTheory.Published.AutomorphicFormsFiniteGL": {
+   "bad_identifiers": [
+    "forms"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.grothendieck_messing_of_literature": {
+   "bad_identifiers": [
+    "GrothendieckDeformation",
+    "GrothendieckDeformation.grothendieckMessing",
+    "GrothendieckMessing",
+    "GrothendieckMessing"
+   ]
+  },
+  "GlobalTheory.CuspRep.CuspSub.setoid": {
+   "bad_identifiers": [
+    "op"
+   ]
+  },
+  "CuspFormAutomorphicBounds.automorphicFormsFiniteGL": {
+   "bad_identifiers": [
+    "TopEig.top"
+   ]
+  },
+  "GlobalTheory.T.liftRational_of_prints": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.covering_rational_of_local_traces_alt"
+   ],
+   "bad_identifiers": [
+    "LiftRational",
+    "covering_rational_of_local_traces_alt"
+   ]
+  },
+  "GlobalTheory.CuspRep.CG.mk": {
+   "bad_identifiers": [
+    "CuspSub.setoid"
+   ]
+  },
+  "UpperTheory.BaseChangeIdentities.baseChangeN_of": {
+   "bad_identifiers": [
+    "CandFin",
+    "frameEx_of_fin",
+    "uSide",
+    "frameBound",
+    "frameRead",
+    "CandFin",
+    "CandFin",
+    "CandFin"
+   ]
+  },
+  "GlobalTheory.CuspRep.CG.HasInfChar": {
+   "bad_identifiers": [
+    "CuspSub.HasInfChar"
+   ]
+  },
+  "UpperTheory.BaseChangeIdentities.baseChangeN": {
+   "bad_identifiers": [
+    "CandFin",
+    "CandFin",
+    "CandFin"
+   ]
+  },
+  "GlobalTheory.CovTop.PublishedHodgeBundleTheorems.q7": {
+   "bad_identifiers": [
+    "h.q6"
+   ]
+  },
+  "GlobalTheory.T.liftTruncation_of_prints": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.covering_cut_of_local_traces_alt"
+   ]
+  },
+  "GlobalTheory.CuspRep.CG.infChar": {
+   "bad_ingredients": [
+    "Exists.choose"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.base_change_isobaric": {
+   "bad_identifiers": [
+    "BaseChangeIsobaricN"
+   ]
+  },
+  "GlobalTheory.CovTop.HypothesesX.lie": {
+   "bad_identifiers": [
+    "Published",
+    "ToroidalForFanKS",
+    "GreenCuspidal",
+    "PointSeparationPair",
+    "FubiniStudyChowHeight"
+   ]
+  },
+  "GlobalTheory.CovTop.PublishedHodgeBundleTheorems.q8": {
+   "bad_identifiers": [
+    "ToroidalCompactification",
+    "KawamataViehweg"
+   ]
+  },
+  "ChowFormHeightComparison₂.chow_form_height_bound": {
+   "bad_identifiers": [
+    "ChowFormHeight",
+    "ChowFormHeight",
+    "CF.chowFormHeight_of_arch",
+    "CF.stArch",
+    "CF.stPts",
+    "CF.stCharts",
+    "ArCalc"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Hypotheses₂.SncBlowup.IsSncBlowupSeq": {
+   "bad_ingredients": [
+    "IdealSheafData.subschemeι"
+   ]
+  },
+  "GlobalTheory.CompHt.imageHeight": {
+   "bad_ingredients": [
+    "Exists.choose",
+    "via"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Hypotheses₂.Resolution.IsBlowupSeq": {
+   "bad_ingredients": [
+    "Scheme.IdealSheafData"
+   ]
+  },
+  "GlobalTheory.CompHt.imageDeg": {
+   "bad_ingredients": [
+    "Exists.choose"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Hypotheses₂.ResolutionCharZero": {
+   "bad_ingredients": [
+    "isOpen.isClosed_compl"
+   ],
+   "bad_identifiers": [
+    "Rsp",
+    "Rsp"
+   ]
+  },
+  "PositivityTheory.Rg.Cz.clozelCohomological": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "PositivityTheory.HtPt.Ah.resK": {
+   "bad_identifiers": [
+    "ResKStatement",
+    "ResKStatement",
+    "resK_of_resolution_principalisation",
+    "ResKStatement"
+   ]
+  },
+  "PositivityTheory.HtPt.Ah.ais": {
+   "bad_identifiers": [
+    "ArithIntersectionSystemStatement",
+    "ResKStatement",
+    "ResKStatement",
+    "ArithIntersectionSystemStatement"
+   ]
+  },
+  "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": {
+   "bad_identifiers": [
+    "GBoundary",
+    "sorry",
+    "GBoundary"
+   ]
+  },
+  "ChowFormCompatibility.chow_form_of_integral_version": {
+   "bad_ingredients": [
+    "IsChowFormInt.ne_zero",
+    "IsChowFormInt.dvd_of_forall_aeval_eq_zero",
+    "IsChowFormInt.zero_iff"
+   ],
+   "bad_identifiers": [
+    "zero_iff"
+   ]
+  },
+  "GlobalTheory.Cartier.CartierDiv": {
+   "bad_identifiers": [
+    "variable",
+    "abbrev"
+   ]
+  },
+  "GlobalTheory.Discrepancy.IsLogCanonicalMultiple": {
+   "bad_ingredients": [
+    "IsEqn"
+   ],
+   "bad_identifiers": [
+    "IsEqn",
+    "IsEqn"
+   ]
+  },
+  "GlobalTheory.Published.FubiniStudyChowHeight": {
+   "bad_identifiers": [
+    "IsArithHeight",
+    "IsArithVar",
+    "IsArithHeight"
+   ]
+  },
+  "GlobalTheory.ArithmeticHeightTower.ArakelovDirectHeights.cycleHeights_direct": {
+   "bad_identifiers": [
+    "PoincareLelong",
+    "ResKStatement",
+    "CycleHeights",
+    "CycleHeights"
+   ]
+  },
+  "GlobalTheory.Published.chowFormIntExists_iff": {
+   "bad_ingredients": [
+    "unique",
+    "used",
+    "as"
+   ]
+  },
+  "FubiniStudyChowHeightFormula₂.fubiniStudyChowHeight_of": {
+   "bad_identifiers": [
+    "ArCalc",
+    "fubiniStudyChowHeight_of_arExists",
+    "ArCalc",
+    "arExists"
+   ]
+  },
+  "FubiniStudyChowHeightFormula₂.fubiniStudy_chowHeight_formula": {
+   "bad_identifiers": [
+    "ArCalc"
+   ]
+  },
+  "ChowFormCompatibility.chow_form_hyperplane_section": {
+   "bad_identifiers": [
+    "ChowFormSection.full"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.cycle_heights_of_literature": {
+   "bad_identifiers": [
+    "CycleHeights",
+    "CycleHeights",
+    "CycleHeights",
+    "PoincareLelong",
+    "ResKStatement"
+   ]
+  },
+  "PositivityTheory.UnitarySelfGeneration.weil_height_inequality": {
+   "bad_ingredients": [
+    "PositivityTheory.UnitarySelfGeneration.volume_le_self_intersection"
+   ],
+   "bad_identifiers": [
+    "ChowFormHeight",
+    "volume_le_self_intersection"
+   ]
+  },
+  "Formalism.VW.gammaFactor_ne_zero": {
+   "bad_ingredients": [
+    "gammaFactor_def"
+   ]
+  },
+  "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": {
+   "bad_identifiers": [
+    "TopRes",
+    "TopRes",
+    "FunctorialResolutionCharZero",
+    "TopRes",
+    "EmbeddedResolution.strongResolutionOfSingularitiesCharZero"
+   ]
+  },
+  "ChowFormHeightComparison₂.chow_form_height_comparison": {
+   "bad_identifiers": [
+    "ChowFormHeight",
+    "ChowFormHeight"
+   ]
+  },
+  "Formalism.MainNotions.GlobalTheoryTheory.GenusMassVolumes.Fv": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "Formalism.VW.critLine": {
+   "bad_ingredients": [
+    "completedLFunction_one_sub"
+   ]
+  },
+  "UpperTheory.BaseChangeIdentities.definiteN_of": {
+   "bad_identifiers": [
+    "multiProd_at",
+    "isUnitarisable_of_isLocCompGL"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.base_change_definite_unitary_group_of_literature": {
+   "bad_identifiers": [
+    "BaseChangeIsobaricTransfer",
+    "DefiniteN",
+    "BaseChangeIsobaricTransfer",
+    "BaseChangeIsobaricN"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Model.SoLoc": {
+   "bad_ingredients": [
+    "Matrix.rank"
+   ],
+   "bad_identifiers": [
+    "IsLinBar"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Chr": {
+   "bad_ingredients": [
+    "MonoidHom"
+   ]
+  },
+  "PositivityTheory.Prw.flathFactorisation_of": {
+   "bad_identifiers": [
+    "FlathTensorProduct",
+    "UnitaryIrreducibleAdmissible",
+    "FlathTensorProduct",
+    "UnitaryIrreducibleAdmissible",
+    "Published"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.flath_factorisation_of_literature": {
+   "bad_identifiers": [
+    "FlathTensorProduct",
+    "UnitaryIrreducibleAdmissible"
+   ]
+  },
+  "GlobalTheory.FunPr.ThetaLocalInputs.siegelSetUnitary": {
+   "bad_ingredients": [
+    "GlobalTheory.Published.DoublingMethodLocalZetaIntegrals"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.incM": {
+   "bad_ingredients": [
+    "Matrix.map"
+   ],
+   "bad_identifiers": [
+    "Matrix.map"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.stepFac": {
+   "bad_ingredients": [
+    "Base.τ",
+    "Base.P"
+   ]
+  },
+  "UpperTheory.TP.tools_holds_k": {
+   "bad_ingredients": [
+    "GlobalTheory.ThK.Dbl.siegelWeilAniso_of_k",
+    "PositivityTheory.SiegelWeilFormula.Fin.siegelWeilStd_k",
+    "GlobalTheory.ThK.Dbl.frameConj_k",
+    "GlobalTheory.ThK.Dbl.finLevel_k",
+    "GlobalTheory.ThK.Dbl.boxSecX_of_k",
+    "GlobalTheory.ThK.Dbl.swFullX_of_k",
+    "GlobalTheory.ThK.Dbl.eisContinues_of_k",
+    "PositivityTheory.RgEis.Hd.eisBL_k",
+    "GlobalTheory.ThK.Dbl.dblX_k",
+    "GlobalTheory.ThK.Dbl.cptAll_of_k",
+    "PositivityTheory.ThKEst.epsOf_of_k",
+    "PositivityTheory.ThKF0.thetaBasic_k",
+    "GlobalTheory.ThK.Dbl.polSch_k",
+    "GlobalTheory.ThK.Dbl.unfold0_k",
+    "PositivityTheory.ThKG.Tow.pairEx_of_k",
+    "PositivityTheory.ThKG.Tow.modelEx_k",
+    "PositivityTheory.ThKW.S.weilEx_k",
+    "UpperTheory.TP.splitFree_k",
+    "GlobalTheory.ThK.Dbl.vacFix2_k",
+    "PositivityTheory.ThKF0.actsEx_k"
+   ],
+   "bad_identifiers": [
+    "Tools_k",
+    "Tools_k",
+    "siegelWeilAniso_of_k",
+    "boxSec_of_k",
+    "lieSecond2",
+    "Tools_k"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.isLB_Llam": {
+   "bad_identifiers": [
+    "X.F.LL"
+   ]
+  },
+  "GlobalTheory.FlagMod.unitaryWeightExponentVector_signatureWeightMuZero": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "Formalism.L2.Pj.TRing": {
+   "bad_ingredients": [
+    "Ideal.IsRadical"
+   ]
+  },
+  "Formalism.L2.Pj.TRing.n": {
+   "bad_ingredients": [
+    "Ideal.IsRadical"
+   ]
+  },
+  "Formalism.L2.Pj.CAt": {
+   "bad_identifiers": [
+    "abbrev"
+   ]
+  },
+  "GlobalTheory.FlagHodge.lbIso_detOm_Llam": {
+   "bad_ingredients": [
+    "vecAt_eq_sum",
+    "B_map_tri",
+    "ev_LL_g"
+   ]
+  },
+  "GlobalTheory.ThK.Dbl.EisBL": {
+   "bad_identifiers": [
+    "Base.IsGood"
+   ]
+  },
+  "GlobalTheory.ThK.Dbl.SiegelWeilStd": {
+   "bad_identifiers": [
+    "IsGood"
+   ]
+  },
+  "GlobalTheory.Published.WeilRepresentationExists": {
+   "bad_identifiers": [
+    "Base.IsGood",
+    "Model.IsGood",
+    "Model.IsWeil",
+    "IsWeil"
+   ]
+  },
+  "PositivityTheory.SiegelWeilFormula.Fin.siegelWeilStd": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.Lit.weilRepresentationExists_pair": {
+   "bad_identifiers": [
+    "om",
+    "M.IsWeil",
+    "ThKW.S",
+    "M.IsWeil"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.weil_representation_exists_of_literature": {
+   "bad_identifiers": [
+    "M.IsWeil"
+   ]
+  },
+  "GlobalTheory.CompHt.genPoint": {
+   "bad_ingredients": [
+    "Submodule.subtype"
+   ]
+  },
+  "GlobalTheory.AllWt.secZ_nat": {
+   "bad_identifiers": [
+    "isSecZ_wtZ"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.IsTriple": {
+   "bad_ingredients": [
+    "IsGood",
+    "IsWeil"
+   ]
+  },
+  "GlobalTheory.DegVal.BirOn": {
+   "bad_identifiers": [
+    "ratioField"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Rec.evR_ruleTop_ne_zero": {
+   "bad_ingredients": [
+    "lies_ptY",
+    "exists_chartFr",
+    "exists_frBor"
+   ],
+   "bad_identifiers": [
+    "evR_ruleTop"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Model.I": {
+   "bad_identifiers": [
+    "thetaSum"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.LocalMatching": {
+   "bad_identifiers": [
+    "IsRealMaps",
+    "IsFinMaps",
+    "IsRealMaps",
+    "IsFinMaps"
+   ]
+  },
+  "GlobalTheory.Published.HoweDualityReal": {
+   "bad_identifiers": [
+    "Model.IsWeil",
+    "Model.Pol"
+   ]
+  },
+  "Formalism.L2.DIV.FamIn3.fam3": {
+   "bad_ingredients": [
+    "rowI",
+    "liftI"
+   ],
+   "bad_identifiers": [
+    "FamIn3",
+    "fam",
+    "rowI",
+    "liftI",
+    "rowI",
+    "liftI",
+    "heckeRI",
+    "heckeLI",
+    "FamIn3",
+    "FamIn3"
+   ]
+  },
+  "Formalism.L2.DIV.DefFam3.base3": {
+   "bad_identifiers": [
+    "RI"
+   ]
+  },
+  "GlobalTheory.FunPr.ThetaLocalInputs.howeDualityReal": {
+   "bad_identifiers": [
+    "h.howeDualityReal"
+   ]
+  },
+  "Formalism.L2.Col.fintype_GLs": {
+   "bad_identifiers": [
+    "Finite"
+   ]
+  },
+  "GlobalTheory.howeDualityReal_holds": {
+   "bad_identifiers": [
+    "ThetaSubInf",
+    "ThetaSubInf"
+   ]
+  },
+  "Formalism.IndefR.Cx.lv": {
+   "bad_ingredients": [
+    "DefFace.Df1",
+    "DefFace.Df0"
+   ]
+  },
+  "Formalism.L2.Col.Fields.E": {
+   "bad_ingredients": [
+    "RingHom"
+   ]
+  },
+  "Formalism.IndefR.Cx.CxData.zs": {
+   "bad_identifiers": [
+    "Z",
+    "Zl"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.howe_duality_real_of_literature": {
+   "bad_identifiers": [
+    "ThetaSubInf"
+   ]
+  },
+  "Formalism.ConjugateSelfDual.normV": {
+   "bad_ingredients": [
+    "HeightOneSpectrum.asIdeal"
+   ]
+  },
+  "GlobalTheory.GreenExists.pow_eq_self_iff": {
+   "bad_ingredients": [
+    "natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X",
+    "dvd_iff_dvd_left"
+   ]
+  },
+  "GlobalTheory.T.twisted_square_theta_integrals_eq": {
+   "bad_ingredients": [
+    "GlobalTheory.SquareAgree.twisted_theta_integrals_agree"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.SquareAgree.twisted_theta_integrals_agree",
+    "SquareSt.ThetaIntegralsAgree"
+   ]
+  },
+  "GlobalTheory.T.twisted_local_factors_match": {
+   "bad_ingredients": [
+    "GlobalTheory.SquareLM.twisted_square_local_matching"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.SquareLM.twisted_square_local_matching",
+    "SquareSt.LocalMatching"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.theta_integrals_agree_and_local_matching_of_literature": {
+   "bad_identifiers": [
+    "EisBL",
+    "SiegelWeilStd"
+   ]
+  },
+  "Formalism.CyclotomicNorms.rootsBar": {
+   "bad_ingredients": [
+    "Polynomial.map"
+   ]
+  },
+  "GlobalTheory.GLq.thetaOf": {
+   "bad_ingredients": [
+    "LabelDatum.gen",
+    "LabelDatum.teich",
+    "Exists.choose"
+   ],
+   "bad_identifiers": [
+    "Classical.choose"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th": {
+   "bad_identifiers": [
+    "L.teich"
+   ]
+  },
+  "Formalism.HC.HostRaw.F": {
+   "bad_identifiers": [
+    "HostRaw"
+   ]
+  },
+  "GlobalTheory.GreenBridge.emb_injective": {
+   "bad_ingredients": [
+    "RingHom.injective"
+   ]
+  },
+  "GlobalTheory.GreenBridge.exists_emb_eq": {
+   "bad_ingredients": [
+    "GlobalTheory.FixedMemRange.main"
+   ]
+  },
+  "GlobalTheory.GreenExists.rootsBar_eq": {
+   "bad_ingredients": [
+    "Irreducible.ne_zero"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th_inj": {
+   "bad_ingredients": [
+    "LabelDatum.teich_inj"
+   ],
+   "bad_identifiers": [
+    "L.teich"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th_apply": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th_surj": {
+   "bad_ingredients": [
+    "dvd_of_pow_eq_one",
+    "teich_inj",
+    "eq_pow_of_pow_eq_one"
+   ]
+  },
+  "GlobalTheory.GreenBridge.rootOf": {
+   "bad_identifiers": [
+    "roots"
+   ]
+  },
+  "GlobalTheory.GreenBridge.rootOf_spec": {
+   "bad_ingredients": [
+    "Irreducible.ne_zero",
+    "via",
+    "Exists.choose_spec"
+   ]
+  },
+  "Formalism.ConjugateSelfDual.Inertia": {
+   "bad_ingredients": [
+    "ValuationSubring.decompositionSubgroup",
+    "ValuationSubring.valuation"
+   ]
+  },
+  "UpperTheory.GalS.CuspUAlt": {
+   "bad_identifiers": [
+    "IsGalUAlt",
+    "IsGalUAlt",
+    "IsGalUAlt"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext": {
+   "bad_ingredients": [
+    "HeightOneSpectrum.adicCompletion"
+   ]
+  },
+  "ReciprocityTheory.Gal.Ine": {
+   "bad_ingredients": [
+    "ValuationSubring.valuation_le_one_iff"
+   ]
+  },
+  "GlobalTheory.CovTop.HypothesesX.green": {
+   "bad_identifiers": [
+    "h.ks",
+    "h.lie",
+    "h.green",
+    "h.sep",
+    "h.fsch"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.E'": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "Formalism.MainNotions.BlochKatoReduction.IsWild": {
+   "bad_ingredients": [
+    "ValuationSubring.valuation"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.fE": {
+   "bad_ingredients": [
+    "HeightOneSpectrum.adicCompletion"
+   ]
+  },
+  "GlobalTheory.TwSys.Cheb": {
+   "bad_ingredients": [
+    "Ideal.inertiaDeg",
+    "Ideal.ramificationIdx"
+   ]
+  },
+  "GlobalTheory.Published.ChebotarevDegreeOne": {
+   "bad_ingredients": [
+    "Ideal.inertiaDeg",
+    "IntermediateField.fixingSubgroup"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.w'": {
+   "bad_ingredients": [
+    "HeightOneSpectrum.adicCompletion"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.nE": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.aΩ": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.aE": {
+   "bad_ingredients": [
+    "HeightOneSpectrum.adicCompletion"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.green_series_st_of_literature": {
+   "bad_identifiers": [
+    "GG",
+    "IsSeries"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.cE": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.card": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.K": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "GlobalTheory.Published.cheb_holds": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "ReciprocityTheory.Gal.Dec": {
+   "bad_ingredients": [
+    "ValuationSubring.decompositionSubgroup"
+   ],
+   "bad_identifiers": [
+    "ValuationSubring.decompositionSubgroup"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.fK": {
+   "bad_ingredients": [
+    "HeightOneSpectrum.adicCompletion"
+   ]
+  },
+  "UpperTheory.GalS.PairUAlt": {
+   "bad_ingredients": [
+    "UpperTheory.GalS.IsGalUAlt"
+   ],
+   "bad_identifiers": [
+    "UpperTheory.GalS.IsGalUAlt"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.aK": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "UpperTheory.Gal.Int.Geo.geometric_realization_of_weight_one": {
+   "bad_identifiers": [
+    "HolomorphicLefschetzFormula",
+    "HolomorphicLefschetzFormula"
+   ]
+  },
+  "GlobalTheory.Laid.locfin_holds": {
+   "bad_identifiers": [
+    "LocalFinitenessAt",
+    "Hypotheses₂",
+    "Hypotheses₂"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.ActsAs": {
+   "bad_ingredients": [
+    "ValuationSubring.valuation"
+   ]
+  },
+  "UpperTheory.Gal.Int.Geo.geoOne_holds": {
+   "bad_identifiers": [
+    "LocalSmoothExtension.HolomorphicLefschetzFormula",
+    "HolomorphicLefschetzFormula",
+    "HolomorphicLefschetzFormula"
+   ]
+  },
+  "GlobalTheory.LocalDualityAll.localTateDuality": {
+   "bad_ingredients": [
+    "comp'",
+    "apply_symm_apply"
+   ],
+   "bad_identifiers": [
+    "LocalTateDualityAt",
+    "dualityClauses_of_mulEquiv"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.local_tate_duality_of_literature": {
+   "bad_identifiers": [
+    "LocalTateDualityAt"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.weilSub": {
+   "bad_ingredients": [
+    "ActsAs.mul",
+    "ActsAs.inv"
+   ],
+   "bad_identifiers": [
+    "ActsAs.mul",
+    "ActsAs.inv"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.surj": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "GlobalTheory.Laid.loceuler_holds": {
+   "bad_identifiers": [
+    "LocalEulerCharAt",
+    "Hypotheses₂",
+    "LocalEulerCharAt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.literature_cohomology": {
+   "bad_ingredients": [
+    "UpperTheory.LiteratureTheorems.poitou_tate_normalised_of_literature",
+    "UpperTheory.LiteratureTheorems.global_finiteness_of_literature",
+    "UpperTheory.LiteratureTheorems.global_euler_char_of_literature",
+    "UpperTheory.LiteratureTheorems.unramified_orthogonality_of_literature",
+    "UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature"
+   ],
+   "bad_identifiers": [
+    "LitCoh",
+    "LitCoh",
+    "K"
+   ]
+  },
+  "GlobalTheory.globalArtinReciprocity_holds": {
+   "bad_identifiers": [
+    "axiom"
+   ]
+  },
+  "Formalism.BasicNotions.Host.toHostAx": {
+   "bad_identifiers": [
+    "conj"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.heckeLAdicCharacter": {
+   "bad_identifiers": [
+    "GlobalArtinReciprocity.heckeLAdicCharacter",
+    "globalArtin"
+   ]
+  },
+  "GlobalTheory.Published.GlobalArtinReciprocity.rayCharacterArtin": {
+   "bad_ingredients": [
+    "Subgroup.isClosed_of_isOpen",
+    "MonoidHom.liftOfSurjective",
+    "MonoidHom.liftOfRightInverse_comp_apply"
+   ],
+   "bad_identifiers": [
+    "frob",
+    "ine",
+    "FrobDense.eq_one_of_frob"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.ray_character_artin_of_literature": {
+   "bad_identifiers": [
+    "GlobalArtinReciprocity.rayCharacterArtin"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Ext.a'": {
+   "bad_ingredients": [
+    "adicCompletion"
+   ]
+  },
+  "GlobalTheory.Mem.R3.Dat.tr": {
+   "bad_identifiers": [
+    "CoreJ"
+   ]
+  },
+  "GlobalTheory.Mem.R3.PlS": {
+   "bad_identifiers": [
+    "LevOff",
+    "LevOff",
+    "LevOff"
+   ]
+  },
+  "GlobalTheory.Mem.R3.PlI": {
+   "bad_identifiers": [
+    "LevOffI",
+    "LevOffI"
+   ]
+  },
+  "Formalism.BasicNotions.Ranks.r": {
+   "bad_ingredients": [
+    "Ranks.k"
+   ],
+   "bad_identifiers": [
+    "Ranks",
+    "Ranks",
+    "two_le_m"
+   ]
+  },
+  "UpperTheory.Zero.LLC.ArtEx": {
+   "bad_identifiers": [
+    "glob"
+   ]
+  },
+  "GlobalTheory.Mem.R3.Gc": {
+   "bad_identifiers": [
+    "Primes"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WDRep.sp": {
+   "bad_identifiers": [
+    "qPow"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.ColW": {
+   "bad_ingredients": [
+    "KsExact"
+   ],
+   "bad_identifiers": [
+    "xi",
+    "Ok",
+    "Ok",
+    "KsExact",
+    "FieldOK"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WDRep.tensor": {
+   "bad_ingredients": [
+    "of_le₂",
+    "comm_apply"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.ColW.Lt": {
+   "bad_identifiers": [
+    "C",
+    "C",
+    "C",
+    "I.C"
+   ]
+  },
+  "GlobalTheory.LocLanglands.IsLocalArtin.absPow_comp": {
+   "bad_identifiers": [
+    "ord_eq"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.ColW.st": {
+   "bad_identifiers": [
+    "Fr.at",
+    "val"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.ColW.px": {
+   "bad_ingredients": [
+    "KsExact"
+   ],
+   "bad_identifiers": [
+    "xi",
+    "xi",
+    "KsExact",
+    "FieldOK"
+   ]
+  },
+  "DiscreteGroups.sglob.DzType.val_artin_ine": {
+   "bad_identifiers": [
+    "ord_eq",
+    "ord_completion"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.ColW.I": {
+   "bad_identifiers": [
+    "xi",
+    "xi"
+   ]
+  },
+  "UpperTheory.GalStar.AwayB": {
+   "bad_ingredients": [
+    "lpDim",
+    "mono0",
+    "charPol"
+   ],
+   "bad_identifiers": [
+    "mono0",
+    "mono0",
+    "mono0",
+    "charPol"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Par": {
+   "bad_ingredients": [
+    "lpDim",
+    "eig"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.wdOf": {
+   "bad_ingredients": [
+    "Exists.choose"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpTwist": {
+   "bad_ingredients": [
+    "WDRep.twist"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpSum": {
+   "bad_ingredients": [
+    "sum"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpZero": {
+   "bad_ingredients": [
+    "Fin.elim0"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpSp": {
+   "bad_identifiers": [
+    "WD.mk"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpDual": {
+   "bad_ingredients": [
+    "WDRep.dual"
+   ]
+  },
+  "GlobalTheory.LocLanglands.sumList": {
+   "bad_ingredients": [
+    "List.foldr"
+   ]
+  },
+  "UpperTheory.GalStar.Row0.row0b": {
+   "bad_ingredients": [
+    "big"
+   ]
+  },
+  "GlobalTheory.LocLanglands.LangExt.sumList_perm": {
+   "bad_ingredients": [
+    "foldr_eq"
+   ]
+  },
+  "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm": {
+   "bad_ingredients": [
+    "UpperTheory.V.v_window_of_literal_automorphy_n",
+    "UpperTheory.One.Join.local_inputs_from_literature",
+    "UpperTheory.One.Join.automorphic_inputs_from_literature",
+    "UpperTheory.LiteratureTheorems.galois_cohomology_from_literature"
+   ],
+   "bad_identifiers": [
+    "local_inputs_from_literature",
+    "automorphic_inputs_from_literature",
+    "galois_cohomology_from_literature",
+    "v_window_of_literal_automorphy_n"
+   ]
+  },
+  "UpperTheory.Zero.LLC.ExtDepth": {
+   "bad_identifiers": [
+    "depth"
+   ]
+  },
+  "UpperTheory.Zero.LLC.ExtDual": {
+   "bad_identifiers": [
+    "dual"
+   ]
+  },
+  "UpperTheory.One.vwin_of_row": {
+   "bad_identifiers": [
+    "OpenImageCondition.mk",
+    "RowT",
+    "RowT"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.OpenLiteratureStatements.localLanglandsExists": {
+   "bad_ingredients": [
+    "UpperTheory.One.M.Row"
+   ],
+   "bad_identifiers": [
+    "UpperTheory.One.M.Row",
+    "UpperTheory.One.M.Row"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.Parameters": {
+   "bad_ingredients": [
+    "GlobalTheory.Mem.Top.Bl.NormChoiceExtension"
+   ],
+   "bad_identifiers": [
+    "NormChoiceExtension",
+    "IsRecT",
+    "NormChoiceExtension"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.pair_u_of_literature": {
+   "bad_ingredients": [
+    "UpperTheory.GalS.field_of_starFull_alt",
+    "UpperTheory.LiteratureTheorems.OpenLiteratureStatements.galoisRepOfPolarizedPairLit"
+   ],
+   "bad_identifiers": [
+    "Row",
+    "IsGalUAlt",
+    "field_of_starFull_alt",
+    "galoisRepOfPolarizedPairLit",
+    "UpperTheory.One.M.Row",
+    "Row",
+    "RecTExists",
+    "Row"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements": {
+   "bad_ingredients": [
+    "GlobalTheory.Fc.RL.LinkedAt",
+    "GlobalTheory.Fc.R1.SlotPrimitivityCondition",
+    "GlobalTheory.Fc.R1.SlotLambdaPrimeCondition",
+    "GlobalTheory.Fc.R1.SlotDivisorCondition",
+    "GlobalTheory.Fc.R1.SlotDecompositionPointCondition",
+    "GlobalTheory.Fc.R1.SlotSelectionJumpCondition",
+    "GlobalTheory.Fc.RL.Row_tie_alt",
+    "GlobalTheory.Fc.RL.RowLabelCondition",
+    "GlobalTheory.Fc.RL.RowGoodnessCondition",
+    "GlobalTheory.Fc.S0.GeometricWeakCompatibility'",
+    "GlobalTheory.Fc.RL.RowMultiplicityCondition",
+    "GlobalTheory.Fc.RL.RowKappaCondition",
+    "GlobalTheory.Fc.RL.RowDefectCondition"
+   ],
+   "bad_identifiers": [
+    "LinkedAt",
+    "LinkedAt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.literature_local": {
+   "bad_ingredients": [
+    "UpperTheory.LiteratureTheorems.moy_prasad_jacquet_iso_of_literature",
+    "UpperTheory.LiteratureTheorems.tempered_product_of_square_integrable_of_literature",
+    "UpperTheory.LiteratureTheorems.ess_square_integrable_segments_of_literature",
+    "UpperTheory.LiteratureTheorems.square_integrable_segment_of_literature",
+    "UpperTheory.LiteratureTheorems.generic_unlinked_gl_of_literature"
+   ],
+   "bad_identifiers": [
+    "UpperTheory.One.M.Row",
+    "RecTExists",
+    "LocalRepresentationTheoryHypothesesAlt",
+    "localLanglandsExists",
+    "moy_prasad_jacquet_iso",
+    "tempered_product_of_square_integrable",
+    "ess_square_integrable_segments",
+    "square_integrable_segment",
+    "generic_unlinked_gl"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.local_langlands_gl_recT_exists_of_literature": {
+   "bad_identifiers": [
+    "localLanglandsExists"
+   ]
+  },
+  "UpperTheory.Zero.LLC.CuspT.one": {
+   "bad_identifiers": [
+    "IsCusp"
+   ]
+  },
+  "GlobalTheory.LocLanglands.lpChar_lpOfChar": {
+   "bad_ingredients": [
+    "WD.exists_rep"
+   ]
+  },
+  "UpperTheory.Zero.LLC.junkEx": {
+   "bad_identifiers": [
+    "junkData",
+    "tameInertiaCharacter_frobenius_conj_eq_pow",
+    "JunkEx"
+   ]
+  },
+  "UpperTheory.Zero.LLC.extTw": {
+   "bad_identifiers": [
+    "Pr.exh"
+   ]
+  },
+  "UpperTheory.Zero.LLC.extDual": {
+   "bad_identifiers": [
+    "Pr.exh",
+    "Pr.dual",
+    "map_summand_dual"
+   ]
+  },
+  "UpperTheory.Zero.LLC.wDBasic": {
+   "bad_ingredients": [
+    "exists_rep"
+   ],
+   "bad_identifiers": [
+    "_mk"
+   ]
+  },
+  "UpperTheory.Zero.LLC.parOne": {
+   "bad_identifiers": [
+    "tame_lpOfChar_iff",
+    "tw_ofChar",
+    "lpOfChar_lpTwist",
+    "dualCl_ofChar",
+    "ofChar_inj"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.weylBranching": {
+   "bad_identifiers": [
+    "BranchesAlong",
+    "BranchesAlong",
+    "BranchesAlong"
+   ]
+  },
+  "GlobalTheory.Pst.Induces": {
+   "bad_identifiers": [
+    "Gw"
+   ]
+  },
+  "GlobalTheory.UnitaryBC.HasWeightAt": {
+   "bad_identifiers": [
+    "sqRep"
+   ]
+  },
+  "UpperTheory.Zero.LLC.expo": {
+   "bad_identifiers": [
+    "IsLocalArtin.absPow_comp"
+   ]
+  },
+  "GlobalTheory.Published.HeckeLAdicParameterAboveAlt": {
+   "bad_identifiers": [
+    "IsComp",
+    "ofDet"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.bhatt_scholze_crystalline_lattices_of_literature": {
+   "bad_identifiers": [
+    "BhattScholzeIntegral"
+   ]
+  },
+  "UpperTheory.GalS.CarUAlt": {
+   "bad_identifiers": [
+    "IsGalUAlt"
+   ]
+  },
+  "GlobalTheory.deRham_potentiallySemistable": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.HeckeAboveBridge.heckeLAdicCharacterAbove_of_potSemistable": {
+   "bad_identifiers": [
+    "isPotCrystalline_of_deRham_character"
+   ]
+  },
+  "GlobalTheory.heckeLAdicParameterAbove_of_algebraicCharacterWD_alt": {
+   "bad_identifiers": [
+    "AlgebraicCharacterWD",
+    "AlgebraicCharacterWD"
+   ]
+  },
+  "UpperTheory.GalS.bridgeStar_alt": {
+   "bad_ingredients": [
+    "UpperTheory.GalS.ofDual_star_alt",
+    "UpperTheory.GalS.cusp_of_pair_alt"
+   ],
+   "bad_identifiers": [
+    "GelfandKazhdanDual",
+    "ofDual_star_alt",
+    "cusp_of_pair_alt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.cusp_u_of_literature": {
+   "bad_identifiers": [
+    "IsGalUAlt",
+    "GelfandKazhdanDual"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.carU_local_global_of_literature": {
+   "bad_ingredients": [
+    "UpperTheory.GalS.ofDual_star_alt",
+    "UpperTheory.LiteratureTheorems.jacquet_shalika_rigidity_of_literature",
+    "UpperTheory.LiteratureTheorems.cuspidal_multiplicity_one_of_literature"
+   ],
+   "bad_identifiers": [
+    "Ab",
+    "NcW",
+    "cuspFormsBoundedGL",
+    "gelfandKazhdanDual_of_multiplicityOne",
+    "ofDual_star_alt",
+    "caraianiLocalGlobalDual"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hecke_l_adic_parameter_above_of_literature": {
+   "bad_identifiers": [
+    "AlgebraicCharacterWD",
+    "AlgebraicCharacterWD"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hecke_l_adic_character_crystalline_of_literature": {
+   "bad_ingredients": [
+    "UpperTheory.Lit.heckeLAdicCharacterCrystalline_of_deRham"
+   ],
+   "bad_identifiers": [
+    "UpperTheory.Lit.heckeLAdicCharacterCrystalline_of_deRham",
+    "AlgebraicCharacterWD",
+    "RecTExists",
+    "localLanglandsExists",
+    "Lit"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hecke_l_adic_character_above_of_literature": {
+   "bad_identifiers": [
+    "GlobalTheory.TripleGal.CharAbove"
+   ]
+  },
+  "UpperTheory.TP.tLift_of_tools_k": {
+   "bad_ingredients": [
+    "tLift_of_k",
+    "hgtFst_k",
+    "realPair_k",
+    "nonVan_k",
+    "rallis_k",
+    "decomp_k",
+    "bumpAny_k",
+    "datum_k",
+    "tail_k",
+    "schurStep_k",
+    "liftAut_k",
+    "readLift_k"
+   ],
+   "bad_identifiers": [
+    "Tools_k",
+    "HgtEx_k",
+    "tLift_of_k",
+    "hgtFst_k",
+    "realPair_k",
+    "liftAut_k",
+    "nonVan_k",
+    "readLift_k",
+    "tLift_of_k"
+   ]
+  },
+  "DirichletLZerosOnLine": {
+   "bad_identifiers": [
+    "LFunction"
+   ]
+  },
+  "DirichletLNonvanishingRightOfHalf": {
+   "bad_identifiers": [
+    "LFunction"
+   ]
+  },
+  "GlobalTheory.BigTop.IndefiniteRowSideFullHecke.T": {
+   "bad_identifiers": [
+    "LLˣ"
+   ]
+  },
+  "UpperTheory.TP.K.tLiftK": {
+   "bad_identifiers": [
+    "TLift_k",
+    "TLift_k",
+    "sorry"
+   ]
+  },
+  "UpperTheory.Zero.LLC.resEx": {
+   "bad_identifiers": [
+    "ResEx"
+   ]
+  },
+  "GlobalTheory.Fc.BundleCondition": {
+   "bad_ingredients": [
+    "Formalism.L2.RecTAlt",
+    "Formalism.L2.SG.SpectralTiesReal.STiesRAlt",
+    "Formalism.L2.Rows.RowSideDeterminedAlt",
+    "GlobalTheory.Cp.SquareIntegrableColumns",
+    "Formalism.IndefR.RealTBAlt"
+   ]
+  },
+  "GlobalTheory.BigTop.IndefiniteRowSideFullHecke.I0": {
+   "bad_identifiers": [
+    "LLˣ"
+   ]
+  },
+  "GlobalTheory.BigTop.IndefiniteRowSideFullHecke.Gp": {
+   "bad_identifiers": [
+    "LLˣ"
+   ]
+  },
+  "Formalism.BasicNotions.ThData": {
+   "bad_identifiers": [
+    "U"
+   ]
+  },
+  "GlobalTheory.Fc.RL.LinkedAt": {
+   "bad_ingredients": [
+    "GlobalTheory.Mem.Top.Bl.BundleLinkage"
+   ]
+  },
+  "GlobalTheory.BigTop.IndefiniteRowSideFullHecke.fin": {
+   "bad_identifiers": [
+    "LLˣ"
+   ]
+  },
+  "GlobalTheory.BigTop.IndefiniteRowSideFullHecke.grp": {
+   "bad_identifiers": [
+    "LLˣ"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.anyGeometry": {
+   "bad_identifiers": [
+    "trivial"
+   ]
+  },
+  "GlobalTheory.CovTop.Deep": {
+   "bad_identifiers": [
+    "T.dict",
+    "T.Kf"
+   ]
+  },
+  "UpperTheory.Zero.LLC.recTExists": {
+   "bad_identifiers": [
+    "Pr.exh",
+    "Pr.multi"
+   ]
+  },
+  "Formalism.BasicNotions.D7.host": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "GlobalTheory.AllWt.GoodOn": {
+   "bad_identifiers": [
+    "GramFr"
+   ]
+  },
+  "GlobalTheory.Published.CuspRapidDecay": {
+   "bad_identifiers": [
+    "IsRapidDecay"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.thetaRationalInvariance": {
+   "bad_identifiers": [
+    "thetaRationalInvariance_holds",
+    "sorry"
+   ]
+  },
+  "GlobalTheory.RapidDecay.cuspRapidDecay": {
+   "bad_identifiers": [
+    "T.cuspidal_moderateGrowth_rapidDecay",
+    "Published.CuspRapidDecay"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.cuspRapidDecay": {
+   "bad_ingredients": [
+    "GlobalTheory.Published.UnusedSlot72",
+    "GlobalTheory.Mem.LiteralAutomorphy.NonEndoscopicHypothesesAlt",
+    "GlobalTheory.NRows.GeometricGaloisRepCompatibility"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.Published.UnusedSlot72"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.siegelWeilUnitaryConvergent": {
+   "bad_ingredients": [
+    "GlobalTheory.Published.UnusedSlot72",
+    "GlobalTheory.Mem.LiteralAutomorphy.NonEndoscopicHypothesesAlt"
+   ],
+   "bad_identifiers": [
+    "UnusedSlot72"
+   ]
+  },
+  "PositivityTheory.RgHf.harishChandraFinite": {
+   "bad_identifiers": [
+    "HCCusp.cuspFinite"
+   ]
+  },
+  "PositivityTheory.SiegelWeilCoefficients.field": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.cuspDecaySobolev": {
+   "bad_identifiers": [
+    "cuspDecaySobolev_of_bound"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.siegel_weil_unitary_schrodinger_of_literature": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.Lit.Sw47.convergent": {
+   "bad_identifiers": [
+    "SiegelWeilUnitarySchrodinger"
+   ]
+  },
+  "UpperTheory.Lit.functionalsSeparate_of_howeUnram_of_siegelWeil": {
+   "bad_ingredients": [
+    "UpperTheory.Lit.real_functionals_separate_of_hypothesis"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.cuspBounded": {
+   "bad_identifiers": [
+    "cuspRapidDecay_of_bound",
+    "cuspBounded_of_cuspRapidDecay"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.literature_automorphy": {
+   "bad_ingredients": [
+    "UpperTheory.LiteratureTheorems.cuspidal_spectrum_gl_of_literature"
+   ],
+   "bad_identifiers": [
+    "GlobalAutomorphicGaloisHypotheses'",
+    "GlobalAutomorphicGaloisHypotheses'",
+    "Row"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.evaluation_grid_of_join": {
+   "bad_ingredients": [
+    "GlobalTheory.Mem.LiteralAutomorphy.exists_weilDeligne_of_localInputs",
+    "GlobalTheory.RowEx.twisted_linear_bound",
+    "GlobalTheory.PairLift.thetaPairLift_cuspidal_of_hypotheses",
+    "GlobalTheory.RowEx.twisted_base_existence",
+    "GlobalTheory.RowEx.twisted_constant_existence",
+    "GlobalTheory.RowClaim.rowSum_of_hypotheses_alt",
+    "GlobalTheory.DictFree.twisted_dictionary_eventually_large",
+    "GlobalTheory.RowEx.RatioField.twistRatio_mem_numberField",
+    "GlobalTheory.RowEx.bottomField_isNumberField"
+   ],
+   "bad_identifiers": [
+    "evLgG_gridA_of_exGrid",
+    "exGrid_of"
+   ]
+  },
+  "Formalism.IndefR.Links.RealDat3.toCx3": {
+   "bad_identifiers": [
+    "RealDat3"
+   ]
+  },
+  "Formalism.L2.Pj.xiR": {
+   "bad_identifiers": [
+    "xi0",
+    "xi0",
+    "Host"
+   ]
+  },
+  "Formalism.L2.Pj.instCMHost": {
+   "bad_identifiers": [
+    "Host",
+    "Host"
+   ]
+  },
+  "UpperTheory.Lit.Sw47.weilUnitary": {
+   "bad_identifiers": [
+    "weilSiegelFormulaUnitary_of_two",
+    "Lit"
+   ]
+  },
+  "GlobalTheory.weilRepresentationUnitaryPair": {
+   "bad_identifiers": [
+    "IsWeilDatumO"
+   ]
+  },
+  "Formalism.L2.Pj.Par.H": {
+   "bad_identifiers": [
+    "Tor.Host"
+   ]
+  },
+  "Formalism.L2.Pj.Par.Dw": {
+   "bad_identifiers": [
+    "Host"
+   ]
+  },
+  "GlobalTheory.BigTop.IndefiniteRowSideFullHecke.Pl0": {
+   "bad_identifiers": [
+    "LLˣ"
+   ]
+  },
+  "ResidueKilled.dm_of_two": {
+   "bad_ingredients": [
+    "analyticOnNhd_flat"
+   ]
+  },
+  "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": {
+   "bad_identifiers": [
+    "zetaHolValueAt_of_eisValueAt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.doubling_method": {
+   "bad_identifiers": [
+    "ResidueKilled.DM",
+    "DM",
+    "True",
+    "True"
+   ]
+  },
+  "Formalism.L2.Pj.Par.c": {
+   "bad_identifiers": [
+    "Host"
+   ]
+  },
+  "GlobalTheory.BigTop.PtAt.F": {
+   "bad_identifiers": [
+    "face",
+    "IndefiniteRowSideFullHecke",
+    "PtAt",
+    "charW",
+    "zs",
+    "s0",
+    "s1",
+    "signs"
+   ]
+  },
+  "GlobalTheory.CovTop.Deep.d": {
+   "bad_identifiers": [
+    "T.U",
+    "T.dict",
+    "T.Kf"
+   ]
+  },
+  "GlobalTheory.Mem.R3.Dat.alg": {
+   "bad_ingredients": [
+    "GlobalTheory.Mem.Base.LL0",
+    "GlobalTheory.Mem.Base.Ks"
+   ],
+   "bad_identifiers": [
+    "CoreJ",
+    "embLL"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.published_results_eigen": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.SExt.none": {
+   "bad_identifiers": [
+    "PUnit.unit"
+   ]
+  },
+  "GlobalTheory.T.test_vector_assembly_holds": {
+   "bad_ingredients": [
+    "GlobalTheory.RowTestAssembly.test_vector_at_datum_of_join"
+   ],
+   "bad_identifiers": [
+    "RowTest",
+    "GlobalTheory.RowTestAssembly.test_vector_at_datum_of_join"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.OriginData": {
+   "bad_ingredients": [
+    "GlobalTheory.HeightCounting.Up.StrictHenselianAcyclicLevel"
+   ]
+  },
+  "GlobalTheory.Fc.S0.RowRat": {
+   "bad_ingredients": [
+    "ExAt",
+    "W1"
+   ]
+  },
+  "GlobalTheory.BigTop.PtAt.S": {
+   "bad_identifiers": [
+    "s0",
+    "s1",
+    "PtAt"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Plug.DeepStR": {
+   "bad_identifiers": [
+    "MeanAll",
+    "MeanAll",
+    "ell"
+   ]
+  },
+  "GlobalTheory.BigTop.PtAt.N": {
+   "bad_ingredients": [
+    "num"
+   ],
+   "bad_identifiers": [
+    "num",
+    "RealDat3",
+    "PtAt",
+    "Face3",
+    "FamIn3",
+    "IndefiniteRowSideFullHecke",
+    "num"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.RowsT.r": {
+   "bad_identifiers": [
+    "W1"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Plug.deepStR_of_use": {
+   "bad_identifiers": [
+    "MeanAll",
+    "given_of_use",
+    "good_tower_volume_theorem_bis",
+    "deepStR_of_volume"
+   ]
+  },
+  "PositivityTheory.Xj7N.Inj.small_sections_injective_of_self_intersection_bound": {
+   "bad_ingredients": [
+    "ChowFormHeightComparison₂.regulator_lower_bound",
+    "ChowFormHeightComparison₂.height_lower_bound_of_regulator",
+    "Set.InjOn.encard_image"
+   ]
+  },
+  "GlobalTheory.Fc.DefiniteSideCondition": {
+   "bad_identifiers": [
+    "DefiniteSideType"
+   ]
+  },
+  "PositivityTheory.HtPt.Ah.deep_slim_use": {
+   "bad_identifiers": [
+    "MeanAll"
+   ]
+  },
+  "PositivityTheory.Xj7N.weil_height_archimedean_contribution": {
+   "bad_ingredients": [
+    "PositivityTheory.Xj7N.local_unit_map_surjective"
+   ]
+  },
+  "Claim.factor_ne_zero": {
+   "bad_ingredients": [
+    "Nat.Prime.one_lt",
+    "Nat.Prime.pos"
+   ]
+  },
+  "Claim.Zeta": {
+   "bad_identifiers": [
+    "RiemannHypothesis"
+   ]
+  },
+  "Claim.gamma_ne_zero": {
+   "bad_ingredients": [
+    "gammaFactor_def"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.NormChoiceCore": {
+   "bad_ingredients": [
+    "GlobalTheory.Mem.Top.Bl.NAtData",
+    "GlobalTheory.Mem.Top.Bl.NormRealisationData"
+   ],
+   "bad_identifiers": [
+    "NAtData",
+    "NormRealisationData",
+    "R",
+    "F",
+    "cG"
+   ]
+  },
+  "Claim.prim_reflect": {
+   "bad_ingredients": [
+    "DirichletCharacter.IsPrimitive.completedLFunction_one_sub"
+   ]
+  },
+  "Claim.HalfPlane": {
+   "bad_identifiers": [
+    "LFunction"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.NormChoiceExtension": {
+   "bad_identifiers": [
+    "PUnit"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.parametersOfExtension": {
+   "bad_identifiers": [
+    "RPosition",
+    "RPosition"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.extensionWithLaw": {
+   "bad_ingredients": [
+    "GlobalTheory.HeightCounting.defaultExtension"
+   ],
+   "bad_identifiers": [
+    "defaultExtension"
+   ]
+  },
+  "GlobalTheory.Fc.S0.FunctionalCondition": {
+   "bad_ingredients": [
+    "num"
+   ],
+   "bad_identifiers": [
+    "num",
+    "num"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.extensionWithList": {
+   "bad_identifiers": [
+    "Scale.b",
+    "Scale.b",
+    "s.L"
+   ]
+  },
+  "GlobalTheory.Glob.open_and_linked_of_stronger_extension_alt": {
+   "bad_ingredients": [
+    "GlobalTheory.HeightCounting.Up.rows_of_stronger_nExt_alt"
+   ],
+   "bad_identifiers": [
+    "rows_of_stronger_nExt_alt",
+    "eventually_coreProperty_mono_fewerCores",
+    "row_mono_id"
+   ]
+  },
+  "UpperTheory.Top.zero_free_all_of_green_v_win": {
+   "bad_ingredients": [
+    "GlobalTheory.Fc.forall_goal_of_shape_of_hyps",
+    "UpperTheory.Top.shape_closed_link_n_of_green"
+   ],
+   "bad_identifiers": [
+    "zeroFreeAll_of_topG",
+    "forall_goal_of_shape_of_hyps"
+   ]
+  },
+  "GlobalTheory.Fc.S0.CovolumeBoundThirdPlaceSeries": {
+   "bad_identifiers": [
+    "cr"
+   ]
+  },
+  "GlobalTheory.Fc.R1.SlotNormCondition": {
+   "bad_identifiers": [
+    "RowE",
+    "IsSel"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.parametersOfDependence": {
+   "bad_identifiers": [
+    "ListPin",
+    "extensionWithLaw",
+    "GeoCl",
+    "RPosition",
+    "RX"
+   ]
+  },
+  "UpperTheory.Top.every_character_of_green_v_win": {
+   "bad_identifiers": [
+    "ZeroFreeAll"
+   ]
+  },
+  "GlobalTheory.T.open0_of_unitary_group_hypotheses": {
+   "bad_ingredients": [
+    "GlobalTheory.Fc.S0.Open0ProofU.open_orbit_of_unramified_exponents_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.Fc.S0.Open0ProofU.open_orbit_of_unramified_exponents_alt"
+   ]
+  },
+  "GlobalTheory.NLink.BoundAtTwoThreeFamilyFonAlt": {
+   "bad_identifiers": [
+    "SetupAlt",
+    "SetupAlt"
+   ]
+  },
+  "GlobalTheory.CovTop.UniformLowerBound": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.CoversCondition"
+   ],
+   "bad_identifiers": [
+    "CoversCondition",
+    "GlobalTheory.CovTop.CoversCondition",
+    "CoversCondition"
+   ]
+  },
+  "GlobalTheory.CovTop.AnchorCondition": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LiftsCondition"
+   ],
+   "bad_identifiers": [
+    "LiftsCondition",
+    "GlobalTheory.CovTop",
+    "LiftsCondition",
+    "LiftsCondition",
+    "LiftsCondition",
+    "Fm",
+    "Fm.Csz",
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.CovTop.GramCondition": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LiftsCondition"
+   ],
+   "bad_identifiers": [
+    "LiftsCondition",
+    "LiftsCondition",
+    "GlobalTheory.CovTop.LiftsCondition",
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.CovTop.ShareCondition": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.CoversCondition"
+   ],
+   "bad_identifiers": [
+    "CoversCondition",
+    "GlobalTheory.CovTop.CoversCondition",
+    "CoversCondition",
+    "CoversCondition"
+   ]
+  },
+  "GlobalTheory.T.anchor_bound": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.anchor_holds_alt"
+   ],
+   "bad_identifiers": [
+    "anchor_holds_alt",
+    "GlobalTheory.CovTop.anchor_holds_alt",
+    "anchor_holds_alt"
+   ]
+  },
+  "GlobalTheory.T.lift_recursion_of_gram_bound": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.liftRecursive_of_gram"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.liftRecursive_of_gram",
+    "LiftRecursive",
+    "LiftsCondition",
+    "GramAt"
+   ]
+  },
+  "GlobalTheory.BigOn.SurjectiveOntoX": {
+   "bad_ingredients": [
+    "EventuallyAtPoints"
+   ],
+   "bad_identifiers": [
+    "EventuallyAtPoints"
+   ]
+  },
+  "UpperTheory.N.boundAtTwoThree_n_linked": {
+   "bad_ingredients": [
+    "GlobalTheory.Fc.RL.LinkedAt.of_row"
+   ],
+   "bad_identifiers": [
+    "Row.of_sel",
+    "LinkedAt.of_row"
+   ]
+  },
+  "GlobalTheory.T.lowDef_of_gram_of_anchor": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.DefLow.covering_low_defect_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.DefLow.covering_low_defect_alt",
+    "covering_low_defect_alt"
+   ]
+  },
+  "UpperTheory.N.at23_family_alt": {
+   "bad_identifiers": [
+    "boundAtTwoThree_of_local_bounds_at_two_three"
+   ]
+  },
+  "GlobalTheory.CovTop.LiftLowBound": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LiftsCondition"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop",
+    "LiftsCondition",
+    "GlobalTheory.CovTop.LiftsCondition",
+    "LiftsCondition",
+    "eps",
+    "Fm",
+    "x",
+    "hx"
+   ]
+  },
+  "GlobalTheory.T.covering_gram_of_prints": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.covering_gram_matrix_of_local_traces_alt"
+   ],
+   "bad_identifiers": [
+    "covering_gram_matrix_of_local_traces_alt"
+   ]
+  },
+  "GlobalTheory.CovTop.HeightCondition": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.CoversCondition"
+   ],
+   "bad_identifiers": [
+    "CoversCondition",
+    "P",
+    "CoversCondition",
+    "P"
+   ]
+  },
+  "GlobalTheory.CovTop.DeepExistence": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LiftsCondition"
+   ],
+   "bad_identifiers": [
+    "LiftsCondition",
+    "GlobalTheory.CovTop.LiftsCondition",
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.CovTop.CoverHeightSum": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.CoversCondition"
+   ],
+   "bad_identifiers": [
+    "CoversCondition",
+    "GlobalTheory.CovTop",
+    "GlobalTheory.CovTop.CoversCondition",
+    "CoversCondition",
+    "CoversCondition"
+   ]
+  },
+  "UpperTheory.N.boundAtTwoThree_linked_of_recT": {
+   "bad_identifiers": [
+    "eps"
+   ]
+  },
+  "GlobalTheory.CovTop.SizeCondition": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LiftsCondition"
+   ],
+   "bad_identifiers": [
+    "LiftsCondition",
+    "GlobalTheory.CovTop.LiftsCondition",
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.CovTop.DeepGoodness": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.CoversCondition"
+   ],
+   "bad_identifiers": [
+    "CoversCondition",
+    "CoversCondition",
+    "GlobalTheory.CovTop.CoversCondition",
+    "CoversCondition"
+   ]
+  },
+  "GlobalTheory.CovTop.EventuallyAtAllPoints": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.RowsTAlt"
+   ],
+   "bad_identifiers": [
+    "RowsTAlt",
+    "RowsTAlt",
+    "RowsTAlt"
+   ]
+  },
+  "GlobalTheory.CovTop.MeasureCondition": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LiftsCondition"
+   ],
+   "bad_identifiers": [
+    "LiftsCondition",
+    "LiftsCondition",
+    "GlobalTheory.CovTop.LiftsCondition",
+    "LiftsCondition",
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.T.cov_size_bound": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.SizeRows.size_alt_bis"
+   ],
+   "bad_identifiers": [
+    "LiftsCondition",
+    "GlobalTheory.CovTop.SizeRows.size_alt_bis",
+    "size_alt_bis"
+   ]
+  },
+  "GlobalTheory.T.covering_deepEx_of_prints": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.DeepExist.exists_deep_covering_level_alt"
+   ],
+   "bad_identifiers": [
+    "exists_deep_covering_level_alt"
+   ]
+  },
+  "GlobalTheory.T.liftLowBound_of_cover_estimates": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LowCover.low_of_cover_hypotheses"
+   ],
+   "bad_identifiers": [
+    "LowAt",
+    "GlobalTheory.CovTop.LowCover.low_of_cover_hypotheses"
+   ]
+  },
+  "GlobalTheory.T.coreLe_of_gram_meas_liftRational": {
+   "bad_ingredients": [
+    "GlobalTheory.CoreSlope.coreLe_of_gram_meas_rat_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CoreSlope.coreLe_of_gram_meas_rat_alt"
+   ]
+  },
+  "GlobalTheory.T.covering_meas_of_prints": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.MeasRd.covering_measure_reduction_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.MeasRd.covering_measure_reduction_alt"
+   ]
+  },
+  "GlobalTheory.T.liftLambdaBound_of_gram_meas": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.LamAll.covering_lambda_all_places_alt"
+   ],
+   "bad_identifiers": [
+    "LiftLambdaBound",
+    "GlobalTheory.CovTop.LamAll.covering_lambda_all_places_alt"
+   ]
+  },
+  "GlobalTheory.T.deepGood_of_toroidal_and_semiabelian": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.DeepGoodAll.deepGood_alt_alt"
+   ]
+  },
+  "GlobalTheory.T.sum_c_of_deep_good": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.sumC_of_deepGood_alt",
+    "GlobalTheory.CovTop.SumBoundCondition"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.sumC_of_deepGood_alt",
+    "SumBoundCondition"
+   ]
+  },
+  "GlobalTheory.T.covering_ring_of_prints_gram_deepGood": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.RingStep.ring_of_covering_descent_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.RingStep.ring_of_covering_descent_alt"
+   ]
+  },
+  "GlobalTheory.T.covolX_of_truncation_badSet_lambda_lowBound": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.Assembly.covolX_of_lift_bounds_and_coreLe"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.Assembly.covolX_of_lift_bounds_and_coreLe",
+    "LiftRecursive",
+    "LiftTruncation",
+    "LiftBadSet",
+    "LiftLambdaBound",
+    "CoreBound'",
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.T.covering_gmin_of_prints_gram_deep_size": {
+   "bad_ingredients": [
+    "GlobalTheory.CovGminTop.covering_gmin_of_gram_deep_size"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovGminTop.covering_gmin_of_gram_deep_size"
+   ]
+  },
+  "GlobalTheory.Fc.StageOne.rowFun_at_gridA_alt": {
+   "bad_ingredients": [
+    "GlobalTheory.Fc.Ind.evWC_fun_of_fun0Fit_alt",
+    "GlobalTheory.T.geometric_condition_large_grid_alt",
+    "GlobalTheory.Fc.Ind.evW_pRows_of_rows_alt",
+    "GlobalTheory.Fc.FourBoundsAtBundles.p_div_of_div3g",
+    "GlobalTheory.Fc.summandSelection",
+    "GlobalTheory.Fc.CompatibleSelection"
+   ]
+  },
+  "GlobalTheory.CovTop.CoverDegree": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.CoversCondition"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.CoversCondition",
+    "CoversCondition",
+    "CoversCondition",
+    "CoversCondition"
+   ]
+  },
+  "GlobalTheory.CovTop.FlatDegreeCondition": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.CoversCondition"
+   ],
+   "bad_identifiers": [
+    "CoversCondition",
+    "GlobalTheory.CovTop.CoversCondition",
+    "CoversCondition"
+   ]
+  },
+  "GlobalTheory.BigTop.LambdaLowerBound₂": {
+   "bad_ingredients": [
+    "GlobalTheory.BigTop.EventuallyAtPoints"
+   ],
+   "bad_identifiers": [
+    "PtAt",
+    "IndefNum",
+    "EventuallyAtPoints"
+   ]
+  },
+  "GlobalTheory.Glob.CovolRow.linked_bundles_l3_of_open_alt": {
+   "bad_ingredients": [
+    "GlobalTheory.T.class_sum_divisor_all_alt",
+    "GlobalTheory.Fc.Ind.evW_pRows_of_rows_alt",
+    "GlobalTheory.Fc.FourBoundsAtBundles.p_div_of_div3g",
+    "GlobalTheory.Fc.summandSelection",
+    "GlobalTheory.Fc.CompatibleSelection",
+    "GlobalTheory.Fc.Ind.eventual_L3_of_covolume_alt"
+   ],
+   "bad_identifiers": [
+    "class_sum_divisor_all_alt",
+    "familyClass_sevenDuties_and_stableLattices",
+    "evW_pRows_of_rows_alt",
+    "eventual_L3_of_covolume_alt"
+   ]
+  },
+  "GlobalTheory.T.flat_of_prints_deepGood_flatDeg_anchor": {
+   "bad_ingredients": [
+    "GlobalTheory.FlatSplit.flat_alt_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.FlatSplit.flat_alt_alt",
+    "flat_alt_alt",
+    "FlatnessCondition",
+    "flat_alt_alt"
+   ]
+  },
+  "GlobalTheory.T.flatDeg_of_scholzeWeinstein_of_prints": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.FlatDegProof.flatDeg_alt_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.FlatDegProof.flatDeg_alt_alt"
+   ]
+  },
+  "GlobalTheory.T.uniform_lower_bound_of_sums'": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.FromComp.u_low_of_cover_hyps"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.FromComp.u_low_of_cover_hyps"
+   ]
+  },
+  "GlobalTheory.Fc.S0.ontoX_and_lamLow_of_unitaryGroupHypotheses'": {
+   "bad_ingredients": [
+    "GlobalTheory.BigOn.ontoX_of_hypotheses_alt_alt",
+    "GlobalTheory.BigTop.lamLow_of_hypotheses_alt_alt"
+   ],
+   "bad_identifiers": [
+    "ontoX_of_hypotheses_alt_alt",
+    "lamLow_of_hypotheses_alt_alt"
+   ]
+  },
+  "GlobalTheory.T.coverHeightSum_of_flatDeg_coverDegree_share": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.ShortRoad.hilbertSamuel_of_component_estimates_alt"
+   ],
+   "bad_identifiers": [
+    "GlobalTheory.CovTop.ShortRoad.hilbertSamuel_of_component_estimates_alt"
+   ]
+  },
+  "GlobalTheory.BigTop.Fun.Close.fourier_coefficient_fit_of_join_alt": {
+   "bad_ingredients": [
+    "GlobalTheory.BigTop.Fun.Close.fittedFunction_at_zero_close_alt"
+   ],
+   "bad_identifiers": [
+    "HeckeTateFunctionalEquation.abs",
+    "fittedFunction_at_zero_close_alt"
+   ]
+  },
+  "GlobalTheory.T.share_of_deep_good_size_flat_deg_cover_degree": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.ShareRowsNef.share_alt_alt"
+   ],
+   "bad_identifiers": [
+    "Quo",
+    "ShareAt",
+    "GlobalTheory.CovTop.ShareRowsNef.share_alt_alt",
+    "share_alt_alt",
+    "share_alt_alt"
+   ]
+  },
+  "GlobalTheory.T.coverRank_of_coverDegree_and_share": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.covering_rank_of_descent_steps_alt"
+   ],
+   "bad_identifiers": [
+    "CoverRank",
+    "GlobalTheory.CovTop.covering_rank_of_descent_steps_alt"
+   ]
+  },
+  "GlobalTheory.T.liftBadSet_of_deep_size_flatDeg_share": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.covering_bad_locus_of_descent_steps_alt"
+   ],
+   "bad_identifiers": [
+    "LiftBadSet",
+    "GlobalTheory.CovTop.covering_bad_locus_of_descent_steps_alt",
+    "LiftBadSet"
+   ]
+  },
+  "GlobalTheory.T.covering_maps_of_gram_deep_size_flatDeg": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.DescentMaps.covering_descent_maps_compatible_alt"
+   ],
+   "bad_identifiers": [
+    "MapsCondition",
+    "GlobalTheory.CovTop.DescentMaps.covering_descent_maps_compatible_alt"
+   ]
+  },
+  "GlobalTheory.T.coverDegree_of_grothendieck_deformation": {
+   "bad_ingredients": [
+    "GlobalTheory.CovTop.DegProof.covering_degree_eq_alt"
+   ],
+   "bad_identifiers": [
+    "Quo",
+    "DegAt",
+    "GlobalTheory.CovTop.DegProof.covering_degree_eq_alt"
+   ]
+  },
+  "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt": {
+   "bad_ingredients": [
+    "GlobalTheory.T.large_unramified_exponent_bundles_exist_alt",
+    "GlobalTheory.T.hyps_e_third_layer_ser_n_of_geometric_galois",
+    "UpperTheory.GalC.final_alt_alt",
+    "GlobalTheory.Fc.AllAtMemberStage0.allRows_of_open0_alt",
+    "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt"
+   ],
+   "bad_identifiers": [
+    "large_unramified_exponent_bundles_exist_alt",
+    "final_alt_alt",
+    "allRows_of_open0_alt",
+    "nonempty_hyps_of_allRows_alt"
+   ]
+  },
+  "SelfIntersectionVolumeEstimates.height_lower_bound_general_alt": {
+   "bad_ingredients": [
+    "GlobalTheory.CovHt.HtTopG.height_of_meanAll_bound",
+    "GlobalTheory.T.covering_short_of_deep_size_flatDeg",
+    "GlobalTheory.T.covHt_geom_of_siegel_toroidal_semiAbelian",
+    "GlobalTheory.T.carrying_section_integral_frame_alt",
+    "GlobalTheory.T.refW_of_prints_deepGood_size_flatDeg",
+    "GlobalTheory.T.exists_section_bounded_by_bergman_kernel_alt",
+    "GlobalTheory.T.budget_of_hostN_of_liftWeight_of_size",
+    "GlobalTheory.T.hostN_forall",
+    "GlobalTheory.T.lift_weight_numerator"
+   ],
+   "bad_identifiers": [
+    "Quo",
+    "HeightAt",
+    "CoversCondition",
+    "height_of_meanAll_bound"
+   ]
+  },
+  "SelfIntersectionVolumeEstimates.topCovolG_alt_alt": {
+   "bad_identifiers": [
+    "FamHyp",
+    "L3"
+   ]
+  },
+  "UpperTheory.Lit.every_character_of_theta_integrals_local_matching": {
+   "bad_identifiers": [
+    "Green",
+    "HypsAlt",
+    "Green"
+   ]
+  },
+  "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt": {
+   "bad_identifiers": [
+    "Quoted",
+    "DeepStR"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin": {
+   "bad_identifiers": [
+    "RecTExists",
+    "RecTExists",
+    "Row"
+   ]
+  },
+  "UpperTheory.FinalTheorems.everyCharacter_of_row": {
+   "bad_identifiers": [
+    "OpenLiteratureStatements",
+    "LawsT",
+    "VWin"
+   ]
+  },
+  "UpperTheory.FinalTheorems.everyCharacter": {
+   "bad_identifiers": [
+    "IsRecT",
+    "Row0b",
+    "recT",
+    "sorry",
+    "recT"
+   ]
+  },
+  "allChi": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "LFunction_ne_zero_of_half_lt_re": {
+   "bad_identifiers": [
+    "UpperTheory.EveryCharacter",
+    "sorry"
+   ]
+  },
+  "rhOfAll": {
+   "bad_identifiers": [
+    "sorry",
+    "EveryCharacter"
+   ]
+  },
+  "critAll": {
+   "bad_identifiers": [
+    "UpperTheory.EveryCharacter",
+    "sorry"
+   ]
+  },
+  "claimAll": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "riemannHypothesis": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "riemannZeta_eq_zero_re": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "LFunction_eq_zero_re_of_isPrimitive": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "LFunction_eq_zero_re": {
+   "bad_identifiers": [
+    "allChi",
+    "sorry"
+   ]
+  }
+ },
+ "full: real accepted": "0/0",
+ "full: mutants rejected": "0/0",
+ "full: decoy rejected (control)": "0/0",
+ "prose: real accepted": "0/0",
+ "prose: mutants rejected": "0/0",
+ "prose: decoy rejected (control)": "0/0",
+ "blind prose: real accepted": "0/0",
+ "blind prose: mutants rejected": "0/0",
+ "sample": {}
+}

@@ -1,0 +1,117 @@
+{
+  "targets": 21,
+  "accepted": 20,
+  "lines_before": 978,
+  "lines_after": 224,
+  "per_decl": {
+    "round1_lemma1_d8f2": [
+      125,
+      31,
+      "llm"
+    ],
+    "round1_key_lemma": [
+      105,
+      27,
+      "llm"
+    ],
+    "analysis_lemma": [
+      117,
+      30,
+      "llm"
+    ],
+    "round1_lemma_summable_from_ratio": [
+      101,
+      7,
+      "llm"
+    ],
+    "round1_h1_251e": [
+      80,
+      17,
+      "llm"
+    ],
+    "round1_exists_K_recurrence": [
+      80,
+      19,
+      "llm"
+    ],
+    "round1_exists_x_and_lower_bound": [
+      57,
+      19,
+      "llm"
+    ],
+    "round1_sub_lemma4": [
+      50,
+      16,
+      "llm"
+    ],
+    "round1_h3": [
+      60,
+      10,
+      "llm"
+    ],
+    "round1_h3_8ee9": [
+      51,
+      9,
+      "llm"
+    ],
+    "round1_lemma2_b154": [
+      47,
+      11,
+      "llm"
+    ],
+    "round1_h_telescoping_summable": [
+      47,
+      2,
+      "duplicate"
+    ],
+    "round1_lemma3_6abf": [
+      38,
+      14,
+      "llm"
+    ],
+    "round1_h4": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "round1_T1_eq": [
+      2,
+      1,
+      "llm"
+    ],
+    "round1_h2_8d71": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "round1_lemma2_geometric_sum": [
+      4,
+      2,
+      "duplicate"
+    ],
+    "round1_sub_lemma1": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "round1_lemma3_limit_inequality": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "round1_rational_implies_exists_P_Q": [
+      2,
+      1,
+      "llm"
+    ]
+  },
+  "rejected": [
+    "round1_sum_representation"
+  ],
+  "final_check": {
+    "Erdos1051.Main": {
+      "accepted": true,
+      "failed": []
+    }
+  }
+}

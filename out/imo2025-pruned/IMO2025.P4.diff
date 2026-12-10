@@ -1,0 +1,401 @@
+--- a/IMO2025.P4
++++ b/IMO2025.P4
+@@ -458,124 +458,8 @@
+     exact exists_first_term_divisible_by_3_h3 a hpos h1
+   exact exists_first_term_divisible_by_3_h4 a hpos h1 h3
+ 
+-lemma prop_a0_divisible_by_31_h_lemma1 (a : ℕ → ℕ)
+-  (hpos : ∀ n : ℕ, a n > 0)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d):
+-  ∀ n : ℕ, (a n % 2 = 1) → a (n + 1) < a n := by
+-  intro n h_an_odd
+-  rcases h1 n with ⟨b, c, d, h11, h12, h13, h14, h15, h16, h17, h18⟩
+-  have h_d_odd : d % 2 = 1 := by
+-    by_contra h_d_even
+-    have h_d_even' : d % 2 = 0 := by omega
+-    have h2 : 2 ∣ d := by omega
+-    have h3 : 2 ∣ a n := dvd_trans h2 h16
+-    have h4 : a n % 2 = 0 := by omega
+-    omega
+-  have h19 : ∃ k : ℕ, a n = d * k := by
+-    exact?
+-  rcases h19 with ⟨k, hk⟩
+-  have h_d_pos : 0 < d := by
+-    by_contra h
+-    have h_d_eq_0 : d = 0 := by omega
+-    rw [h_d_eq_0] at h16
+-    have h5 : 0 ∣ a n := by simpa using h16
+-    have h6 : a n = 0 := by simpa using h5
+-    linarith [hpos n]
+-  have h_k_ge_2 : k ≥ 2 := by
+-    have h13' : d < a n := h13
+-    have h20 : d < d * k := by nlinarith
+-    nlinarith
+-  have h_k_odd : k % 2 = 1 := by
+-    by_contra h_k_even
+-    have h_k_even' : k % 2 = 0 := by omega
+-    have h : (d * k) % 2 = 0 := by
+-      simp [Nat.mul_mod, h_d_odd, h_k_even']
+-      <;> omega
+-    have h5 : a n % 2 = 0 := by
+-      omega
+-    omega
+-  have h_k_ge_3 : k ≥ 3 := by omega
+-  have h_an_ge_3d : a n ≥ 3 * d := by
+-    nlinarith
+-  have h_b_lt_d : b < d := by linarith
+-  have h_c_lt_d : c < d := by linarith
+-  have h_a1_le : b + c + d ≤ 3 * d - 2 := by
+-    have h1 : b ≤ d - 1 := by omega
+-    have h2 : c ≤ d - 1 := by omega
+-    omega
+-  have h : a (n + 1) = b + c + d := h18
+-  have h6 : a (n + 1) ≤ 3 * d - 2 := by linarith
+-  omega
+-
+-lemma prop_a0_divisible_by_31_h_lemma2 (a : ℕ → ℕ)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d):
+-  (a 0 % 2 = 1) → ∀ n : ℕ, a n % 2 = 1 := by
+-  intro h_a0_odd
+-  intro n
+-  induction n with
+-  | zero =>
+-    simpa using h_a0_odd
+-  | succ n ih =>
+-    rcases h1 n with ⟨b, c, d, h11, h12, h13, h14, h15, h16, h17, h18⟩
+-    have h_ih : a n % 2 = 1 := ih
+-    have h_b_odd : b % 2 = 1 := by
+-      by_contra h_b_even
+-      have h_b_even' : b % 2 = 0 := by omega
+-      have h2 : 2 ∣ b := by omega
+-      have h3 : 2 ∣ a n := dvd_trans h2 h14
+-      have h4 : a n % 2 = 0 := by omega
+-      omega
+-    have h_c_odd : c % 2 = 1 := by
+-      by_contra h_c_even
+-      have h_c_even' : c % 2 = 0 := by omega
+-      have h2 : 2 ∣ c := by omega
+-      have h3 : 2 ∣ a n := dvd_trans h2 h15
+-      have h4 : a n % 2 = 0 := by omega
+-      omega
+-    have h_d_odd : d % 2 = 1 := by
+-      by_contra h_d_even
+-      have h_d_even' : d % 2 = 0 := by omega
+-      have h2 : 2 ∣ d := by omega
+-      have h3 : 2 ∣ a n := dvd_trans h2 h16
+-      have h4 : a n % 2 = 0 := by omega
+-      omega
+-    have h_a1 : a (n + 1) = b + c + d := h18
+-    omega
+-
+-lemma prop_a0_divisible_by_31_h_main (a : ℕ → ℕ)
+-  (hpos : ∀ n : ℕ, a n > 0)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d)
+-  (h_lemma1 : ∀ n : ℕ, (a n % 2 = 1) → a (n + 1) < a n)
+-  (h_lemma2 : (a 0 % 2 = 1) → ∀ n : ℕ, a n % 2 = 1):
+-  Even (a 0) := by
+-  by_cases h : a 0 % 2 = 0
+-  · -- Case 1: a 0 % 2 = 0, then a 0 is even
+-    have h10 : Even (a 0) := by
+-      simp [Nat.even_iff]
+-      <;> omega
+-    exact h10
+-  · -- Case 2: a 0 % 2 ≠ 0, then a 0 % 2 = 1 (since a 0 % 2 < 2)
+-    have h' : a 0 % 2 = 1 := by omega
+-    have h_all_odd : ∀ n : ℕ, a n % 2 = 1 := h_lemma2 h'
+-    have h_strict_ineq : ∀ n : ℕ, a (n + 1) < a n := by
+-      intro n
+-      have h11 : a n % 2 = 1 := h_all_odd n
+-      exact h_lemma1 n h11
+-    have h_ineq : ∀ n : ℕ, a n + n ≤ a 0 := by
+-      intro n
+-      induction n with
+-      | zero =>
+-        simp
+-        <;> omega
+-      | succ n ih =>
+-        have h101 : a (n + 1) < a n := h_strict_ineq n
+-        have h102 : a (n + 1) + (n + 1) ≤ a n + n := by
+-          omega
+-        linarith
+-    have h200 := h_ineq (a 0 + 1)
+-    have h201 : a (a 0 + 1) + (a 0 + 1) ≤ a 0 := by simpa using h200
+-    have h202 : a (a 0 + 1) > 0 := hpos (a 0 + 1)
+-    omega
++
++
+ 
+ lemma prop_a0_divisible_by_31_a_n_ge_4 (a : ℕ → ℕ) (hpos : ∀ n : ℕ, a n > 0) (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d) :
+   ∀ n : ℕ, a n ≥ 4 := by
+@@ -1545,148 +1429,7 @@
+ 
+ 
+ 
+-lemma exists_first_term_divisible_by_31_h3 (a : ℕ → ℕ)
+-  (hpos : ∀ n : ℕ, a n > 0)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d):
+-  ∃ j, 3 ∣ a j := by
+-  by_contra h
+-  push_neg at h
+-  have h4 : ∀ n : ℕ, ¬ 3 ∣ a n := by simpa using h
+-  have h5 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d := by simpa using h1
+-  have h6 : ∀ n : ℕ, a n > 2 := by
+-    intro n
+-    obtain ⟨b, c, d, hbc, hcd, hda, h_b_div, h_c_div, h_d_div, _, _⟩ := h5 n
+-    have h7 : c ≥ 1 := by omega
+-    have h8 : d ≥ 2 := by omega
+-    omega
+-  have h15 : ∀ n : ℕ, a (n + 1) < a n := by
+-    intro n
+-    obtain ⟨b, c, d, h1b, h2b, h3b, h4b, h5b, h6b, h7b, h8b⟩ := h5 n
+-    have h10 : a n > 0 := hpos n
+-    have h11 : d > 0 := by
+-      by_contra h11
+-      push_neg at h11
+-      have h111 : d = 0 := by linarith
+-      rw [h111] at h6b
+-      norm_num at h6b <;> aesop
+-    by_contra h16
+-    have h161 : a (n + 1) ≥ a n := by linarith
+-    have h17 : b + c + d ≥ a n := by linarith [h8b, h161]
+-    have h18 : d ∣ a n := h6b
+-    have h19 : ∃ k, a n = d * k := by
+-      exact?
+-    rcases h19 with ⟨k, hk⟩
+-    have h20 : k ≥ 2 := by
+-      have h21 : d < a n := h3b
+-      have h22 : a n = d * k := hk
+-      nlinarith
+-    have h23 : k < 3 := by
+-      have h24 : b + c + d ≥ a n := h17
+-      have h25 : a n = d * k := hk
+-      have h26 : b < d := by linarith
+-      have h27 : c < d := by linarith
+-      nlinarith
+-    have h24 : k = 2 := by omega
+-    have h25 : a n = 2 * d := by
+-      have h251 : a n = d * k := hk
+-      rw [h24] at h251
+-      linarith
+-    have h26 : c ∣ 2 * d := by
+-      have h261 : c ∣ a n := h5b
+-      have h262 : a n = 2 * d := h25
+-      rw [h262] at h261
+-      exact h261
+-    have h27 : b + c ≥ d := by
+-      have h271 : b + c + d ≥ a n := h17
+-      have h272 : a n = 2 * d := h25
+-      linarith
+-    have h28 : d < 2 * c := by nlinarith
+-    have h29 : c > 0 := by
+-      by_contra h29
+-      push_neg at h29
+-      have h30 : c = 0 := by linarith
+-      rw [h30] at h5b
+-      norm_num at h5b <;> aesop
+-    have h31 : d > c := by linarith
+-    have h32 : ∃ x : ℕ, d = c + x := by
+-      use d - c
+-      omega
+-    rcases h32 with ⟨x, hx⟩
+-    have hx1 : d = c + x := hx
+-    have hx2 : x > 0 := by nlinarith
+-    have hx3 : x < c := by nlinarith
+-    have h33 : c ∣ 2 * x := by
+-      have h331 : c ∣ 2 * d := h26
+-      have h332 : d = c + x := hx1
+-      have h333 : 2 * d = 2 * c + 2 * x := by
+-        calc
+-          2 * d = 2 * (c + x) := by rw [h332]
+-          _ = 2 * c + 2 * x := by ring
+-      have h334 : c ∣ 2 * c + 2 * x := by
+-        simpa [h333] using h331
+-      have h335 : c ∣ 2 * c := by norm_num
+-      have h336 : c ∣ (2 * c + 2 * x) - 2 * c := Nat.dvd_sub' h334 h335
+-      have h337 : (2 * c + 2 * x) - 2 * c = 2 * x := by omega
+-      rw [h337] at h336
+-      exact h336
+-    have h338 : ∃ k, 2 * x = c * k := by
+-      exact?
+-    rcases h338 with ⟨k, hk⟩
+-    have h339 : k < 2 := by
+-      have h340 : 2 * x = c * k := hk
+-      have h341 : x < c := hx3
+-      have h342 : c > 0 := by linarith
+-      have h343 : 2 * x < 2 * c := by nlinarith
+-      nlinarith
+-    have h344 : k = 0 ∨ k = 1 := by omega
+-    have h345 : k ≠ 0 := by
+-      by_contra h3451
+-      have h3452 : k = 0 := by linarith
+-      rw [h3452] at hk
+-      have h3453 : 2 * x = 0 := by linarith
+-      have h3454 : x = 0 := by linarith
+-      linarith
+-    have h346 : k = 1 := by omega
+-    have h347 : 2 * x = c := by
+-      rw [h346] at hk
+-      linarith
+-    have h348 : c = 2 * x := by linarith
+-    have h349 : d = 3 * x := by linarith
+-    have h350 : a n = 6 * x := by nlinarith
+-    have h351 : 3 ∣ a n := by
+-      use 2 * x
+-      <;> omega
+-    have h49 := h4 n
+-    contradiction
+-  have h16 : ∀ n : ℕ, a n + n ≤ a 0 := by
+-    intro n
+-    induction n with
+-    | zero =>
+-      simp
+-      <;> linarith
+-    | succ n ih =>
+-      have h151 : a (n + 1) < a n := h15 n
+-      have h152 : a (n + 1) ≤ a n - 1 := by omega
+-      have h161 : a (n + 1) + (n + 1) ≤ a n + n := by omega
+-      have h162 : a n + n ≤ a 0 := ih
+-      linarith
+-  have h17 := h16 (a 0 + 1)
+-  have h18 : a (a 0 + 1) + (a 0 + 1) ≤ a 0 := by simpa using h17
+-  have h19 : a (a 0 + 1) ≥ 0 := by positivity
+-  omega
+-
+-lemma exists_first_term_divisible_by_31_h4 (a : ℕ → ℕ)
+-  (hpos : ∀ n : ℕ, a n > 0)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d)
+-  (h3 : ∃ j, 3 ∣ a j):
+-  ∃ j, 3 ∣ a j ∧ ∀ i < j, ¬ (3 ∣ a i) := by
+-  obtain ⟨j, hj⟩ := h3
+-  classical
+-  use Nat.find (show ∃ j, 3 ∣ a j by exact ⟨j, hj⟩)
+-  constructor
+-  · exact Nat.find_spec (show ∃ j, 3 ∣ a j by exact ⟨j, hj⟩)
+-  · intro i hi
+-    exact Nat.find_min (show ∃ j, 3 ∣ a j by exact ⟨j, hj⟩) hi
++
+ 
+ 
+ lemma v2_of_6_not_4_not_51_h11 (a : ℕ → ℕ)
+@@ -2170,53 +1913,7 @@
+   linarith
+ 
+ 
+-lemma round1_h_3_div_a0 (a : ℕ → ℕ)
+-  (hpos : ∀ n : ℕ, a n > 0)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d):
+-  3 ∣ a 0 := by
+-  have h_exists_first_term_div_3 : ∃ j, 3 ∣ a j := by
+-    have h := exists_first_term_divisible_by_3 a hpos h1
+-    rcases h with ⟨j, h_div, _⟩
+-    refine' ⟨j, h_div⟩
+-  have h_prop_a0_div_3 : 3 ∣ a 0 := by
+-    exact prop_a0_divisible_by_3 a hpos h1 h_exists_first_term_div_3
+-  exact h_prop_a0_div_3
+-
+-lemma round1_h_main_lemma :
+-  ∀ (m₀ : ℕ), m₀ > 0 → ∃ s m : ℕ, m₀ = 2 ^ s * m ∧ ¬ (2 ∣ m) := by
+-  intro m₀ hm₀_pos
+-  induction m₀ using Nat.strong_induction_on with
+-  | h m₀ ih =>
+-    by_cases h : 2 ∣ m₀
+-    · -- Case 2 ∣ m₀
+-      have h2 : ∃ t, m₀ = 2 * t := by
+-        exact?
+-      rcases h2 with ⟨t, ht⟩
+-      have ht_pos : t > 0 := by
+-        by_contra h_t_pos
+-        have h_t_pos' : t = 0 := by omega
+-        rw [h_t_pos'] at ht
+-        omega
+-      have ht_lt : t < m₀ := by
+-        nlinarith
+-      have ih_t := ih t (by omega) ht_pos
+-      rcases ih_t with ⟨s', m', h_t_eq, h_m'_not_div_2⟩
+-      refine' ⟨s' + 1, m', _⟩
+-      constructor
+-      · -- Proving m₀ = 2 ^ (s' + 1) * m'
+-        calc
+-          m₀ = 2 * t := ht
+-          _ = 2 * (2 ^ s' * m') := by rw [h_t_eq]
+-          _ = 2 ^ (s' + 1) * m' := by ring
+-      · -- Proving ¬ (2 ∣ m')
+-        exact h_m'_not_div_2
+-    · -- Case ¬ (2 ∣ m₀)
+-      refine' ⟨0, m₀, _⟩
+-      constructor
+-      · -- Proving m₀ = 2 ^ 0 * m₀
+-        ring
+-      · -- Proving ¬ (2 ∣ m₀)
+-        simpa using h
++
+ 
+ 
+ 
+@@ -2251,50 +1948,7 @@
+     exact round1_h_main a hpos h_3_div_a0 h_a0_pos
+   exact h_main
+ 
+-lemma round1_coprime_m_10 (m : ℕ) (h2 : ¬(2 ∣ m)) (h5 : ¬(5 ∣ m)) : Nat.Coprime m 10 := by
+-  have h13 : Nat.gcd m 10 ∣ 10 := Nat.gcd_dvd_right m 10
+-  have h14 : Nat.gcd m 10 = 1 ∨ Nat.gcd m 10 = 2 ∨ Nat.gcd m 10 = 5 ∨ Nat.gcd m 10 = 10 := by
+-    have h141 : Nat.gcd m 10 ∣ 10 := h13
+-    have h142 : Nat.gcd m 10 ≤ 10 := Nat.le_of_dvd (by norm_num) h141
+-    interval_cases h : Nat.gcd m 10 <;> norm_num at h141 ⊢ <;> tauto
+-  have h15 : Nat.gcd m 10 = 1 := by
+-    rcases h14 with (h14 | h14 | h14 | h14)
+-    · exact h14
+-    · -- Case Nat.gcd m 10 = 2
+-      have h16 : 2 ∣ Nat.gcd m 10 := by
+-        rw [h14]
+-        <;> norm_num
+-      have h17 : Nat.gcd m 10 ∣ m := Nat.gcd_dvd_left m 10
+-      have h18 : 2 ∣ m := by
+-        exact dvd_trans h16 h17
+-      contradiction
+-    · -- Case Nat.gcd m 10 = 5
+-      have h16 : 5 ∣ Nat.gcd m 10 := by
+-        rw [h14]
+-        <;> norm_num
+-      have h17 : Nat.gcd m 10 ∣ m := Nat.gcd_dvd_left m 10
+-      have h18 : 5 ∣ m := by
+-        exact dvd_trans h16 h17
+-      contradiction
+-    · -- Case Nat.gcd m 10 = 10
+-      have h16 : 2 ∣ Nat.gcd m 10 := by
+-        rw [h14]
+-        <;> norm_num
+-      have h17 : Nat.gcd m 10 ∣ m := Nat.gcd_dvd_left m 10
+-      have h18 : 2 ∣ m := by
+-        exact dvd_trans h16 h17
+-      contradiction
+-  have h16 : Nat.gcd m 10 = 1 := h15
+-  have h17 : Nat.Coprime m 10 := by
+-    rw [Nat.coprime_iff_gcd_eq_one]
+-    exact h16
+-  exact h17
+-
+-lemma round1_main_proof (a : ℕ → ℕ) (hpos : ∀ n : ℕ, a n > 0)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d)
+-  (m : ℕ) (hm : a 0 = 6 * m) (h11 : ¬5 ∣ m) (h14 : ¬2 ∣ m):
+-  Nat.Coprime m 10 := by
+-  exact round1_coprime_m_10 m h14 h11
++
+ 
+ 
+ 
+@@ -2343,14 +1997,6 @@
+     exact round2_h3 a hpos h1
+   exact ⟨h2, h3⟩
+ 
+-lemma round1_h_exists_m (a : ℕ → ℕ)
+-  (hpos : ∀ n : ℕ, a n > 0)
+-  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d)
+-  (h_6_div_a0 : 6 ∣ a 0):
+-  ∃ m, a 0 = 6 * m := by
+-  obtain ⟨m, hm⟩ := h_6_div_a0
+-  refine' ⟨m, _⟩
+-  linarith
+ 
+ lemma round1_hb (a : ℕ → ℕ) (hpos : ∀ n : ℕ, a n > 0) (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d) : ∀ n : ℕ, 2 ∣ a n := by
+   have h_main : ∀ n : ℕ, 2 ∣ a n := by

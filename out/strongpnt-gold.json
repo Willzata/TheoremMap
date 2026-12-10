@@ -1,0 +1,1847 @@
+{
+ "report": {
+  "sample": 15,
+  "blueprint vs summary": {
+   "same": 12,
+   "partly": 3
+  },
+  "blueprint vs blind summary": {
+   "same": 12,
+   "partly": 3
+  },
+  "blueprint of OTHER decl vs summary (control)": {
+   "different": 15
+  },
+  "full: real accepted": "14/15",
+  "full: mutants rejected": "30/30",
+  "full: decoy rejected (control)": "15/15",
+  "prose: real accepted": "14/15",
+  "prose: mutants rejected": "29/30",
+  "prose: decoy rejected (control)": "15/15",
+  "blind prose: real accepted": "13/15",
+  "blind prose: mutants rejected": "30/30"
+ },
+ "detail": {
+  "real_part_lower_bound3": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Real part >0",
+    "statement": "For $w\\in\\C$ and $M>0$, if $\\Re(w) \\le M$ then $\\Re(2M - w) > 0$.",
+    "proof": "Apply Lemmas \\ref{lem:real_part_of_diffz} and \\ref{lem:real_part_lower_bound} with $w=f(z)$.",
+    "file": "PNT1_ComplexAnalysis.tex"
+   },
+   "card": {
+    "intuition": "If a complex number w has real part at most some positive real M, then the complex number 2M − w has strictly positive real part.",
+    "idea": "First rewrite Re(2M − w) as 2M − Re(w) using `real_part_of_diffz`. Then chain two inequalities: 0 < M (the hypothesis hM) and M ≤ 2M − Re(w), which is `real_part_lower_bound` applied with hM and h. Combining them through `lt_of_le_of_lt'` gives 0 < 2M − Re(w).",
+    "statement_latex": "For all $w \\in \\mathbb{C}$ and $M \\in \\mathbb{R}$, if $M > 0$ and $\\operatorname{Re}(w) \\le M$, then $\\operatorname{Re}(2M - w) > 0$.",
+    "ingredients": [
+     {
+      "name": "real_part_of_diffz",
+      "role": "Rewrites $\\operatorname{Re}(2M - w)$ as $2M - \\operatorname{Re}(w)$, turning the goal into a statement about real numbers."
+     },
+     {
+      "name": "lt_of_le_of_lt'",
+      "role": "Transitivity: from $M \\le 2M - \\operatorname{Re}(w)$ and $0 < M$ it concludes $0 < 2M - \\operatorname{Re}(w)$."
+     },
+     {
+      "name": "real_part_lower_bound",
+      "role": "Gives $2M - \\operatorname{Re}(w) \\ge M$, using $M > 0$ and $\\operatorname{Re}(w) \\le M$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM",
+      "role": "$M > 0$. It is used twice: as an argument to `real_part_lower_bound`, and as the final strict inequality $0 < M$ in the transitivity chain."
+     },
+     {
+      "name": "h",
+      "role": "$\\operatorname{Re}(w) \\le M$. It is passed to `real_part_lower_bound` to get $2M - \\operatorname{Re}(w) \\ge M$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "If a complex number w has real part at most some positive real M, then the complex number 2M − w has strictly positive real part.",
+    "idea": "First rewrite the real part of 2M − w as the real number 2M − Re(w) (lemma L1012). Then chain two inequalities: L1008 gives 2M − Re(w) ≥ M, and M > 0 by hypothesis, so 2M − Re(w) > 0 (combined with lt_of_le_of_lt').",
+    "statement_latex": "\\forall w \\in \\mathbb{C},\\ \\forall M \\in \\mathbb{R},\\quad M > 0 \\ \\wedge\\ \\operatorname{Re}(w) \\le M \\implies \\operatorname{Re}(2M - w) > 0",
+    "ingredients": [
+     {
+      "name": "L1012",
+      "role": "Computes the real part: Re(2M − w) = 2M − Re(w), which turns the goal into an inequality between real numbers."
+     },
+     {
+      "name": "L1008",
+      "role": "Gives 2M − Re(w) ≥ M from M > 0 and Re(w) ≤ M."
+     },
+     {
+      "name": "lt_of_le_of_lt'",
+      "role": "Combines M ≤ 2M − Re(w) with 0 < M to conclude 0 < 2M − Re(w)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM",
+      "role": "M > 0. It is used twice: once as an input to L1008 and once as the strict inequality 0 < M that makes the final bound strict."
+     },
+     {
+      "name": "h",
+      "role": "Re(w) ≤ M. It is used as the input to L1008 that gives 2M − Re(w) ≥ M."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The AI explanation claims Re(2M − w) > 0 when Re(w) ≤ M and M > 0, while the blueprint states e^{Re(it)} = e^0 for real t, which is an unrelated claim."
+   },
+   "match": {
+    "mutants": [
+     "(w : ℂ) (M : ℝ) (h : w.re ≤ M) : (2 * ↑M - w).re > 0",
+     "(w : ℂ) (M : ℝ) (hM : M > 0) (h : w.re < M) : (2 * ↑M - w).re > 0"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(w : ℂ) (M : ℝ) (h : w.re ≤ M) : (2 * ↑M - w).re > 0",
+     "(w : ℂ) (M : ℝ) (hM : M > 0) (h : w.re < M) : (2 * ↑M - w).re > 0"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_eReite0": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Euler part",
+    "statement": "For $t\\in\\R$ we have $e^{\\Re(it)} =e^0$.",
+    "proof": "Apply Lemma \\ref{lem:Reit0}.",
+    "file": "PNT1_ComplexAnalysis.tex"
+   },
+   "card": {
+    "intuition": "For any real number t, the real exponential of the real part of the purely imaginary number i·t equals e^0, because that real part is zero.",
+    "idea": "The proof rewrites Re(i·t) to 0 using lem_Reit0, after which both sides are exp 0 and the goal closes by reflexivity. The statement is trivial: it is lem_Reit0 with exp applied to both sides, and it does not simplify the right side to 1.",
+    "statement_latex": "For all $t \\in \\mathbb{R}$: \\quad $\\exp\\big(\\operatorname{Re}(i\\,t)\\big) = \\exp(0)$.",
+    "ingredients": [
+     {
+      "name": "lem_Reit0",
+      "role": "Gives Re(i·t) = 0 for real t. It rewrites the left-hand side to exp 0."
+     },
+     {
+      "name": "I",
+      "role": "The imaginary unit i in ℂ. The real t is cast into ℂ and multiplied by it."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "t",
+      "role": "An arbitrary real number. It is not a hypothesis, only the variable the statement quantifies over."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "For every real number t, the real exponential of the real part of L0039·t equals e^0. Since L0537 already says that real part is 0, this is a direct rewrite of that fact.",
+    "idea": "The proof rewrites the real part Re(L0039·t) to 0 using L0537. Both sides then read exp 0, and they close by reflexivity. Nothing about L0039 is used beyond L0537. If L0537 means L0039 is purely imaginary, this lemma is a step toward |exp(L0039·t)| = 1, but the lemma does not prove that.",
+    "statement_latex": "\\forall t \\in \\mathbb{R},\\quad \\exp\\bigl(\\operatorname{Re}(L_{0039}\\cdot t)\\bigr) = \\exp(0)",
+    "ingredients": [
+     {
+      "name": "L0537",
+      "role": "States that Re(L0039 · t) = 0 for every real t. It is used to rewrite the exponent to 0."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": "The explanation leaves the constant as the opaque name L0039 rather than identifying it as the imaginary unit i; the claims match only if L0039 = i, which is likely but not confirmed."
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean statement asserts exp(Re(i·t)) = exp(0), while the blueprint claims that |z-(1-δ+it)| ≤ 2δ with 0<δ<1/9 implies Re(z) > 1-4δ; these are unrelated claims."
+   },
+   "match": {
+    "mutants": [
+     "(t : ℝ) : Real.exp (I * ↑t).re = Real.exp 1",
+     "(t : ℝ) : Real.exp (I * ↑t).re ≠ Real.exp 0"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(t : ℝ) : Real.exp (I * ↑t).re = Real.exp 1",
+     "(t : ℝ) : Real.exp (I * ↑t).re ≠ Real.exp 0"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_zRe4": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Real bound",
+    "statement": "Let $t\\in\\R$, $0<\\delta<1/9$ and $z\\in \\C$. If $|z-(1-\\delta+it)| \\le 2\\delta$ then $\\Re(z) > 1-4\\delta$.",
+    "proof": "Apply Lemmas \\ref{lem:zRe3} and \\ref{lem:absrez1d3}.",
+    "file": "PNT4_ZeroFreeRegion.tex"
+   },
+   "card": {
+    "intuition": "If a complex number z lies within distance 2δ of the point 1 − δ + ti, where δ is positive, then the real part of z is greater than 1 − 4δ.",
+    "idea": "The proof chains two helper lemmas. First, lem_zRe3 turns the distance bound into a bound on real parts: |Re z − (1 − δ)| ≤ 2δ, since the real part of a complex number is bounded by its modulus. Then lem_absrez1d3 uses δ > 0 to get Re z > 1 − 4δ. The conclusion is weaker than what the argument gives: the same reasoning yields Re z ≥ 1 − 3δ, and 1 − 3δ > 1 − 4δ only because δ > 0.",
+    "statement_latex": "\\forall t \\in \\mathbb{R},\\ \\forall \\delta \\in \\mathbb{R},\\ \\delta > 0 \\implies \\forall z \\in \\mathbb{C},\\ \\bigl|z - (1 - \\delta + t\\,i)\\bigr| \\le 2\\delta \\implies \\operatorname{Re} z > 1 - 4\\delta",
+    "ingredients": [
+     {
+      "name": "lem_zRe3",
+      "role": "Turns the bound ‖z − (1 − δ + ti)‖ ≤ 2δ into the real-part bound |Re z − (1 − δ)| ≤ 2δ."
+     },
+     {
+      "name": "lem_absrez1d3",
+      "role": "From δ > 0 and |Re z − (1 − δ)| ≤ 2δ, concludes Re z > 1 − 4δ."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hδ",
+      "role": "δ > 0. It is passed to lem_absrez1d3, where it makes the inequality strict: Re z ≥ 1 − 3δ > 1 − 4δ."
+     },
+     {
+      "name": "h_le",
+      "role": "z lies in the closed disc of radius 2δ centred at 1 − δ + ti. It is passed to lem_zRe3 to get the bound on Re z."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "If a complex number z lies within distance 2δ of the point 1 − δ + t·i, with δ positive, then the real part of z is greater than 1 − 4δ.",
+    "idea": "Two steps. First, L0859 turns the disk condition into a bound on the real part alone: |Re z − (1 − δ)| ≤ 2δ. Second, L0576 uses δ > 0 to turn that bound into Re z > 1 − 4δ. The conclusion is looser than necessary: the disk condition already gives Re z ≥ 1 − 3δ, and the strict inequality > 1 − 4δ is the only place δ > 0 is needed.",
+    "statement_latex": "For all $t, \\delta \\in \\mathbb{R}$ with $\\delta > 0$ and all $z \\in \\mathbb{C}$: if $\\lvert z - (1 - \\delta + t\\,i)\\rvert \\le 2\\delta$, then $\\operatorname{Re} z > 1 - 4\\delta$.",
+    "ingredients": [
+     {
+      "name": "L0859",
+      "role": "If $\\lvert z - (1-\\delta+ti)\\rvert \\le 2\\delta$ then $\\lvert \\operatorname{Re} z - (1-\\delta)\\rvert \\le 2\\delta$: the real part of a complex number differs from the real part of the centre by at most the modulus of the difference."
+     },
+     {
+      "name": "L0576",
+      "role": "If $\\delta > 0$ and $\\lvert \\operatorname{Re} z - (1-\\delta)\\rvert \\le 2\\delta$ then $\\operatorname{Re} z > 1 - 4\\delta$. This is where the conclusion is obtained."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hδ",
+      "role": "Positivity of δ. It is passed to L0576 to get the strict inequality: Re z ≥ 1 − 3δ > 1 − 4δ. L0859 does not use it."
+     },
+     {
+      "name": "h_le",
+      "role": "z lies in the closed disk of radius 2δ around 1 − δ + t·i. L0859 turns this into the bound on Re z."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "partly",
+    "discrepancies": "The blueprint assumes 0<δ<1/9, but the AI statement only assumes δ>0, so the Lean version is a strictly more general claim with the same conclusion."
+   },
+   "gold_blind": {
+    "verdict": "partly",
+    "discrepancies": "The blueprint also assumes δ < 1/9, which the explained statement omits; the explained version is therefore a strictly more general claim with the same conclusion."
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean declaration bounds the real part of a complex number near 1 − δ + ti (Re z > 1 − 4δ), while the blueprint states that the floor of an integer N ≥ 1 equals N."
+   },
+   "match": {
+    "mutants": [
+     "(t : ℝ) (δ : ℝ) (hδ : δ > 0) (z : ℂ) (h_le : ‖z - (1 - ↑δ + ↑t * Complex.I)‖ ≤ 2 * δ) : z.re ≥ 1 - 4 * δ",
+     "(t : ℝ) (δ : ℝ) (hδ : δ > 0) (z : ℂ) (h_le : ‖z - (2 - ↑δ + ↑t * Complex.I)‖ ≤ 2 * δ) : z.re > 1 - 4 * δ"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(t : ℝ) (δ : ℝ) (hδ : δ > 0) (z : ℂ) (h_le : ‖z - (1 - ↑δ + ↑t * Complex.I)‖ ≤ 2 * δ) : z.re ≥ 1 - 4 * δ",
+     "(t : ℝ) (δ : ℝ) (hδ : δ > 0) (z : ℂ) (h_le : ‖z - (2 - ↑δ + ↑t * Complex.I)‖ ≤ 2 * δ) : z.re > 1 - 4 * δ"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_floorNisN": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Floor int",
+    "statement": "For an integer $N\\ge 1$, $\\lfloor N \\rfloor = N$.",
+    "proof": "By definition of the floor function.",
+    "file": "PNT3_RiemannZeta.tex"
+   },
+   "card": {
+    "intuition": "Taking the floor of a natural number N, viewed as a real number, gives back N itself.",
+    "idea": "The simplifier closes the goal using the standard simp lemma that the floor of a natural-number cast is that natural number. The hypothesis 1 ≤ N is never used; the statement holds for every natural number, including 0.",
+    "statement_latex": "For all $N \\in \\mathbb{N}$ with $1 \\le N$: $\\lfloor (N : \\mathbb{R}) \\rfloor_{\\mathbb{N}} = N$, where $\\lfloor\\cdot\\rfloor_{\\mathbb{N}}$ is the natural-number floor \\texttt{Nat.floor}.",
+    "ingredients": [
+     {
+      "name": "simp",
+      "role": "Closes the goal with Mathlib's simp lemma that `Nat.floor` of a cast natural number equals that number. The lemma's name does not appear in the code."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hN",
+      "role": "Assumes 1 ≤ N. The proof does not use it, and the result also holds for N = 0, so this hypothesis makes the lemma less general than it could be."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "If you turn a natural number N into a real number and then round it down, you get N back; the extra assumption N ≥ 1 plays no role.",
+    "idea": "The `simp` tactic closes it with Mathlib's simp lemma that the floor of a natural number cast to an ordered semiring is that number (`Nat.floor_natCast`). The hypothesis 1 ≤ N is never used, so the statement holds for every natural number, including 0.",
+    "statement_latex": "For all $N \\in \\mathbb{N}$ with $1 \\le N$: $\\lfloor (N : \\mathbb{R}) \\rfloor_{\\mathbb{N}} = N$, where $\\lfloor\\cdot\\rfloor_{\\mathbb{N}} : \\mathbb{R} \\to \\mathbb{N}$ is `Nat.floor`.",
+    "ingredients": [
+     {
+      "name": "simp",
+      "role": "Closes the goal by rewriting floor-of-a-cast to the number itself with a standard simp lemma. No lemma is named explicitly in the code."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hN",
+      "role": "Assumes 1 ≤ N. The proof does not use it. The result is true without it, so it only narrows the statement."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": "The Lean version uses a natural number and Nat.floor where the blueprint says integer and floor, but for N ≥ 1 these agree."
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean declaration states that the natural-number floor of a natural number cast to ℝ equals that number, while the blueprint states that Re(−Z(1+δ)) equals the von Mangoldt Dirichlet series ∑ Λ(n) n^{-(1+δ)}, an unrelated claim."
+   },
+   "match": {
+    "mutants": [
+     "(N : ℕ) (hN : 1 < N) : ⌊↑N⌋₊ = N",
+     "(N : ℕ) (hN : 1 ≤ N) : ⌊↑N⌋₊ ≠ N"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(N : ℕ) (hN : 1 < N) : ⌊↑N⌋₊ = N",
+     "(N : ℕ) (hN : 1 ≤ N) : ⌊↑N⌋₊ ≠ N"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "Rezeta1zetaseries0": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Delta zero",
+    "statement": "Let $\\delta>0$. We have \\begin{align*} {\\rm Re}\\Big(-Z(1+\\delta)\\Big) = \\sum_{n=1}^{\\infty} \\Lambda(n) n^{-(1+\\delta)} \\end{align*}",
+    "proof": "Apply Lemma \\ref{lem:Rezeta1zetaseries} with $t=0$, and Lemma \\ref{lem:cost0}.",
+    "file": "PNT4_ZeroFreeRegion.tex"
+   },
+   "card": {
+    "intuition": "For every real number delta > 0, the real part of minus the logarithmic derivative of zeta at the real point 1 + delta equals the sum over n of the von Mangoldt weight Λ(n) times n^{-(1+delta)}.",
+    "idea": "The proof specializes the previously proved formula Rezeta1zetaseries1 (valid at 1 + delta + t·i for any real t) to t = 0. Two clean-up steps follow. On the left, 1 + delta + 0·i simplifies to 1 + delta. On the right, the factor cos(0 · log n) is 1 for n ≥ 1 by lem_cost0. The n = 0 term is handled separately by simp, because Λ(0) = 0 makes it vanish on both sides.",
+    "statement_latex": "For all $\\delta \\in \\mathbb{R}$ with $\\delta > 0$:\\n\\[ \\operatorname{Re}\\bigl(-\\,\\mathrm{logDerivZeta}(1+\\delta)\\bigr) = \\sum_{n \\in \\mathbb{N}} \\Lambda(n)\\, n^{-(1+\\delta)}, \\]\\nwhere $\\Lambda$ is the von Mangoldt function, the sum runs over all $n \\ge 0$ (Lean's \\texttt{tsum}), and $n^{-(1+\\delta)}$ is the real power function.",
+    "ingredients": [
+     {
+      "name": "Rezeta1zetaseries1",
+      "role": "The general identity Re(-logDerivZeta(1+δ+t i)) = Σ Λ(n) n^{-(1+δ)} cos(t log n); here it is applied with t = 0."
+     },
+     {
+      "name": "lem_cost0",
+      "role": "Gives cos(t · log n) = 1 when t = 0 and n ≥ 1, which removes the cosine factor term by term."
+     },
+     {
+      "name": "Nat.one_le_iff_ne_zero",
+      "role": "Turns n ≠ 0 into n ≥ 1, the form lem_cost0 needs."
+     },
+     {
+      "name": "mul_one",
+      "role": "Removes the trailing factor 1 once the cosine has been replaced by 1."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hdelta",
+      "role": "The condition δ > 0. It is passed straight to Rezeta1zetaseries1, which requires it, and it puts the point 1+δ strictly to the right of 1."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "For every real δ > 0, the real part of −L0889(1 + δ) equals the sum over n of Λ(n)·n^{−(1+δ)}, where Λ is the von Mangoldt function.",
+    "idea": "Specialize the more general identity L0106 to t = 0. On the left, 1 + δ + 0·L0039 simplifies to 1 + δ. On the right, each cosine factor cos(0·log n) is 1: for n ≥ 1 this is L0610, and for n = 0 the term vanishes anyway because Λ(0) = 0, so simp handles it.",
+    "statement_latex": "\\forall \\delta \\in \\mathbb{R},\\ \\delta > 0 \\implies \\operatorname{Re}\\bigl(-L0889(1 + \\delta)\\bigr) = \\sum_{n \\in \\mathbb{N}}' \\Lambda(n)\\, n^{-(1+\\delta)}",
+    "ingredients": [
+     {
+      "name": "L0106",
+      "role": "General identity Re(−L0889(1 + δ + t·L0039)) = Σ' Λ(n) n^{−(1+δ)} cos(t log n), used here with t = 0."
+     },
+     {
+      "name": "L0610",
+      "role": "Gives cos(t·log n) = 1 when t = 0 and n ≥ 1, which removes the cosine factor term by term."
+     },
+     {
+      "name": "Nat.one_le_iff_ne_zero",
+      "role": "Converts n ≠ 0 into n ≥ 1 so that L0610 applies."
+     },
+     {
+      "name": "mul_one",
+      "role": "Removes the factor 1 left after the cosine is rewritten."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hdelta",
+      "role": "δ > 0. It is passed directly to L0106, which requires it. This proof does not otherwise use it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The AI explanation states the Dirichlet series identity Re(-ζ'/ζ(1+δ)) = Σ Λ(n) n^{-(1+δ)}, whereas the blueprint states a zero-free-region bound Re(ρ) ≤ 1 − 3δ_t for zeros ρ in a disk around 3/2+it."
+   },
+   "match": {
+    "mutants": [
+     "(delta : ℝ) (hdelta : delta > 0) : (-logDerivZeta (1 + ↑delta)).re = ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n * ↑n ^ (-(2 + delta))",
+     "(delta : ℝ) (hdelta : delta > 0) : (-logDerivZeta (1 + ↑delta)).re ≠ ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n * ↑n ^ (-(1 + delta))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(delta : ℝ) (hdelta : delta > 0) : (-logDerivZeta (1 + ↑delta)).re = ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n * ↑n ^ (-(2 + delta))",
+     "(delta : ℝ) (hdelta : delta > 0) : (-logDerivZeta (1 + ↑delta)).re ≠ ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n * ↑n ^ (-(1 + delta))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_Rerhotodeltat": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Real bound",
+    "statement": "Let $t\\in\\R$ with $|t|>3$, and $c=3/2+it$. For all $\\rho\\in\\mathcal K_{\\zeta}(5/6;c)$ we have $\\Re(\\rho) \\le 1 - 3\\delta_t$",
+    "proof": "Apply \\cref{lem:Rerhotodeltarho,lem:deltarhotodeltat}.",
+    "file": "PNT4_ZeroFreeRegion.tex"
+   },
+   "card": {
+    "intuition": "For any real t with |t| > 3, every point ρ in the set zerosetKfRc(5/6, 3/2 + i t, ζ) (by its name, presumably the zeros of the Riemann zeta function near 3/2 + i t) has real part at most 1 − 3·deltaz_t(t).",
+    "idea": "The proof chains two earlier lemmas. The first gives Re ρ ≤ 1 − 9·deltaz(ρ); a `simpa` with `mul_comm` rewrites I·t as t·I so the hypothesis matches that lemma's form. The second gives deltaz(ρ) ≥ (1/3)·deltaz_t(t). Multiplying the second by 9 gives 9·deltaz(ρ) ≥ 3·deltaz_t(t), so 1 − 9·deltaz(ρ) ≤ 1 − 3·deltaz_t(t), and transitivity finishes. The theorem is a direct corollary of the two lemmas; it uses no property of deltaz_t beyond what they supply.",
+    "statement_latex": "For all $t \\in \\mathbb{R}$ with $|t| > 3$ and all $\\rho \\in \\mathbb{C}$, setting $c = \\tfrac{3}{2} + I\\,t$: if $\\rho \\in \\mathrm{zerosetKfRc}\\big(\\tfrac{5}{6},\\, c,\\, \\zeta\\big)$, then $\\operatorname{Re}\\rho \\le 1 - 3\\,\\mathrm{deltaz\\_t}(t)$.",
+    "ingredients": [
+     {
+      "name": "lem_Rerhotodeltarho",
+      "role": "Gives Re ρ ≤ 1 − 9·deltaz(ρ) for ρ in the zero set centred at 3/2 + t·I when |t| > 3."
+     },
+     {
+      "name": "lem_deltarhotodeltat",
+      "role": "Gives deltaz(ρ) ≥ (1/3)·deltaz_t(t) for ρ in the same zero set."
+     },
+     {
+      "name": "mul_comm",
+      "role": "Used inside `simpa` to rewrite I·t as t·I so the membership hypothesis matches the form lem_Rerhotodeltarho expects."
+     },
+     {
+      "name": "mul_le_mul_of_nonneg_left",
+      "role": "Multiplies the inequality from lem_deltarhotodeltat by the nonnegative constant 9."
+     },
+     {
+      "name": "le_trans",
+      "role": "Chains Re ρ ≤ 1 − 9·deltaz(ρ) with 1 − 9·deltaz(ρ) ≤ 1 − 3·deltaz_t(t)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ht",
+      "role": "The condition |t| > 3. It is passed unchanged to both lemmas, which need it."
+     },
+     {
+      "name": "h_rho_in",
+      "role": "The membership ρ ∈ zerosetKfRc(5/6, c, ζ), introduced by `intros`. It is passed to both lemmas; for the first, it is rewritten from I·t to t·I."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "For real t with |t| > 3, every complex number ρ in the set L1099(5/6, 3/2 + L0039·t, ζ) has real part at most 1 − 3·L0265(t).",
+    "idea": "Two earlier lemmas are chained. L0538 gives Re ρ ≤ 1 − 9·L0264(ρ), and L0612 gives L0264(ρ) ≥ (1/3)·L0265(t). Multiplying the second by 9 gives 9·L0264(ρ) ≥ 3·L0265(t), so 1 − 9·L0264(ρ) ≤ 1 − 3·L0265(t), and transitivity finishes the proof.",
+    "statement_latex": "\\forall t \\in \\mathbb{R},\\ |t| > 3 \\implies \\forall \\rho \\in \\mathbb{C},\\ \\text{with } c := \\tfrac32 + L0039\\cdot t:\\quad \\rho \\in L1099\\!\\left(\\tfrac56,\\, c,\\, \\zeta\\right) \\implies \\operatorname{Re}\\rho \\le 1 - 3\\,L0265(t).",
+    "ingredients": [
+     {
+      "name": "L0538",
+      "role": "Gives Re ρ ≤ 1 − 9·L0264(ρ) for ρ in L1099(5/6, 3/2 + t·i, ζ) when |t| > 3. That lemma writes the centre with Complex.I, while this one writes it with L0039. The `simpa [c, mul_comm]` call converts between the two forms, so the step only checks if simp can identify L0039·t with t·Complex.I. The code shown does not say what L0039 is."
+     },
+     {
+      "name": "L0612",
+      "role": "Gives the lower bound L0264(ρ) ≥ (1/3)·L0265(t) under the same hypotheses."
+     },
+     {
+      "name": "mul_le_mul_of_nonneg_left",
+      "role": "Multiplies the inequality from L0612 by the nonnegative constant 9."
+     },
+     {
+      "name": "linarith",
+      "role": "Turns 9·L0264(ρ) ≥ 3·L0265(t) into 1 − 9·L0264(ρ) ≤ 1 − 3·L0265(t)."
+     },
+     {
+      "name": "le_trans",
+      "role": "Chains Re ρ ≤ 1 − 9·L0264(ρ) ≤ 1 − 3·L0265(t)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ht",
+      "role": "The condition |t| > 3, passed unchanged to L0538 and L0612, both of which require it."
+     },
+     {
+      "name": "h_rho_in",
+      "role": "Membership of ρ in L1099(5/6, c, riemannZeta). It is passed directly to L0612 and, after rewriting the centre, to L0538."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean declaration bounds the real part of zeta zeros by 1 − 3·deltaz_t(t) for |t| > 3, while the blueprint states monotonicity of the logarithm on positive reals."
+   },
+   "match": {
+    "mutants": [
+     "(t : ℝ) (ht : |t| > 3) (ρ : ℂ) : let c := 3 / 2 + I * ↑t;\nρ ∈ zerosetKfRc (5 / 7) c riemannZeta → ρ.re ≤ 1 - 3 * deltaz_t t",
+     "(t : ℝ) (ht : |t| > 3) (ρ : ℂ) : let c := 3 / 2 + I * ↑t;\nρ ∈ zerosetKfRc (6 / 6) c riemannZeta → ρ.re ≤ 1 - 3 * deltaz_t t"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(t : ℝ) (ht : |t| > 3) (ρ : ℂ) : let c := 3 / 2 + I * ↑t;\nρ ∈ zerosetKfRc (5 / 7) c riemannZeta → ρ.re ≤ 1 - 3 * deltaz_t t",
+     "(t : ℝ) (ht : |t| > 3) (ρ : ℂ) : let c := 3 / 2 + I * ↑t;\nρ ∈ zerosetKfRc (6 / 6) c riemannZeta → ρ.re ≤ 1 - 3 * deltaz_t t"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_log_mono_inc": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Log monotone",
+    "statement": "Let $x,y \\in \\R$. If $0 < x \\le y$, then $\\log x \\le \\log y$.",
+    "proof": "",
+    "file": "PNT2_LogDerivative.tex"
+   },
+   "card": {
+    "intuition": "If x is positive and x is at most y, then the natural logarithm of x is at most the natural logarithm of y.",
+    "idea": "The proof is a single call to Mathlib's `Real.log_le_log`, which states that the logarithm is monotone on the positive reals. This lemma restates that fact under a project-specific name and adds nothing to it.",
+    "statement_latex": "For all $x, y \\in \\mathbb{R}$: if $0 < x$ and $x \\le y$, then $\\log x \\le \\log y$.",
+    "ingredients": [
+     {
+      "name": "Real.log_le_log",
+      "role": "Mathlib lemma: for $0 < x$ and $x \\le y$, $\\log x \\le \\log y$. Applied directly to the two hypotheses."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hx",
+      "role": "Positivity of x ($0 < x$). Needed because Lean's `Real.log` is defined on all reals, with $\\log 0 = 0$ and $\\log(-t) = \\log t$, so it is not monotone without this condition. Together with hxy it also makes y positive."
+     },
+     {
+      "name": "hxy",
+      "role": "The order assumption $x \\le y$ that gets transferred through the logarithm."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "The natural logarithm never decreases: if 0 < x ≤ y, then log x ≤ log y.",
+    "idea": "The proof applies the Mathlib lemma `Real.log_le_log` directly and does nothing else. The statement is a restatement of that library fact. Only x needs to be positive, because y ≥ x > 0 makes y positive too.",
+    "statement_latex": "For all $x, y \\in \\mathbb{R}$, if $0 < x$ and $x \\le y$, then $\\log x \\le \\log y$.",
+    "ingredients": [
+     {
+      "name": "Real.log_le_log",
+      "role": "Mathlib's monotonicity of the real logarithm on the positive reals: from $0 < x$ and $x \\le y$ it gives $\\log x \\le \\log y$. The whole proof is one application of it."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hx",
+      "role": "$0 < x$. Keeps the argument in the region where log is increasing. Lean defines `Real.log` for every real number, with $\\log 0 = 0$ and $\\log x = \\log|x|$, so without this hypothesis the conclusion can fail, e.g. $x=-2$, $y=1$."
+     },
+     {
+      "name": "hxy",
+      "role": "$x \\le y$. This is the order relation that monotonicity carries over to the logarithms."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean declaration states monotonicity of the real logarithm (0 < x ≤ y ⇒ log x ≤ log y), while the blueprint states the triangle inequality for integrals |∫ g| ≤ ∫ |g|."
+   },
+   "match": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) (hx : 0 < x) (hxy : x < y) : Real.log x ≤ Real.log y",
+     "(x : ℝ) (y : ℝ) (hx : 0 < x) (hxy : x ≤ y) : Real.log x < Real.log y"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) (hx : 0 < x) (hxy : x < y) : Real.log x ≤ Real.log y",
+     "(x : ℝ) (y : ℝ) (hx : 0 < x) (hxy : x ≤ y) : Real.log x < Real.log y"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_integral_modulus_inequality": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Integral bound",
+    "statement": "For an integrable function $g(t)$, we have $|\\int_a^b g(t) dt| \\le \\int_a^b |g(t)| dt$.",
+    "proof": "",
+    "file": "PNT1_ComplexAnalysis.tex"
+   },
+   "card": {
+    "intuition": "The size of an averaged integral around a circle is at most the average of the size of the integrand: the triangle inequality for integrals, applied to one specific integrand of the kind used in Cauchy-type derivative formulas.",
+    "idea": "The proof splits the norm of a product into a product of norms (`complex_abs_mul`). It replaces \\(\\|1/(2\\pi)\\|\\) by the positive real \\(1/(2\\pi)\\) (`abs_one_div_two_pi_complex`). Multiplying an inequality by a nonnegative number preserves it, so what remains is \\(\\|\\int g\\| \\le \\int \\|g\\|\\) on \\([0,2\\pi]\\), which is `abs_integral_le_integral_abs` with \\(0 \\le 2\\pi\\), together with the fact that \\(1/(2\\pi) \\ge 0\\).",
+    "statement_latex": "For all $r \\in \\mathbb{R}$, $z \\in \\mathbb{C}$ and $f : \\mathbb{C} \\to \\mathbb{C}$, writing $w(t) = r e^{I t}$:\n\\[ \\left\\| \\frac{1}{2\\pi} \\int_{[0,2\\pi]} \\frac{w(t)\\, f(w(t))}{(w(t) - z)^2}\\, dt \\right\\| \\le \\frac{1}{2\\pi} \\int_{[0,2\\pi]} \\left\\| \\frac{w(t)\\, f(w(t))}{(w(t) - z)^2} \\right\\| dt. \\]\nThere are no hypotheses. In particular, $f$ need not be integrable or continuous, and $z$ may lie on the circle. Lean's conventions handle these cases: division by $0$ gives $0$, and the integral of a non-integrable function is $0$. Here $I$ is the project constant `I : ℂ`; presumably it is the imaginary unit, but the code shown does not fix this.",
+    "ingredients": [
+     {
+      "name": "complex_abs_mul",
+      "role": "Rewrites the norm of (1/(2π)) · integral as ‖1/(2π)‖ · ‖integral‖."
+     },
+     {
+      "name": "abs_one_div_two_pi_complex",
+      "role": "Identifies ‖1/(2π)‖ (as a complex number) with the real number 1/(2π), so both sides have the same scalar factor."
+     },
+     {
+      "name": "mul_le_mul_of_nonneg_left",
+      "role": "Reduces the goal to comparing the integrals, given that the common factor is nonnegative."
+     },
+     {
+      "name": "abs_integral_le_integral_abs",
+      "role": "The triangle inequality for integrals over [a,b] with a ≤ b: ‖∫ g‖ ≤ ∫ ‖g‖. This is the actual content of the lemma."
+     },
+     {
+      "name": "mul_nonneg",
+      "role": "Shows 0 ≤ 2π, the a ≤ b hypothesis needed for the interval [0, 2π]."
+     },
+     {
+      "name": "Real.pi_pos",
+      "role": "Gives π > 0, used to get 0 ≤ 2π."
+     },
+     {
+      "name": "one_div_two_pi_pos",
+      "role": "Gives 1/(2π) > 0, hence ≥ 0, which is the side condition for multiplying the inequality."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "The size of (1/2π) times an integral over [0, 2π] is at most (1/2π) times the integral of the size of the integrand; this is the triangle inequality for integrals, applied to one particular integrand.",
+    "idea": "Split the norm of the product into a product of norms (L0230). Rewrite the norm of the real constant 1/(2π) as 1/(2π) itself (L0171). Since this constant is positive (L0976), the inequality reduces to the integral triangle inequality on [0, 2π] (L0163), which needs 0 ≤ 2π; that follows from π > 0.",
+    "statement_latex": "For all $r \\in \\mathbb{R}$, $z \\in \\mathbb{C}$, $f : \\mathbb{C} \\to \\mathbb{C}$, writing $c = \\mathrm{L0039} \\in \\mathbb{C}$ and $w(t) = r\\,e^{c t}$:\n$$\\left\\| \\frac{1}{2\\pi} \\int_{[0,2\\pi]} \\frac{w(t)\\, f(w(t))}{(w(t)-z)^2}\\,dt \\right\\| \\le \\frac{1}{2\\pi} \\int_{[0,2\\pi]} \\left\\| \\frac{w(t)\\, f(w(t))}{(w(t)-z)^2} \\right\\| dt.$$",
+    "ingredients": [
+     {
+      "name": "L0230",
+      "role": "Norm is multiplicative, ‖ab‖ = ‖a‖‖b‖; separates the constant from the integral."
+     },
+     {
+      "name": "L0171",
+      "role": "The norm of the complex number 1/(2π) equals the real number 1/(2π)."
+     },
+     {
+      "name": "mul_le_mul_of_nonneg_left",
+      "role": "Multiplying both sides of an inequality by a nonnegative constant preserves it."
+     },
+     {
+      "name": "L0163",
+      "role": "Integral triangle inequality on an interval [a, b] with a ≤ b."
+     },
+     {
+      "name": "mul_nonneg",
+      "role": "Shows 2π ≥ 0 from 2 ≥ 0 and π ≥ 0."
+     },
+     {
+      "name": "Real.pi_pos",
+      "role": "π > 0."
+     },
+     {
+      "name": "le_of_lt",
+      "role": "Turns the strict inequalities π > 0 and 1/(2π) > 0 into non-strict ones."
+     },
+     {
+      "name": "L0976",
+      "role": "1/(2π) > 0, giving the nonnegativity side condition."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "partly",
+    "discrepancies": "The blueprint states the general triangle inequality for any integrable g on any [a,b], while the Lean declaration only proves the special case on [0,2π] for the Cauchy-type integrand r e^{It} f(r e^{It})/(r e^{It} − z)^2, scaled by 1/(2π) and with no integrability hypothesis."
+   },
+   "gold_blind": {
+    "verdict": "partly",
+    "discrepancies": "The Lean statement is a specialization of the integral triangle inequality to one integrand on [0, 2π] scaled by 1/(2π), while the blueprint states the general inequality for any integrable g on [a, b]."
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean declaration is only the triangle inequality for a Cauchy-type circle integral with no hypotheses, while the blueprint states a Borel–Carathéodory-type bound on |f'(z)| for analytic f with f(0)=0 and Re f ≤ M on a disc."
+   },
+   "match": {
+    "mutants": [
+     "(r_int : ℝ) (z : ℂ) (f : ℂ → ℂ) : ‖1 / (2 * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 2‖ <\n  1 / (2 * Real.pi) *\n    ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n      ‖↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 2‖",
+     "(r_int : ℝ) (z : ℂ) (f : ℂ → ℂ) : ‖1 / (2 * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 2‖ ≤\n  1 / (2 * Real.pi) *\n    ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n      ‖↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 3‖"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(r_int : ℝ) (z : ℂ) (f : ℂ → ℂ) : ‖1 / (2 * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 2‖ <\n  1 / (2 * Real.pi) *\n    ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n      ‖↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 2‖",
+     "(r_int : ℝ) (z : ℂ) (f : ℂ → ℂ) : ‖1 / (2 * ↑Real.pi) *\n      ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n        ↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 2‖ ≤\n  1 / (2 * Real.pi) *\n    ∫ (t : ℝ) in Set.Icc 0 (2 * Real.pi),\n      ‖↑r_int * Complex.exp (I * ↑t) * f (↑r_int * Complex.exp (I * ↑t)) / (↑r_int * Complex.exp (I * ↑t) - z) ^ 3‖"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_f_prime_bound": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Derivative bound",
+    "statement": "Let $M,R>0$ and $0<r<r'<R$. Let $f$ be analytic on $|z| \\le R$ such that $f(0)=0$ and suppose $\\Re f(z) \\le M$ for all $|z| \\le R$. Then we have $|f'(z)| \\le \\frac{2(r')^2M}{(R-r')(r'-r)^2}$.",
+    "proof": "Apply Lemmas \\ref{lem:f_prime_bound_by_integral_of_constant} and \\ref{lem:integral_2}.",
+    "file": "PNT1_ComplexAnalysis.tex"
+   },
+   "card": {
+    "intuition": "If a complex function is differentiable on a neighbourhood of the closed disk of radius R, vanishes at 0, and has real part at most M on that disk, then its derivative at any point within distance r_z of the origin is bounded by an explicit quantity depending only on M, R, an intermediate radius r_int, and r_z.",
+    "idea": "The proof applies the project lemma lem_f_prime_bound_by_integral_of_constant to the same hypotheses; the two statements are identical. Judging only by its name, that lemma presumably combines a Borel–Carathéodory-type bound on |f| over the disk of radius r_int with a Cauchy integral estimate for f'. That argument is not visible here. This declaration is a restatement of that lemma under another name.",
+    "statement_latex": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ and $M,R,r_z,r_{\\mathrm{int}}\\in\\mathbb{R}$ with $0<M$, $0<R$, $0<r_z<r_{\\mathrm{int}}<R$. Suppose there is an open $U\\supseteq \\overline{B}(0,R)$ on which $f$ is complex differentiable, $f(0)=0$, and $\\operatorname{Re} f(w)\\le M$ for all $|w|\\le R$. Then for every $z\\in\\mathbb{C}$ with $|z|\\le r_z$,\n$$|f'(z)|\\le \\frac{2\\,r_{\\mathrm{int}}^2\\,M}{(R-r_{\\mathrm{int}})\\,(r_{\\mathrm{int}}-r_z)^2}.$$",
+    "ingredients": [
+     {
+      "name": "lem_f_prime_bound_by_integral_of_constant",
+      "role": "Has exactly the same statement; the proof applies it to the given hypotheses."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM_pos",
+      "role": "M > 0. Passed through to the cited lemma."
+     },
+     {
+      "name": "hR_analytic_pos",
+      "role": "R > 0. Passed through."
+     },
+     {
+      "name": "h_r_z_pos",
+      "role": "r_z > 0. Passed through."
+     },
+     {
+      "name": "h_r_z_lt_r_int",
+      "role": "r_z < r_int, so r_int - r_z > 0 and the denominator is positive."
+     },
+     {
+      "name": "h_r_int_lt_R_analytic",
+      "role": "r_int < R, so R - r_int > 0 and the denominator is positive."
+     },
+     {
+      "name": "hf_domain",
+      "role": "f is holomorphic on an open set containing the closed disk of radius R. This gives f' at z and is needed for the Cauchy estimates."
+     },
+     {
+      "name": "hf0",
+      "role": "f(0) = 0, the normalisation needed for a Borel–Carathéodory-type bound."
+     },
+     {
+      "name": "hRe_f_le_M",
+      "role": "Upper bound M on Re f over the closed R-disk. This is the only size information about f."
+     },
+     {
+      "name": "hz",
+      "role": "The point z lies in the closed disk of radius r_z, where the bound is claimed."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "If a complex function is analytic on a neighbourhood of the closed disc of radius R, vanishes at 0, and has real part at most M on that disc, then on the smaller disc of radius r_z its derivative is bounded by 2 r_int² M / ((R − r_int)(r_int − r_z)²), for any intermediate radius r_int between r_z and R.",
+    "idea": "The proof applies the project lemma L0638, whose statement is identical, to all the hypotheses unchanged. All the mathematical work (presumably a Borel–Carathéodory bound on |f| over the disc of radius r_int, followed by a Cauchy estimate for f′) lives in L0638 and is not shown here.",
+    "statement_latex": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ and $M, R, r_z, r_{\\mathrm{int}} \\in \\mathbb{R}$ with $0<M$, $0<R$, $0<r_z<r_{\\mathrm{int}}<R$. Suppose there is an open set $U \\supseteq \\overline{D}(0,R)$ on which $f$ is complex differentiable, that $f(0)=0$, and that $\\operatorname{Re} f(w) \\le M$ for all $|w|\\le R$. Then for every $z\\in\\mathbb{C}$ with $|z|\\le r_z$,\n$$|f'(z)| \\le \\frac{2\\, r_{\\mathrm{int}}^2\\, M}{(R-r_{\\mathrm{int}})(r_{\\mathrm{int}}-r_z)^2}.$$",
+    "ingredients": [
+     {
+      "name": "L0638",
+      "role": "Has exactly the same hypotheses and conclusion. The proof applies it directly, so it supplies the whole argument."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM_pos",
+      "role": "M > 0. The upper bound on Re f is strictly positive. Passed on to L0638."
+     },
+     {
+      "name": "hR_analytic_pos",
+      "role": "R > 0. The analyticity radius is positive. Passed on to L0638."
+     },
+     {
+      "name": "h_r_z_pos",
+      "role": "r_z > 0. The radius of the disc where the derivative is bounded is positive. Passed on to L0638."
+     },
+     {
+      "name": "h_r_z_lt_r_int",
+      "role": "r_z < r_int. Makes the factor (r_int − r_z) in the denominator positive. Passed on to L0638."
+     },
+     {
+      "name": "h_r_int_lt_R_analytic",
+      "role": "r_int < R. Makes the factor (R − r_int) in the denominator positive. Passed on to L0638."
+     },
+     {
+      "name": "hf_domain",
+      "role": "f is holomorphic on an open set containing the closed disc of radius R. Passed on to L0638."
+     },
+     {
+      "name": "hf0",
+      "role": "f(0) = 0. This is the normalisation needed for a Borel–Carathéodory-type bound. Passed on to L0638."
+     },
+     {
+      "name": "hRe_f_le_M",
+      "role": "Re f ≤ M on the closed disc of radius R. This one-sided bound is what controls the size of f. Passed on to L0638."
+     },
+     {
+      "name": "hz",
+      "role": "z lies in the closed disc of radius r_z. This is the point where the derivative bound is claimed."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The explanation states a derivative bound for a function analytic near a closed disk with bounded real part, but the blueprint states that z = s+3/2+it has real part in [1/2,3] and |Im z| ≥ 1 when |s| ≤ 1 and |t| ≥ 3."
+   },
+   "match": {
+    "mutants": [
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : 0 < M) (hR_analytic_pos : 0 < R_analytic) (h_r_z_pos : 0 < r_z) (h_r_int_lt_R_analytic : r_int < R_analytic) (hf_domain : ∃ U, IsOpen U ∧ Metric.closedBall 0 R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f 0 = 0) (hRe_f_le_M : ∀ w ∈ Metric.closedBall 0 R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall 0 r_z) : ‖deriv f z‖ ≤ 2 * r_int ^ 2 * M / ((R_analytic - r_int) * (r_int - r_z) ^ 2)",
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : 0 < M) (hR_analytic_pos : 0 < R_analytic) (h_r_z_pos : 0 < r_z) (h_r_z_lt_r_int : r_z < r_int) (hf_domain : ∃ U, IsOpen U ∧ Metric.closedBall 0 R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f 0 = 0) (hRe_f_le_M : ∀ w ∈ Metric.closedBall 0 R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall 0 r_z) : ‖deriv f z‖ ≤ 2 * r_int ^ 2 * M / ((R_analytic - r_int) * (r_int - r_z) ^ 2)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : 0 < M) (hR_analytic_pos : 0 < R_analytic) (h_r_z_pos : 0 < r_z) (h_r_int_lt_R_analytic : r_int < R_analytic) (hf_domain : ∃ U, IsOpen U ∧ Metric.closedBall 0 R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f 0 = 0) (hRe_f_le_M : ∀ w ∈ Metric.closedBall 0 R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall 0 r_z) : ‖deriv f z‖ ≤ 2 * r_int ^ 2 * M / ((R_analytic - r_int) * (r_int - r_z) ^ 2)",
+     "(f : ℂ → ℂ) (M : ℝ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (hM_pos : 0 < M) (hR_analytic_pos : 0 < R_analytic) (h_r_z_pos : 0 < r_z) (h_r_z_lt_r_int : r_z < r_int) (hf_domain : ∃ U, IsOpen U ∧ Metric.closedBall 0 R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (hf0 : f 0 = 0) (hRe_f_le_M : ∀ w ∈ Metric.closedBall 0 R_analytic, (f w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall 0 r_z) : ‖deriv f z‖ ≤ 2 * r_int ^ 2 * M / ((R_analytic - r_int) * (r_int - r_z) ^ 2)"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_zfroms_conditions": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Shift cond",
+    "statement": "For $s\\in \\C$, $t\\in\\R$ let $z=s+3/2+it$. If $|s|\\le 1$ and $|t|\\ge3$, then $\\Re(z) \\in [1/2, 3]$ and $|\\Im(z)|\\ge 1$",
+    "proof": "Apply \\cref{lem:zfroms}, and use arithmetic. Here $\\Im(s)^2 + \\Re(s)^2 = |s|^2 \\in [0,1]$ by assumption.",
+    "file": "PNT3_RiemannZeta.tex"
+   },
+   "card": {
+    "intuition": "If a complex number s lies in the closed unit disk and t is a real number with |t| > 2, then shifting s right by 3/2 and up by t gives a point z whose real part is in [1/2, 3) and whose imaginary part has absolute value at least 1.",
+    "idea": "The helper lemma rewrites Re z = Re s + 3/2 and Im z = Im s + t. Since |Re s| ≤ ‖s‖ ≤ 1, Re z lies in [1/2, 5/2], which is inside [1/2, 3). For the imaginary part the proof splits on the sign of t: if t > 2 then Im s + t > 1, and if t < -2 then Im s + t < -1. In both cases linarith closes the inequality. The stated bounds are weaker than what the proof shows: Re z ≤ 5/2, not just < 3, and |Im z| > 1, not just ≥ 1.",
+    "statement_latex": "For all $s \\in \\mathbb{C}$ and $t \\in \\mathbb{R}$ with $\\|s\\| \\le 1$ and $2 < |t|$, setting $z = s + \\tfrac32 + i t$, we have $\\operatorname{Re} z \\in [\\tfrac12, 3)$ and $1 \\le |\\operatorname{Im} z|$.",
+    "ingredients": [
+     {
+      "name": "lem_zfroms_calc",
+      "role": "Computes Re z = Re s + 3/2 and Im z = Im s + t, which turns the goal into real inequalities."
+     },
+     {
+      "name": "Complex.abs_re_le_norm",
+      "role": "Gives |Re s| ≤ ‖s‖. Combined with hs this yields |Re s| ≤ 1."
+     },
+     {
+      "name": "Complex.abs_im_le_norm",
+      "role": "Gives |Im s| ≤ ‖s‖. Combined with hs this yields |Im s| ≤ 1."
+     },
+     {
+      "name": "abs_le",
+      "role": "Unfolds |x| ≤ 1 into -1 ≤ x ∧ x ≤ 1."
+     },
+     {
+      "name": "Set.mem_Ico",
+      "role": "Unfolds membership in [1/2, 3) into two inequalities."
+     },
+     {
+      "name": "abs_of_nonneg",
+      "role": "Removes absolute values in the case t ≥ 0: it turns |t| into t and |Im z| into Im z."
+     },
+     {
+      "name": "abs_of_neg",
+      "role": "Removes absolute values in the case t < 0: it turns |t| into -t and |Im z| into -Im z."
+     },
+     {
+      "name": "linarith",
+      "role": "Proves each linear inequality from the bounds collected above."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "‖s‖ ≤ 1. It bounds both Re s and Im s to [-1, 1], which gives the real-part interval and limits how far Im s can pull Im z toward 0."
+     },
+     {
+      "name": "ht",
+      "role": "2 < |t|. It keeps Im s + t at least 1 away from 0 (t > 2 or t < -2), which gives |Im z| ≥ 1."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "If s is a complex number of size at most 1 and t is a real number with |t| > 2, then the point z = s + 3/2 + L0039·t has real part between 1/2 and 3 (3 excluded) and imaginary part of size at least 1.",
+    "idea": "The helper L0879 rewrites Re z as Re s + 3/2 and Im z as Im s + t. The real and imaginary parts of s are each bounded in absolute value by ‖s‖ ≤ 1. The real-part bounds then follow by linear arithmetic. For the imaginary part the proof splits on the sign of t: if t > 2 then Im s + t > 1, and if t < -2 then Im s + t < -1. The stated bounds are looser than what the proof gives: Re z ≤ 5/2 and |Im z| > 1.",
+    "statement_latex": "For all $s \\in \\mathbb{C}$ and $t \\in \\mathbb{R}$ with $\\|s\\| \\le 1$ and $2 < |t|$, letting $z = s + \\tfrac32 + L_{0039}\\, t$, we have $\\operatorname{Re} z \\in [\\tfrac12, 3)$ and $1 \\le |\\operatorname{Im} z|$.",
+    "ingredients": [
+     {
+      "name": "L0879",
+      "role": "Computes the parts of z: Re z = Re s + 3/2 and Im z = Im s + t. This is the only property of the constant L0039 the proof uses; it makes L0039 behave like i when multiplied by a real number."
+     },
+     {
+      "name": "Complex.abs_re_le_norm",
+      "role": "Gives |Re s| ≤ ‖s‖, which with hs yields |Re s| ≤ 1."
+     },
+     {
+      "name": "Complex.abs_im_le_norm",
+      "role": "Gives |Im s| ≤ ‖s‖, which with hs yields |Im s| ≤ 1."
+     },
+     {
+      "name": "abs_le",
+      "role": "Turns |x| ≤ 1 into -1 ≤ x ≤ 1."
+     },
+     {
+      "name": "Set.mem_Ico",
+      "role": "Unfolds membership in the half-open interval [1/2, 3) into two inequalities."
+     },
+     {
+      "name": "abs_of_nonneg",
+      "role": "Removes absolute values when t ≥ 0 and when Im s + t ≥ 0."
+     },
+     {
+      "name": "abs_of_neg",
+      "role": "Removes absolute values when t < 0 and when Im s + t < 0."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "‖s‖ ≤ 1. It bounds Re s and Im s each between -1 and 1. These bounds give Re z ∈ [1/2, 5/2] and keep Im s from cancelling t."
+     },
+     {
+      "name": "ht",
+      "role": "|t| > 2. In each sign case it gives t > 2 or t < -2. Since |Im s| ≤ 1, this forces |Im s + t| > 1 ≥ 1."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "partly",
+    "discrepancies": "The Lean statement assumes 2 < |t| and concludes Re z ∈ [1/2, 3), while the blueprint assumes |t| ≥ 3 and concludes Re z ∈ [1/2, 3]; the Lean version is stronger and implies the blueprint's, but the hypotheses and conclusion differ."
+   },
+   "gold_blind": {
+    "verdict": "partly",
+    "discrepancies": "The Lean version assumes 2 < |t| where the blueprint assumes |t| ≥ 3, and it concludes Re z ∈ [1/2, 3) where the blueprint concludes Re z ∈ [1/2, 3], so it proves a stronger variant rather than the same statement."
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean lemma bounds the real and imaginary parts of z = s + 3/2 + it for s in the unit disk and |t| > 2, while the blueprint states that B_f(0) and 1/B_f(0) are nonzero for an analytic f with f(0)=1; these are unrelated claims."
+   },
+   "match": {
+    "mutants": [
+     "(s : ℂ) (t : ℝ) (hs : ‖s‖ ≤ 1) (ht : 2 < |t|) : let z := s + ↑(3 / 2) + I * ↑t;\nz.re ∈ Set.Ico (1 / 2) 3 ∧ 1 < |z.im|",
+     "(s : ℂ) (t : ℝ) (hs : ‖s‖ ≤ 1) (ht : 2 < |t|) : let z := s + ↑(3 / 2) + I * ↑t;\nz.re ∈ Set.Ico (1 / 3) 3 ∧ 1 ≤ |z.im|"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(s : ℂ) (t : ℝ) (hs : ‖s‖ ≤ 1) (ht : 2 < |t|) : let z := s + ↑(3 / 2) + I * ↑t;\nz.re ∈ Set.Ico (1 / 2) 3 ∧ 1 < |z.im|",
+     "(s : ℂ) (t : ℝ) (hs : ‖s‖ ≤ 1) (ht : 2 < |t|) : let z := s + ↑(3 / 2) + I * ↑t;\nz.re ∈ Set.Ico (1 / 3) 3 ∧ 1 ≤ |z.im|"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "oneBneq0": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "One minus B",
+    "statement": "Let $0<R<1$ and $f:\\overline{\\D}_1\\to\\C$ AnalyticOnNhd $\\overline{\\D}_1$ with $f(0)=1$. Then $B_f(0)\\neq0$ and $1/B_f(0)\\neq0$.",
+    "proof": "By \\cref{lem:Bf_is_analytic_on_disk} and \\cref{lem:Bf0_not_zero}",
+    "file": "PNT2_LogDerivative.tex"
+   },
+   "card": {
+    "intuition": "Under the same setup as Bf_never_zero, and assuming f(0) = 1, the auxiliary function Bf takes a nonzero value at the origin, so its reciprocal at the origin is also nonzero.",
+    "idea": "The origin lies in the closed disc of radius R1 because R1 > 0, so Bf_never_zero applied at z = 0 gives Bf(0) ≠ 0. The second conjunct follows from inv_ne_zero: in a field, the inverse of a nonzero element is nonzero. The lemma is a direct specialization of Bf_never_zero to z = 0, with the reciprocal statement added.",
+    "statement_latex": "Let $0 < R_1 < R < 1$ and let $f:\\mathbb{C}\\to\\mathbb{C}$ be analytic at every point of $\\overline{D}(0,1)$, with $f(0)=1$. Suppose the zero set $K_f(R_1)$ is finite, and let $h:\\mathbb{C}\\to\\mathbb{C}\\to\\mathbb{C}$ satisfy, for every $\\sigma\\in K_f(R_1)$: $h_\\sigma$ is analytic at $\\sigma$, $h_\\sigma(\\sigma)\\neq 0$, and $f(z) = (z-\\sigma)^{\\operatorname{ord}_\\sigma(f)}\\,h_\\sigma(z)$ for all $z$ in some neighbourhood of $\\sigma$. Then $B_f(0)\\neq 0$ and $B_f(0)^{-1}\\neq 0$, where $B_f = \\mathrm{Bf}(R,R_1,f,h)$.",
+    "ingredients": [
+     {
+      "name": "Bf_never_zero",
+      "role": "Gives Bf(z) ≠ 0 for every z in the closed disc of radius R1. It is applied at z = 0."
+     },
+     {
+      "name": "f_zero_ne_zero",
+      "role": "Turns f(0) = 1 into f(0) ≠ 0, which Bf needs as an argument."
+     },
+     {
+      "name": "inv_ne_zero",
+      "role": "The inverse of a nonzero complex number is nonzero. This gives the second conjunct."
+     },
+     {
+      "name": "Metric.mem_closedBall",
+      "role": "Used with dist_zero_right to show 0 lies in the closed ball of radius R1, from 0 < R1."
+     },
+     {
+      "name": "dist_zero_right",
+      "role": "Rewrites dist(0, 0) as the norm of 0, so the membership check reduces to 0 ≤ R1."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_σ_spec",
+      "role": "Says each h_σ is the nonvanishing analytic cofactor of f at the zero σ, i.e. f(z) = (z-σ)^order · h_σ(z) near σ. It is passed to Bf_never_zero."
+     },
+     {
+      "name": "hR1_pos",
+      "role": "0 < R1. Shows 0 lies in the closed disc of radius R1 and is a parameter of Bf."
+     },
+     {
+      "name": "hR1_lt_R",
+      "role": "R1 < R. A parameter of Bf and Bf_never_zero; this proof does not use it otherwise."
+     },
+     {
+      "name": "hR_lt_1",
+      "role": "R < 1. A parameter of Bf and Bf_never_zero; this proof does not use it otherwise."
+     },
+     {
+      "name": "h_f_analytic",
+      "role": "f is analytic at every point of the closed unit disc. Passed to Bf and Bf_never_zero."
+     },
+     {
+      "name": "h_f_zero",
+      "role": "f(0) = 1. Turned into f(0) ≠ 0 for Bf, and passed to Bf_never_zero."
+     },
+     {
+      "name": "h_finite_zeros",
+      "role": "The zero set zerosetKfR R1 f is finite. Needed to define Bf, and passed to Bf_never_zero."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "An auxiliary function built from f and the local factorizations of f at its zeros (the zeros being the set L1096 R1 f) does not vanish at the origin, and so its value there has a nonzero reciprocal.",
+    "idea": "Lemma L0009 says the auxiliary function L0005(...) is nonzero at every point of the closed disk of radius R1. The proof checks that 0 lies in that disk, because 0 < R1, and applies L0009 at z = 0. The second conjunct then follows from inv_ne_zero, since the inverse of a nonzero complex number is nonzero. The statement adds nothing beyond L0009 evaluated at 0: the second half is a one-step consequence of the first.",
+    "statement_latex": "Let $R, R_1 \\in \\mathbb{R}$ with $0 < R_1 < R < 1$. Let $f : \\mathbb{C} \\to \\mathbb{C}$ be analytic at every point of $\\overline{D}(0,1)$, with $f(0) = 1$. Suppose the set $Z := \\mathrm{L1096}(R_1, f) \\subseteq \\mathbb{C}$ is finite. Let $h : \\mathbb{C} \\to (\\mathbb{C} \\to \\mathbb{C})$ satisfy, for every $\\sigma \\in Z$: $h_\\sigma$ is analytic at $\\sigma$, $h_\\sigma(\\sigma) \\neq 0$, and for all $z$ in some neighbourhood of $\\sigma$, $f(z) = (z-\\sigma)^{m_\\sigma} h_\\sigma(z)$. Here $m_\\sigma$ is the order of vanishing of $f$ at $\\sigma$ as a natural number, with infinite order sent to $0$. Write $B := \\mathrm{L0005}(R, R_1, f, h) : \\mathbb{C} \\to \\mathbb{C}$. Then $B(0) \\neq 0$ and $B(0)^{-1} \\neq 0$.",
+    "ingredients": [
+     {
+      "name": "L0009",
+      "role": "Main input: under the same hypotheses, the auxiliary function L0005(...) is nonzero at every z with |z| ≤ R1."
+     },
+     {
+      "name": "L0308",
+      "role": "Turns f 0 = 1 into f 0 ≠ 0, which is the form of the hypothesis that L0005 takes."
+     },
+     {
+      "name": "inv_ne_zero",
+      "role": "Gives the second conjunct: a nonzero number has a nonzero inverse."
+     },
+     {
+      "name": "Metric.mem_closedBall",
+      "role": "Used with simpa to reduce membership 0 ∈ closedBall 0 R1 to 0 ≤ R1."
+     },
+     {
+      "name": "dist_zero_right",
+      "role": "Simplifies dist 0 0 to a norm while proving that 0 is in the ball."
+     },
+     {
+      "name": "le_of_lt",
+      "role": "Gets 0 ≤ R1 from 0 < R1."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_σ_spec",
+      "role": "The local factorization f(z) = (z-σ)^{m_σ} h_σ(z) near each σ in the set L1096 R1 f, with h_σ analytic at σ and h_σ(σ) ≠ 0. It is passed to L0009, which needs it to conclude nonvanishing."
+     },
+     {
+      "name": "hR1_pos",
+      "role": "0 < R1. Used to show 0 lies in the closed ball of radius R1, and by linarith to supply the positivity proof that L1096 needs."
+     },
+     {
+      "name": "hR1_lt_R",
+      "role": "R1 < R. Only passed through to L0005 and L0009."
+     },
+     {
+      "name": "hR_lt_1",
+      "role": "R < 1. Only passed through to L0005 and L0009."
+     },
+     {
+      "name": "h_f_analytic",
+      "role": "f is analytic at every point of the closed unit disk. Passed through to L0005 and L0009."
+     },
+     {
+      "name": "h_f_zero",
+      "role": "f(0) = 1. Converted by L0308 to f(0) ≠ 0 for L0005, and passed directly to L0009."
+     },
+     {
+      "name": "h_finite_zeros",
+      "role": "The set L1096 R1 f is finite. Passed through to L0005 and L0009."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": "The Lean version states explicitly the setup the blueprint leaves implicit in defining B_f: a radius R1 with 0 < R1 < R, a finite zero set in the closed disc of radius R1, and local factorizations h_σ at each zero; the conclusion is identical."
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": "The Lean version states explicitly the auxiliary data that the blueprint leaves implicit in the definition of B_f: a radius R1 with 0 < R1 < R, finiteness of the zero set, and local factorizations h_σ. The objects and the conclusion match."
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The AI explanation claims Bf(0) and its inverse are nonzero for an analytic f with f(0)=1, but the blueprint states that |2a| = 2a for a positive real a."
+   },
+   "match": {
+    "mutants": [
+     "(R : ℝ) (R1 : ℝ) (r : ℝ) (f : ℂ → ℂ) (h_σ : ℂ → ℂ → ℂ) (hr_pos : 0 < r) (hr_lt_R1 : r < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < 1) (hR1_pos : 0 < R1) (h_f_analytic : ∀ z ∈ Metric.closedBall 0 1, AnalyticAt ℂ f z) (h_f_zero : f 0 = 1) (h_finite_zeros : (zerosetKfR R1 ⋯ f).Finite) (h_σ_spec : ∀ σ ∈ zerosetKfR R1 ⋯ f,\n  AnalyticAt ℂ (h_σ σ) σ ∧ h_σ σ σ ≠ 0 ∧ ∀ᶠ (z : ℂ) in nhds σ, f z = (z - σ) ^ (analyticOrderAt f σ).toNat * h_σ σ z) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 1 ≠ 0 ∧\n  (Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 0)⁻¹ ≠ 0",
+     "(R : ℝ) (R1 : ℝ) (r : ℝ) (f : ℂ → ℂ) (h_σ : ℂ → ℂ → ℂ) (hr_pos : 0 < r) (hr_lt_R1 : r < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < 1) (hR1_pos : 0 < R1) (h_f_analytic : ∀ z ∈ Metric.closedBall 0 1, AnalyticAt ℂ f z) (h_f_zero : f 0 = 1) (h_finite_zeros : (zerosetKfR R1 ⋯ f).Finite) (h_σ_spec : ∀ σ ∈ zerosetKfR R1 ⋯ f,\n  AnalyticAt ℂ (h_σ σ) σ ∧ h_σ σ σ ≠ 1 ∧ ∀ᶠ (z : ℂ) in nhds σ, f z = (z - σ) ^ (analyticOrderAt f σ).toNat * h_σ σ z) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 0 ≠ 0 ∧\n  (Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 0)⁻¹ ≠ 0"
+    ],
+    "full": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(R : ℝ) (R1 : ℝ) (r : ℝ) (f : ℂ → ℂ) (h_σ : ℂ → ℂ → ℂ) (hr_pos : 0 < r) (hr_lt_R1 : r < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < 1) (hR1_pos : 0 < R1) (h_f_analytic : ∀ z ∈ Metric.closedBall 0 1, AnalyticAt ℂ f z) (h_f_zero : f 0 = 1) (h_finite_zeros : (zerosetKfR R1 ⋯ f).Finite) (h_σ_spec : ∀ σ ∈ zerosetKfR R1 ⋯ f,\n  AnalyticAt ℂ (h_σ σ) σ ∧ h_σ σ σ ≠ 0 ∧ ∀ᶠ (z : ℂ) in nhds σ, f z = (z - σ) ^ (analyticOrderAt f σ).toNat * h_σ σ z) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 1 ≠ 0 ∧\n  (Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 0)⁻¹ ≠ 0",
+     "(R : ℝ) (R1 : ℝ) (r : ℝ) (f : ℂ → ℂ) (h_σ : ℂ → ℂ → ℂ) (hr_pos : 0 < r) (hr_lt_R1 : r < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < 1) (hR1_pos : 0 < R1) (h_f_analytic : ∀ z ∈ Metric.closedBall 0 1, AnalyticAt ℂ f z) (h_f_zero : f 0 = 1) (h_finite_zeros : (zerosetKfR R1 ⋯ f).Finite) (h_σ_spec : ∀ σ ∈ zerosetKfR R1 ⋯ f,\n  AnalyticAt ℂ (h_σ σ) σ ∧ h_σ σ σ ≠ 1 ∧ ∀ᶠ (z : ℂ) in nhds σ, f z = (z - σ) ^ (analyticOrderAt f σ).toNat * h_σ σ z) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 0 ≠ 0 ∧\n  (Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ 0)⁻¹ ≠ 0"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_absposeq2": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Scaled abs",
+    "statement": "For $a\\in\\R$, if $a>0$ then $|2a|=2a$.",
+    "proof": "Apply Lemmas \\ref{lem:absposeq} and \\ref{lem:a2a}",
+    "file": "PNT1_ComplexAnalysis.tex"
+   },
+   "card": {
+    "intuition": "If a real number a is positive, then the absolute value of 2a is just 2a.",
+    "idea": "Apply the project lemma that a positive number equals its own absolute value (lem_absposeq), which leaves the goal 2a > 0. That goal is closed by lem_a2a, which says doubling a positive number keeps it positive, together with the hypothesis a > 0. This is a routine fact.",
+    "statement_latex": "For all $a \\in \\mathbb{R}$ with $a > 0$, \\quad $|2a| = 2a$.",
+    "ingredients": [
+     {
+      "name": "lem_absposeq",
+      "role": "If x > 0 then |x| = x. It is applied with x = 2a, which reduces the goal to showing 2a > 0."
+     },
+     {
+      "name": "lem_a2a",
+      "role": "If a > 0 then 2a > 0. It discharges the positivity side goal left by lem_absposeq."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ha",
+      "role": "Positivity of a, i.e. a > 0. It is passed to lem_a2a to obtain 2a > 0, which lem_absposeq needs."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "For a positive real number a, the absolute value of 2a is just 2a.",
+    "idea": "Apply L0572, which says a positive number equals its own absolute value. That leaves the goal 2a > 0, which L0564 gives from a > 0. This is a routine special case and its content is trivial.",
+    "statement_latex": "\\forall a \\in \\mathbb{R},\\ a > 0 \\implies |2a| = 2a",
+    "ingredients": [
+     {
+      "name": "L0572",
+      "role": "If x > 0 then |x| = x; applied with x = 2a, which reduces the goal to 2a > 0."
+     },
+     {
+      "name": "L0564",
+      "role": "If a > 0 then 2a > 0; closes the remaining goal once ha is supplied."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ha",
+      "role": "a > 0; passed to L0564 to get 2a > 0, which L0572 needs."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The AI explanation states |2a| = 2a for positive real a, while the blueprint states that the integral from 1 to infinity of u^{-Re(s)-1} du equals 1/Re(s) for Re(s) > 0."
+   },
+   "match": {
+    "mutants": [
+     "(a : ℝ) (ha : a > 0) : |2 * a| = 3 * a",
+     "(a : ℝ) (ha : a > 0) : |2 * a| ≠ 2 * a"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(a : ℝ) (ha : a > 0) : |2 * a| = 3 * a",
+     "(a : ℝ) (ha : a > 0) : |2 * a| ≠ 2 * a"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_integralBoundValue": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Integral value",
+    "statement": "For $\\Re(s)>0$, $\\int_1^\\infty u^{-\\Re(s)-1} du = \\frac{1}{\\Re(s)}$.",
+    "proof": "The antiderivative is $\\frac{u^{-\\Re(s)}}{-\\Re(s)}$. Evaluating from $1$ to $\\infty$ gives $0 - \\frac{1}{-\\Re(s)} = \\frac{1}{\\Re(s)}$.",
+    "file": "PNT3_RiemannZeta.tex"
+   },
+   "card": {
+    "intuition": "For a complex number s with positive real part σ, the integral of u^(-σ-1) over u from 1 to infinity equals 1/σ.",
+    "idea": "Set a = -σ - 1, so a < -1. Mathlib's `integral_Ioi_rpow_of_lt` gives ∫_c^∞ u^a du = -c^(a+1)/(a+1) for c > 0. With c = 1 this is -1^(-σ)/(-σ). Since 1^(-σ) = 1 (`Real.one_rpow`), the value simplifies to 1/σ.",
+    "statement_latex": "For $s \\in \\mathbb{C}$ with $\\operatorname{Re} s > 0$: \\[ \\int_{(1,\\infty)} u^{-\\operatorname{Re} s - 1}\\, du = \\frac{1}{\\operatorname{Re} s}, \\] where $u^{x}$ is the real power function and the integral is the Lebesgue integral over the open interval $(1,\\infty)$.",
+    "ingredients": [
+     {
+      "name": "integral_Ioi_rpow_of_lt",
+      "role": "Gives the closed form ∫_{(c,∞)} u^a du = -c^(a+1)/(a+1), valid for a < -1 and c > 0."
+     },
+     {
+      "name": "Real.one_rpow",
+      "role": "Simplifies 1^(-σ) to 1."
+     },
+     {
+      "name": "linarith",
+      "role": "Derives -σ - 1 < -1 from σ > 0."
+     },
+     {
+      "name": "zero_lt_one",
+      "role": "Supplies the lower limit condition 0 < 1."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "Re s > 0. It makes the exponent less than -1, so the integral converges and the closed-form lemma applies. It is also what makes 1/Re s a sensible value."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "For a complex number s with positive real part σ, the integral of u^(−σ−1) over u from 1 to infinity equals 1/σ; only the real part of s matters, so this is really a fact about a positive real number σ.",
+    "idea": "Set a = −σ − 1. Since σ > 0, a < −1, so the library formula `integral_Ioi_rpow_of_lt` for ∫_c^∞ u^a du (with c = 1 > 0) applies and gives −1^{a+1}/(a+1) = −1^{−σ}/(−σ). Then 1^{−σ} = 1 by `Real.one_rpow`, and −1/(−σ) simplifies to 1/σ.",
+    "statement_latex": "For $s \\in \\mathbb{C}$ with $0 < \\operatorname{Re} s$: \\[ \\int_{(1,\\infty)} u^{-\\operatorname{Re} s - 1}\\, du = \\frac{1}{\\operatorname{Re} s}, \\] where $u^{x}$ is the real power function and the integral is over the open interval $(1,\\infty)$.",
+    "ingredients": [
+     {
+      "name": "integral_Ioi_rpow_of_lt",
+      "role": "Closed form for ∫ over (c,∞) of u^a when a < −1 and c > 0: it equals −c^{a+1}/(a+1)."
+     },
+     {
+      "name": "Real.one_rpow",
+      "role": "Simplifies 1^{−σ} to 1."
+     },
+     {
+      "name": "linarith",
+      "role": "Derives −σ − 1 < −1 from σ > 0."
+     },
+     {
+      "name": "zero_lt_one",
+      "role": "Supplies the lower endpoint condition 0 < 1."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "Re s > 0. It gives the exponent −Re s − 1 < −1, which makes the integral converge, and it ensures Re s ≠ 0 in the final division."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean declaration computes the improper integral of u^(-Re s - 1) over (1,∞) as 1/Re s, while the blueprint states the trigonometric identity 2(1+cos θ)^2 = 3 + 4cos θ + cos 2θ."
+   },
+   "match": {
+    "mutants": [
+     "(s : ℂ) (hs : 0 < s.re) : ∫ (u : ℝ) in Set.Ioi 1, u ^ (-s.re - 1) = 2 / s.re",
+     "(s : ℂ) (hs : 0 ≤ s.re) : ∫ (u : ℝ) in Set.Ioi 1, u ^ (-s.re - 1) = 1 / s.re"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(s : ℂ) (hs : 0 < s.re) : ∫ (u : ℝ) in Set.Ioi 1, u ^ (-s.re - 1) = 2 / s.re",
+     "(s : ℂ) (hs : 0 ≤ s.re) : ∫ (u : ℝ) in Set.Ioi 1, u ^ (-s.re - 1) = 1 / s.re"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_cos2cos341": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Trig identity",
+    "statement": "For any $\\theta\\in\\R$ we have $2(1+\\cos(\\theta))^2 = 3+4\\cos(\\theta)+\\cos(2\\theta)$.",
+    "proof": "Apply Lemmas \\ref{lem:cos2t2} and \\ref{lem:cosSquare}.",
+    "file": "PNT1_ComplexAnalysis.tex"
+   },
+   "card": {
+    "intuition": "For every real angle θ, twice the square of (1 + cos θ) equals 3 + 4 cos θ + cos 2θ.",
+    "idea": "First expand 2(1 + cos θ)^2 as 2 + 4 cos θ + 2 cos^2 θ using lem_cosSquare. Then replace 2 cos^2 θ with 1 + cos 2θ using the double-angle identity lem_cos2t2. The `ring` tactic finishes by collecting constants: 2 + 1 = 3.",
+    "statement_latex": "\\forall \\theta \\in \\mathbb{R},\\quad 2(1+\\cos\\theta)^2 = 3 + 4\\cos\\theta + \\cos(2\\theta)",
+    "ingredients": [
+     {
+      "name": "lem_cosSquare",
+      "role": "Expands 2(1+cos θ)^2 into 2 + 4 cos θ + 2 cos^2 θ."
+     },
+     {
+      "name": "lem_cos2t2",
+      "role": "Double-angle identity 2 cos^2 θ = 1 + cos 2θ, used to remove the squared cosine."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "For every real angle θ, twice the square of (1 + cos θ) equals 3 + 4 cos θ + cos 2θ.",
+    "idea": "First expand the square with L0607, giving 2 + 4cos θ + 2cos²θ. Then the double-angle identity L0606 replaces 2cos²θ with 1 + cos 2θ. `ring` finishes by collecting the constants 2 + 1 = 3.",
+    "statement_latex": "\\forall \\theta \\in \\mathbb{R},\\quad 2\\,(1 + \\cos\\theta)^2 = 3 + 4\\cos\\theta + \\cos(2\\theta)",
+    "ingredients": [
+     {
+      "name": "L0607",
+      "role": "Expands 2(1 + cos θ)^2 into 2 + 4 cos θ + 2 cos^2 θ."
+     },
+     {
+      "name": "L0606",
+      "role": "Double-angle identity 2 cos^2 θ = 1 + cos 2θ, used to remove the cos^2 term."
+     },
+     {
+      "name": "ring",
+      "role": "Tactic that closes the remaining equation 2 + 4cos θ + (1 + cos 2θ) = 3 + 4cos θ + cos 2θ by commutative-ring arithmetic."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The AI explanation states a trigonometric identity 2(1+cos θ)^2 = 3 + 4cos θ + cos 2θ, while the blueprint states the inequality 4M(M−x) ≥ 0 under M>0 and x≤M; these are unrelated claims."
+   },
+   "match": {
+    "mutants": [
+     "(θ : ℝ) : 2 * (1 + Real.cos θ) ^ 2 = 4 + 4 * Real.cos θ + Real.cos (2 * θ)",
+     "(θ : ℝ) : 2 * (1 + Real.cos θ) ^ 2 ≠ 3 + 4 * Real.cos θ + Real.cos (2 * θ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(θ : ℝ) : 2 * (1 + Real.cos θ) ^ 2 = 4 + 4 * Real.cos θ + Real.cos (2 * θ)",
+     "(θ : ℝ) : 2 * (1 + Real.cos θ) ^ 2 ≠ 3 + 4 * Real.cos θ + Real.cos (2 * θ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "lem_nonnegative_product": {
+   "blueprint": {
+    "kind": "lemma",
+    "title": "Nonneg product",
+    "statement": "If $M>0$ and $x \\le M$, then $4M(M-x) \\ge 0$.",
+    "proof": "",
+    "file": "PNT1_ComplexAnalysis.tex"
+   },
+   "card": {
+    "intuition": "If M is positive and x is at most M, then the number 4·M·(M − x) is not negative.",
+    "idea": "Linear arithmetic gives 4M ≥ 0 from M > 0 and M − x ≥ 0 from x ≤ M. The product of two nonnegative reals is nonnegative, which `mul_nonneg` supplies. The statement is elementary; the hypothesis M > 0 is stronger than needed, since M ≥ 0 would suffice.",
+    "statement_latex": "For all $M, x \\in \\mathbb{R}$, if $M > 0$ and $x \\le M$, then $4M(M - x) \\ge 0$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Derives $4M \\ge 0$ from $M > 0$ and $M - x \\ge 0$ from $x \\le M$."
+     },
+     {
+      "name": "mul_nonneg",
+      "role": "The product of two nonnegative numbers is nonnegative; applied to $4M$ and $M - x$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM",
+      "role": "$M > 0$; used to get $4M \\ge 0$. Only $M \\ge 0$ is actually needed."
+     },
+     {
+      "name": "hxM",
+      "role": "$x \\le M$; used to get $M - x \\ge 0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": false
+   },
+   "blind_card": {
+    "intuition": "If M is positive and x is at most M, then the product 4·M·(M − x) is not negative.",
+    "idea": "Two linear-arithmetic steps show that 4M ≥ 0 (from M > 0) and M − x ≥ 0 (from x ≤ M). The product of two nonnegative reals is nonnegative, which is mul_nonneg. Lean parses 4 * M * (M - x) as (4 * M) * (M - x), so mul_nonneg applies directly. This is an elementary fact; M > 0 is stronger than needed, since M ≥ 0 would suffice.",
+    "statement_latex": "For all $M, x \\in \\mathbb{R}$, if $M > 0$ and $x \\le M$, then $4M(M - x) \\ge 0$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Derives 4M ≥ 0 from M > 0, and M − x ≥ 0 from x ≤ M."
+     },
+     {
+      "name": "mul_nonneg",
+      "role": "The product of two nonnegative reals is nonnegative; applied to the factors 4M and M − x."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM",
+      "role": "M > 0. Used to get 4M ≥ 0; only nonnegativity of M is actually needed."
+     },
+     {
+      "name": "hxM",
+      "role": "x ≤ M. Used to get M − x ≥ 0."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "gold": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_blind": {
+    "verdict": "same",
+    "discrepancies": ""
+   },
+   "gold_decoy": {
+    "verdict": "different",
+    "discrepancies": "The Lean statement concludes 4M(M − x) ≥ 0 for real x, while the blueprint concludes Re(2M − w) > 0 for complex w (a strict inequality about a different expression)."
+   },
+   "match": {
+    "mutants": [
+     "(M : ℝ) (x : ℝ) (hM : M > 0) (hxM : x < M) : 4 * M * (M - x) ≥ 0",
+     "(M : ℝ) (x : ℝ) (hM : M > 0) (hxM : x ≤ M) : 4 * M * (M - x) > 0"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "match_blind": {
+    "mutants": [
+     "(M : ℝ) (x : ℝ) (hM : M > 0) (hxM : x < M) : 4 * M * (M - x) ≥ 0",
+     "(M : ℝ) (x : ℝ) (hM : M > 0) (hxM : x ≤ M) : 4 * M * (M - x) > 0"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "targets": 17,
+  "accepted": 6,
+  "lines_before": 497,
+  "lines_after": 241,
+  "per_decl": {
+    "Zeta1_Zeta_Expansion": [
+      123,
+      38,
+      "llm"
+    ],
+    "I2Bound": [
+      137,
+      109,
+      "llm"
+    ],
+    "diff_If_w_z_initial_form_vertical": [
+      6,
+      5,
+      "llm"
+    ],
+    "diff_If_w_z_initial_form": [
+      51,
+      26,
+      "llm"
+    ],
+    "lem_sum_m_rho_zeta": [
+      128,
+      39,
+      "llm"
+    ],
+    "lem_sumKlogt2": [
+      52,
+      24,
+      "llm"
+    ]
+  },
+  "rejected": [
+    "Zeta1_Zeta_Expand",
+    "complex_abs_real_cast",
+    "dlog_riemannZeta_bdd_on_vertical_lines'",
+    "integrable_kernel_at_param'",
+    "lem_Ztfinite",
+    "lem_frho_zero'",
+    "lem_modulus_sq_identity",
+    "lem_rho_in_disk_R1_repeat",
+    "lem_sumKdeltatlogt",
+    "log_Deriv_Expansion_Zeta",
+    "real_part_of_diffz"
+  ],
+  "final_check": {
+    "StrongPNT.PNT3_RiemannZeta": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.PNT5_Strong": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.PNT1_ComplexAnalysis": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.PNT4_ZeroFreeRegion": {
+      "accepted": true,
+      "failed": []
+    }
+  }
+}

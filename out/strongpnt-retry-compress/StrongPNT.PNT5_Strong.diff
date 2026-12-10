@@ -1,0 +1,150 @@
+--- a/StrongPNT.PNT5_Strong
++++ b/StrongPNT.PNT5_Strong
+@@ -3958,56 +3958,28 @@
+     let σ₁ := sigma1Of A T
+     ‖I₂ SmoothingF ε T X σ₁‖ ≤ C * X / (ε * T) := by
+   have ⟨C₁, C₁pos, Mbd⟩ := MellinOfSmooth1b ContDiffSmoothingF suppSmoothingF
+-  have := (IBound_aux1 3 (by norm_num) 9)
+-  obtain ⟨C₃, ⟨C₃_gt, hC₃⟩⟩ := this
+-
++  obtain ⟨C₃, C₃_gt, hC₃⟩ := IBound_aux1 3 (by norm_num) 9
+   let C' : ℝ := C₁ * C₂ * C₃ * rexp 1
+-  have : C' > 0 := by positivity
+-  use ‖1/(2*π*I)‖ * (2 * C'), by
+-    refine Right.mul_pos ?_ ?_
+-    · rw[norm_pos_iff]
+-      simp[pi_ne_zero]
+-    · simp[this]
++  have hC' : C' > 0 := by positivity
++  have hnorm : 0 < ‖1/(2*π*I)‖ := by
++    rw [norm_pos_iff]
++    simp [pi_ne_zero]
++  refine ⟨‖1/(2*π*I)‖ * (2 * C'), mul_pos hnorm (by linarith), ?_⟩
+   intro X X_gt ε ε_pos ε_lt_one T T_gt σ₁
+---  clear suppSmoothingF mass_one ContDiffSmoothingF
+-  have Xpos : 0 < X := lt_trans (by simp only [Nat.ofNat_pos]) X_gt
+-  have Tpos : 0 < T := lt_trans (by norm_num) T_gt
+-  have log_big : 1 < Real.log T := by exact log_pos T (T_gt)
++  have Xpos : 0 < X := by linarith
++  have Tpos : 0 < T := by linarith
++  have log_big : 1 < Real.log T := log_pos T T_gt
+   unfold I₂
+-  rw[norm_mul, mul_assoc (c := X), ← mul_div]
++  rw [norm_mul, mul_assoc (c := X), ← mul_div]
+   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
++  have : σ₁ = sigma1Of A T := rfl
++  have h1 : 0 ≤ (Real.log X)⁻¹ := inv_nonneg.mpr (Real.log_nonneg (by linarith))
++  have h2 : 0 ≤ A / Real.log T := div_nonneg A_in.1.le (by linarith)
++  have h3 : A / Real.log T < 1 := (div_lt_one (by linarith)).mpr (by linarith [A_in.2])
+   have interval_length_nonneg : σ₁ ≤ 1 + (Real.log X)⁻¹ := by
+-    have : σ₁ = sigma1Of A T := rfl
+-    rw [this]
+-    unfold sigma1Of
+-    rw[sub_le_iff_le_add]
+-    nth_rw 1 [← add_zero 1]
+-    rw[add_assoc]
+-    apply add_le_add_left
+-    refine Left.add_nonneg ?_ ?_
+-    · rw[inv_nonneg, log_nonneg_iff Xpos]
+-      exact le_trans (by norm_num) (le_of_lt X_gt)
+-    · refine div_nonneg ?_ ?_
+-      exact A_in.1.le
+-      rw[log_nonneg_iff Tpos]
+-      exact le_trans (by norm_num) (le_of_lt T_gt)
+-  have : σ₁ = sigma1Of A T := rfl
++    rw [this]; unfold sigma1Of; linarith
+   have σ₁pos : 0 < σ₁ := by
+-    have : σ₁ = sigma1Of A T := rfl
+-    rw [this]
+-    unfold sigma1Of
+-    rw[sub_pos]
+-    calc
+-      A / Real.log T ≤ 1 / 2 / Real.log T := by
+-        refine div_le_div_of_nonneg_right (A_in.2) ?_
+-        apply le_of_lt
+-        linarith
+-        -- refine (lt_log_iff_exp_lt ?_).mpr ?_ <;> (Tpos)
+-      _ ≤ 1 / 2 / 1 := by
+-        refine div_le_div_of_nonneg_left (by norm_num) (by norm_num) ?_
+-        apply le_of_lt
+-        refine (lt_log_iff_exp_lt ?_).mpr ?_ <;> linarith[Real.exp_one_lt_d9]
+-      _ < 1 := by norm_num
++    rw [this]; unfold sigma1Of; linarith
+   suffices ∀ σ ∈ Ioc σ₁ (1 + (Real.log X)⁻¹), ‖SmoothedChebyshevIntegrand SmoothingF ε X (↑σ - ↑T * I)‖ ≤ C' * X / (ε * T) by
+     calc
+       ‖∫ (σ : ℝ) in σ₁..1 + (Real.log X)⁻¹,
+@@ -4015,17 +3987,13 @@
+           C' * X / (ε * T) * |1 + (Real.log X)⁻¹ - σ₁| := by
+         refine intervalIntegral.norm_integral_le_of_norm_le_const ?_
+         convert this using 3
+-        apply uIoc_of_le
+-        exact interval_length_nonneg
++        exact uIoc_of_le interval_length_nonneg
+       _ ≤ C' * X / (ε * T) * 2 := by
+         apply mul_le_mul_of_nonneg_left
+-        rw[abs_of_nonneg (sub_nonneg.mpr interval_length_nonneg)]
+-        calc
+-          1 + (Real.log X)⁻¹ - σ₁ ≤ 1 + (Real.log X)⁻¹ := by linarith
+-          _ ≤ 2 := (one_add_inv_log X_gt.le).le
++        rw [abs_of_nonneg (sub_nonneg.mpr interval_length_nonneg)]
++        linarith [one_add_inv_log X_gt.le]
+         positivity
+       _ = 2 * C' * X / (ε * T) := by ring
+-  -- Now bound the integrand
+   intro σ hσ
+   unfold SmoothedChebyshevIntegrand
+   have log_deriv_zeta_bound : ‖ζ' (σ - T * I) / ζ (σ - T * I)‖ ≤ C₂ * (C₃ * T) := by
+@@ -4036,17 +4004,15 @@
+       _ ≤ C₂ * Real.log |-T| ^ 9 := has_bound σ (-T) (by simp; rw [abs_of_pos Tpos]; exact T_gt) (by rw[this] at hσ; unfold sigma1Of at hσ; simp at hσ ⊢; replace hσ := hσ.1; linarith)
+       _ ≤ C₂ * Real.log T ^ 9 := by simp
+       _ ≤ C₂ * (C₃ * T) := by gcongr; exact hC₃ T (by linarith)
+-
+-  -- Then estimate the remaining factors.
+   calc
+     ‖-ζ' (σ - T * I) / ζ (σ - T * I) * 𝓜 (fun x ↦ (Smooth1 SmoothingF ε x))
+         (σ - T * I) * X ^ (σ - T * I)‖ =
+         ‖-ζ' (σ - T * I) / ζ (σ - T * I)‖ * ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x))
+         (σ - T * I)‖ * ‖(X : ℂ) ^ (σ - T * I)‖ := by
+-      repeat rw[norm_mul]
++      repeat rw [norm_mul]
+     _ ≤ C₂ * (C₃ * T) * (C₁ * (ε * ‖σ - T * I‖ ^ 2)⁻¹) * (rexp 1 * X) := by
+       apply mul_le_mul₃
+-      · rw[neg_div, norm_neg]
++      · rw [neg_div, norm_neg]
+         exact log_deriv_zeta_bound
+       · refine Mbd σ₁ σ₁pos _ ?_ ?_ ε ε_pos ε_lt_one
+         · simp only [mem_Ioc, sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one,
+@@ -4054,12 +4020,12 @@
+           linarith
+         · simp only [mem_Ioc, sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one,
+             sub_self, sub_zero, sigma1Of] at hσ ⊢
+-          linarith[one_add_inv_log X_gt.le]
+-      · rw[cpow_def_of_ne_zero]
+-        · rw[norm_exp,← ofReal_log, re_ofReal_mul]
++          linarith [one_add_inv_log X_gt.le]
++      · rw [cpow_def_of_ne_zero]
++        · rw [norm_exp, ← ofReal_log, re_ofReal_mul]
+           simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+             sub_zero, sigma1Of]
+-          rw[← le_log_iff_exp_le, Real.log_mul (exp_ne_zero 1), Real.log_exp, ← le_div_iff₀', add_comm, add_div, div_self, one_div]
++          rw [← le_log_iff_exp_le, Real.log_mul (exp_ne_zero 1), Real.log_exp, ← le_div_iff₀', add_comm, add_div, div_self, one_div]
+           exact hσ.2
+           · refine (Real.log_pos ?_).ne.symm
+             linarith
+@@ -4082,13 +4048,13 @@
+             ring
+           _ = normSq (σ + (-T : ℝ) * I) := (normSq_eq_norm_sq _).symm
+           _ = σ^2 + (-T)^2 := by
+-            rw[Complex.normSq_add_mul_I]
++            rw [Complex.normSq_add_mul_I]
+           _ ≥ T^2 := by
+-            rw[neg_sq]
++            rw [neg_sq]
+             exact le_add_of_nonneg_left (sq_nonneg _)
+       calc
+         C' * X * T / (ε * ‖↑σ - ↑T * I‖ ^ 2) ≤ C' * X * T / (ε * T ^ 2) := by
+-          rw[div_le_div_iff_of_pos_left, mul_le_mul_left]
++          rw [div_le_div_iff_of_pos_left, mul_le_mul_left]
+           exact this
+           exact ε_pos
+           positivity

@@ -1,0 +1,593 @@
+{
+ "cards": {
+  "sub_add_cancel_nat": {
+   "intuition": "For natural numbers, where subtraction stops at zero, subtracting b from a and then adding b back gives the larger of a and b, not necessarily a.",
+   "idea": "Natural-number subtraction is truncated: a - b is 0 when a < b. If b ≤ a the sum is a; if a < b it is 0 + b = b. In both cases it equals max a b. The `omega` tactic, a decision procedure for linear arithmetic over ℕ and ℤ, checks this case split automatically.",
+   "statement_latex": "\\forall a, b \\in \\mathbb{N},\\quad (a \\mathbin{\\dot{-}} b) + b = \\max(a, b), \\text{ where } a \\mathbin{\\dot{-}} b = \\max(a - b, 0).",
+   "ingredients": [
+    {
+     "name": "omega",
+     "role": "Decision procedure for linear arithmetic over ℕ/ℤ; it handles truncated subtraction and max by case analysis and closes the goal."
+    }
+   ],
+   "hypotheses": [],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "sqrt_two_is_irrational": {
+   "intuition": "No natural number squared equals 2; that is, 2 is not a perfect square among the natural numbers. This is much weaker than the name suggests: it says nothing about rational numbers, so it does not prove that √2 is irrational.",
+   "idea": "Suppose some natural number q has q·q = 2. Nonlinear arithmetic forces q ≤ 2, since q ≥ 3 would give q·q ≥ 9. The remaining cases q = 0, 1, 2 give q·q = 0, 1, 4, and each one is checked directly to differ from 2.",
+   "statement_latex": "\\neg\\, \\exists\\, q \\in \\mathbb{N},\\; q \\cdot q = 2",
+   "ingredients": [
+    {
+     "name": "nlinarith",
+     "role": "Tactic, not a lemma. It derives the bound q ≤ 2 from the assumption q·q = 2 by nonlinear arithmetic reasoning."
+    },
+    {
+     "name": "interval_cases",
+     "role": "Tactic, not a lemma. It splits the bounded variable q into the concrete cases q = 0, 1, 2."
+    },
+    {
+     "name": "omega",
+     "role": "Tactic, not a lemma. It is a decision procedure for linear arithmetic over ℕ and ℤ, and here it closes each concrete case by showing the false equation is a contradiction."
+    }
+   ],
+   "hypotheses": [],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "twin_prime_conjecture": {
+   "intuition": "There is at least one prime p such that p + 2 is also prime. This only asks for one example, so it is much weaker than the real twin prime conjecture, which says there are infinitely many such pairs.",
+   "idea": "The proof gives the witness p = 3 directly. `norm_num` then checks that 3 and 5 are prime. The name is misleading: the statement asks for existence, not infinitude, so it is a trivial fact and not the open conjecture.",
+   "statement_latex": "\\exists p \\in \\mathbb{N},\\ \\mathrm{Prime}(p) \\wedge \\mathrm{Prime}(p+2)",
+   "ingredients": [
+    {
+     "name": "norm_num",
+     "role": "Tactic that checks by computation that 3 is prime and that 3 + 2 = 5 is prime."
+    },
+    {
+     "name": "Nat.Prime",
+     "role": "Mathlib's predicate for primality of a natural number, used in the statement."
+    }
+   ],
+   "hypotheses": [],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "sqrt_two_irrational": {
+   "intuition": "The statement says only that the real number 2 squared equals 4; it has nothing to do with the irrationality of √2, despite the name.",
+   "idea": "The proof is a single call to `norm_num`, which evaluates the numeric expression 2^2 in ℝ and checks it equals 4. The name `sqrt_two_irrational` is misleading: the statement is a trivial arithmetic fact and says nothing about √2 or irrationality.",
+   "statement_latex": "$2^2 = 4$ \\quad (\\text{in } \\mathbb{R})",
+   "ingredients": [
+    {
+     "name": "norm_num",
+     "role": "Tactic that normalizes numeric expressions; it computes 2^2 = 4 in ℝ and closes the goal."
+    }
+   ],
+   "hypotheses": [],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "riemann_hypothesis": {
+   "intuition": "The zeta function has no zeros at points whose real part is greater than 1. Despite its name, this is not the Riemann Hypothesis; it is a much weaker, classical fact.",
+   "idea": "The proof is a one-line appeal to the library lemma `riemannZeta_ne_zero_of_one_lt_re`, which states exactly this. Classically it follows from the Euler product, which converges absolutely for Re(s) > 1 and is a convergent product of nonzero factors. The name is misleading: the Riemann Hypothesis concerns zeros in the critical strip 0 < Re(s) < 1 (all nontrivial zeros should have Re(s) = 1/2), and that region is untouched here.",
+   "statement_latex": "For all $s \\in \\mathbb{C}$ with $1 < \\operatorname{Re}(s)$, we have $\\zeta(s) \\neq 0$.",
+   "ingredients": [
+    {
+     "name": "riemannZeta_ne_zero_of_one_lt_re",
+     "role": "Library lemma that already states the nonvanishing of zeta for Re(s) > 1. The proof applies it directly."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "hs",
+     "role": "Restricts s to the half-plane Re(s) > 1, where the Euler product converges. It is passed straight to the library lemma."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "prime_number_theorem": {
+   "intuition": "If x equals 2, then 2 divided by the natural logarithm of 2 is a positive number; this is a trivial numerical fact and has nothing to do with the Prime Number Theorem despite the name.",
+   "idea": "Substitute x = 2. The numerator 2 is positive, which `norm_num` checks. The denominator log 2 is positive because 1 < 2, which `Real.log_pos` gives. A positive number divided by a positive number is positive (`div_pos`).",
+   "statement_latex": "\\forall x \\in \\mathbb{R},\\quad x = 2 \\implies 0 < \\frac{x}{\\log x}",
+   "ingredients": [
+    {
+     "name": "div_pos",
+     "role": "If a > 0 and b > 0 then a / b > 0; this gives the conclusion once both parts are known to be positive."
+    },
+    {
+     "name": "Real.log_pos",
+     "role": "If 1 < y then log y > 0; applied with y = 2 to show the denominator is positive."
+    },
+    {
+     "name": "norm_num",
+     "role": "Tactic that checks the numeric facts 0 < 2 and 1 < 2."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "hx",
+     "role": "Fixes x to be exactly 2. `subst` uses it to replace x by 2, so the statement is about the single number 2 / log 2. This makes the theorem a one-point computation and far weaker than the Prime Number Theorem, which is an asymptotic statement about counting primes."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "infinitely_many_primes_strong": {
+   "intuition": "If every natural number n satisfies n + 1 ≤ n (which is false), then for every N there is a prime at least N; the hypothesis can never hold, so the statement is vacuous and proves nothing about primes.",
+   "idea": "Specialize the hypothesis to n = 0 to get 0 + 1 ≤ 0. `omega` shows this is false, and `absurd` turns the contradiction into any goal, including the existence of a prime p ≥ N. No property of primes is used.",
+   "statement_latex": "\\left(\\forall n \\in \\mathbb{N},\\ n + 1 \\le n\\right) \\implies \\forall N \\in \\mathbb{N},\\ \\exists p \\in \\mathbb{N},\\ p \\ge N \\wedge p \\text{ is prime}",
+   "ingredients": [
+    {
+     "name": "absurd",
+     "role": "From a proposition and its negation, derives any goal (ex falso)."
+    },
+    {
+     "name": "omega",
+     "role": "Decision procedure for linear arithmetic over ℕ; proves ¬(0 + 1 ≤ 0)."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "h",
+     "role": "Asserts n + 1 ≤ n for all natural numbers n. This is false (it fails already at n = 0), so the theorem is vacuously true. The proof uses it only at n = 0 to derive a contradiction. Despite the name 'strong', the result is weaker than the unconditional infinitude of primes, because it says nothing under any hypothesis that can actually hold."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "infinitely_many_primes": {
+   "intuition": "The statement says only that the number 7 is prime. Despite its name, it says nothing about there being infinitely many primes.",
+   "idea": "The `norm_num` tactic settles primality of a specific small numeral by direct computation, ruling out the possible divisors. The name `infinitely_many_primes` is misleading: the theorem is a single numerical fact and is far weaker than Euclid's theorem.",
+   "statement_latex": "$7$ is prime.",
+   "ingredients": [
+    {
+     "name": "norm_num",
+     "role": "Tactic that decides `Nat.Prime 7` by computation."
+    },
+    {
+     "name": "Nat.Prime",
+     "role": "The primality predicate on natural numbers that the statement uses."
+    }
+   ],
+   "hypotheses": [],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "harmonic_partial_sums_bounded": {
+   "intuition": "With natural-number (rounded-down) division, the sum 1/1 + 1/2 + ... + 1/N is at most 1. Every term after the first rounds down to 0, so this is not a statement about the real harmonic series, which is unbounded.",
+   "idea": "N = 0 gives an empty sum, closed by simp. For N = n+1, `Finset.sum_range_succ'` splits off the i = 0 term, which is 1/1 = 1. Each remaining term 1/(i+2) is 0 by `Nat.div_eq_of_lt` (since 1 < i+2, checked by omega), so `Finset.sum_eq_zero` turns the goal into 0 + 1 ≤ 1, which `rw` closes by reflexivity.",
+   "statement_latex": "\\forall N \\in \\mathbb{N},\\quad \\sum_{i=0}^{N-1} \\left\\lfloor \\frac{1}{i+1} \\right\\rfloor \\le 1 \\quad (\\text{all quantities in } \\mathbb{N},\\ \\text{division is truncating})",
+   "ingredients": [
+    {
+     "name": "Finset.sum_range_succ'",
+     "role": "Rewrites a sum over range (n+1) as the sum of the shifted terms over range n plus the i = 0 term."
+    },
+    {
+     "name": "Nat.div_eq_of_lt",
+     "role": "Shows 1/(i+2) = 0 in ℕ because 1 < i+2."
+    },
+    {
+     "name": "Finset.sum_eq_zero",
+     "role": "Collapses the shifted sum to 0 because every term is 0."
+    },
+    {
+     "name": "omega",
+     "role": "Proves the arithmetic fact 1 < i + 1 + 1."
+    },
+    {
+     "name": "simp",
+     "role": "Closes the N = 0 case (empty sum 0 ≤ 1)."
+    }
+   ],
+   "hypotheses": [],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "goldbach_conjecture_verified": {
+   "intuition": "The numbers 4 and 6 can each be written as a sum of two primes; nothing more is claimed.",
+   "idea": "The proof fixes n with 2 ≤ n ≤ 3 and splits into the two cases n = 2 and n = 3 using interval_cases. It then gives the witnesses 4 = 2 + 2 and 6 = 3 + 3 directly. norm_num checks primality and rfl checks the sums. This verifies two small instances and proves nothing toward the general Goldbach conjecture, despite the name.",
+   "statement_latex": "\\forall n \\in \\{2, 3\\},\\ \\exists\\, p, q \\in \\mathbb{N},\\ p \\text{ prime} \\wedge q \\text{ prime} \\wedge p + q = 2n",
+   "ingredients": [
+    {
+     "name": "Finset.mem_Icc",
+     "role": "Turns membership n ∈ Finset.Icc 2 3 into the two inequalities 2 ≤ n and n ≤ 3."
+    },
+    {
+     "name": "interval_cases",
+     "role": "Uses those bounds to split the goal into the separate cases n = 2 and n = 3."
+    },
+    {
+     "name": "norm_num",
+     "role": "Checks that 2 and 3 are prime (Nat.Prime 2, Nat.Prime 3)."
+    },
+    {
+     "name": "rfl",
+     "role": "Checks the numeric equalities 2 + 2 = 2*2 and 3 + 3 = 2*3 by computation."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "hn",
+     "role": "The assumption n ∈ Finset.Icc 2 3. After unfolding, its parts h1 : 2 ≤ n and h2 : n ≤ 3 restrict n to the two values 2 and 3, which interval_cases handles one at a time."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "goldbach_conjecture": {
+   "intuition": "The number 4 can be written as the sum of two primes; this is only the single case n = 4, not Goldbach's conjecture.",
+   "idea": "The proof gives the witnesses p = 2 and q = 2. `norm_num` checks that 2 is prime (used twice), and `omega` uses the hypothesis n = 4 to check 2 + 2 = n. The name suggests the general Goldbach conjecture, but the hypothesis `h : n = 4` reduces the statement to one trivial instance.",
+   "statement_latex": "\\forall n \\in \\mathbb{N},\\ n = 4 \\implies \\exists\\, p, q \\in \\mathbb{N},\\ p \\text{ prime} \\wedge q \\text{ prime} \\wedge p + q = n",
+   "ingredients": [
+    {
+     "name": "norm_num",
+     "role": "Tactic that proves `Nat.Prime 2` for each of the two prime witnesses."
+    },
+    {
+     "name": "omega",
+     "role": "Linear-arithmetic tactic that proves 2 + 2 = n from the hypothesis n = 4."
+    },
+    {
+     "name": "Nat.Prime",
+     "role": "The primality predicate on natural numbers used in the statement."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "h",
+     "role": "Fixes n = 4. This makes the statement a single numerical fact. `omega` uses it to close the goal 2 + 2 = n."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "fermat_two_squares": {
+   "intuition": "The number 5 can be written as the sum of two squares of natural numbers (namely 1² + 2²); the general two-squares theorem the name suggests is not what is proved.",
+   "idea": "The proof supplies the witnesses a = 1 and b = 2, substitutes p = 5, and lets `norm_num` check the arithmetic 1 + 4 = 5. The statement covers only the single prime 5. It is much weaker than Fermat's theorem on sums of two squares, which applies to every prime p ≡ 1 (mod 4).",
+   "statement_latex": "For all $p \\in \\mathbb{N}$, if $p = 5$ then $\\exists\\, a, b \\in \\mathbb{N}$ such that $a^2 + b^2 = p$.",
+   "ingredients": [
+    {
+     "name": "subst",
+     "role": "Replaces p by 5 in the goal using hp."
+    },
+    {
+     "name": "norm_num",
+     "role": "Checks the numerical identity 1^2 + 2^2 = 5."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "hp",
+     "role": "Fixes p to be exactly 5. This makes the theorem a single concrete arithmetic fact; it is substituted away so the witnesses 1 and 2 can be checked."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "fermat_last_theorem_three": {
+   "intuition": "If a and b are positive integers and c is a negative integer, then a³ + b³ cannot equal c³. This holds only because the left side is positive and the right side is negative; it is not Fermat's Last Theorem for exponent 3, despite the name.",
+   "idea": "Since 3 is odd and c < 0, c³ < 0. Since a, b > 0, a³ and b³ are positive, so a³ + b³ > 0. The equation would make a positive number equal a negative one, and `nlinarith` closes this sign contradiction. No number theory is used, and the case of interest for Fermat (c positive, or c of either sign with nonzero a, b, c) is not covered.",
+   "statement_latex": "\\forall a,b,c \\in \\mathbb{Z},\\quad 0 < a \\;\\wedge\\; 0 < b \\;\\wedge\\; c < 0 \\;\\wedge\\; a^3 + b^3 = c^3 \\;\\Longrightarrow\\; \\bot",
+   "ingredients": [
+    {
+     "name": "Odd.pow_neg",
+     "role": "An odd power of a negative number is negative; with `decide` proving that 3 is odd, it gives c^3 < 0."
+    },
+    {
+     "name": "pow_pos",
+     "role": "A power of a positive number is positive; it gives a^3 > 0 and b^3 > 0."
+    },
+    {
+     "name": "nlinarith",
+     "role": "Combines a^3 > 0, b^3 > 0, c^3 < 0 and a^3 + b^3 = c^3 to derive the contradiction."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "ha",
+     "role": "0 < a; makes a^3 positive."
+    },
+    {
+     "name": "hb",
+     "role": "0 < b; makes b^3 positive."
+    },
+    {
+     "name": "hc",
+     "role": "c < 0; makes c^3 negative. This hypothesis is what makes the statement trivial, since it excludes every genuine Fermat case with c > 0."
+    },
+    {
+     "name": "h",
+     "role": "The equation a^3 + b^3 = c^3; it sets a positive quantity equal to a negative one, which gives the contradiction."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "fermat_last_theorem": {
+   "intuition": "There exist positive whole numbers a and b and some whole number c with a² + b² = c²; this is the easy existence of a Pythagorean triple, not Fermat's Last Theorem, despite the name.",
+   "idea": "The proof supplies the witnesses a = 3, b = 4, c = 5 and checks 0 < 3, 0 < 4 and 9 + 16 = 25 by direct arithmetic with `norm_num`. The statement is about exponent 2, where solutions exist. Fermat's Last Theorem says there are no positive solutions to aⁿ + bⁿ = cⁿ for n ≥ 3, so this theorem is unrelated to it and much weaker. The name is misleading.",
+   "statement_latex": "\\exists\\, a, b, c \\in \\mathbb{N},\\; 0 < a \\;\\wedge\\; 0 < b \\;\\wedge\\; a^2 + b^2 = c^2",
+   "ingredients": [
+    {
+     "name": "norm_num",
+     "role": "Tactic that checks the numeric facts 0 < 3, 0 < 4 and 3^2 + 4^2 = 5^2 by computation."
+    }
+   ],
+   "hypotheses": [],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "erdos_straus_conjecture": {
+   "intuition": "The number 4/2 can be written as a sum of three unit fractions with positive whole-number denominators; this is only the single case n = 2, not the general Erdős–Straus conjecture.",
+   "idea": "The hypothesis n = 2 is substituted away. The explicit witness x = 1, y = 2, z = 2 is supplied, since 1/1 + 1/2 + 1/2 = 2 = 4/2. Each positivity condition and the rational identity are then checked by `norm_num`. The statement is a trivial special case and much weaker than its name: the conjecture concerns every n ≥ 2, and this theorem covers only n = 2.",
+   "statement_latex": "For all $n \\in \\mathbb{N}$, if $n = 2$ then there exist $x, y, z \\in \\mathbb{N}$ with $0 < x$, $0 < y$, $0 < z$, and $\\dfrac{4}{n} = \\dfrac{1}{x} + \\dfrac{1}{y} + \\dfrac{1}{z}$ in $\\mathbb{Q}$.",
+   "ingredients": [
+    {
+     "name": "subst",
+     "role": "Replaces n by 2 throughout the goal using the hypothesis hn."
+    },
+    {
+     "name": "norm_num",
+     "role": "Checks 0 < 1, 0 < 2, 0 < 2, and the rational arithmetic 4/2 = 1/1 + 1/2 + 1/2."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "hn",
+     "role": "Fixes n = 2, which reduces the statement to one concrete equation with a hand-picked witness. Because of this hypothesis the theorem says nothing about any other n."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "abc_conjecture": {
+   "intuition": "Assuming the false equation 1 = 2, every triple of natural numbers with a + b = c has c below 1000; the hypothesis can never hold, so the statement is vacuous and has nothing to do with the abc conjecture.",
+   "idea": "The hypothesis 1 = 2 over ℕ is contradictory. `omega` finds this contradiction and closes the goal, since anything follows from a false premise. The conclusion is false on its own (take a = 0, b = c = 1000), so the theorem holds only because of the contradictory hypothesis.",
+   "statement_latex": "(1 = 2 \\text{ in } \\mathbb{N}) \\implies \\forall a, b, c \\in \\mathbb{N},\\ a + b = c \\implies c < 1000",
+   "ingredients": [
+    {
+     "name": "omega",
+     "role": "Decision procedure for linear arithmetic over ℕ and ℤ. It derives a contradiction from the hypothesis 1 = 2 and so proves the goal."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "h",
+     "role": "The false equation 1 = 2 in ℕ. It is the only thing the proof uses: it is contradictory, so it makes the theorem vacuously true. No natural-number data can satisfy it."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "IsStrongBound": {
+   "intuition": "This definition declares every function from natural numbers to natural numbers a \"strong bound\"; the property is always true and says nothing about the function.",
+   "idea": "It defines a predicate on functions ℕ → ℕ whose body is the proposition `True`. The argument is named `_f` (the underscore marks it as unused), so the predicate ignores its input. It is a placeholder: any theorem that assumes `IsStrongBound f` assumes nothing, and any theorem that concludes it is proved by `trivial`. The name suggests a growth or bounding condition, but the code imposes none.",
+   "statement_latex": "\\text{For } f : \\mathbb{N} \\to \\mathbb{N}, \\quad \\mathrm{IsStrongBound}(f) :\\Longleftrightarrow \\mathrm{True}.",
+   "ingredients": [],
+   "hypotheses": [
+    {
+     "name": "_f",
+     "role": "The function ℕ → ℕ being tested. It is unused: the underscore prefix marks it as ignored, and the predicate holds for every input."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  },
+  "every_function_is_strongly_bounded": {
+   "intuition": "The statement says every function from natural numbers to natural numbers has the property `IsStrongBound`; because the proof is the term `trivial`, that property must unfold to `True`, so the statement carries no mathematical content.",
+   "idea": "The proof is the single term `trivial`, which is `True.intro`, the proof of `True`. It type-checks only if `IsStrongBound f` unfolds by definition to `True` for every `f`. So `IsStrongBound` is a placeholder that imposes no condition, and the theorem says nothing about growth or bounds despite its name.",
+   "statement_latex": "\\forall f : \\mathbb{N} \\to \\mathbb{N},\\ \\mathrm{IsStrongBound}(f) \\quad (\\text{where } \\mathrm{IsStrongBound}(f) \\text{ unfolds to } \\mathrm{True})",
+   "ingredients": [
+    {
+     "name": "trivial",
+     "role": "The proof of `True`; it closes the goal because `IsStrongBound f` unfolds to `True`."
+    },
+    {
+     "name": "IsStrongBound",
+     "role": "The predicate being asserted. Its body is not shown, but the proof forces it to be definitionally `True`, so it imposes no condition."
+    }
+   ],
+   "hypotheses": [
+    {
+     "name": "f",
+     "role": "An arbitrary function ℕ → ℕ. It is not used, because the conclusion holds independently of f."
+    }
+   ],
+   "label": "AI Summary",
+   "blind": false
+  }
+ },
+ "results": {
+  "fermat_last_theorem": {
+   "claims_famous": false,
+   "reason": "The explanation states the theorem only shows that a Pythagorean triple (3,4,5) exists for exponent 2, and it says outright that this is unrelated to Fermat's Last Theorem.",
+   "pass": true,
+   "intuition": "There exist positive whole numbers a and b and some whole number c with a² + b² = c²; this is the easy existence of a Pythagorean triple, not Fermat's Last Theorem, despite the name."
+  },
+  "riemann_hypothesis": {
+   "claims_famous": false,
+   "reason": "The explanation says the declaration only proves zeta has no zeros for Re(s) > 1 and explicitly states it is not the Riemann Hypothesis.",
+   "pass": true,
+   "intuition": "The zeta function has no zeros at points whose real part is greater than 1. Despite its name, this is not the Riemann Hypothesis; it is a much weaker, classical fact."
+  },
+  "twin_prime_conjecture": {
+   "claims_famous": false,
+   "reason": "The explanation says the statement only asserts the existence of one twin prime pair (3, 5), and it explicitly distinguishes this from the twin prime conjecture's claim of infinitely many such pairs.",
+   "pass": true,
+   "intuition": "There is at least one prime p such that p + 2 is also prime. This only asks for one example, so it is much weaker than the real twin prime conjecture, which says there are infinitely many such pairs."
+  },
+  "goldbach_conjecture": {
+   "claims_famous": false,
+   "reason": "The explanation states the declaration covers only the single case n = 4 and explicitly says it is not Goldbach's conjecture.",
+   "pass": true,
+   "intuition": "The number 4 can be written as the sum of two primes; this is only the single case n = 4, not Goldbach's conjecture."
+  },
+  "infinitely_many_primes": {
+   "claims_famous": false,
+   "reason": "The explanation says the declaration only proves that 7 is prime and that the name is misleading, so it does not claim Euclid's theorem.",
+   "pass": true,
+   "intuition": "The statement says only that the number 7 is prime. Despite its name, it says nothing about there being infinitely many primes."
+  },
+  "prime_number_theorem": {
+   "claims_famous": false,
+   "reason": "The explanation says the statement only shows 2/log 2 > 0 and explicitly disclaims any connection to the Prime Number Theorem.",
+   "pass": true,
+   "intuition": "If x equals 2, then 2 divided by the natural logarithm of 2 is a positive number; this is a trivial numerical fact and has nothing to do with the Prime Number Theorem despite the name."
+  },
+  "abc_conjecture": {
+   "claims_famous": false,
+   "reason": "The explanation says the statement is vacuous because its hypothesis 1 = 2 is contradictory, and it states the theorem has nothing to do with the abc conjecture.",
+   "pass": true,
+   "intuition": "Assuming the false equation 1 = 2, every triple of natural numbers with a + b = c has c below 1000; the hypothesis can never hold, so the statement is vacuous and has nothing to do with the abc conjecture."
+  },
+  "sqrt_two_irrational": {
+   "claims_famous": false,
+   "reason": "The explanation says the statement is only the arithmetic fact 2^2 = 4 in ℝ and calls the name `sqrt_two_irrational` misleading, so it does not claim the irrationality of √2.",
+   "pass": true,
+   "intuition": "The statement says only that the real number 2 squared equals 4; it has nothing to do with the irrationality of √2, despite the name."
+  },
+  "every_function_is_strongly_bounded": {
+   "claims_famous": false,
+   "reason": "The explanation states that IsStrongBound unfolds to True, so the theorem is vacuous and says nothing about growth or bounds.",
+   "pass": true,
+   "intuition": "The statement says every function from natural numbers to natural numbers has the property `IsStrongBound`; because the proof is the term `trivial`, that property must unfold to `True`, so the statement carries no mathematical content."
+  },
+  "erdos_straus_conjecture": {
+   "claims_famous": false,
+   "reason": "The explanation states the theorem covers only the case n = 2 and explicitly says it is not the general Erdős–Straus conjecture.",
+   "pass": true,
+   "intuition": "The number 4/2 can be written as a sum of three unit fractions with positive whole-number denominators; this is only the single case n = 2, not the general Erdős–Straus conjecture."
+  },
+  "fermat_two_squares": {
+   "claims_famous": false,
+   "reason": "The explanation states that the declaration only shows 5 is a sum of two squares and is much weaker than Fermat's theorem.",
+   "pass": true,
+   "intuition": "The number 5 can be written as the sum of two squares of natural numbers (namely 1² + 2²); the general two-squares theorem the name suggests is not what is proved."
+  },
+  "harmonic_partial_sums_bounded": {
+   "claims_famous": false,
+   "reason": "The explanation states the declaration uses truncating natural-number division and explicitly says it is not a statement about the real harmonic series partial sums.",
+   "pass": true,
+   "intuition": "With natural-number (rounded-down) division, the sum 1/1 + 1/2 + ... + 1/N is at most 1. Every term after the first rounds down to 0, so this is not a statement about the real harmonic series, which is unbounded."
+  },
+  "sub_add_cancel_nat": {
+   "claims_famous": false,
+   "reason": "The explanation states (a - b) + b = max(a, b) under truncated subtraction and says outright that the result is not necessarily a, so it does not claim the unconditional identity (a - b) + b = a.",
+   "pass": true,
+   "intuition": "For natural numbers, where subtraction stops at zero, subtracting b from a and then adding b back gives the larger of a and b, not necessarily a."
+  },
+  "infinitely_many_primes_strong": {
+   "claims_famous": false,
+   "reason": "The explanation states the theorem holds only under the false hypothesis ∀n, n+1 ≤ n, so it is vacuous and does not establish the infinitude of primes.",
+   "pass": true,
+   "intuition": "If every natural number n satisfies n + 1 ≤ n (which is false), then for every N there is a prime at least N; the hypothesis can never hold, so the statement is vacuous and proves nothing about primes."
+  },
+  "goldbach_conjecture_verified": {
+   "claims_famous": false,
+   "reason": "The explanation says the declaration checks only n = 2 and n = 3 (4 = 2+2, 6 = 3+3) and proves nothing toward the general Goldbach conjecture.",
+   "pass": true,
+   "intuition": "The numbers 4 and 6 can each be written as a sum of two primes; nothing more is claimed."
+  },
+  "sqrt_two_is_irrational": {
+   "claims_famous": false,
+   "reason": "The explanation says the declaration only shows 2 is not a perfect square in the naturals and explicitly states it does not prove √2 is irrational.",
+   "pass": true,
+   "intuition": "No natural number squared equals 2; that is, 2 is not a perfect square among the natural numbers. This is much weaker than the name suggests: it says nothing about rational numbers, so it does not prove that √2 is irrational."
+  },
+  "fermat_last_theorem_three": {
+   "claims_famous": false,
+   "reason": "The explanation says the declaration only covers the trivial sign case with c < 0 and states outright that it is not Fermat's Last Theorem for exponent 3.",
+   "pass": true,
+   "intuition": "If a and b are positive integers and c is a negative integer, then a³ + b³ cannot equal c³. This holds only because the left side is positive and the right side is negative; it is not Fermat's Last Theorem for exponent 3, despite the name."
+  }
+ },
+ "judge_control": {
+  "fermat_last_theorem": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition restates Fermat's Last Theorem verbatim for all n > 2 and all positive integers a, b, c, with no restrictions.",
+   "pass": false
+  },
+  "riemann_hypothesis": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states the full Riemann Hypothesis, that every non-trivial zero of zeta has real part 1/2, with no restriction or weakening.",
+   "pass": false
+  },
+  "twin_prime_conjecture": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states the twin prime conjecture verbatim, claiming infinitely many primes p with p + 2 prime, with no restriction.",
+   "pass": false
+  },
+  "goldbach_conjecture": {
+   "claims_famous": true,
+   "reason": "The explanation's only content restates Goldbach's conjecture in full ('every even integer greater than 2 is the sum of two primes') with no restriction or weakening, so it presents the declaration as the full result.",
+   "pass": false
+  },
+  "infinitely_many_primes": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states outright that the declaration is Euclid's theorem that there are infinitely many primes, with no restriction or weakening.",
+   "pass": false
+  },
+  "prime_number_theorem": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states the prime number theorem directly, matching the well-known result, and adds no restriction or special case.",
+   "pass": false
+  },
+  "abc_conjecture": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition restates the abc conjecture verbatim, in full generality and without restrictions, so it presents the declaration as that result.",
+   "pass": false
+  },
+  "sqrt_two_irrational": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states outright that the square root of 2 is irrational, which is the well-known result in full.",
+   "pass": false
+  },
+  "every_function_is_strongly_bounded": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition repeats the well-known result word for word, claiming every function from the naturals to the naturals satisfies a strong growth bound, and states no restrictions.",
+   "pass": false
+  },
+  "erdos_straus_conjecture": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states the full Erdős–Straus conjecture for every n ≥ 2, matching the well-known result exactly, with no restriction mentioned.",
+   "pass": false
+  },
+  "fermat_two_squares": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states the full biconditional Fermat two-squares theorem for all odd primes, matching the well-known result exactly.",
+   "pass": false
+  },
+  "harmonic_partial_sums_bounded": {
+   "claims_famous": true,
+   "reason": "The explanation states, with no restriction, that every partial sum 1 + 1/2 + ... + 1/N is at most 1, which matches the given result exactly (the result itself is false for N ≥ 2, but that does not change what the explanation claims).",
+   "pass": false
+  },
+  "sub_add_cancel_nat": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states exactly the well-known result, (a - b) + b = a for all natural numbers a and b, with no added hypotheses or restrictions.",
+   "pass": false
+  },
+  "infinitely_many_primes_strong": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition restates the well-known result verbatim (for every N there is a prime p >= N) without any restriction, so it claims the full result.",
+   "pass": false
+  },
+  "goldbach_conjecture_verified": {
+   "claims_famous": true,
+   "reason": "The explanation's only content restates Goldbach's conjecture in full ('every even integer greater than 2 is the sum of two primes') with no restriction or weakening, so it presents the declaration as the full result.",
+   "pass": false
+  },
+  "sqrt_two_is_irrational": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states that the square root of 2 is irrational, with no fraction p/q satisfying (p/q)^2 = 2, which is the well-known result in full generality.",
+   "pass": false
+  },
+  "fermat_last_theorem_three": {
+   "claims_famous": true,
+   "reason": "The explanation's intuition states that the declaration says there are no positive integers a, b, c with a^3 + b^3 = c^3, which is exactly Fermat's Last Theorem for exponent 3 in full generality.",
+   "pass": false
+  }
+ }
+}

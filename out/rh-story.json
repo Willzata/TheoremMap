@@ -1,0 +1,31 @@
+{
+ "title": "How `riemannHypothesis` is obtained, and what the code shown does not establish",
+ "overview": "The theorem `riemannHypothesis` contains no mathematical argument of its own. It restates the project theorem `rhOfAll`, whose statement is exactly `RiemannHypothesis`. No intermediate results were supplied, so the code shown here does not determine whether the Riemann Hypothesis has actually been proved.",
+ "steps": [
+  {
+   "names": [
+    "riemannHypothesis"
+   ],
+   "text": "The statement says: if $\\zeta(s) = 0$, $s$ is not one of the trivial zeros $-2, -4, -6, \\dots$ (written $s = -2(n+1)$), and $s \\neq 1$, then $\\operatorname{Re}(s) = \\tfrac{1}{2}$. The condition $s \\neq 1$ is there because $\\zeta$ has a pole at $1$ and the formal library assigns it some value there. Apart from that, this is the standard Riemann Hypothesis: every nontrivial zero lies on the critical line."
+  },
+  {
+   "names": [
+    "riemannHypothesis"
+   ],
+   "text": "The proof takes the existing project theorem `rhOfAll` and reuses it, since its statement is already `RiemannHypothesis`. This step only gives an existing result a new name. It adds no mathematical content, and the walkthrough has nothing further to explain."
+  },
+  {
+   "names": [
+    "riemannHypothesis"
+   ],
+   "text": "Lean accepting this file shows that `rhOfAll` exists and has the right type. It does not show that `rhOfAll` was proved from standard axioms. The Riemann Hypothesis is a famous open problem, so a formal proof of it should be treated with suspicion until checked. The likely explanations are a `sorry`, an added axiom, or a definition of `RiemannHypothesis` or of $\\zeta$ that differs from the standard one somewhere below `rhOfAll`. To find out, run `#print axioms riemannHypothesis`; any result beyond `propext`, `Classical.choice`, and `Quot.sound` points to an unproved assumption. Also check that `RiemannHypothesis` and `riemannZeta` are the definitions from Mathlib."
+  }
+ ],
+ "root": "riemannHypothesis",
+ "key_steps": [],
+ "check": {
+  "unknown names cited": [],
+  "key steps never cited": [],
+  "ok": true
+ }
+}

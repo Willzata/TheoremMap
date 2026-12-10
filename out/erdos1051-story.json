@@ -1,0 +1,70 @@
+{
+ "title": "Irrationality of $\\sum 1/(a_n a_{n+1})$ for doubly-exponentially growing integer sequences",
+ "overview": "Split on whether the sum $S$ equals a fraction $P/Q$ of positive integers. If it does not, $S$ is irrational because it is a positive real that is not a positive fraction. If it does, the scaled tails $x_m$ of the series stay at least $1/Q$; this forces a growth bound $a_n \\le K a_0\\cdots a_{n-1}$, which makes $\\log(a_0\\cdots a_n)/2^n$ converge, and that convergence together with $\\liminf a_n^{1/2^n} > 1$ forces $x_m \\to 0$, a contradiction.",
+ "steps": [
+  {
+   "names": [
+    "round1_not_rational_implies_irrational"
+   ],
+   "text": "First case: $S$ is not $P/Q$ for any positive integers $P, Q$. Every term of the series is positive, so $S > 0$, and a positive rational can always be written as $P/Q$ with $P, Q$ positive. So $S$ equals no rational number, which is the definition of `Irrational`. The rest of the proof handles the other case, $S = P/Q$, and derives a contradiction there."
+  },
+  {
+   "names": [
+    "round1_exists_x_and_lower_bound"
+   ],
+   "text": "Assume $S = P/Q$. Define $x_m = (a_0\\cdots a_{m+1})\\left(S - \\sum_{n=0}^{m} \\frac{1}{a_n a_{n+1}}\\right)$, the tail after the first $m+1$ terms scaled by a product. Multiplying the partial sum by $a_0\\cdots a_{m+1}$ gives an integer, so $x_m$ is an integer divided by $Q$. It is also strictly positive, hence $x_m \\ge 1/Q$ for every $m$. This lower bound is the fact the final contradiction will break."
+  },
+  {
+   "names": [
+    "round1_exists_K_recurrence"
+   ],
+   "text": "The bound $x_m \\ge 1/Q$ limits how fast the sequence can grow. Consecutive tails satisfy $a_n x_{n-2} = x_{n-1} + a_0\\cdots a_{n-2}$, and $x_{n-1} \\le a_0\\cdots a_{n-1}$. Combining these with $x_{n-2} \\ge 1/Q$ gives $a_n \\le 2Q\\,a_0\\cdots a_{n-1}$ for $n \\ge 3$. So $K = 2Q$ works."
+  },
+  {
+   "names": [
+    "round1_exists_R_converges_4eef"
+   ],
+   "text": "Let $L_n = \\log(a_0\\cdots a_n)$. The growth bound gives $L_{n+1} \\le 2L_n + \\log K$, and $L_n \\ge 0$ because every $a_i \\ge 1$. A sequence that is bounded below and grows at most this fast has $L_n/2^n$ convergent, so there is a real $R$ with $L_n/2^n \\to R$."
+  },
+  {
+   "names": [
+    "round1_log_a_n_div_2_pow_n_converges_to_R_div_2"
+   ],
+   "text": "This step passes from the product to a single term. Since $\\log a_n / 2^n = L_n/2^n - \\tfrac12 L_{n-1}/2^{n-1}$, convergence of $L_n/2^n$ to $R$ gives $\\log a_n / 2^n \\to R/2$. The individual terms therefore grow like $e^{(R/2)2^n}$."
+  },
+  {
+   "names": [
+    "round1_x_m_converges_to_0"
+   ],
+   "text": "The hypothesis $\\liminf a_n^{1/2^n} > 1$ gives $R > 0$. With $\\log a_n/2^n \\to R/2 > 0$, each new term $a_{m+2}$ is much larger than the product of the earlier terms. The scaled tail $x_m$ is bounded by quantities such as $(a_0\\cdots a_m)/a_{m+2}$ and $(a_0\\cdots a_{m+1})/(a_{m+2}a_{m+3})$, and both of these tend to $0$. Hence $x_m \\to 0$."
+  },
+  {
+   "names": [
+    "round1_contradiction_from_convergence"
+   ],
+   "text": "A sequence that stays at least $1/Q > 0$ cannot converge to $0$: take $\\varepsilon = 1/Q$ in the definition of convergence and evaluate at the threshold index. This turns '$x_m \\to 0$' together with '$x_m \\ge 1/Q$' into a contradiction."
+  },
+  {
+   "names": [
+    "round1_get_contradiction_3f85"
+   ],
+   "text": "This lemma assembles the second case. It takes the lower bound on $x_m$, the limit $R$, and the liminf hypothesis. It derives $R > 0$ and $\\log a_n/2^n \\to R/2$, applies the convergence result to get $x_m \\to 0$, and closes with the contradiction lemma. So $S = P/Q$ is impossible, and together with the first case $S$ is irrational."
+  }
+ ],
+ "root": "erdos_1051_irrational",
+ "key_steps": [
+  "round1_contradiction_from_convergence",
+  "round1_log_a_n_div_2_pow_n_converges_to_R_div_2",
+  "round1_exists_K_recurrence",
+  "round1_exists_x_and_lower_bound",
+  "round1_not_rational_implies_irrational",
+  "round1_exists_R_converges_4eef",
+  "round1_x_m_converges_to_0",
+  "round1_get_contradiction_3f85"
+ ],
+ "check": {
+  "unknown names cited": [],
+  "key steps never cited": [],
+  "ok": true
+ }
+}

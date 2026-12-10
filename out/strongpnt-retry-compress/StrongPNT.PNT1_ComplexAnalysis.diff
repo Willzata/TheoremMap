@@ -1,0 +1,101 @@
+--- a/StrongPNT.PNT1_ComplexAnalysis
++++ b/StrongPNT.PNT1_ComplexAnalysis
+@@ -3222,9 +3222,8 @@
+   let w : ℂ := ((z + h).re : ℂ) + Complex.I * z.im
+   If_taxicab hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf ⟨z + h, hzh⟩
+     - If_taxicab hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf ⟨w, hw⟩
+-    = Complex.I * (∫ τ in z.im..(z + h).im, f (((z + h).re : ℂ) + Complex.I * τ)) := by
+-  simpa using
+-    (diff_If_zh_w (r1:=r1) (R:=R) (R0:=R0) hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz hzh hw)
++    = Complex.I * (∫ τ in z.im..(z + h).im, f (((z + h).re : ℂ) + Complex.I * τ)) :=
++  diff_If_zh_w hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz hzh hw
+ 
+ lemma diff_If_w_z_initial_form
+   {r1 R R0 : ℝ}
+@@ -3240,73 +3239,27 @@
+     = (∫ t in z.re..w.re, f (t : ℂ))
+       + Complex.I * (∫ τ in (0 : ℝ)..z.im, (f (w.re + Complex.I * τ) - f (z.re + Complex.I * τ))) := by
+   intro w
+-
+-  -- Apply def_If_w and def_If_z as suggested in the informal proof
+-  rw [def_If_w hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz hzh hw]
+-  rw [def_If_z hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz]
+-
+-  -- Note that w.re = (z + h).re and w.im = z.im (key insight from informal proof)
++  rw [def_If_w hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz hzh hw,
++    def_If_z hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz]
+   have hw_re : w.re = (z + h).re := by simp [w]
+   have hw_im : w.im = z.im := by simp [w]
+-
+-  -- Rearrange algebraically to separate horizontal and vertical parts
+-  have step1 :
+-    ((∫ t in (0 : ℝ)..(z + h).re, f (t : ℂ))
+-        + Complex.I * (∫ τ in (0 : ℝ)..z.im, f (((z + h).re : ℂ) + Complex.I * τ)))
+-      - ((∫ t in (0 : ℝ)..z.re, f (t : ℂ))
+-        + Complex.I * (∫ τ in (0 : ℝ)..z.im, f ((z.re : ℂ) + Complex.I * τ)))
+-    = (∫ t in (0 : ℝ)..(z + h).re, f (t : ℂ)) - (∫ t in (0 : ℝ)..z.re, f (t : ℂ))
+-      + Complex.I * ((∫ τ in (0 : ℝ)..z.im, f (((z + h).re : ℂ) + Complex.I * τ))
+-        - (∫ τ in (0 : ℝ)..z.im, f ((z.re : ℂ) + Complex.I * τ))) := by ring
+-  rw [step1]
+-
+-  -- For horizontal integrals, need integrability - use existing infrastructure
+-  have horizontal_integrable_zh : IntervalIntegrable (fun t : ℝ => f (t : ℂ)) volume (0 : ℝ) (z + h).re := by
+-    -- Since f is analytic, it's continuous, hence integrable on intervals
++  have hH : ∀ a ∈ Metric.closedBall (0 : ℂ) r1,
++      IntervalIntegrable (fun t : ℝ => f (t : ℂ)) MeasureTheory.volume (0 : ℝ) a.re := by
++    intro a ha
+     apply ContinuousOn.intervalIntegrable
+     apply ContinuousOn.comp hf.continuousOn Complex.continuous_ofReal.continuousOn
+     intro t ht
+     simp [Metric.mem_closedBall, dist_eq_norm, Complex.norm_real]
+-    -- Need to show |t| ≤ R, use that t ∈ [0, (z+h).re] and bounds
+-    have : ‖z + h‖ ≤ r1 := by simp [← dist_zero_right]; exact Metric.mem_closedBall.mp hzh
+-    have : |(z + h).re| ≤ ‖z + h‖ := Complex.abs_re_le_norm (z + h)
+-    have : |t| ≤ |(z + h).re| := abs_le_abs_of_mem_uIcc_zero ht
+-    linarith [le_of_lt hr1_lt_R]
+-
+-  have horizontal_integrable_z : IntervalIntegrable (fun t : ℝ => f (t : ℂ)) volume (0 : ℝ) z.re := by
+-    apply ContinuousOn.intervalIntegrable
+-    apply ContinuousOn.comp hf.continuousOn Complex.continuous_ofReal.continuousOn
+-    intro t ht
+-    simp [Metric.mem_closedBall, dist_eq_norm, Complex.norm_real]
+-    have : ‖z‖ ≤ r1 := by simp [← dist_zero_right]; exact Metric.mem_closedBall.mp hz
+-    have : |z.re| ≤ ‖z‖ := Complex.abs_re_le_norm z
+-    have : |t| ≤ |z.re| := abs_le_abs_of_mem_uIcc_zero ht
+-    linarith [le_of_lt hr1_lt_R]
+-
+-  -- Apply interval integral subtraction for horizontal part
+-  have horizontal_eq :
+-    (∫ t in (0 : ℝ)..(z + h).re, f (t : ℂ)) - (∫ t in (0 : ℝ)..z.re, f (t : ℂ))
+-    = ∫ t in z.re..(z + h).re, f (t : ℂ) := by
+-    rw [← intervalIntegral.integral_interval_sub_left horizontal_integrable_zh horizontal_integrable_z]
+-
+-  -- For vertical integrals, use the existing integrability lemmas from context directly
+-  have vertical_integrable_zh : IntervalIntegrable (fun τ : ℝ => f (((z + h).re : ℂ) + Complex.I * τ)) volume (0 : ℝ) z.im := by
+-    -- Use w = (z+h).re + I*z.im which is in the ball
++    rw [mem_closedBall_zero_iff] at ha
++    linarith [abs_le_abs_of_mem_uIcc_zero ht, Complex.abs_re_le_norm a]
++  have hv : IntervalIntegrable (fun τ : ℝ => f (((z + h).re : ℂ) + Complex.I * τ))
++      MeasureTheory.volume (0 : ℝ) z.im := by
+     rw [← hw_re, ← hw_im]
+     exact vertical_intervalIntegrable_of_mem_ball hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hw
+-
+-  have vertical_integrable_z : IntervalIntegrable (fun τ : ℝ => f ((z.re : ℂ) + Complex.I * τ)) volume (0 : ℝ) z.im :=
+-    vertical_intervalIntegrable_of_mem_ball hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz
+-
+-  -- Apply integral subtraction for vertical part - "combine integrals" from informal proof
+-  have vertical_eq :
+-    (∫ τ in (0 : ℝ)..z.im, f (((z + h).re : ℂ) + Complex.I * τ))
+-      - (∫ τ in (0 : ℝ)..z.im, f ((z.re : ℂ) + Complex.I * τ))
+-    = ∫ τ in (0 : ℝ)..z.im, (f (((z + h).re : ℂ) + Complex.I * τ) - f ((z.re : ℂ) + Complex.I * τ)) := by
+-    rw [← intervalIntegral.integral_sub vertical_integrable_zh vertical_integrable_z]
+-
+-  -- Combine the results using w.re = (z + h).re
+-  rw [horizontal_eq, vertical_eq, hw_re]
++  rw [hw_re, ← intervalIntegral.integral_interval_sub_left (hH _ hzh) (hH _ hz),
++    intervalIntegral.integral_sub hv
++      (vertical_intervalIntegrable_of_mem_ball hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one hf hz)]
++  ring
+ 
+ lemma scalar_mul_integral_sub {a b : ℝ} (c : ℂ) (f g : ℝ → ℂ)
+     (hf : IntervalIntegrable f volume a b) (hg : IntervalIntegrable g volume a b) :

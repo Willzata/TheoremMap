@@ -1,0 +1,68 @@
+{
+ "title": "Strong prime number theorem: $\\psi(x) = x + O(x\\,e^{-c\\sqrt{\\log x}})$ via a smoothed contour integral",
+ "overview": "Replace $\\psi(X)$ by a smoothed version that can be written as a contour integral of $-\\zeta'/\\zeta$ times a Mellin transform times $X^s$. Shift that contour to the left of $\\mathrm{Re}\\,s = 1$, into a thin zero-free region, and pick up the main term $X$ from the pole at $s=1$. Bound each remaining piece of the contour, then choose the smoothing width $\\varepsilon$, the height $T$ and the abscissa $\\sigma_1$ as functions of $X$ so that every error is at most a constant times $X e^{-c\\sqrt{\\log X}}$.",
+ "steps": [
+  {
+   "names": [
+    "LogDerivZetaBoundedAndHolo"
+   ],
+   "text": "This supplies the analytic input about $\\zeta$, with a single constant $A \\in (0, 1/2]$ for both facts. First, $|\\zeta'/\\zeta(\\sigma+it)| \\le C(\\log|t|)^9$ whenever $|t|>3$ and $\\sigma \\ge 1 - A/\\log|t|$. Second, $\\zeta'/\\zeta$ is holomorphic on each rectangle $[1 - A/\\log T, 2] \\times [-T, T]$ except at $s = 1$. Every later choice of parameters is built from this $A$."
+  },
+  {
+   "names": [
+    "SmoothedChebyshevClose"
+   ],
+   "text": "Fix a smooth nonnegative bump $F$ supported in $[1/2, 2]$ with $\\int F(x)\\,dx/x = 1$. The smoothed Chebyshev integral differs from $\\psi(X)$ by at most $C\\,\\varepsilon X\\log X$, provided $X\\varepsilon > 2$. This turns the problem about the sharp cutoff $\\psi$ into a problem about the smoothed integral, at a cost that shrinks with $\\varepsilon$. The main theorem's choice $\\varepsilon = \\exp(-(\\sqrt A/2)\\sqrt{\\log X})$ satisfies $X\\varepsilon > 2$ once $X$ is large."
+  },
+  {
+   "names": [
+    "SmoothedChebyshevPull1",
+    "LogDerivZetaBoundedAndHolo"
+   ],
+   "text": "Set $T = \\exp(\\sqrt A\\sqrt{\\log X})$ and $\\sigma_1 = 1 - A/\\log T$. Because $A \\le 1/2$, $\\sigma_1$ lies in $(0,1)$ once $T > 3$. The holomorphy part of LogDerivZetaBoundedAndHolo is exactly the hypothesis SmoothedChebyshevPull1 needs. The contour shift then writes the smoothed integral as $I_1 - I_2 + I_{37} + I_8 + I_9 + \\mathcal M(\\widetilde F_\\varepsilon)(1)\\cdot X$, where the last term is the residue at the pole of $\\zeta$. The main theorem's proof compares this residue term with $X$ separately, with error $O(\\varepsilon X)$."
+  },
+  {
+   "names": [
+    "I1Bound",
+    "I9Bound"
+   ],
+   "text": "$I_1$ and $I_9$ are the two far tails of the original vertical line $\\mathrm{Re}\\,s = 1 + 1/\\log X$, below $-T$ and above $T$. Each is at most $C X\\log X/(\\varepsilon T)$. I9Bound follows from I1Bound because $I_9$ is the complex conjugate of $I_1$. With the chosen $\\varepsilon$ and $T$, $1/(\\varepsilon T) = \\exp(-(\\sqrt A/2)\\sqrt{\\log X})$, so these tails are $X\\log X\\,e^{-(\\sqrt A/2)\\sqrt{\\log X}}$."
+  },
+  {
+   "names": [
+    "I3Bound",
+    "I7Bound",
+    "LogDerivZetaBoundedAndHolo"
+   ],
+   "text": "$I_3$ and $I_7$ are the parts of the left vertical side $\\mathrm{Re}\\,s = \\sigma_1$ with $3 \\le |t| \\le T$. The growth bound $C(\\log|t|)^9$ from LogDerivZetaBoundedAndHolo applies there because $\\sigma_1 \\ge 1 - A/\\log|t|$ when $|t| < T$. Each piece is at most $C X\\cdot X^{-A/\\log T}/\\varepsilon$. I7Bound comes from I3Bound by complex conjugation. Since $\\log T = \\sqrt A\\sqrt{\\log X}$, we get $X^{-A/\\log T} = e^{-\\sqrt A\\sqrt{\\log X}}$, and dividing by $\\varepsilon$ leaves $X e^{-(\\sqrt A/2)\\sqrt{\\log X}}$."
+  },
+  {
+   "names": [
+    "I6Bound"
+   ],
+   "text": "$I_6$ is a short horizontal segment at height $+3$ that runs into the region near $s=1$. Here holomorphy of $\\zeta'/\\zeta$ is used on a fixed small box down to some $\\sigma_2 \\in (0,1)$. The bound has the same shape, $C X\\cdot X^{-A/\\log T}/\\varepsilon$, for all $T$ above a threshold. It is inherited from the matching bottom-side bound because $I_6 = -\\overline{I_4}$. The remaining pieces ($I_2$, $I_4$, $I_5$, $I_8$) are handled in the main theorem's proof by bounds not listed here."
+  },
+  {
+   "names": [
+    "Strong_PNT"
+   ],
+   "text": "Split $\\psi(X) - X$ into three parts: $\\psi$ minus the smoothed integral, the shifted contour pieces, and the residue term minus $X$. Every resulting bound is at most a power of $\\log X$ times $X e^{-(\\sqrt A/2)\\sqrt{\\log X}}$. A power of $\\log X$ grows more slowly than $e^{(\\sqrt A/4)\\sqrt{\\log X}}$, so for large $X$ each term is at most a constant times $X e^{-c\\sqrt{\\log X}}$ with $c = \\sqrt A/4 > 0$. This gives the stated big-O bound."
+  }
+ ],
+ "root": "Strong_PNT",
+ "key_steps": [
+  "I3Bound",
+  "SmoothedChebyshevClose",
+  "I6Bound",
+  "I7Bound",
+  "I1Bound",
+  "SmoothedChebyshevPull1",
+  "I9Bound",
+  "LogDerivZetaBoundedAndHolo"
+ ],
+ "check": {
+  "unknown names cited": [],
+  "key steps never cited": [],
+  "ok": true
+ }
+}

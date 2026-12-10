@@ -2,6 +2,26 @@
 __pycache__/
 .pytest_cache/
 .lake/
-out/
+# Generated results: keep the small, valuable ones (summaries, evals,
+# compressed sources); leave out what is large or regenerable.
+out/*
+!out/*-summaries.json
+!out/*-story.json
+!out/*-clusters.json
+!out/*-evals.json
+!out/*-drift.json
+!out/*-gold.json
+!out/counterfeit*.json
+!out/rh-audit.json
+!out/erdos1051.json
+!out/strongpnt.json
+!out/imo2025.json
+!out/pntplus.json
+!out/rh.json
+!out/rh-1500.json
+!out/*-compress/
+!out/*-compress2/
+!out/*-pruned*/
+!out/*-shrink*/
 .context/
 tools/export-graph/target/

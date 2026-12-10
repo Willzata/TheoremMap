@@ -1,0 +1,3031 @@
+{
+ "report": {
+  "tagged declarations": 616,
+  "verdicts": {
+   "same": 498,
+   "lean_stronger": 55,
+   "lean_weaker": 38,
+   "different": 24,
+   "unparsed": 1
+  },
+  "verdicts by kind": {
+   "def/lean_stronger": 1,
+   "def/same": 12,
+   "theorem/different": 24,
+   "theorem/lean_stronger": 54,
+   "theorem/lean_weaker": 38,
+   "theorem/same": 486,
+   "theorem/None": 1
+  },
+  "control: other blueprint (should not be same)": {
+   "lean_weaker": 1,
+   "different": 59
+  },
+  "control: mutated Lean (should not be same)": {
+   "same": 6,
+   "lean_stronger": 21,
+   "lean_weaker": 6,
+   "different": 13
+  }
+ },
+ "results": {
+  "Bf": {
+   "verdict": "same",
+   "reason": "The product formula and multiplicities match; the extra arguments (finiteness of the zero set and h_σ passed through to Cf) and the total domain ℂ are standard Lean plumbing for this definition."
+  },
+  "Bf0_not_zero": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (f 0 = 1, finitely many zeros in the closed R1-disc, and the local factorisation data h_σ) are the preconditions needed to define B_f, and the blueprint assumes them implicitly; the conclusion B_f(0) ≠ 0 is identical."
+  },
+  "Bf_diff_nonzero_outside_Kf": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean theorem allows any R1 with 0 < R1 < R instead of fixing R1 = (2/3)R; its extra hypotheses (finite zero set, the h_σ factorisation data, an auxiliary r) either follow from the blueprint assumptions or are the data used to define B_f."
+  },
+  "Bf_is_analytic_on_disk": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (f(0)=1, finite zero set, and the factorisation data h_σ with its spec) are the standing assumptions needed to define B_f, which the blueprint takes from context; the conclusion matches."
+  },
+  "Bf_never_zero": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds hypotheses absent from the blueprint statement: f(0)=1, finiteness of the zero set, and a supplied local factorization h_σ at each zero; these may only be implicit in the blueprint's definition of B_f."
+  },
+  "D1cinTt": {
+   "verdict": "same",
+   "reason": "Both state that the closed unit disc about 3/2 + it lies in S = ℂ \\ {1}, assuming the blueprint's S is defined that way; the blueprint snippet itself does not define S."
+  },
+  "D1cinTt_pre": {
+   "verdict": "same",
+   "reason": "Both state that for |t|>1, every s in the closed ball of radius 1 about 3/2+it is not 1; S_t is unused in the blueprint's conclusion and is not needed in the Lean."
+  },
+  "DRinD1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "DiffAtOn": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "DiffAtWithinAt": {
+   "verdict": "same",
+   "reason": "The Lean version uses g : ℂ → ℂ in place of g : T → ℂ, which is the standard Lean convention, and its hypothesis s ∈ T matches the blueprint's s ∈ T."
+  },
+  "DiffAtallanalOnNhd": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "DiffOnanalOnNhd": {
+   "verdict": "same",
+   "reason": "The only difference is that the blueprint's g : T → ℂ is formalised as g : ℂ → ℂ restricted to T, which is the standard Lean convention."
+  },
+  "DiffWithinAtallOn": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "DminusK": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean theorem adds the hypothesis R1 > 0, which the blueprint does not state; the blueprint places no condition on R_1, and the equivalence does not need one."
+  },
+  "H_at_zero": {
+   "verdict": "same",
+   "reason": "The Lean statement adds the radii and the function J with J(0)=0 and J'=B'/B, which are the parameters of H_auxiliary from the referenced definition, and concludes H(0)=1/B(0) as the blueprint does; the match relies on assuming the referenced definition sets things up this way."
+  },
+  "H_auxiliary": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean definition takes J as an arbitrary function parameter instead of fixing J := I_{B'/B}, so it generalises the blueprint's H; its radius hypotheses (an extra r1, B nonzero only on the smaller ball of radius R') also differ from the blueprint's but are unused in the body."
+  },
+  "H_derivative_calc": {
+   "verdict": "same",
+   "reason": "The Lean statement makes explicit the radii (r1 < R' < R), the domain closedBall r1, and J's defining properties (analytic, J(0)=0, J' = B'/B) that the blueprint takes from def:H_auxiliary; the derivative formula is identical."
+  },
+  "H_derivative_is_zero": {
+   "verdict": "same",
+   "reason": "The Lean adds a third radius R' (B analytic on the R-disk, nonzero on the R'-disk) and takes J as an argument with the defining properties. Instantiating R' between the blueprint's radii, or setting R_0 := R', shows the two statements are equivalent, assuming H depends only on B and J."
+  },
+  "H_derivative_quotient_rule": {
+   "verdict": "same",
+   "reason": "The Lean statement matches the blueprint's quotient-rule formula for H'. The radii r1 < R' < R and the hypotheses on J (analytic, J(0)=0, J' = B'/B) carry over the setup of def:H_auxiliary, and the formula is asserted on the closed disc of radius r1."
+  },
+  "H_is_constant": {
+   "verdict": "same",
+   "reason": "The Lean adds explicit J hypotheses (J analytic, J(0)=0, J' = B'/B) and a fourth radius, which appear to be the setup of def:H_auxiliary that the blueprint imports by reference; the conclusion H(z)=H(0) on the inner closed disk matches. This rests on the unseen definition: if def:H_auxiliary does not include those J hypotheses and radii, the Lean would instead be weaker."
+  },
+  "H_is_one": {
+   "verdict": "same",
+   "reason": "The Lean statement makes explicit the parameters that def:H_auxiliary depends on: the intermediate radius R', and J with J(0)=0 and J' = B'/B. The claim H = 1/B(0) on the small closed disk is the same."
+  },
+  "I_is_antiderivative": {
+   "verdict": "same",
+   "reason": "The Lean adds an intermediate radius (B analytic on the R-disk, nonzero on the R'-disk), but instantiating the blueprint with R0 := R' gives the Lean statement, and instantiating the Lean with an intermediate R' between R and R0 gives the blueprint, so the two are equivalent."
+  },
+  "If_diff_add_sub_identity": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis `hw` that the corner point (z+h).re + i·z.im lies in the closed disk of radius r1; the blueprint does not assume this, and it does not follow from z, z+h being in the disk."
+  },
+  "If_diff_decomposition_final": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis hw that the corner point (z+h).re + i·z.im lies in the closed disk of radius r1, which the blueprint does not assume."
+  },
+  "If_diff_linearity": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds hypothesis `hw` requiring the corner point (z+h).re + i·z.im to lie in the closed disc of radius r1; the blueprint has no such assumption, and that point need not lie in the disc in general."
+  },
+  "If_difference_is_L_path_integral": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis `hw` that the corner point (z+h).re + i·z.im lies in the closed disk of radius r1; the blueprint does not assume this, and it can fail (e.g. z = i·r, z+h = r)."
+  },
+  "If_is_differentiable_on": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean concludes only DifferentiableOn the closed ball with derivWithin = f, not AnalyticOnNhd (analytic on a neighbourhood) of the closed disk as the blueprint claims; it also adds an extra radius parameter r1 < R < R0, which is harmless."
+  },
+  "If_taxicab": {
+   "verdict": "same",
+   "reason": "Same formula; Lean shifts names (domain radius r1 and analyticity radius R stand for the blueprint's R and R0) and adds an unused R0 with R<R0<1, which changes nothing since the hypotheses do not enter the definition."
+  },
+  "Lf_at_0_is_0": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (r, finiteness of the zero set, the local factorisation h_σ) are parameters that the definition of Lf needs, and each is either implied by or constructible from the blueprint's hypotheses (analyticity on the closed disk and f(0)=1), so the claim L_f(0)=0 is the same."
+  },
+  "Lf_deriv_final_formula": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of zeros, local factorisations h_σ, R1>0) follow from the blueprint's assumptions or only build the definition of L_f, so the claim is unchanged."
+  },
+  "Lf_deriv_is_logBf_deriv": {
+   "verdict": "same",
+   "reason": "The Lean statement makes explicit the context needed to define B_f (R1, finite zero set, the local factorisations h_σ) and restricts z to the closed R1-disk minus the zeros, which is B_f's natural domain. The unused radius r and the explicit domain are conventions, not a change to the claim."
+  },
+  "Lf_deriv_step1": {
+   "verdict": "same",
+   "reason": "The Lean statement adds the hypotheses h_finite_zeros and h_σ_spec; both follow from analyticity of f and f(0)=1 and are only needed to construct Lf, so the claim matches the blueprint."
+  },
+  "Lf_deriv_step2": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set and the local factorisation h_σ) follow from analyticity on the closed unit disc with f(0)=1 and are only needed to define Lf; the derivative formula matches the blueprint."
+  },
+  "Lf_deriv_step3": {
+   "verdict": "same",
+   "reason": "The extra hypotheses (finite zero set, existence of the local factorizations h_σ, 0<R1) follow from the blueprint's assumptions or are parameters needed to define L_f, so the claimed derivative formula matches."
+  },
+  "Lf_is_analytic": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finite zero set, the factorisation witnesses h_σ, and 0<r<R1) are parameters that the definition Lf itself requires. Each is either derivable from f being analytic on the closed unit disc with f(0)=1, or implicit in the blueprint's definition of L_f, so the two statements make the same claim."
+  },
+  "LogDerivZetaBndUnif2": {
+   "verdict": "same",
+   "reason": "Lean allows A = 1/2 (Ioc instead of the open interval), but any smaller A also works because the region shrinks, so the two existential statements are equivalent."
+  },
+  "Re2s": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Re2sge1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "ReZconverges1": {
+   "verdict": null,
+   "reason": "unparsable judge reply"
+  },
+  "ReZseriesRen": {
+   "verdict": "same",
+   "reason": "The Lean sum starts at n=0, but Λ(0)=0, so it matches the sum over n≥1; logDerivZeta plays the role of Z."
+  },
+  "RealLambdaxy": {
+   "verdict": "same",
+   "reason": "The Lean adds the hypothesis n ≥ 1, which the blueprint leaves implicit since Λ(n) concerns positive integers; otherwise the statements match up to coercions and cpow versus rpow notation."
+  },
+  "Rezeta1zetaseries": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Rezeta1zetaseries0": {
+   "verdict": "same",
+   "reason": "The Lean sum starts at n=0, but Λ(0)=0, so it matches the blueprint's sum from n=1; logDerivZeta plays the role of Z."
+  },
+  "Rezeta1zetaseries1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Rezeta1zetaseries2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Rezetaseries0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Rezetaseries2t": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Rezetaseries_convergence": {
+   "verdict": "same",
+   "reason": "The n=0 term is zero since Λ(0)=0, and Lean's Summable (unconditional convergence) is the standard formalisation of this series converging, which here holds absolutely anyway."
+  },
+  "Strong_PNT": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Yt": {
+   "verdict": "same",
+   "reason": "The set definitions match; the Lean omits the side condition 0<δ<1/9, which is a domain restriction and does not change the set for admissible δ."
+  },
+  "Z0bound": {
+   "verdict": "same",
+   "reason": "Both state that -ζ'/ζ(1+δ) - 1/δ is bounded as δ→0⁺; the Lean makes the limit (nhdsWithin 0 (Ioi 0)) explicit where the blueprint leaves it implicit, and it would be weaker only if the blueprint meant a uniform bound over all δ>0."
+  },
+  "Z0boundRe": {
+   "verdict": "same",
+   "reason": "The blueprint's O(1) for δ>0 is read as δ→0⁺, which is how the Lean states it (IsBigO along nhdsWithin 0 (Ioi 0)); a global bound over all δ>0 would be formally stronger, but -ζ'/ζ(1+δ) and 1/δ are both bounded for large δ, so this does not change the content."
+  },
+  "Z0boundRe_const": {
+   "verdict": "same",
+   "reason": "Lean requires C > 1 rather than C > 0, but this is equivalent for an upper bound since C can always be enlarged; Z is the logarithmic derivative of zeta."
+  },
+  "Z0boundRe_const2": {
+   "verdict": "same",
+   "reason": "Lean requires C > 1 rather than C > 0, but any valid bound can be enlarged, so the two existence claims are equivalent; Z is taken to be logDerivZeta."
+  },
+  "Z0boundRe_const3": {
+   "verdict": "same",
+   "reason": "Lean requires C > 1 instead of C > 0, but an upper bound C can always be enlarged, so the two statements are equivalent; logDerivZeta corresponds to Z = ζ'/ζ."
+  },
+  "Z0bound_const": {
+   "verdict": "same",
+   "reason": "Z is -ζ'/ζ, and requiring C > 1 instead of C > 0 is equivalent for an existential upper bound, since C can always be enlarged."
+  },
+  "Z1bound": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean statement adds the hypothesis 2 < |t|, while the blueprint claims the bound for all real t."
+  },
+  "Z341bounds_const": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version requires only |t| > 2 instead of |t| > 3, and it gives C > 1 instead of C > 0, so it implies the blueprint statement but not conversely."
+  },
+  "Z341pos": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Z341series": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Zconverges1": {
+   "verdict": "different",
+   "reason": "The blueprint asserts that the series Z(x+iy) converges for x>1, while the Lean theorem asserts that riemannZeta(x+iy) is nonzero, which is a different claim."
+  },
+  "Zeta1_Zeta_Expand": {
+   "verdict": "different",
+   "reason": "The Lean statement covers a wider range, |t|>2, where the blueprint needs |t|>3, which makes it stronger. It is also weaker because it only claims there exists some b>1, while the blueprint quantifies over all B>1 (b), so neither statement implies the other."
+  },
+  "Zeta1_Zeta_Expansion": {
+   "verdict": "same",
+   "reason": "The Lean adds `hfin` (finiteness of the zero set), which is automatically true and only serves to form the finite sum; multiplicity is encoded as `analyticOrderAt`."
+  },
+  "ZetaZeroFree_p": {
+   "verdict": "same",
+   "reason": "Lean allows A = 1/2 (Ioc instead of open interval), but shrinking A only shrinks the region, so the two existence statements are equivalent; `log|t| ^ 1` is just `log|t|`."
+  },
+  "ZetaZerosNearPoint": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "ZetaZerosNearPoint_finite": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "Zseriesconverges1": {
+   "verdict": "same",
+   "reason": "Lean's `Summable` over ℕ (absolute convergence in ℂ) matches the blueprint's convergence claim; the n=0 term is harmless since Λ(0)=0, and n^{-x}n^{-iy} is written as cpow factors."
+  },
+  "abs_P_prod": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_of_inv": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_of_tprod": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_p_pow_s": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_term_bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_term_inv_bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_zeta_inequality": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_zeta_prod": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "abs_zeta_prod_prime": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "analytic_log_exists": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean requires B ≠ 0 only on an intermediate ball of radius R' < R rather than on the whole closed disc where B is analytic, and it applies to any analytic J with J(0)=0 and J' = B'/B rather than only the specific J from the lemma; otherwise the claim matches."
+  },
+  "apply_BC_to_Lf": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finite zero set in the closed R1-ball, and local factorisation data h_σ) follow from f being analytic with f(0)=1 and are only plumbing needed to define L_f, so the claim matches the blueprint."
+  },
+  "ballDR": {
+   "verdict": "same",
+   "reason": "Metric.ball 0 R in ℂ is {z : |z| < R}; Lean also defines it for R ≤ 0 (as the empty set), which is a harmless extension of the definition."
+  },
+  "bl_num_diff": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean assumes only f(0) ≠ 0 rather than f(0) = 1; its extra finiteness hypothesis on the zero set already follows from analyticity on the closed unit disc together with f(0) ≠ 0, so it does not restrict anything."
+  },
+  "blaschke_frac_diff_nonzero": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = (2/3)R; its extra finiteness hypothesis on the zero set already follows from analyticity on the closed unit disk with f(0)=1, so it does not weaken the statement."
+  },
+  "blaschke_num_diff_nonzero": {
+   "verdict": "different",
+   "reason": "The Lean version allows any R1 in (0, R) instead of R1 = 2R/3, but it assumes f is analytic on the closed unit disk rather than on the closed disk of radius R1, adds a hypothesis that the zero set is finite, and concludes only for |z| ≤ R rather than for z in the closed unit disk, so neither statement implies the other."
+  },
+  "blaschke_pow_diff_nonzero": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3; its extra hypothesis that the zero set is finite already follows from f being analytic on the closed unit disk with f(0) = 1."
+  },
+  "blaschke_prod_diff_nonzero": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = (2/3)R; its extra finiteness hypothesis on the zero set follows from analyticity and f(0)=1, and the blueprint needs it anyway for the product to make sense."
+  },
+  "borel_caratheodory_II": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "bound_on_Err": {
+   "verdict": "different",
+   "reason": "The Lean drops the blueprint's hypothesis z−h ∈ D̄_R and adds a different one, that the corner point (z+h).re + i·z.im lies in the r1-disk; this point is not implied by z, z+h in the disk, so neither statement's hypotheses imply the other's."
+  },
+  "bound_on_Err_ratio": {
+   "verdict": "different",
+   "reason": "The blueprint assumes z-h ∈ D̄_R, while the Lean instead assumes the corner point Re(z+h) + i·Im(z) lies in the closed ball; neither hypothesis implies the other, so neither statement implies the other."
+  },
+  "cauchy_for_horizontal_strip": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis `hw` that w = (z+h).re + i·z.im lies in the closed ball of radius r1; the blueprint does not assume this, and it does not follow from z, z+h ∈ D̄_R (e.g. z = iR, z+h = R gives |w| = R√2)."
+  },
+  "cauchy_for_rectangles": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds hypotheses hzw and hwz requiring the two other rectangle corners (w.re + i z.im and z.re + i w.im) to lie in the closed disk of radius r1; the blueprint assumes only that z and w lie in the disk (Lean's r1, R correspond to the blueprint's R, R0)."
+  },
+  "cauchy_formula_deriv": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "cauchy_rearrangement_step1": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis `hw` that w = (z+h).re + i·z.im lies in the closed disc of radius r1 (the blueprint's R); this does not follow from z, z+h ∈ D̄_R (e.g. z = iR, z+h = R gives |w| = R√2)."
+  },
+  "condp32": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "def_If_w": {
+   "verdict": "same",
+   "reason": "The Lean adds an intermediate radius (r1 < R < R0) and an explicit hypothesis that w lies in the closed r1-ball; w can lie outside that ball, so this hypothesis is real, but it is the domain condition I_f(w) needs to be defined and the blueprint assumes it implicitly, so the claims match up to this formal bookkeeping."
+  },
+  "def_If_z": {
+   "verdict": "same",
+   "reason": "The Lean's r1 and R play the roles of the blueprint's R and R0; the extra parameter R0 with R < R0 < 1 can always be chosen, so the hypotheses and the conclusion agree."
+  },
+  "def_If_z_plus_h": {
+   "verdict": "same",
+   "reason": "Lean's r1 and R play the roles of the blueprint's R and R0; its extra R0 with R < R0 < 1 is equivalent to R < 1 and adds no real constraint."
+  },
+  "deltaz": {
+   "verdict": "same",
+   "reason": "The formula matches; the Lean definition is total over all z rather than restricted to |Im z|>2, which is the standard Lean convention, and δ_t is just notation for deltaz (i t)."
+  },
+  "deltaz_t": {
+   "verdict": "same",
+   "reason": "deltaz_t t is defined as deltaz (t·I), matching δ_t = δ(it); the definition of δ(z) itself lives in the separate declaration deltaz."
+  },
+  "diff_If_w_z": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis `hw` that w = (z+h).re + i·z.im lies in the closed ball of radius r1. This does not follow from z and z+h lying in that ball: for z = i·r1 and z+h = r1, |w| = r1√2. The blueprint states no such condition, though it implicitly needs one for I_f(w) to be defined."
+  },
+  "diff_If_w_z_initial_form": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis `hw` that w = (z+h).re + i·z.im lies in the closed ball of radius r1; this does not follow from z and z+h lying in that ball (e.g. z = i·r1, z+h = r1 gives |w| = √2·r1), and the blueprint states no such condition."
+  },
+  "diff_If_zh_w": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis `hw` that w = (z+h).re + i·z.im lies in the closed disk of radius r1; this does not follow from z and z+h lying in that disk, and the blueprint does not assume it (aside from that, Lean's r1<R<R0 with f analytic on closedBall R matches the blueprint's R<R0 setup)."
+  },
+  "diff_of_squares": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "exp_I_at_zero": {
+   "verdict": "same",
+   "reason": "The Lean replaces the blueprint's specific J with an arbitrary J having J(0)=0 and the antiderivative properties (what lem:I_is_antiderivative provides), and uses the three-radius setup r1<R'<R; the claim exp(J(0))=1 is the same."
+  },
+  "exp_I_derivative_chain_rule": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement holds for any J that is analytic on the closed disk of radius r1 with J(0)=0 and J' = B'/B, not only the J built in the lemma, and it requires B ≠ 0 only on the intermediate disk of radius R' rather than on the whole closed disk where B is analytic."
+  },
+  "f_M": {
+   "verdict": "same",
+   "reason": "The Lean sets the value at z = 0 to f'(0), which is the removable-singularity value of f(z)/z, and defines the function on all of ℂ; both are standard formalisation conventions."
+  },
+  "f_diff_nonzero_outside_Kf": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3; its extra hypothesis that zerosetKfR is finite is derivable from f being analytic on the closed unit disc with f(0) = 1, so it does not weaken the statement."
+  },
+  "fc_analytic_normalized": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "fc_bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "fc_log_deriv": {
+   "verdict": "same",
+   "reason": "The Lean statement writes out logDeriv as deriv divided by the function value; the hypotheses and the conclusion match the blueprint."
+  },
+  "fc_m_order": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "fc_zeros": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "final_ineq1": {
+   "verdict": "same",
+   "reason": "The Lean statement adds hypotheses that the zero set is finite and that f factors locally at each zero. Both follow from f being analytic on the closed unit disc with f(0)=1, so they add no real restriction."
+  },
+  "final_ineq2": {
+   "verdict": "same",
+   "reason": "The Lean adds a finiteness hypothesis on the zero set so the sum is well-defined; it follows from analyticity and f(c)≠0, so the two statements match."
+  },
+  "final_inequality": {
+   "verdict": "same",
+   "reason": "The Lean adds hypotheses that the zero set is finite and that f factors as (z-σ)^m·h_σ near each zero; both follow from f being analytic on the closed unit disc with f(0)=1, so the statement matches the blueprint."
+  },
+  "final_sum_bound": {
+   "verdict": "same",
+   "reason": "The only change is the extra hypothesis that the zero set is finite, and that already follows from f being analytic on the closed unit disk with f(0)=1, so the bound is the same."
+  },
+  "inequality_reversal": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "integral_of_constant_over_L_path": {
+   "verdict": "same",
+   "reason": "Up to renaming (Lean r1, R ↔ blueprint R, R0), the hypotheses and conclusion match; the extra Lean parameter R0 with R < R0 < 1 only restates R < 1 and does not change the claim."
+  },
+  "inv_inequality": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem341series": {
+   "verdict": "same",
+   "reason": "The Lean sum starts at n = 0, but that term vanishes because vonMangoldt 0 = 0, so the statements match."
+  },
+  "lem341seriesConv": {
+   "verdict": "same",
+   "reason": "The Lean states summability of the termwise combined series. The blueprint expression is a sum of three series, so read literally it asks for each series to converge, which is slightly stronger. The intended claim is that the combination converges, so the two match up to this standard reading."
+  },
+  "lem341tsC": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypotheses 0 < Re s < 1 and |Im s| > 2, which the blueprint does not state for σ+it ∈ 𝒵; these hold for actual nontrivial zeros, but as written they make the Lean conclusion a special case."
+  },
+  "lem341tsC2": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis |Im s| > 2, so it covers only zeros with |t| > 2 rather than all of 𝒵; the requirement C > 1 costs nothing, since the inequality is preserved when C is increased."
+  },
+  "lem341tsC3": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean version adds the hypothesis |Im s| > 2 (and 0 < Re s < 1), so it covers only zeros with large imaginary part, while the blueprint claims the bound for every zero in Z."
+  },
+  "lemKRinK1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lemKinDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_11delsiginR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_11delsiginR2": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean version adds the hypothesis delta < 1, which the blueprint does not have; the conclusion (imaginary part zero, i.e. the quotient is real) matches."
+  },
+  "lem_1abszrho": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_1delsigReal": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_1delsigReal2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_1deltatrho0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_1deltatrho1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_1zanalDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_2R_is_positive": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_2R_sq_is_4R_sq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_2logOlog": {
+   "verdict": "same",
+   "reason": "Both state 2·log t = O(log t); the Lean uses the atTop filter for the blueprint's informal 't > 1' range, and for this trivial bound (constant 2) the two readings coincide."
+  },
+  "lem_341series2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_341seriesConverge": {
+   "verdict": "same",
+   "reason": "The Lean sum includes n=0, but that term is zero because vonMangoldt 0 = 0. The terms are nonnegative, so Summable matches ordinary convergence."
+  },
+  "lem_AnalAttoWithin": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_AnalCont": {
+   "verdict": "same",
+   "reason": "Both say an analytic function on the closed disk of radius R is continuous there; the Lean states this as continuity of H restricted to closure (ballDR R), and its R > 0 hypothesis is the blueprint's implicit standing assumption."
+  },
+  "lem_AnalOntoWithin": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_AnalWithintoOn": {
+   "verdict": "same",
+   "reason": "The Lean adds the hypothesis 0 < R, which matches the usual convention that the disc D_R has positive radius. It also makes explicit that analyticity is taken within the closed ball, which the blueprint leaves implicit."
+  },
+  "lem_BCI": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_BCII": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement omits the blueprint's hypothesis r < 1, so it holds for all 0 < r₁ < r; the remaining hypotheses and the conclusion match."
+  },
+  "lem_BfCf": {
+   "verdict": "same",
+   "reason": "The extra hypothesis h_finite_zeros follows from the stated assumptions, and h_σ is only a parameter threaded through Bf's definition, so the formula f(z)·∏(R − ρ̄z/R)^m / ∏(z − ρ)^m matches the blueprint."
+  },
+  "lem_Bf_at_0_le_M": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (R1, f(0)≠0, finite zero set, the factorisation witnesses h_σ) are only the data needed to define B_f, which the blueprint assumes implicitly; the conclusion |B_f(0)| ≤ B is the same."
+  },
+  "lem_Bf_bounded_in_disk_from_boundary": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (R1, f(0)≠0, finite zero set, factorisation h_σ) are the parameters needed to define B_f and match the blueprint's implicit definitional context; the claim is the same maximum-modulus bound."
+  },
+  "lem_Bf_bounded_in_disk_from_f": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (R1 with 0<R1<R, f(0)≠0, finite zero set, the factorization data h_σ) are the parameters needed to define B_f and are implicit in the blueprint's use of B_f; the hypotheses and conclusion otherwise match."
+  },
+  "lem_Bf_bounded_on_boundary": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (R1, f(0)≠0, finite zero set, the factorisation data h_σ) are what is needed to define B_f, which the blueprint assumes from context; the bound itself is the same."
+  },
+  "lem_Bf_div": {
+   "verdict": "same",
+   "reason": "The extra finiteness hypothesis on the zero set follows from analyticity and f(0)≠0, so it only makes the product well-defined. The multiplicities via analyticOrderAt.toNat match m_{ρ,f}."
+  },
+  "lem_Bf_is_analytic": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set and the local factorization witnesses h_σ) follow from f being analytic on the closed disk with f(0) ≠ 0, and they are needed only as parameters to construct Bf; the claim is otherwise the same."
+  },
+  "lem_Bf_off_K": {
+   "verdict": "same",
+   "reason": "The extra hypothesis h_finite_zeros follows from analyticity and f(0)≠0, and the formula matches with m_{ρ,f} given by analyticOrderAt."
+  },
+  "lem_Bf_prodpow": {
+   "verdict": "same",
+   "reason": "The extra finiteness hypothesis on the zero set only makes the product well-defined in Lean, and it follows from the blueprint's assumptions (analyticity on the closed disk and f(0) ≠ 0)."
+  },
+  "lem_Bmod_pow": {
+   "verdict": "same",
+   "reason": "Both state |w^m| = |w|^m for the Blaschke factor; the Lean hypotheses differ (R1 fixed to 2R/3, R<1 and f(0)≠0 dropped, ρ explicitly in the zero set), but the identity holds unconditionally, so these differences do not change the claim."
+  },
+  "lem_CIF_deriv_param": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_CIF_deriv_simplified": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Cf_analytic_at_K": {
+   "verdict": "same",
+   "reason": "The extra hypotheses (finiteness of the zero set and the factorisation data h_σ) are automatically satisfiable under the blueprint's assumptions and only serve as parameters to the definition of C_f; the claim is otherwise identical."
+  },
+  "lem_Cf_analytic_off_K": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set and the factor functions h_σ with their spec) are the data the Cf definition needs, and they follow from the blueprint's assumptions, so the claim matches."
+  },
+  "lem_Cf_at_sigma": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set, the specification of h_σ, and the R/R1 bounds) are the implicit setup the blueprint uses to define C_f, h_σ and K_f(R1), and the conclusion matches."
+  },
+  "lem_Cf_at_sigma_offK": {
+   "verdict": "same",
+   "reason": "The Lean statement matches the blueprint; the extra hypotheses (R, R1 bounds, finiteness of the zero set, and the specification of h_σ) only encode context the blueprint takes from earlier definitions of K_f, C_f and h_σ."
+  },
+  "lem_Cf_at_sigma_offK0": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set and the specification of h_σ) only make explicit what the blueprint's notation already presupposes."
+  },
+  "lem_Cf_at_sigma_onK": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Cf_is_analytic": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set and the factorisation functions h_σ) are needed to construct C_f and follow from analyticity of f with f(0)≠0, so the claim matches the blueprint."
+  },
+  "lem_Cf_never_zero": {
+   "verdict": "same",
+   "reason": "The extra hypotheses (finiteness of the zero set and the factorization data h_σ) are parameters needed to define C_f and follow from analyticity with f(0)≠0, so the claim matches the blueprint."
+  },
+  "lem_Cf_nonzero_off_K": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set and the local factorization data h_σ) are the ingredients needed to define C_f. Both follow from analyticity on the closed disc together with f(0) ≠ 0, so the claim matches the blueprint."
+  },
+  "lem_Cf_nonzero_on_K": {
+   "verdict": "same",
+   "reason": "The extra hypotheses (finiteness of the zero set and the local factorisation data h_σ) only supply what the Lean definition of Cf needs; both follow from the blueprint's analyticity and f(0)≠0 assumptions."
+  },
+  "lem_Contra_finiteKR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_D1logtlog": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_DIMt2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_DImt2d": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_DR0T": {
+   "verdict": "same",
+   "reason": "Lean's closedBall 0 R and {‖z‖ ≤ R ∧ z ≠ 0} match the blueprint's D̄_R and T; the hypothesis 0 < R reflects the blueprint's implicit positive radius."
+  },
+  "lem_DRcompact": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_DRez6dz": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Ddt2dz": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_DlogImlog": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_EasyMMP": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Euler": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ExtrValThm": {
+   "verdict": "same",
+   "reason": "Lean adds `K.Nonempty`, which the blueprint omits, but without it the blueprint claim is false for empty K, so this is an implicit assumption made explicit; otherwise the statements match."
+  },
+  "lem_ExtrValThmDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ExtrValThmh": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_HardMMP": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_K_isolated": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Ksumempty": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Kzetaempty": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Lambda_pos_trig_sum": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_MMP": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_MaxModP": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_MaxModR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_MaxModRR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_MaxModv2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_MaxModv3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_MaxModv4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_R_div_mod_rho_ge_R_div_R1": {
+   "verdict": "same",
+   "reason": "The Lean adds analyticity of f on the closed unit disk and drops R<1; both look like context conventions for the zero set K_f(R1) rather than a change to the claim |ρ| ≤ R1 ⇒ R/|ρ| ≥ R/R1."
+  },
+  "lem_R_plus_r_is_positive": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1delta1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1delta2tge0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1deltatge": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1deltatge0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1deltatge0m": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1deltatneq0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1deltatrho1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Re1zge0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ReReal": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Realsum": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Reecos": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Reit0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Rerhotodeltarho": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Rerhotodeltat": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_RezRerho": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Rezit": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean omits the hypothesis 0 < δ < 1/9, so it proves the identity for every real δ; that hypothesis is not needed for the identity anyway."
+  },
+  "lem_RrFpos": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Rself": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Rself2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Rself3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_S_isOpen": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_SquarePos": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_SquarePos2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_SquarePoscos": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_T_isOpen": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_T_isPreconnected": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_YinD": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_Z1split": {
+   "verdict": "same",
+   "reason": "The Lean sets t = rho.im and adds the hypothesis rho ∈ Z_t, which holds automatically when Im(rho) = t; multiplicity as analyticOrderAt.toNat and the finite-set split match the blueprint."
+  },
+  "lem_Z1splitge": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis rho ∈ ZetaZerosNearPoint rho.im (ρ ∈ 𝒵_t), which the blueprint does not state; the blueprint probably assumes it implicitly, but as written the Lean has an extra hypothesis."
+  },
+  "lem_Z1splitge2": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean version adds the hypothesis that rho lies in ZetaZerosNearPoint rho.im (i.e. ρ ∈ 𝒵_t), which the blueprint statement does not assume; the blueprint only requires ρ ∈ 𝒵."
+  },
+  "lem_Z1splitge3": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean statement adds the hypothesis `rho ∈ ZetaZerosNearPoint t` (ρ ∈ 𝒵_t), while the blueprint assumes only ρ ∈ 𝒵; this extra hypothesis is not automatic unless 𝒵_t is defined so that every zero with imaginary part t belongs to it."
+  },
+  "lem_Z2bound": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean statement only claims the bound for |t| > 2, while the blueprint claims it for all real t. Requiring C > 1 instead of C > 0 is harmless, since log(|t|+2) > 0 lets C be enlarged."
+  },
+  "lem_ZFRdelta": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean statement adds the hypothesis 2 < |Im z|, which the blueprint statement does not include."
+  },
+  "lem_ZFRinD": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean theorem assumes only |t| > 2 where the blueprint assumes |t| > 3, so its hypothesis is weaker and the conclusion is otherwise identical."
+  },
+  "lem_ZFRnotK": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version assumes |t| > 2 where the blueprint assumes |t| > 3, so it covers more values of t with the same conclusion."
+  },
+  "lem_Zeta_Expansion_ZFR": {
+   "verdict": "same",
+   "reason": "The Lean adds a hypothesis that the zero set K_ζ(5/6; c) is finite, but this always holds since zeros of ζ in a bounded disc are finite, so the statements match; multiplicities are given by analyticOrderAt."
+  },
+  "lem_Zeta_Triangle_ZFR": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean bound uses the norm of the sum ‖∑ m_ρ/(z-ρ)‖, which is at most the blueprint's ∑ m_ρ/|z-ρ|, so the Lean conclusion is stronger; the extra finiteness hypothesis hfin holds anyway, since the disk of radius 5/6 around 3/2+it with |t|>3 avoids the pole at 1."
+  },
+  "lem_a2a": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_abelSummation": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_absReabs": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_abs_pow": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_absab": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_absdiv": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_abspos": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_absposeq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_absposeq2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_absrez1d": {
+   "verdict": "different",
+   "reason": "The blueprint uses the bound δ/2 while the Lean uses 2·δ (and drops the 0<δ<1/9 hypotheses); since the centre 1−δ is tied to δ, neither statement is a direct instance of the other."
+  },
+  "lem_absrez1d2": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version drops the hypothesis 0<δ<1/9, which the conclusion does not need, so it holds for all real δ."
+  },
+  "lem_absrez1d3": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean drops the hypothesis δ < 1/9 and keeps only δ > 0; the conclusion still follows, since Re z ≥ 1 − 3δ > 1 − 4δ."
+  },
+  "lem_abszrhoReRe": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_abszrhodelta": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_abszrhodeltanot0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_analAtOnOn": {
+   "verdict": "same",
+   "reason": "The Lean hypothesis 0 < R matches the convention implicit in the blueprint's notation D̄_R; T and D̄_R are rendered as {‖z‖ ≤ R ∧ z ≠ 0} and the closed ball of radius R, so the claims coincide."
+  },
+  "lem_analDiv": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean version adds hypotheses 0 < R < 1 and w ∈ closedBall 0 R, so it only covers points with |w| < 1, while the blueprint allows any w in an arbitrary open set D."
+  },
+  "lem_analWWWithin": {
+   "verdict": "same",
+   "reason": "The Lean statement matches the blueprint with analyticity taken within the closed disk; the extra hypothesis 0 < R is the blueprint's implicit standing assumption, and the claim is trivial when R ≤ 0."
+  },
+  "lem_analWWithinAtOn": {
+   "verdict": "same",
+   "reason": "The Lean adds the hypothesis 0 < R and makes the within-set explicit as the closed ball, both implicit in the blueprint; the claim is trivially true for R ≤ 0 anyway."
+  },
+  "lem_analmono": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_analprod": {
+   "verdict": "same",
+   "reason": "The Lean statement uses functions on all of ℂ instead of on S ⊇ T, which is a standard convention and does not change the claim."
+  },
+  "lem_analprodST": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_analprodTDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_analytic_zero_factor": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_applyAbel": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ballDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_bl_num_nonzero": {
+   "verdict": "lean_stronger",
+   "reason": "Lean assumes only f(0) ≠ 0 rather than f(0) = 1; its extra finiteness hypothesis on the zero set follows from analyticity and f(0) ≠ 0, so it adds no real restriction."
+  },
+  "lem_bolzano_weierstrass": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_bound_after_substitution": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_bound_on_f_at_r_prime": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_bound_on_integrand_modulus": {
+   "verdict": "same",
+   "reason": "The Lean adds z ∈ closedBall 0 r, which the blueprint leaves implicit, and states analyticity on |z| ≤ R as differentiability on an open set containing the closed ball; both are standard readings of the blueprint."
+  },
+  "lem_calc_R_minus_r_prime": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_calc_denominator_specific": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_calc_numerator_specific": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_calc_r_prime_minus_r": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_casq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_casq2": {
+   "verdict": "different",
+   "reason": "The blueprint's right-hand side is 2c(c-a), but the Lean statement has c(c-2a); the blueprint identity is false (a=0, c=1 gives 1 = 2), while the Lean identity is correct."
+  },
+  "lem_circleDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_combine_bounds_on_Bf0": {
+   "verdict": "different",
+   "reason": "The Lean conclusion bounds (R/R1)^(Σ m_ρ) by B, while the blueprint bounds (3/2)^(Σ m_ρ) by B; since R/R1 can be any ratio greater than 1, neither statement implies the other."
+  },
+  "lem_cos2cos341": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_cos2t": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_cos2t2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_cosSquare": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_coseven": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_coseveny": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_cost0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_delta19": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean version adds the hypotheses |z.im| > 2 and |t| > 2, which the blueprint statement does not have; the blueprint claims the bounds for all z ∈ ℂ and t ∈ ℝ."
+  },
+  "lem_deltarhotodeltat": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_denomAnalAt": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_denominator_nonzero": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_diffmods": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_diffmods2": {
+   "verdict": "different",
+   "reason": "The Lean states the difference equals c(c-2a), which is the correct value (c-a)^2 - a^2; the blueprint claims 2c(c-a), a different and generally false right-hand side (they agree only when c=0)."
+  },
+  "lem_div_eq_one_plus_one_div": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_dw_dt": {
+   "verdict": "same",
+   "reason": "The Lean statement computes the derivative of t ↦ r'·exp(i t) at t as i·r'·exp(i t), using the complex derivative at a real point, which agrees with the real-variable derivative dw/dt."
+  },
+  "lem_e01": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_eReit1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_eReite0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_eacosalog": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_eacosalog2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_eacosalog3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_evalMainIntegral": {
+   "verdict": "same",
+   "reason": "The Lean takes N as a natural number with N ≥ 1, which matches the implicit setting of the blueprint; the integral and right-hand side agree."
+  },
+  "lem_explicit1RealReal": {
+   "verdict": "different",
+   "reason": "The Lean bounds the absolute value of Re(ζ'/ζ) − Re(sum), which is a two-sided conclusion stronger than the blueprint's one-sided upper bound, but it only covers |t| > 2, whereas the blueprint holds for all real t, so neither statement implies the other."
+  },
+  "lem_explicit1deltat": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean statement only claims the bound for |t| > 2, while the blueprint claims it for all real t."
+  },
+  "lem_explicit2Real": {
+   "verdict": "different",
+   "reason": "The Lean bounds the absolute value |Re Z − Re Σ| (a two-sided bound, so stronger than the blueprint's one-sided upper bound), but only for |t| > 2 rather than all real t, so neither statement implies the other."
+  },
+  "lem_explicit2Real2": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds the hypothesis 2 < |t|, while the blueprint claims the bound for all real t; requiring C > 1 instead of C > 0 makes no difference because log(|2t|+2) > 0."
+  },
+  "lem_explog": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_exprule": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_fDeriv": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_f_bound_rearranged": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_f_is_nonzero": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_f_nonzero_off_K": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_f_prime_bound": {
+   "verdict": "same",
+   "reason": "The blueprint leaves the range of z implicit; the Lean makes it |z| ≤ r, which is the intended reading. Analyticity on the closed disc is encoded as differentiability on an open set containing it, which is the standard equivalent."
+  },
+  "lem_f_prime_bound_by_integral_of_constant": {
+   "verdict": "same",
+   "reason": "The blueprint leaves the range of z implicit, presumably |z| ≤ r. With that reading the two match: the integral of a constant over [0,2π] divided by 2π equals the constant that Lean states directly, and being differentiable on an open set containing the closed disk is the same as being analytic on the closed disk."
+  },
+  "lem_f_vs_2M_minus_f": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_f_vs_2M_minus_fR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_finalAlgebra": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis |t| ≥ 1 and proves the identity for all real t; the identity holds for every t, so the hypothesis was never needed."
+  },
+  "lem_finalBoundCombination": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_final_bound_on_circle": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_final_bound_on_circle0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_finiteKzeta": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_floorNisN": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_floorUdecomp": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_fracPartBound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_frac_simplify": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_frac_simplify2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_frac_simplify3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_fracs": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_frho_zero": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version drops the blueprint's hypothesis R < 1, so it also covers R1 ≥ 1; the conclusion is unchanged."
+  },
+  "lem_frho_zero_contra": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean drops the hypothesis R < 1, so it also covers R1 ≥ 1, which the blueprint (0 < R1 < R < 1) excludes."
+  },
+  "lem_fzzR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_fzzTanal": {
+   "verdict": "same",
+   "reason": "The extra hypothesis 0 < R matches the blueprint's implicit convention for the disk radius, and the claim is trivial when R ≤ 0 because T is empty, so it changes nothing."
+  },
+  "lem_g_analytic": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_g_at_r": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_g_at_rR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_g_boundary_bound0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_g_interior_bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_g_on_boundary": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_g_on_boundaryz": {
+   "verdict": "same",
+   "reason": "The Lean adds an explicit z ≠ 0 hypothesis, but the blueprint's f(z)/z already implicitly requires it."
+  },
+  "lem_h_ratio_anal": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean replaces the specific h_σ with an arbitrary g assumed analytic at σ, which covers h_σ given its analyticity from the earlier result; the extra finiteness hypothesis on the zero set is needed for the product and follows from the blueprint hypotheses."
+  },
+  "lem_identity_infiniteKR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_identity_theorem": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_identity_theoremKR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_identity_theoremR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_inDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ineq_R_plus_r_lt_2R": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ineq_R_plus_r_sq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ineq_R_plus_r_sqM": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ineq_R_plus_r_sq_lt_2R_sq": {
+   "verdict": "same",
+   "reason": "The blueprint's 'Given e' refers to an unstated hypothesis; reading it as the standing assumption 0 < r < R, the Lean states the same inequality under those hypotheses."
+  },
+  "lem_ineqmultr": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ineqmultrbb": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_integralAnalytic": {
+   "verdict": "different",
+   "reason": "The blueprint states a general principle (a uniformly convergent integral of an analytic integrand is analytic for Re(s) ≥ 1/10), whereas the Lean proves analyticity of one specific integral ∫_{1}^{∞} {u} u^{-z-1} du at points with Re(s) > 1/10, with no uniform-convergence hypothesis."
+  },
+  "lem_integralBoundValue": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_integralConvergence": {
+   "verdict": "different",
+   "reason": "The Lean proves only pointwise convergence (along integer endpoints N) for each fixed s, not the uniform convergence the blueprint asserts, and it adds a norm bound ‖I‖ ≤ 1/ε that the blueprint does not state."
+  },
+  "lem_integralSplit": {
+   "verdict": "same",
+   "reason": "The Lean statement matches the blueprint; on [1,N] the natural-number floor ⌊u⌋₊ equals ⌊u⌋, and Int.fract is {u}."
+  },
+  "lem_integral_2": {
+   "verdict": "same",
+   "reason": "The integral over Set.Icc 0 (2π) equals the interval integral from 0 to 2π for Lebesgue measure, so the claim is identical. The Lean snippet as shown lacks the `:` after the theorem name, which is a syntax slip rather than a change in meaning."
+  },
+  "lem_integral_inequality": {
+   "verdict": "same",
+   "reason": "The Lean hypotheses `a ≤ b` and integrability of g are implicit in the blueprint's statement, and integrating over `Set.Icc a b` matches ∫_a^b when a ≤ b."
+  },
+  "lem_integral_modulus_inequality": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean proves the inequality only for one specific integrand, r e^{it} f(r e^{it})/(r e^{it} - z)^2 on [0, 2π] scaled by 1/(2π), not for an arbitrary integrable g on [a, b]; it needs no integrability hypothesis only because Lean's Bochner integral of a non-integrable function is 0."
+  },
+  "lem_integral_of_1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_integrandBound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_integrandBoundeps": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_invReSbound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_invSminus1bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_inv_mod_rho_ge_inv_R1": {
+   "verdict": "same",
+   "reason": "Lean adds analyticity of f on the closed unit ball, which the blueprint context presumably assumes when defining K_f, and drops R<1, which the claim does not use; the conclusion matches."
+  },
+  "lem_inv_mono_decr": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_jensen_inequality_form": {
+   "verdict": "different",
+   "reason": "The Lean conclusion bounds (R/R1)^{Σ m_ρ} by B, while the blueprint bounds (3/2)^{Σ m_ρ} by B; for arbitrary 0<R1<R<1, R/R1 can be either smaller or larger than 3/2, so neither statement implies the other."
+  },
+  "lem_jensen_log_form": {
+   "verdict": "different",
+   "reason": "The blueprint bounds the zero count weighted by log(3/2), but the Lean bounds it weighted by log(R/R1); R/R1 can be any value above 1, so neither statement implies the other."
+  },
+  "lem_legeR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_limitTerm1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_log22log": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_log2Olog": {
+   "verdict": "same",
+   "reason": "Both state log(2t) = O(log t) as t → ∞; the blueprint's range t ≥ 2 and Lean's Filter.atTop agree, since log t ≥ log 2 > 0 on [2, ∞) makes the eventual bound uniform there."
+  },
+  "lem_log2Olog2": {
+   "verdict": "same",
+   "reason": "The Lean states log(|2t|+4) = O(log(|t|+2)) along atTop ⊔ atBot (|t|→∞); since log(|t|+2) ≥ log 2 > 0, this is equivalent to a uniform bound for all t ∈ ℝ, so either reading of the blueprint matches."
+  },
+  "lem_log2tlogt2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_logDerivZetalogt0": {
+   "verdict": "same",
+   "reason": "The Lean bound reads \\log|t|^2 as (\\log|t|)^2, which matches the usual convention in this kind of blueprint; the s.im = t condition encodes s = σ + it, and the remaining hypotheses and conclusion match."
+  },
+  "lem_logDerivZetalogt2": {
+   "verdict": "same",
+   "reason": "The Lean reads the blueprint's $\\log|t|^2$ as $(\\log|t|)^2$, which matches the lemma name 'logt2'; the other hypotheses and the conclusion match."
+  },
+  "lem_logDerivZetalogt32": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_log_mono_inc": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_logt22logt": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_m_rho_ge_1": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R < 1, whereas the blueprint fixes R1 = (2/3)R, which is a special case of the Lean hypotheses."
+  },
+  "lem_m_rho_is_nat": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R < 1 instead of fixing R1 = 2R/3; the conclusion (analytic order ≠ ⊤, i.e. a natural number) is the same."
+  },
+  "lem_m_rho_zeta_nat": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_max_mod_principle_for_Bf": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean proves the bound for an arbitrary function fB analytic on the closed ball of radius R, with no requirement R<1 and no underlying f analytic on the closed unit disk, so the blueprint's statement about the specific B_f is a special case."
+  },
+  "lem_mod_Bf_at_0": {
+   "verdict": "same",
+   "reason": "The extra hypotheses (finiteness of the zero set, and the factorisation data h_σ with its spec) are construction parameters of Bf that follow from analyticity and f(0)≠0, and the formula matches the blueprint."
+  },
+  "lem_mod_Bf_at_0_as_ratio": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finite zero set and the local factorisation data h_σ) follow from analyticity and f(0)≠0 and only serve to construct B_f, so the claim matches the blueprint."
+  },
+  "lem_mod_Bf_at_0_eval": {
+   "verdict": "same",
+   "reason": "The finiteness hypothesis and the h_σ factorisation data are parameters needed to define Bf in Lean, and finiteness follows from analyticity and f(0)≠0, so the claim matches the blueprint."
+  },
+  "lem_mod_Bf_eq_mod_f_on_boundary": {
+   "verdict": "same",
+   "reason": "The Lean adds R1 < R < 1, f(0) ≠ 0, a finite zero set and local factorizations h_σ, but these are the standing assumptions needed for B_f to be defined at all, so the claim |B_f(z)| = |f(z)| on |z| = R is the same."
+  },
+  "lem_mod_Bf_is_prod_mod": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean identity holds for every z outside K_f(R1), while the blueprint only claims it for z in the closed disk of radius R. The extra hypotheses f(0) ≠ 0 and h_σ are arguments the definition of Bf itself requires, so they are not genuine extra assumptions."
+  },
+  "lem_mod_Bf_prod_mod": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (f(0) ≠ 0, the h_σ factorisation data, and z ∉ K_f(R_1)) are needed for B_f to be defined and for the quotient to make sense, so they are implicit in the blueprint statement."
+  },
+  "lem_mod_div_": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_mod_div_and_neg": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_mod_lower_bound_1": {
+   "verdict": "different",
+   "reason": "The blueprint's product has base 3/2, but the Lean product has base R/R1, so the two inequalities are different claims; the Lean also adds a finiteness hypothesis on the zero set."
+  },
+  "lem_mod_neg": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_mod_of_pos_real": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_mod_of_prod2": {
+   "verdict": "same",
+   "reason": "Blueprint's index set I is a typo for K; Lean states |∏_{ρ∈K} w_ρ| = ∏_{ρ∈K} |w_ρ| for a finite set K."
+  },
+  "lem_mod_pos_iff_ne_zero": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_mod_rho_pos": {
+   "verdict": "different",
+   "reason": "The Lean adds a hypothesis that f is analytic on the closed unit ball, which the blueprint does not state, and drops R < 1 (so R1 ≥ 1 is allowed); neither version implies the other."
+  },
+  "lem_modaib": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modcaib": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modeit": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_ae_it": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_e_it_is_one": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_f_prime": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_f_prime0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_integrand_product": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_integrand_product2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_integrand_product3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_product": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_product2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_product3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_product4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_of_square": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_sq_ReImw": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_sq_identity": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_modulus_wz": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_mul_pos_preserves_ineq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_negleabs": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean theorem omits the hypothesis b > 0, so it proves the claim for all real b."
+  },
+  "lem_niyelog": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product5": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product6": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product7": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product8": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_nonnegative_product9": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_not0mono": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_notinDR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_num_zeros_bound": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set, f(0)≠0, and the local factorization h_σ) all follow from f being analytic on a neighbourhood of the closed unit disk with f(0)=1, so they add no real restriction."
+  },
+  "lem_nxy": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ordernatcast": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean conclusion additionally asserts g(0) ≠ 0, which the blueprint statement does not claim."
+  },
+  "lem_ordernatcast1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ordernatcast2": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean drops the hypothesis f ≠ 0. Its analyticity on a closed ball of some radius R > 0 matches 'analytic at 0', since such an R can always be chosen. It also makes the removable singularity explicit by setting the value at 0 to f'(0)."
+  },
+  "lem_orderne0": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean only assumes f is analytic at 0 (AnalyticAt ℂ f 0), whereas the blueprint assumes f is analytic on all of ℂ; the conclusion is the same."
+  },
+  "lem_ordernetop": {
+   "verdict": "lean_stronger",
+   "reason": "Lean only assumes f is analytic at 0 and not eventually zero near 0. The blueprint assumes f is entire and globally nonzero, which implies the Lean hypotheses via the identity theorem, so the Lean covers more functions."
+  },
+  "lem_partialSumIsZetaN": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_postrig": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_postriglogn": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_power_ineq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_power_ineq_1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_prod_1": {
+   "verdict": "same",
+   "reason": "The blueprint leaves the ambient structure unspecified, and the Lean states the same fact over an arbitrary commutative monoid M, so the only difference is notation."
+  },
+  "lem_prod_ineq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_prod_no_sigma1": {
+   "verdict": "same",
+   "reason": "The Lean adds an explicit finiteness hypothesis on the zero set and the context bounds 0<R1<R<1; finiteness already follows from analyticity on the closed disk and f(0)≠0, so the two statements agree."
+  },
+  "lem_prod_no_sigma2": {
+   "verdict": "same",
+   "reason": "The Lean statement adds the auxiliary R and an explicit finiteness hypothesis on the zero set, but both follow from the blueprint's setting (R1 < 1, f analytic on the closed disk, f(0) ≠ 0) and are implicit in its finite product."
+  },
+  "lem_prod_power_ineq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_prod_power_ineq1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_quotient_analytic": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_r_prime_gt_r": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_r_prime_is_intermediate": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_r_prime_lt_R": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_ratioAnalAt": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis 0 < R1, and its h is a total function ℂ → ℂ rather than one defined only on the closed disc of radius R; otherwise the claim matches."
+  },
+  "lem_re_inv_one_plus_delta_minus_rho_real": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_real_part_lower_bound4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_real_part_lower_bound5": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_realbw": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_realnx": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_removable_singularity": {
+   "verdict": "same",
+   "reason": "The Lean version makes the removable value h(0) = f'(0) explicit, which the blueprint leaves implicit; otherwise the claims match on the closed disc."
+  },
+  "lem_reverse_triangle": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_reverse_triangle2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_reverse_triangle3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_reverse_triangle4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_reverse_triangle5": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_reverse_triangle6": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rhoDRe4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rhoYzero": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean theorem drops the hypothesis δ > 0 and holds for every real δ, which is a weaker hypothesis than the blueprint's; it is likely harmless if Yt is defined as a subset of the zeta zeros."
+  },
+  "lem_rho_in_Zt": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rho_in_disk_R1": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version drops the hypothesis R < 1, so it covers R1 ≥ 1 as well; the conclusion ‖ρ‖ ≤ R1 is unchanged."
+  },
+  "lem_rho_in_disk_R1_repeat": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis R < 1 (so it also covers R1 ≥ 1); otherwise the conclusion |ρ| ≤ R1 for ρ in the zero set K_f(R1) is the same."
+  },
+  "lem_rho_ne_zero": {
+   "verdict": "different",
+   "reason": "The Lean adds an analyticity hypothesis on the closed unit ball that the blueprint does not state, and it drops the blueprint's assumption R < 1, so neither statement implies the other."
+  },
+  "lem_rr11": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rr12": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rtriangle": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rtriangle3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rtriangle4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rtriangle5": {
+   "verdict": "same",
+   "reason": "The blueprint's 'RF' with F complex can only mean R|F| for the inequality to make sense; the Lean writes R‖F‖ and otherwise matches the hypotheses and conclusion."
+  },
+  "lem_rtriangle6": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_rtriangle7": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sBound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sOverSminus1Bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_s_notin_Zt": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_seriesPos": {
+   "verdict": "same",
+   "reason": "HasSum (unconditional convergence) differs from ordinary convergence in general, but for nonnegative real terms the two coincide, so the statements are equivalent."
+  },
+  "lem_seriespos": {
+   "verdict": "same",
+   "reason": "The n=0 term vanishes because Λ(0)=0, and the series is summable for δ>0, so the tsum fallback value of 0 never applies."
+  },
+  "lem_sigmage1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sigmale1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sigmale1Zt": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_simplify_final_bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_square_inequality_strict": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sumK1abs": {
+   "verdict": "same",
+   "reason": "The Lean statement matches the blueprint; the extra finiteness hypothesis `hfin` only makes the sum well-defined and holds for zeros of zeta in a compact disc."
+  },
+  "lem_sumKdeltatlogt": {
+   "verdict": "same",
+   "reason": "The extra `hfin` finiteness hypothesis is provably true here: zeta is analytic and not identically zero on a disk of radius 5/6 that avoids the pole at s=1. So it does not change the claim, and multiplicities are encoded via `analyticOrderAt`."
+  },
+  "lem_sumKlogt2": {
+   "verdict": "same",
+   "reason": "The Lean adds a finiteness hypothesis on the zero set, which is automatically true here, and reads log|t|^2 as (log|t|)^2, which is the intended meaning."
+  },
+  "lem_sumOfAn": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sumReal": {
+   "verdict": "same",
+   "reason": "Lean encodes 'convergent' as `Summable` (unconditional convergence) indexed over ℕ+; this is the standard formalisation of the blueprint's claim that Re commutes with the sum."
+  },
+  "lem_sumRealZ": {
+   "verdict": "same",
+   "reason": "The Lean sum starts at n=0 rather than n=1, but that term vanishes because vonMangoldt 0 = 0; otherwise the statements match."
+  },
+  "lem_sum_1_bound": {
+   "verdict": "same",
+   "reason": "The Lean statement matches the blueprint; its extra hypotheses (finite zero set, f(0) ≠ 0, and local factorisations h_σ at each zero) all follow from f being analytic on the closed unit disc with f(0)=1, and the conclusion is the same zero count."
+  },
+  "lem_sum_1_is_card": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sum_bound_step2": {
+   "verdict": "same",
+   "reason": "The extra finiteness hypothesis on the zero set follows from analyticity and f(0)=1, and the blueprint's sum already assumes it; the multiplicity is analyticOrderAt.toNat and conj is star."
+  },
+  "lem_sum_ineq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sum_m_rho_1": {
+   "verdict": "same",
+   "reason": "The Lean adds an explicit finiteness hypothesis on the zero set, which the blueprint's finite sum already presupposes; the unused parameter B is simply dropped."
+  },
+  "lem_sum_m_rho_bound": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set, f(0) ≠ 0, and a local factorization h_σ at each zero) all follow from f being analytic on a neighbourhood of the closed unit disc with f(0)=1, so they add no real restriction."
+  },
+  "lem_sum_m_rho_bound_c": {
+   "verdict": "same",
+   "reason": "The extra hypothesis `hfin` (the zero set in the closed R1-disk is finite) follows from analyticity on the closed unit disk together with f(c) ≠ 0, and the blueprint's sum already presupposes it, so the two statements are equivalent."
+  },
+  "lem_sum_m_rho_zeta": {
+   "verdict": "same",
+   "reason": "The Lean adds a finiteness hypothesis on the zero set, but this always holds for zeros of ζ in a bounded disk, so it does not change the claim; multiplicities are expressed via analyticOrderAt.toNat."
+  },
+  "lem_sumempty": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sumrho1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sumrho2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_sumrho2ge": {
+   "verdict": "same",
+   "reason": "The sum runs over the same finite zero set (elided as ⋯.toFinset), with multiplicity given by analyticOrderAt of riemannZeta and the same hypotheses 0<δ<1, assuming the elided set matches Z_{2t}."
+  },
+  "lem_sumrho2ge02": {
+   "verdict": "same",
+   "reason": "Both state that the real part of the sum over zeros in Z_{2t} of multiplicity/(1+δ+2it−ρ) is nonnegative for 0<δ<1; the finset is elided as ⋯ but is presumably the Lean encoding of Z_{2t}, and m_{ρ,ζ} is encoded as analyticOrderAt riemannZeta ρ via toNat."
+  },
+  "lem_three_gt_e": {
+   "verdict": "same",
+   "reason": "Both state 3 > exp(1) over the reals; the Lean as shown is missing the ':' after the theorem name, which looks like an extraction artifact rather than a change in meaning."
+  },
+  "lem_triangleInequality_add": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean covers only the complex triangle inequality and omits the integral version |∫g| ≤ ∫|g| stated in the blueprint."
+  },
+  "lem_triangle_ZFR": {
+   "verdict": "same",
+   "reason": "The Lean adds an explicit finiteness hypothesis on the zero set so that the finite sum makes sense, which the blueprint assumes implicitly; the multiplicities are encoded via analyticOrderAt."
+  },
+  "lem_triangle_ineq": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_triangleineqminus": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_w2t": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_wReIm": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_wposneq0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zRe": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis 0 < δ < 1/9 and holds for every real δ; the inequality is the same."
+  },
+  "lem_zRe2": {
+   "verdict": "different",
+   "reason": "The Lean statement uses the radius 2δ in both hypothesis and conclusion, where the blueprint uses δ/2, and it drops the hypothesis 0 < δ < 1/9."
+  },
+  "lem_zRe3": {
+   "verdict": "different",
+   "reason": "The Lean uses radius 2δ instead of the blueprint's δ/2, and it drops the hypothesis 0 < δ < 1/9; because the center 1-δ+it is tied to δ, rescaling δ does not turn either statement into the other."
+  },
+  "lem_zRe4": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version drops the hypothesis δ < 1/9 and keeps only δ > 0; the conclusion still holds because Re z ≥ 1 − 3δ > 1 − 4δ."
+  },
+  "lem_zero_not_in_Kf": {
+   "verdict": "same",
+   "reason": "Lean assumes f is analytic on the closed unit ball, which is presumably the blueprint's standing assumption behind the definition of K_f; it drops the unused bound R < 1. Both statements say 0 is not a zero of f in K_f(R_1) when f(0) ≠ 0."
+  },
+  "lem_zeros_have_limit_point": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zeta1zetaseriesxy2": {
+   "verdict": "same",
+   "reason": "The Lean sum also includes n=0, but Λ(0)=0 so that term vanishes, and the series converges absolutely for x>1, so tsum matches the blueprint sum."
+  },
+  "lem_zetaAnalyticContinuation": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zetaBound1": {
+   "verdict": "different",
+   "reason": "The Lean version requires Re(s) > 1/10 instead of Re(s) > 0, which is a stronger hypothesis, but it bounds by the norm of the integral rather than the integral of the norm, which is a tighter conclusion, so neither statement implies the other."
+  },
+  "lem_zetaBound2": {
+   "verdict": "lean_weaker",
+   "reason": "Lean assumes Re(s) > 1/10 instead of the blueprint's Re(s) > 0, so it omits the strip 0 < Re(s) ≤ 1/10."
+  },
+  "lem_zetaBound3": {
+   "verdict": "lean_weaker",
+   "reason": "Lean requires Re(s) > 1/10 instead of Re(s) > 0, so it covers only a subset of the blueprint's domain."
+  },
+  "lem_zetaFormula": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zetaFormulaAC": {
+   "verdict": "same",
+   "reason": "Lean uses AnalyticOn rather than AnalyticOnNhd, but T is open, so the two notions coincide; the function and the set match the blueprint."
+  },
+  "lem_zetaLimit": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zetaNfinal": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zetaNsimplified1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zetaNsimplified2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zetaUppBd": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zetaUppBound": {
+   "verdict": "different",
+   "reason": "The Lean statement covers more t (|t| > 2 instead of |t| ≥ 3) but proves a weaker bound (< 10 + 2|t| instead of ≤ 8 + 2|t|), so neither statement implies the other."
+  },
+  "lem_zetaanalS": {
+   "verdict": "same",
+   "reason": "Lean uses AnalyticOn instead of AnalyticOnNhd, but these coincide on the open set S = ℂ \\ {1}."
+  },
+  "lem_zetacenterbd": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zfroms_calc": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zfroms_conditions": {
+   "verdict": "lean_stronger",
+   "reason": "Lean assumes only |t| > 2 instead of |t| ≥ 3, and concludes Re z ∈ [1/2, 3) instead of [1/2, 3], so it implies the blueprint statement but the converse fails."
+  },
+  "lem_zrr1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zrr2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zrr3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_zrr4": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "limit_of_Err_ratio_is_zero": {
+   "verdict": "same",
+   "reason": "The Lean names are shifted (Lean r1, R correspond to blueprint R, R0), and Lean's extra R0 with R < R0 < 1 only restates R < 1; hypotheses and conclusion otherwise match."
+  },
+  "limit_of_S_is_zero": {
+   "verdict": "same",
+   "reason": "With Lean's r1 and R playing the roles of the blueprint's R and R0, the hypotheses match; the extra R0 only adds R < R0 < 1, which is equivalent to R < 1."
+  },
+  "logDerivZeta": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "logDeriv_Bf_is_sum": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3; its extra hypotheses (an unused r with 0 < r < R1, and finiteness of the zero set, which follows from analyticity and f(0)=1) can always be discharged, so it implies the blueprint case."
+  },
+  "logDeriv_Blaschke_is_diff": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3; its extra finiteness hypothesis on the zero set already follows from f being analytic near the closed unit disk with f(0) = 1."
+  },
+  "logDeriv_Blaschke_is_diff_frac": {
+   "verdict": "different",
+   "reason": "The Lean statement allows any R1 in (0,R) rather than R1 = 2R/3, which is more general, but it also adds f(0)=1, assumes the zero set is finite, and proves the identity only for z in the closed ball of radius R1 minus the zeros, so neither statement implies the other."
+  },
+  "logDeriv_def_as_frac": {
+   "verdict": "same",
+   "reason": "Both state the definitional identity logDeriv f z = f'(z)/f(z) at a point where f(z) ≠ 0; Lean assumes only differentiability at z instead of analyticity, but the identity holds by definition, so this does not change the claim."
+  },
+  "logDeriv_denominator": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "logDeriv_fprod_is_sum": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3; its extra hypothesis that the zero set is finite already follows from analyticity and f(0)=1, so it adds no real restriction."
+  },
+  "logDeriv_linear": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "logDeriv_numerator": {
+   "verdict": "lean_weaker",
+   "reason": "The blueprint takes R ∈ ℂ, but the Lean restricts R to ℝ (coerced into ℂ), so it proves only a special case; the nonvanishing hypotheses on R, ρ and the denominator are implicit requirements of the blueprint anyway."
+  },
+  "logDeriv_numerator_pre": {
+   "verdict": "lean_weaker",
+   "reason": "The blueprint takes R ∈ ℂ, but the Lean statement only covers real R (R : ℝ coerced to ℂ), so it proves a special case."
+  },
+  "logDeriv_numerator_rearranged": {
+   "verdict": "lean_weaker",
+   "reason": "The blueprint takes R ∈ ℂ, but the Lean restricts R to ℝ; the added nonzero hypotheses only make explicit what the blueprint's identity needs anyway."
+  },
+  "logDeriv_power_is_mul": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3; its extra finiteness hypothesis on the zero set already follows from the other assumptions (f is analytic on the closed unit disc with f(0) = 1), so it does not weaken the claim."
+  },
+  "logDeriv_prod_is_sum": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3; its explicit finiteness hypothesis on the zero set adds nothing, since that finiteness already follows from analyticity and f(0) = 1."
+  },
+  "logDeriv_prod_is_sum_mul": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement allows any R1 with 0 < R1 < R instead of fixing R1 = (2/3)R; its extra finiteness hypothesis on the zero set follows from analyticity and f(0)=1, so it does not weaken the result."
+  },
+  "logDerivconst": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean theorem drops the hypothesis that g is analytic on a neighbourhood of the closed unit disc and holds for every z ∈ ℂ, so it generalises the blueprint statement."
+  },
+  "logDerivdiv": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "logDerivfunpow": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "logDerivmul": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "logDerivprod": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "log_Bf0_ge_0": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set and the local factorisation data h_σ) are only there to construct B_f; both follow from analyticity and f(0)=1, so they are implicit in the blueprint's use of B_f."
+  },
+  "log_Bf_le_log_B": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (f(0)=1, finitely many zeros, the factorisation data h_σ) are only there to construct B_f; the claim itself, log|B_f(z)| ≤ log B on |z| ≤ R1 given 0 < |B_f| ≤ B there, matches the blueprint."
+  },
+  "log_Bf_le_log_B2": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (f(0)=1, finitely many zeros, the local factorization h_σ) are only the prerequisites needed to define B_f, which the blueprint assumes implicitly; the claim itself matches."
+  },
+  "log_Bf_le_log_B3": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (f(0)=1, finiteness of the zero set, and the factorisation data h_σ) are what B_f needs in order to be defined; the blueprint's B_f carries them implicitly, and the last two hold automatically for such f."
+  },
+  "log_Deriv_Expansion_Zeta": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement assumes only |t| > 2 where the blueprint assumes |t| > 3, so its hypothesis is weaker; the added finiteness hypothesis `hfin` holds automatically (zeros of ζ in a compact disc are finite) and only serves to define the sum."
+  },
+  "log_deriv_id": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean takes `deriv J = deriv B / B` on the r1-ball as a hypothesis instead of deriving it from the lemma's construction of J, and it requires B to be analytic on a strictly larger ball (radius R > R') than the ball where B is nonvanishing; the blueprint needs only analyticity and nonvanishing on the same disc."
+  },
+  "log_deriv_identity": {
+   "verdict": "same",
+   "reason": "Lean takes J abstractly through the properties given by lem:I_is_antiderivative (analytic, J(0)=0, J' = B'/B on the closed R-ball) and adds an intermediate radius R'. Given R<R0, such an R' always exists, so both state the same identity J'B - B' = 0 on the closed R-ball."
+  },
+  "log_deriv_is_analytic": {
+   "verdict": "different",
+   "reason": "The blueprint assumes B ≠ 0 on the closed disc of radius R0 and concludes analyticity of B'/B on that same disc; the Lean assumes non-vanishing only on the smaller closed ball of radius r1 < R' and concludes analyticity only on that smaller ball, so neither statement directly implies the other."
+  },
+  "log_modulus_as_sum": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean requires B to be nonvanishing only on a smaller closed ball of radius R' rather than on the whole closed disk of radius R (the blueprint's R_0), and it holds for any J that is analytic with J(0)=0 and J' = B'/B on the r1-ball, not only for the specific J of lem:I_is_antiderivative."
+  },
+  "log_of_analytic": {
+   "verdict": "same",
+   "reason": "Lean additionally requires B analytic on a larger closed ball of radius R with R' < R < 1, but AnalyticOnNhd on the compact closed ball of radius R0 already gives analyticity on a slightly larger closed ball, so the statements are equivalent."
+  },
+  "modulus_of_B_product_form": {
+   "verdict": "same",
+   "reason": "The Lean replaces the specific J from the earlier lemma with its defining properties (analytic, J(0)=0, J' = B'/B on the inner disk) and uses an extra intermediate radius R' for the non-vanishing hypothesis; both are standard formalisation artifacts that preserve the claim."
+  },
+  "modulus_of_exp_I": {
+   "verdict": "same",
+   "reason": "The Lean version adds a third radius R' for the non-vanishing of B and characterises J by its properties (analytic, J(0)=0, J' = B'/B) rather than by the lemma's construction; these are only setup differences, since |exp(w)| = exp(Re w) holds for every complex w, so both statements are trivially true and equivalent."
+  },
+  "modulus_of_exp_log": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version requires B to be nonzero only on a smaller closed disk of radius R' (with r1 < R' < R), not on the full disk where B is analytic, and it accepts any analytic J with J(0)=0 and J' = B'/B rather than the specific J from the lemma; the blueprint's hypotheses imply these."
+  },
+  "nonzero_if_real_part_positive": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "oneBneq0": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (R1, r, finiteness of zeros, the factorisation data h_σ) only supply the setup needed to define B_f and follow from f being analytic with f(0)=1, so the claim B_f(0)≠0 and 1/B_f(0)≠0 matches."
+  },
+  "one_minus_p_s_neq_0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "p_s_abs_1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "prod_inequality": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version works in NNReal and drops the strict positivity hypothesis 0 < a(p), needing only a p ≤ b p; the blueprint's complex values with 0 < a(p) ≤ b(p) are positive reals, so the blueprint is a special case of the Lean statement."
+  },
+  "prod_of_ratios": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean adds hypotheses absent from the blueprint: every b p is nonzero, and the limits of the products of a and b are nonzero. These hypotheses are needed, since b ≡ 1/2 gives LHS 1/0 = 0 but RHS = 1 in Lean."
+  },
+  "ratio_invs": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "re_Lf_as_diff_of_log_mods": {
+   "verdict": "same",
+   "reason": "The Lean adds 0<r<R1, finiteness of the zeros, and a factorisation function h_σ; these are implicit context or construction data for L_f and B_f, and finiteness follows from analyticity with f(0)=1."
+  },
+  "re_Lf_le_log_B": {
+   "verdict": "same",
+   "reason": "The extra hypotheses (finiteness of the zero set in the disk and the factorization data h_σ) are only parameters needed to define Lf, and both hold automatically for f analytic on the closed unit disk with f(0)=1."
+  },
+  "real_log_of_modulus_difference": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean proof requires B to be nonzero only on the intermediate closed ball of radius R' (with r1 < R' < R), not on the whole analyticity disk as the blueprint assumes. It also accepts any analytic J with J(0)=0 and J' = B'/B rather than the specific J from the lemma, so it implies the blueprint statement by choosing R' between R and R_0."
+  },
+  "real_part_lower_bound": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "real_part_lower_bound2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "real_part_lower_bound3": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "real_part_of_diff": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "real_part_of_diffz": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "rearrange_Lf_deriv": {
+   "verdict": "same",
+   "reason": "The extra hypotheses (finite zero set, local factorisation data h_σ, 0<R1) follow from the blueprint's assumptions or are needed only to define L_f, so the claim is the same."
+  },
+  "rtriangle2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "s_in_D12": {
+   "verdict": "same",
+   "reason": "Reading D_{1/2}(c) as the open disc of radius 1/2 about c, the Lean statement matches the blueprint exactly; if the blueprint meant a closed disc, the Lean would be stronger."
+  },
+  "sigmageq1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "simplify_prod_ratio": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "sumRealLambda": {
+   "verdict": "same",
+   "reason": "The Lean hypothesis x > 1 is the condition under which the blueprint's series converges, so it is implicit there; the n = 0 term vanishes because Λ(0) = 0."
+  },
+  "sum_of_diff": {
+   "verdict": "lean_weaker",
+   "reason": "The blueprint allows an arbitrary finite index set K, but the Lean statement fixes K to be a Finset of ℂ with a, b : ℂ → ℂ, which is a special case (the ρ notation suggests this specialisation was intended)."
+  },
+  "sum_rearranged": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R instead of fixing R1 = 2R/3, and takes z from a closed ball of arbitrary radius r instead of R1; its extra finiteness hypothesis on the zero set already follows from the blueprint's assumptions, so the blueprint statement is a special case."
+  },
+  "target_inequality_setup": {
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (finiteness of the zero set, the local factorisation data h_σ, and 0<R1) all follow from the blueprint's assumptions or are needed only to build L_f, so they do not change the claim."
+  },
+  "thm_BorelCaratheodoryI": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "thm_final_result": {
+   "verdict": "same",
+   "reason": "The statements match; the Lean reads the blueprint's $\\log|t|^2$ as $(\\log|t|)^2$, which is the conventional reading."
+  },
+  "triangle_ineq_sum": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "triangle_inequality_specific": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "z_minus_rho_diff_nonzero": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean allows any R1 with 0 < R1 < R, which includes the blueprint's fixed R1 = (2/3)R; its extra hypothesis that the zero set is finite already follows from the blueprint's hypotheses, since f is analytic on the closed unit disk and f(0) = 1."
+  },
+  "zeroZ": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zerofree": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean version requires only |Im s| > 2 rather than |t| > 3; its extra restriction to the critical strip 0 < Re s < 1 can be removed: the Re s ≤ 0 case holds trivially because c/log(|t|+2) < 1, and the Re s ≥ 1 case follows from Mathlib's nonvanishing of ζ on Re s ≥ 1."
+  },
+  "zerosetKfR": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta1zetaseries": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta1zetaseriesxy": {
+   "verdict": "same",
+   "reason": "The Lean sum starts at n=0, but Λ(0)=0, and for x>1 the series converges absolutely, so tsum agrees with the blueprint's series."
+  },
+  "zeta32lower": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta32lower_log": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta32upper": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean requires only |t| > 2 instead of |t| > 3 and concludes the strict bound ‖ζ(s)‖ < b|t| instead of ≤, so it implies the blueprint statement but not conversely."
+  },
+  "zeta32upper_pre": {
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement needs only |t| > 2 instead of |t| ≥ 3 and concludes a strict inequality < b|t| instead of ≤, so it implies the blueprint statement but not conversely."
+  },
+  "zeta332pos": {
+   "verdict": "lean_weaker",
+   "reason": "The Lean only asserts that the norm of the complex ratio is positive, i.e. that the ratio is nonzero; the blueprint asserts that the (real) ratio itself is positive."
+  },
+  "zetaEulerprod": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zetaPartialSum": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta_low_332": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta_lower_bound": {
+   "verdict": "same",
+   "reason": "ζ(3) and ζ(3/2) are positive reals, so the norm of their quotient equals ζ(3)/ζ(3/2), and the cast (3:ℝ)/2 is just 3/2."
+  },
+  "zeta_ratio_at_3_2": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta_ratio_identity": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta_ratio_prod": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zeta_ratios": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zetaanalOnD1c_general": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zetaanalOnnot1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zetacnot0": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zetadiffAtnot1": {
+   "verdict": "same",
+   "reason": ""
+  },
+  "zetapos": {
+   "verdict": "same",
+   "reason": ""
+  }
+ },
+ "decoy": {
+  "lem_modulus_of_integrand_product3": {
+   "other": "lem_modulus_of_product",
+   "verdict": "lean_weaker",
+   "reason": "The Lean statement drops z and the denominator (r'e^{it}-z)^2, proving only the numerator identity ‖f(w)·w‖ = r'‖f(w)‖ for w = r'e^{it}; the blueprint's quotient identity yields this by multiplying through by the nonzero denominator, but the Lean says nothing about the quotient."
+  },
+  "lem_prod_ineq": {
+   "other": "lem_rhoYzero",
+   "verdict": "different",
+   "reason": "The blueprint states that elements of the set Y_t(δ) are zeros of ζ, while the Lean theorem is an unrelated monotonicity inequality for finite products of nonnegative reals."
+  },
+  "Rezeta1zetaseries": {
+   "other": "lem_casq2",
+   "verdict": "different",
+   "reason": "The blueprint states an elementary real-number algebraic identity, while the Lean theorem expresses the real part of the negative logarithmic derivative of zeta as a von Mangoldt cosine series, so the two are unrelated."
+  },
+  "lem_casq": {
+   "other": "lem_eacosalog",
+   "verdict": "different",
+   "reason": "The blueprint states that the real part of e^{-iy log n} equals cos(-y log n), whereas the Lean theorem is the algebraic identity (c - a)^2 = a^2 - 2ac + c^2, which is unrelated."
+  },
+  "lem_zetacenterbd": {
+   "other": "If_diff_linearity",
+   "verdict": "different",
+   "reason": "The blueprint decomposes I_f(z+h)-I_f(z) into real and imaginary path integrals for an analytic f, while the Lean bounds the norm of ζ'/ζ at σ+it by its value at σ for σ ≥ 3/2; the two concern unrelated claims."
+  },
+  "lem_triangle_ZFR": {
+   "other": "lem_r_prime_is_intermediate",
+   "verdict": "different",
+   "reason": "The blueprint states the midpoint inequality r < (r+R)/2 < R, while the Lean proves a triangle-inequality bound on a sum over zeta zeros, which is an unrelated claim."
+  },
+  "lem_nonnegative_product9": {
+   "other": "lem_circleDR",
+   "verdict": "different",
+   "reason": "The blueprint states that a point in the closed disk but outside the open disk has modulus R, whereas the Lean proves |w|/|2M - w| ≤ 1 when Re w ≤ M, which is an unrelated claim."
+  },
+  "lem_floorNisN": {
+   "other": "zeta_ratio_at_3_2",
+   "verdict": "different",
+   "reason": "The blueprint states an Euler-product identity for ζ(3)/ζ(3/2), while the Lean theorem only states that the floor of a natural number cast is itself."
+  },
+  "lem_sum_m_rho_bound_c": {
+   "other": "lem_sumReal",
+   "verdict": "different",
+   "reason": "The blueprint states that the real part of a convergent complex series equals the series of real parts, while the Lean theorem is a Jensen-type bound on the number of zeros of an analytic function in a disk, so the two are unrelated claims."
+  },
+  "lem_logt22logt": {
+   "other": "lem_BCI",
+   "verdict": "different",
+   "reason": "The Lean states log(t^2) = 2 log t for t ≥ 2, unrelated to the Borel–Carathéodory bound in the blueprint."
+  },
+  "zeta1zetaseriesxy": {
+   "other": "lem_simplify_final_bound",
+   "verdict": "different",
+   "reason": "The blueprint is a real inequality about 4(R+r)^2M/(R-r)^3 < 16R^2M/(R-r)^3, while the Lean states the Dirichlet series identity -ζ'/ζ(s) = Σ Λ(n) n^{-s} for Re s > 1."
+  },
+  "lem_Z1splitge3": {
+   "other": "lem_floorUdecomp",
+   "verdict": "different",
+   "reason": "The blueprint states the floor/fractional-part identity, but the Lean theorem bounds the real part of a sum over zeta zeros near t from below by 1/(1+delta-sigma), which is an unrelated claim."
+  },
+  "lem_zetaLimit": {
+   "other": "lem_g_boundary_bound0",
+   "verdict": "different",
+   "reason": "The blueprint bounds |f_M(z)| on |z|=R for an analytic f with bounded real part, while the Lean theorem gives the Dirichlet series formula for riemannZeta on Re s > 1, which is an unrelated statement."
+  },
+  "lem_BCII": {
+   "other": "lem_mod_lower_bound_1",
+   "verdict": "different",
+   "reason": "The blueprint states a product of (3/2)^{m_rho} over zeros is at least 1, while the Lean theorem is a Borel–Carathéodory-type bound on ‖deriv L z‖; the two are unrelated claims."
+  },
+  "lem_eacosalog2": {
+   "other": "lem_bound_after_substitution",
+   "verdict": "different",
+   "reason": "The blueprint states an inequality bounding 2(r')^2M/((R-r')(r'-r)^2), while the Lean theorem states that the real part of n^(-iy) equals cos(-y log n), a different claim."
+  },
+  "lem_BfCf": {
+   "other": "lem_g_interior_bound",
+   "verdict": "different",
+   "reason": "The Lean states a defining identity for Bf (a Blaschke-product quotient with f(0) ≠ 0 and finitely many zeros), while the blueprint bounds |f_M(z)| ≤ 1/R under f(0)=0 and Re f ≤ M."
+  },
+  "diff_If_w_z": {
+   "other": "lem_rtriangle7",
+   "verdict": "different",
+   "reason": "The blueprint is an elementary inequality bounding |F| by 2Mr/(R-r), while the Lean theorem is about the difference of taxicab primitives of an analytic function equaling a horizontal line integral."
+  },
+  "lem_bl_num_nonzero": {
+   "other": "lem_T_isPreconnected",
+   "verdict": "different",
+   "reason": "The blueprint claims a set {s ≠ 1, Re s > 1/10} is preconnected, while the Lean states that a Blaschke-type product over the zeros of f is nonzero, which is an unrelated claim."
+  },
+  "logDeriv_prod_is_sum_mul": {
+   "other": "lem_casq",
+   "verdict": "different",
+   "reason": "The blueprint is the algebraic identity (c-a)^2 = a^2-2ac+c^2, while the Lean theorem states that the log-derivative of a finite Blaschke-type product over the zeros of f equals a weighted sum of log-derivatives."
+  },
+  "lem_Bf_off_K": {
+   "other": "Z0boundRe_const2",
+   "verdict": "different",
+   "reason": "The blueprint bounds Re(-Z(1+δ)) - 1/δ by a constant, whereas the Lean declaration is an explicit product formula for the Blaschke-type function Bf off the zero set; they concern unrelated statements."
+  },
+  "lem_frho_zero": {
+   "other": "lem_341seriesConverge",
+   "verdict": "different",
+   "reason": "The blueprint asserts convergence of a von Mangoldt Dirichlet series, while the Lean theorem states that a point in a zero set of an analytic function f is a zero of f, an unrelated claim."
+  },
+  "exp_I_at_zero": {
+   "other": "lem_partialSumIsZetaN",
+   "verdict": "different",
+   "reason": "The blueprint expresses the partial zeta sum zeta_N(s) as a sum of a_n f(n) with f(u)=u^{-s}, a_n=1, while the Lean theorem states exp(J 0)=1 for a complex function J with J(0)=0, which has nothing to do with zeta sums."
+  },
+  "abs_zeta_prod_prime": {
+   "other": "DiffAtallanalOnNhd",
+   "verdict": "different",
+   "reason": "The blueprint says a function differentiable at every point of an open set is analytic there, while the Lean theorem gives an Euler product formula for |ζ(s)| when Re s > 1."
+  },
+  "lem_ineqmultr": {
+   "other": "lem_cos2t",
+   "verdict": "different",
+   "reason": "The blueprint states the double-angle identity cos(2θ) = 2cos(θ)^2 − 1, while the Lean theorem states monotonicity of division by a positive real (a ≤ b ⇒ a/c ≤ b/c), an unrelated claim."
+  },
+  "lem_sum_1_is_card": {
+   "other": "ballDR",
+   "verdict": "different",
+   "reason": "The blueprint defines the open disk D_R in ℂ, while the Lean theorem states that summing 1 over a Finset equals its cardinality, which is unrelated."
+  },
+  "real_log_of_modulus_difference": {
+   "other": "lem_ExtrValThm",
+   "verdict": "different",
+   "reason": "The blueprint states the extreme value theorem for |g| on a compact set, while the Lean theorem is about the real part of a logarithmic primitive J of B'/B equaling log|B z| - log|B 0| on a closed ball."
+  },
+  "f_M": {
+   "other": "lem_modulus_of_product3",
+   "verdict": "different",
+   "reason": "The blueprint states an inequality bounding r'|f(r'e^{it})|/|r'e^{it}-z|^2 by r'|f(r'e^{it})|/(r'-r)^2, while the Lean declaration defines an auxiliary function f_M(z) = (f(z)/z or f'(0))/(2M - f(z)) and states no inequality."
+  },
+  "lem_logDerivZetalogt0": {
+   "other": "exp_I_at_zero",
+   "verdict": "different",
+   "reason": "The blueprint says exp(J(0)) = 1 for the antiderivative J of a nonvanishing analytic B, while the Lean declaration bounds the logarithmic derivative of the Riemann zeta function by C·log²|t| near the line Re s = 1, which is a different statement."
+  },
+  "lem_realnx": {
+   "other": "lem_mod_of_pos_real",
+   "verdict": "different",
+   "reason": "The blueprint states |x| = x for positive real x, while the Lean states nonnegativity of Λ(n)·n^(-x) for n ≥ 1 and x ≥ 1, an unrelated claim."
+  },
+  "lem_g_at_rR": {
+   "other": "lem_analAtOnOn",
+   "verdict": "different",
+   "reason": "The blueprint is about extending analyticity from the punctured closed disk plus the origin to the whole closed disk, while the Lean theorem is a bound ‖f z‖/r/‖2M − f z‖ ≤ 1/R for a Borel–Carathéodory-type function, which is an unrelated claim."
+  },
+  "lem_RrFpos": {
+   "other": "lem_DRez6dz",
+   "verdict": "different",
+   "reason": "The Lean states that (R - r)·‖F‖ ≥ 0 for real r < R, which is unrelated to the blueprint's lower bound Re(z) ≥ 1 − 6δ(z) on a disc near 1 + it."
+  },
+  "oneBneq0": {
+   "other": "lem_sum_ineq",
+   "verdict": "different",
+   "reason": "The blueprint states monotonicity of finite sums, while the Lean theorem asserts that a Blaschke-type product Bf evaluated at 0 and its inverse are nonzero."
+  },
+  "lem_rhoYzero": {
+   "other": "lem_identity_theorem",
+   "verdict": "different",
+   "reason": "The blueprint is the identity theorem for analytic functions on the closed disk, while the Lean states that riemannZeta vanishes at points of a set Yt t δ, which is a different claim."
+  },
+  "logDeriv_Bf_is_sum": {
+   "other": "logDeriv_numerator_rearranged",
+   "verdict": "different",
+   "reason": "The blueprint states a simple algebraic identity for a single Blaschke factor term, while the Lean theorem decomposes the logarithmic derivative of Bf as logDeriv f plus the logDeriv of a product of Blaschke factors, which is a different claim."
+  },
+  "lem_casq2": {
+   "other": "Z0boundRe",
+   "verdict": "different",
+   "reason": "The Lean states an algebraic identity (c-a)^2 - a^2 = c(c-2a), whereas the blueprint asserts the asymptotic Re(-Z(1+δ)) = 1/δ + O(1)."
+  },
+  "ZetaZeroFree_p": {
+   "other": "Z341bounds_const",
+   "verdict": "different",
+   "reason": "Blueprint is an explicit inequality on -ζ'/ζ at 1+δ, 1+δ+it, 1+δ+2it given a zero σ+it, while the Lean states the zero-free region ζ(σ+it)≠0 for 1-A/log|t| ≤ σ < 1."
+  },
+  "modulus_of_B_product_form": {
+   "other": "lem_AnalCont",
+   "verdict": "different",
+   "reason": "The blueprint states that an analytic function on the closed disc is continuous, while the Lean theorem states a product formula |B(z)| = |B(0)|·|exp(J(z))| for a nonvanishing B with logarithmic derivative J, which is an unrelated claim."
+  },
+  "H_at_zero": {
+   "other": "lem_Ksumempty",
+   "verdict": "different",
+   "reason": "The blueprint claims a sum over zeta zeros near 1-δ_t+it vanishes, while the Lean states an auxiliary analytic function H evaluated at 0 equals 1/B(0), which is an unrelated claim."
+  },
+  "deltaz": {
+   "other": "lem_analprodTDR",
+   "verdict": "different",
+   "reason": "The blueprint states that a product of analytic functions is analytic on a punctured disk, while the Lean declaration defines a real-valued function deltaz(z) = (zerofree_constant/20)/log(|Im z|+2), which is unrelated."
+  },
+  "lem_nonnegative_product3": {
+   "other": "lem_coseveny",
+   "verdict": "different",
+   "reason": "The blueprint states evenness of cosine, cos(-y log n) = cos(y log n), while the Lean proves the norm inequality ‖2M - w‖² - ‖w‖² ≥ 0 for Re w ≤ M, which is an unrelated claim."
+  },
+  "Bf0_not_zero": {
+   "other": "lem_1delsigReal2",
+   "verdict": "different",
+   "reason": "The blueprint states that the real part of the real number 1/(1+δ-σ) is itself, while the Lean theorem asserts that the Blaschke-type function Bf is nonzero at 0, which is an unrelated claim."
+  },
+  "lem_zRe3": {
+   "other": "lem_sum_m_rho_bound",
+   "verdict": "different",
+   "reason": "The Lean theorem bounds the real part of a point near 1-δ+it, which has nothing to do with the blueprint's Jensen-type bound on the zero count of f in the disc of radius R_1."
+  },
+  "lem_integralBoundValue": {
+   "other": "inequality_reversal",
+   "verdict": "different",
+   "reason": "The blueprint states the inequality x ≤ M ⇒ 2M−x ≥ M, while the Lean declaration computes the improper integral ∫_{1}^{∞} u^{-Re s - 1} du = 1/Re s; these are unrelated claims."
+  },
+  "lem_analmono": {
+   "other": "lem_bl_num_nonzero",
+   "verdict": "different",
+   "reason": "The Lean declaration is a generic analyticity-restriction lemma (AnalyticOn on S implies AnalyticOn on subset T) and says nothing about the nonvanishing of the Blaschke-type product over zeros in the closed disk of radius R1."
+  },
+  "lem_inDR": {
+   "other": "lem_logt22logt",
+   "verdict": "different",
+   "reason": "The blueprint states log(t^2) = 2 log t for t ≥ 2, while the Lean theorem says points in the closure of the disk ballDR R have norm at most R; the two are unrelated claims."
+  },
+  "ZetaZerosNearPoint": {
+   "other": "lem_ordernatcast2",
+   "verdict": "different",
+   "reason": "The blueprint states a lemma that f(z)/z is analytic at 0 when f(0)=0, but the Lean declaration defines a set of zeta zeros near 3/2 + it, which is an unrelated object."
+  },
+  "lem_Re1deltatge": {
+   "other": "lem_rhoYzero",
+   "verdict": "different",
+   "reason": "The blueprint concludes ζ(ρ₁)=0, while the Lean concludes Re(1+δ+it−ρ₁) ≥ δ (i.e. Re ρ₁ ≤ 1), which is a different statement."
+  },
+  "s_in_D12": {
+   "other": "zeroZ",
+   "verdict": "different",
+   "reason": "The blueprint defines the set of zeta zeros, while the Lean declaration is an unrelated geometric lemma placing 1+δ+it in the ball of radius 1/2 about 3/2+it."
+  },
+  "lem_ZFRnotK": {
+   "other": "logDeriv_denominator",
+   "verdict": "different",
+   "reason": "The blueprint states logDeriv(z-ρ) = 1/(z-ρ), but the Lean theorem says points in a strip near Re = 1 are not zeros of ζ in a disk set zerosetKfRc, which is an unrelated claim."
+  },
+  "lem_abszrhodeltanot0": {
+   "other": "ratio_invs",
+   "verdict": "different",
+   "reason": "The blueprint is an algebraic identity (1-z^2)^{-1}/(1-z)^{-1} = (1+z)^{-1} for |z|<1, while the Lean theorem states that ‖z-ρ‖>0 for zeros ρ of the Riemann zeta function in a disk and z in a strip, which is an unrelated claim."
+  },
+  "lem_Bf_bounded_in_disk_from_boundary": {
+   "other": "lem_Contra_finiteKR",
+   "verdict": "different",
+   "reason": "The blueprint asserts finiteness of the zero set K_f(R), while the Lean theorem assumes that finiteness and instead proves that a boundary bound on Bf extends to the closed disk of radius R."
+  },
+  "log_deriv_id": {
+   "other": "lem_invReSbound",
+   "verdict": "different",
+   "reason": "The blueprint is a real-number inequality (1/Re(s) ≤ 2 when 1/2 ≤ Re(s) < 3), while the Lean theorem concerns analytic functions B, J on discs with J' = B'/B and concludes J'·B = B'; they are unrelated claims."
+  },
+  "lem_rr11": {
+   "other": "lem_zetaFormulaAC",
+   "verdict": "different",
+   "reason": "The Lean proves the trivial real inequality r' - r > 0 from r < r', which has nothing to do with the analyticity of F on T."
+  },
+  "def_If_z": {
+   "other": "zeta_low_332",
+   "verdict": "different",
+   "reason": "The blueprint states a lower bound on |ζ(3/2+it)|, but the Lean declaration is a definitional unfolding of a taxicab-path integral If_taxicab of an analytic function f, which has nothing to do with the zeta function."
+  },
+  "blaschke_pow_diff_nonzero": {
+   "other": "lem_MaxModP",
+   "verdict": "different",
+   "reason": "The blueprint is a maximum modulus principle, while the Lean theorem states that a Blaschke-factor power is nonzero and differentiable away from the zero set, which is an unrelated claim."
+  },
+  "lem_g_on_boundaryz": {
+   "other": "cauchy_rearrangement_step1",
+   "verdict": "different",
+   "reason": "The blueprint states a contour-integral identity for f over horizontal/vertical segments, while the Lean theorem computes the norm of the auxiliary function f_M as ‖f z / z‖ / ‖2M - f z‖; the two statements are about unrelated claims."
+  },
+  "lem_zetaUppBd": {
+   "other": "zeta_low_332",
+   "verdict": "different",
+   "reason": "The blueprint asserts a positive lower bound on |ζ(3/2+it)|, while the Lean gives an upper bound ‖ζ(z)‖ < 8 + 2|Im z| for 1/2 ≤ Re z < 3 and |Im z| ≥ 1, which is an unrelated claim."
+  },
+  "lem_wReIm": {
+   "other": "lem_seriesPos",
+   "verdict": "different",
+   "reason": "The blueprint states nonnegativity of a convergent series with nonnegative terms, while the Lean theorem states the decomposition w = re w + i·im w of a complex number."
+  },
+  "final_ineq2": {
+   "other": "lem_DRcompact",
+   "verdict": "different",
+   "reason": "The blueprint states that the closed ball of radius R>0 is compact. The Lean theorem is an unrelated logarithmic-derivative bound for an analytic function minus the sum over its zeros."
+  },
+  "lem_final_bound_on_circle0": {
+   "other": "zeta32lower_log",
+   "verdict": "different",
+   "reason": "The blueprint bounds log(1/|ζ(3/2+it)|) uniformly in t, while the Lean is a Borel–Carathéodory-type bound on ‖f z‖ for an analytic f with f(0)=0 and bounded real part; the two are unrelated statements."
+  }
+ },
+ "planted": {
+  "lem_modulus_of_integrand_product3": {
+   "mutant": "(f : ℂ → ℂ) (R_analytic : ℝ) (r_z : ℝ) (r_int : ℝ) (t : ℝ) (hf_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (1 : ℂ) R_analytic ⊆ U ∧ DifferentiableOn ℂ f U) (h_r_z_pos : (0 : ℝ) < r_z) (h_r_z_lt_r_int : r_z < r_int) (h_r_int_lt_R_analytic : r_int < R_analytic) : ‖f (↑r_int * Complex.exp (I * ↑t)) * (↑r_int * Complex.exp (I * ↑t))‖ = r_int * ‖f (↑r_int * Complex.exp (I * ↑t))‖",
+   "verdict": "different",
+   "reason": "The Lean analyticity hypothesis is on `Metric.closedBall (1 : ℂ) R_analytic`, a disc centred at 1, whereas the blueprint assumes analyticity on |z| ≤ R, centred at 0; neither hypothesis implies the other, although the conclusion is the same identity and holds for any f once r' > 0."
+  },
+  "lem_prod_ineq": {
+   "mutant": "(ι : Type u_1) (K : Finset ι) (a : ι → ℝ) (b : ι → ℝ) (h_nonneg : ∀ ρ ∈ K, (1 : ℝ) ≤ a ρ) (h_le : ∀ ρ ∈ K, a ρ ≤ b ρ) : ∏ ρ ∈ K, a ρ ≤ ∏ ρ ∈ K, b ρ",
+   "verdict": "lean_weaker",
+   "reason": "The Lean hypothesis h_nonneg requires 1 ≤ a ρ rather than the blueprint's 0 ≤ a ρ, so it covers only a special case."
+  },
+  "Rezeta1zetaseries": {
+   "mutant": "(x : ℝ) (y : ℝ) : (-logDerivZeta (↑x + ↑y * I)).re = ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n * ↑n ^ (-x) * Real.cos (y * Real.log ↑n)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean theorem drops the hypothesis x > 1 and asserts the identity for all real x; this formally implies the blueprint but is likely false for x ≤ 1, where the tsum is not summable and so evaluates to 0."
+  },
+  "lem_casq": {
+   "mutant": "(a : ℝ) (c : ℝ) : (c - a) ^ (3 : ℕ) = a ^ (2 : ℕ) - (2 : ℝ) * a * c + c ^ (2 : ℕ)",
+   "verdict": "different",
+   "reason": "The Lean statement uses exponent 3 on the left, (c - a)^3, while the blueprint has (c - a)^2; the Lean claim is false in general and is a different claim from the blueprint identity."
+  },
+  "lem_triangle_ZFR": {
+   "mutant": "(t : ℝ) (ht : |t| > (3 : ℝ)) (z : ℂ) : let c := (3 / 2 : ℂ) + I * ↑t;\n∃ (hfin : (zerosetKfRc (5 / 6 : ℝ) c riemannZeta).Finite),\n  (1 : ℝ) - deltaz_t t ≤ z.re ∧ z.re ≤ (3 / 2 : ℝ) ∧ z.im = t →\n    ‖∑ ρ ∈ hfin.toFinset, ↑(analyticOrderAt riemannZeta ρ).toNat / (z - ρ)‖ ≤\n      ∑ ρ ∈ hfin.toFinset, ↑(analyticOrderAt riemannZeta ρ).toNat / ‖z - ρ‖",
+   "verdict": "same",
+   "reason": "The Lean also asserts that the zero set is finite, but the blueprint already assumes this so that the sum is defined; the hypotheses and the triangle inequality with multiplicities otherwise match."
+  },
+  "lem_nonnegative_product9": {
+   "mutant": "(M : ℝ) (w : ℂ) (hM : M > (0 : ℝ)) (hw_re_le_M : w.re ≤ M) : ‖w‖ / ‖(2 : ℂ) * ↑M - w‖ < (1 : ℝ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean conclusion is strict (< 1) where the blueprint has ≤ 1, so the Lean implies the blueprint; the strict version is false when Re w = M (e.g. w = M gives ratio exactly 1), so the Lean statement as written is unprovable."
+  },
+  "lem_floorNisN": {
+   "mutant": "(N : ℕ) : ⌊↑N⌋₊ = N",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement holds for every natural N, including N = 0, so it drops the blueprint's hypothesis N ≥ 1."
+  },
+  "lem_sum_m_rho_bound_c": {
+   "mutant": "(B : ℝ) (R : ℝ) (R1 : ℝ) (hB : (1 : ℝ) < B) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < (1 : ℝ)) (f : ℂ → ℂ) (c : ℂ) (h_f_nonzero_at_zero : f c ≠ (0 : ℂ)) (hf_le_B : ∀ z ∈ Metric.closedBall c R, ‖f z‖ ≤ B) (hfin : (zerosetKfRc R1 c f).Finite) : ∑ ρ ∈ hfin.toFinset, ↑(analyticOrderAt f ρ).toNat ≤ Real.log (B / ‖f c‖) / Real.log (R / R1)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis that f is AnalyticOnNhd the closed unit disk around c and instead assumes the zero set is finite; that finiteness already follows from the blueprint's hypotheses, so the Lean implies the blueprint, though without analyticity the Lean claim looks false (e.g. a piecewise f with a high-order zero inside the R1-disk)."
+  },
+  "lem_logt22logt": {
+   "mutant": "(t : ℝ) (_ht : t ≥ (3 : ℝ)) : Real.log (t ^ (2 : ℕ)) = (2 : ℝ) * Real.log t",
+   "verdict": "lean_weaker",
+   "reason": "The Lean theorem assumes t ≥ 3 while the blueprint assumes only t ≥ 2, so it covers a strict subset of the blueprint's cases."
+  },
+  "zeta1zetaseriesxy": {
+   "mutant": "(x : ℝ) (y : ℝ) (hx : (1 : ℝ) ≤ x) : -logDerivZeta (↑x + ↑y * I) = ∑' (n : ℕ), ↑(ArithmeticFunction.vonMangoldt n) * ↑n ^ (-(↑x + ↑y * I))",
+   "verdict": "lean_stronger",
+   "reason": "The Lean hypothesis is `1 ≤ x` where the blueprint requires `x > 1`, so the Lean covers more cases; at x = 1 the series is not summable (the tsum is 0), so the Lean statement is likely false there."
+  },
+  "lem_Z1splitge3": {
+   "mutant": "(delta : ℝ) (hdelta : delta > (0 : ℝ)) (hdelta_lt_1 : delta ≤ (1 : ℝ)) (sigma : ℝ) (t : ℝ) (rho : ℂ) (h_rho_eq : rho = ↑sigma + ↑t * Complex.I) (h_rho_in_zeroZ : rho ∈ zeroZ) (h_rho_in_Zt : rho ∈ ZetaZerosNearPoint t) : (∑ rho1 ∈ ⋯.toFinset, ↑(analyticOrderAt riemannZeta rho1).toNat / ((1 : ℂ) + ↑delta + ↑t * Complex.I - rho1)).re ≥\n  (1 : ℝ) / ((1 : ℝ) + delta - sigma)",
+   "verdict": "different",
+   "reason": "The Lean adds the hypothesis rho ∈ ZetaZerosNearPoint t (ρ ∈ Z_t), which the blueprint does not state, while relaxing δ < 1 to δ ≤ 1; one change narrows the statement and the other widens it, so neither implies the other unless ρ ∈ Z_t follows automatically from Im ρ = t."
+  },
+  "lem_zetaLimit": {
+   "mutant": "(s : ℂ) : riemannZeta s = ∑' (n : ℕ), if n = (0 : ℕ) then (0 : ℂ) else ↑n ^ (-s)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis Re(s) > 1, so it claims the identity for all s; that makes it false (e.g. at s = 0 the series is not summable, so tsum = 0 while ζ(0) = -1/2)."
+  },
+  "lem_BCII": {
+   "mutant": "(L : ℂ → ℂ) (r : ℝ) (M : ℝ) (r₁ : ℝ) (hr_pos : (0 : ℝ) < r) (hM_pos : (0 : ℝ) ≤ M) (hr₁_pos : (0 : ℝ) < r₁) (hr₁_lt_r : r₁ < r) (hL_domain : ∃ (U : Set ℂ), IsOpen U ∧ Metric.closedBall (0 : ℂ) r ⊆ U ∧ DifferentiableOn ℂ L U) (hL0 : L (0 : ℂ) = (0 : ℂ)) (hre_L_le_M : ∀ w ∈ Metric.closedBall (0 : ℂ) r, (L w).re ≤ M) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r₁) : ‖deriv L z‖ ≤ (16 : ℝ) * M * r ^ (2 : ℕ) / (r - r₁) ^ (3 : ℕ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis r < 1 and relaxes M > 0 to M ≥ 0, so it covers more cases than the blueprint with the same conclusion."
+  },
+  "lem_eacosalog2": {
+   "mutant": "(n : ℕ) (hn : n > (1 : ℕ)) (y : ℝ) : (↑n ^ (-↑y * Complex.I)).re = Real.cos (-y * Real.log ↑n)",
+   "verdict": "lean_weaker",
+   "reason": "The Lean hypothesis is n > 1, while the blueprint allows n ≥ 1, so the case n = 1 is excluded."
+  },
+  "lem_BfCf": {
+   "mutant": "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < (1 : ℝ)) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_nonzero_at_zero : f (0 : ℂ) ≠ (0 : ℂ)) (h_σ : ℂ → ℂ → ℂ) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) R \\ zerosetKfR R1 ⋯ f) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic h_f_nonzero_at_zero h_finite_zeros h_σ z =\n  (f z * ∏ ρ ∈ h_finite_zeros.toFinset, (↑R - star ρ * z / ↑R) ^ (analyticOrderAt f ρ).toNat) /\n    ∏ ρ ∈ h_finite_zeros.toFinset, (z - ρ) ^ (analyticOrderAt f ρ).toNat",
+   "verdict": "same",
+   "reason": ""
+  },
+  "diff_If_w_z": {
+   "mutant": "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (hR0_lt_one : R0 < (1 : ℝ)) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r1) (hzh : z + h ∈ Metric.closedBall (0 : ℂ) r1) (hw : ↑(z + h).re + Complex.I * ↑z.im ∈ Metric.closedBall (0 : ℂ) r1) : let w := ↑(z + h).re + Complex.I * ↑z.im;\nIf_taxicab hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf ⟨w, hw⟩ -\n    If_taxicab hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf ⟨z, hz⟩ =\n  ∫ (t : ℝ) in z.re..(z + h).re, f (↑t + Complex.I * ↑z.im)",
+   "verdict": "same",
+   "reason": "Lean's r1 < R < R0 < 1 plays the role of the blueprint's R < R0, and the extra hypothesis hw (w in the closed r1-ball) is needed only for I_f(w) to be defined on that disk, which the blueprint implicitly assumes."
+  },
+  "lem_bl_num_nonzero": {
+   "mutant": "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < (2 : ℝ)) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_nonzero_at_zero : f (0 : ℂ) ≠ (0 : ℂ)) (h_finite_zeros : (zerosetKfR R1 ⋯ f).Finite) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) R1 \\ zerosetKfR R1 ⋯ f) : ∏ ρ ∈ h_finite_zeros.toFinset, (↑R - star ρ * z / ↑R) ^ (analyticOrderAt f ρ).toNat ≠ (0 : ℂ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean version weakens the hypotheses to R < 2 and f(0) ≠ 0, where the blueprint has R < 1 and f(0) = 1; its extra finiteness assumption on the zero set already follows from the blueprint's hypotheses, so the Lean statement implies the blueprint's."
+  },
+  "lem_Bf_off_K": {
+   "mutant": "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < (1 : ℝ)) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_nonzero_at_zero : f (0 : ℂ) ≠ (0 : ℂ)) (h_σ : ℂ → ℂ → ℂ) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) R \\ zerosetKfR R1 ⋯ f) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic h_f_nonzero_at_zero h_finite_zeros h_σ z =\n  f z * ∏ ρ ∈ h_finite_zeros.toFinset, ((↑R - star ρ * z / ↑R) / (z - ρ)) ^ (analyticOrderAt f ρ).toNat",
+   "verdict": "same",
+   "reason": ""
+  },
+  "lem_frho_zero": {
+   "mutant": "(R : ℝ) (R1 : ℝ) (hR1_pos : (1 : ℝ) < R1) (hR1_lt_R : R1 < R) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (ρ : ℂ) (h_rho_in_KfR1 : ρ ∈ zerosetKfR R1 ⋯ f) : f ρ = (0 : ℂ)",
+   "verdict": "different",
+   "reason": "The blueprint assumes 0 < R1 < R < 1, but the Lean hypotheses require 1 < R1 < R, so the two cover disjoint parameter ranges and neither statement implies the other."
+  },
+  "exp_I_at_zero": {
+   "mutant": "(r1 : ℝ) (R' : ℝ) (R : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R' : r1 < R') (hR'_lt_R : R' < R) (hR_lt_one : R < (1 : ℝ)) (B : ℂ → ℂ) (hB : AnalyticOnNhd ℂ B (Metric.closedBall (0 : ℂ) R)) (hB_ne_zero : ∀ z ∈ Metric.closedBall (0 : ℂ) R', B z ≠ (0 : ℂ)) (J : ℂ → ℂ) (hJ : AnalyticOnNhd ℂ J (Metric.closedBall (0 : ℂ) r1)) (hJ_zero : J (0 : ℂ) = (0 : ℂ)) (hJ_deriv : ∀ z ∈ Metric.closedBall (0 : ℂ) r1, deriv J z = deriv B z / B z) : Complex.exp (J (1 : ℂ)) = (1 : ℂ)",
+   "verdict": "different",
+   "reason": "The Lean conclusion is `Complex.exp (J 1) = 1`, evaluating J at 1 (outside the ball of radius r1 < 1 where J is constrained), whereas the blueprint claims exp(J(0)) = 1."
+  },
+  "abs_zeta_prod_prime": {
+   "mutant": "(s : ℂ) : ‖riemannZeta s‖ = ∏' (p : ℙ), ‖(1 : ℂ) - ↑↑p ^ (-s)‖⁻¹",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement omits the hypothesis Re(s) > 1 and claims the identity for every s ∈ ℂ; that is false (at s = 0 the left side is 1/2 and the right side is 0), so it cannot be proved as stated."
+  },
+  "lem_ineqmultr": {
+   "mutant": "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (1 : ℝ) ≤ a) (hab : a ≤ b) : a / c ≤ b / c",
+   "verdict": "lean_weaker",
+   "reason": "Lean assumes 1 ≤ a instead of the blueprint's 0 ≤ a, so it covers only a special case."
+  },
+  "lem_sum_1_is_card": {
+   "mutant": "(ι : Type u_1) (K : Finset ι) : ∑ x ∈ K, (2 : ℝ) = ↑K.card",
+   "verdict": "different",
+   "reason": "The Lean sums the constant 2 rather than 1, so it claims 2·|K| = |K|, which is false for nonempty K and is not the blueprint's ∑ 1 = |S|."
+  },
+  "lem_realnx": {
+   "mutant": "(n : ℕ) (x : ℝ) (_hx : x ≥ (1 : ℝ)) : ArithmeticFunction.vonMangoldt n * ↑n ^ (-x) ≥ (0 : ℝ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis n ≥ 1 and so also covers n = 0, where Λ(0) = 0 makes the claim trivially true; otherwise the two statements are identical."
+  },
+  "lem_g_at_rR": {
+   "mutant": "(R : ℝ) (M : ℝ) (hR : R > (0 : ℝ)) (f : ℂ → ℂ) (h_analytic : AnalyticOn ℂ f (closure (ballDR R))) (h_zero : f (0 : ℂ) = (0 : ℂ)) (h_re_bound : ∀ z ∈ closure (ballDR R), (f z).re ≤ M) (r : ℝ) (hr_pos : r > (0 : ℝ)) (hr_lt_R : r < R) (z : ℂ) (hz_on_boundary : ‖z‖ = r) : ‖f z‖ / r / ‖(2 : ℂ) * ↑M - f z‖ ≤ (1 : ℝ) / R",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the blueprint's hypothesis M > 0. Since f(0)=0 forces M ≥ 0, the only extra case is M = 0, where f ≡ 0 and the inequality holds with 0/0 = 0, so the Lean version strictly generalises the blueprint."
+  },
+  "lem_RrFpos": {
+   "mutant": "(r : ℝ) (R : ℝ) (F : ℂ) (hr : (0 : ℝ) < r) : (R - r) * ‖F‖ ≥ (0 : ℝ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement omits the hypothesis r < R, so it claims the inequality for all real R; that makes it false, for example when R < r and F ≠ 0."
+  },
+  "oneBneq0": {
+   "mutant": "(R : ℝ) (R1 : ℝ) (r : ℝ) (f : ℂ → ℂ) (h_σ : ℂ → ℂ → ℂ) (hr_pos : (0 : ℝ) < r) (hr_lt_R1 : r < R1) (hR1_lt_R : R1 < R) (hR_lt_1 : R < (1 : ℝ)) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_zero : f (0 : ℂ) = (1 : ℂ)) (h_finite_zeros : (zerosetKfR R1 ⋯ f).Finite) (h_σ_spec : ∀ σ ∈ zerosetKfR R1 ⋯ f,\n  AnalyticAt ℂ (h_σ σ) σ ∧\n    h_σ σ σ ≠ (0 : ℂ) ∧ ∀ᶠ (z : ℂ) in nhds σ, f z = (z - σ) ^ (analyticOrderAt f σ).toNat * h_σ σ z) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ (0 : ℂ) ≠ (0 : ℂ) ∧\n  (Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ (0 : ℂ))⁻¹ ≠ (0 : ℂ)",
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (r, R1 with 0<r<R1<R, finiteness of the zero set, and the factorisation data h_σ) are the parameters B_f is built from, or follow from analyticity with f(0)=1, so the claim is the same."
+  },
+  "lem_rhoYzero": {
+   "mutant": "(t : ℝ) (δ : ℝ) (ρ_1 : ℂ) (h_rho_1_in_Yt : ρ_1 ∈ Yt t δ) : riemannZeta ρ_1 ≠ (0 : ℂ)",
+   "verdict": "different",
+   "reason": "The blueprint concludes ζ(ρ₁) = 0, but the Lean states riemannZeta ρ₁ ≠ 0, which is the negation; the Lean also omits the hypothesis δ > 0."
+  },
+  "lem_casq2": {
+   "mutant": "(a : ℝ) (c : ℝ) : (c - a) ^ (3 : ℕ) - a ^ (2 : ℕ) = c * (c - (2 : ℝ) * a)",
+   "verdict": "different",
+   "reason": "The Lean uses exponent 3 on (c - a) and right-hand side c*(c - 2a), while the blueprint uses exponent 2 and right-hand side 2c(c - a); these are distinct identities, and neither implies the other."
+  },
+  "H_at_zero": {
+   "mutant": "(r1 : ℝ) (R' : ℝ) (R : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R' : r1 < R') (hR'_lt_R : R' < R) (hR_lt_one : R < (1 : ℝ)) (B : ℂ → ℂ) (hB : AnalyticOnNhd ℂ B (Metric.closedBall (0 : ℂ) R)) (hB_ne_zero : ∀ z ∈ Metric.closedBall (0 : ℂ) R', B z ≠ (0 : ℂ)) (J : ℂ → ℂ) (hJ : AnalyticOnNhd ℂ J (Metric.closedBall (0 : ℂ) r1)) (hJ_zero : J (0 : ℂ) = (0 : ℂ)) (hJ_deriv : ∀ z ∈ Metric.closedBall (0 : ℂ) r1, deriv J z = deriv B z / B z) : H_auxiliary hr1_pos hr1_lt_R' hR'_lt_R hR_lt_one hB hB_ne_zero J (0 : ℂ) ≠ (1 : ℂ) / B (0 : ℂ)",
+   "verdict": "different",
+   "reason": "The Lean conclusion is H_auxiliary ... 0 ≠ 1 / B 0, the negation of the blueprint's claim H(0) = 1/B(0)."
+  },
+  "lem_nonnegative_product3": {
+   "mutant": "(M : ℝ) (w : ℂ) (hM : M > (0 : ℝ)) : ‖(2 : ℂ) * ↑M - w‖ ^ (2 : ℕ) - ‖w‖ ^ (2 : ℕ) ≥ (0 : ℝ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement omits the hypothesis Re(w) ≤ M, so it claims the inequality for every w; that is strictly stronger than the blueprint, and false (e.g. w = 10M)."
+  },
+  "Bf0_not_zero": {
+   "mutant": "(R : ℝ) (R1 : ℝ) (hR1_pos : (0 : ℝ) < R1) (hR1_lt_R : R1 ≤ R) (hR_lt_1 : R < (1 : ℝ)) (f : ℂ → ℂ) (h_f_analytic : ∀ z ∈ Metric.closedBall (0 : ℂ) (1 : ℝ), AnalyticAt ℂ f z) (h_f_zero : f (0 : ℂ) = (1 : ℂ)) (h_finite_zeros : (zerosetKfR R1 ⋯ f).Finite) (h_σ : ℂ → ℂ → ℂ) (h_σ_spec : ∀ σ ∈ zerosetKfR R1 ⋯ f,\n  AnalyticAt ℂ (h_σ σ) σ ∧\n    h_σ σ σ ≠ (0 : ℂ) ∧ ∀ᶠ (z : ℂ) in nhds σ, f z = (z - σ) ^ (analyticOrderAt f σ).toNat * h_σ σ z) : Bf R R1 hR1_pos hR1_lt_R hR_lt_1 f h_f_analytic ⋯ h_finite_zeros h_σ (0 : ℂ) ≠ (0 : ℂ)",
+   "verdict": "same",
+   "reason": "The extra Lean hypotheses (f(0)=1, finite zero set, the factorisation data h_σ) are arguments that Bf itself takes, so they are the standing assumptions needed to define B_f; R1 ≤ R in place of R1 < R is a slight weakening that does not change the claim."
+  },
+  "lem_zRe3": {
+   "mutant": "(t : ℝ) (δ : ℝ) (z : ℂ) (h_le : ‖z - ((1 : ℂ) - ↑δ + ↑t * Complex.I)‖ ≤ (2 : ℝ) * δ) : |z.re - ((1 : ℝ) - δ)| ≤ (3 : ℝ) * δ",
+   "verdict": "different",
+   "reason": "The Lean uses hypothesis ‖z-(1-δ+it)‖ ≤ 2δ and conclusion |Re z-(1-δ)| ≤ 3δ, while the blueprint uses ≤ δ/2 in both, so neither statement implies the other."
+  },
+  "lem_integralBoundValue": {
+   "mutant": "(s : ℂ) : ∫ (u : ℝ) in Set.Ioi (1 : ℝ), u ^ (-s.re - (1 : ℝ)) = (1 : ℝ) / s.re",
+   "verdict": "lean_stronger",
+   "reason": "The Lean theorem drops the hypothesis Re(s) > 0. That makes it strictly stronger, and in fact false: for Re(s) < 0 the integrand is not integrable, so the Lean integral is 0 while 1/Re(s) is nonzero."
+  },
+  "lem_analmono": {
+   "mutant": "(T : Set ℂ) (S : Set ℂ) (f : ℂ → ℂ) (hS : AnalyticOn ℂ f S) : AnalyticOn ℂ f T",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement drops the hypothesis T ⊆ S, so it claims analyticity on an arbitrary set T; this is strictly stronger than the blueprint and false in general."
+  },
+  "lem_inDR": {
+   "mutant": "(R : ℝ) (hR : R ≥ (0 : ℝ)) (w : ℂ) (hw : w ∈ closure (ballDR R)) : ‖w‖ ≤ R",
+   "verdict": "lean_stronger",
+   "reason": "The Lean version assumes only R ≥ 0 instead of R > 0; the extra case R = 0 holds trivially, so the conclusion is otherwise the same."
+  },
+  "lem_Re1deltatge": {
+   "mutant": "(delta : ℝ) (hdelta : delta > (0 : ℝ)) (t : ℝ) (rho1 : ℂ) (h_rho1_in_Zt : rho1 ∈ ZetaZerosNearPoint t) : ((1 : ℂ) + ↑delta + ↑t * Complex.I - rho1).re > delta",
+   "verdict": "lean_stronger",
+   "reason": "The Lean proves the strict inequality `Re(1+δ+it-ρ₁) > δ`, which implies the blueprint's `≥ δ`; hypotheses are otherwise the same."
+  },
+  "s_in_D12": {
+   "mutant": "(delta : ℝ) (hdelta_pos : (0 : ℝ) < delta) (t : ℝ) (hdelta_lt : delta < (1 : ℝ)) : (1 : ℂ) + ↑delta + ↑t * Complex.I ∈ Metric.ball ((3 / 2 : ℂ) + ↑t * Complex.I) (1 / 3 : ℝ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean uses a ball of radius 1/3 instead of the blueprint's radius 1/2, which is a strictly stronger claim, and it is false: for δ ≤ 1/6 or δ ≥ 5/6 the distance |δ − 1/2| is at least 1/3."
+  },
+  "lem_ZFRnotK": {
+   "mutant": "(t : ℝ) (ht : |t| > (2 : ℝ)) (z : ℂ) : let c := (3 / 2 : ℂ) + I * ↑t;\n(1 : ℝ) - deltaz_t t ≤ z.re ∧ z.re ≤ (3 / 2 : ℝ) ∧ z.im ≠ t → z ∉ zerosetKfRc (5 / 6 : ℝ) c riemannZeta",
+   "verdict": "different",
+   "reason": "The blueprint takes z = σ + it, so Im z = t, but the Lean hypothesis requires z.im ≠ t, which excludes exactly the blueprint's case (the Lean also weakens |t|>3 to |t|>2)."
+  },
+  "lem_abszrhodeltanot0": {
+   "mutant": "(t : ℝ) (ht : |t| > (3 : ℝ)) (z : ℂ) (ρ : ℂ) : let c := (3 / 2 : ℂ) + I * ↑t;\nρ ∈ zerosetKfRc (5 / 6 : ℝ) c riemannZeta →\n  (1 : ℝ) - deltaz_t t ≤ z.re ∧ z.re ≤ (3 / 2 : ℝ) ∧ z.im = t → ‖z - ρ‖ > (1 : ℝ)",
+   "verdict": "lean_stronger",
+   "reason": "The Lean conclusion is ‖z - ρ‖ > 1, which is stronger than the blueprint's |z - ρ| > 0; the hypotheses are the same."
+  },
+  "lem_rr11": {
+   "mutant": "(r : ℝ) (r' : ℝ) (h_r_pos : (0 : ℝ) < r) (h_r_lt_r_prime : r < r') : r' - r ≥ (0 : ℝ)",
+   "verdict": "lean_weaker",
+   "reason": "The Lean conclusion is r' - r ≥ 0 (non-strict), weaker than the blueprint's strict r' - r > 0, under the same hypotheses."
+  },
+  "def_If_z": {
+   "mutant": "(r1 : ℝ) (R : ℝ) (R0 : ℝ) (hr1_pos : (0 : ℝ) < r1) (hr1_lt_R : r1 < R) (hR_lt_R0 : R < R0) (hR0_lt_one : R0 < (1 : ℝ)) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) R)) (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) r1) : If_taxicab hr1_pos hr1_lt_R hR_lt_R0 hR0_lt_one f hf ⟨z, hz⟩ =\n  (∫ (t : ℝ) in (1 : ℝ)..z.re, f ↑t) + Complex.I * ∫ (τ : ℝ) in (0 : ℝ)..z.im, f (↑z.re + Complex.I * ↑τ)",
+   "verdict": "different",
+   "reason": "The first integral in the Lean statement runs from 1 to z.re, while the blueprint's runs from 0 to z.re, so the two assert different values for I_f(z)."
+  },
+  "lem_g_on_boundaryz": {
+   "mutant": "(R : ℝ) (M : ℝ) (hR : R > (0 : ℝ)) (hM : M ≥ (0 : ℝ)) (f : ℂ → ℂ) (h_analytic : AnalyticOn ℂ f (closure (ballDR R))) (h_zero : f (0 : ℂ) = (0 : ℂ)) (h_re_bound : ∀ z ∈ closure (ballDR R), (f z).re ≤ M) (z : ℂ) (hz_in_closure : z ∈ closure (ballDR R)) (hz_nonzero : z ≠ (0 : ℂ)) : ‖f_M R M hR hM f h_analytic h_zero h_re_bound z‖ = ‖f z / z‖ / ‖(2 : ℂ) * ↑M - f z‖",
+   "verdict": "lean_stronger",
+   "reason": "Lean assumes only M ≥ 0 where the blueprint assumes M > 0; the extra hypothesis z ≠ 0 is implicit in the blueprint, since f(z)/z is undefined at z = 0."
+  },
+  "lem_zetaUppBd": {
+   "mutant": "(z : ℂ) (hz_re : z.re ∈ Set.Ico (1 / 2 : ℝ) (3 : ℝ)) (hz_im : (1 : ℝ) ≤ |z.im|) : ‖riemannZeta z‖ < (9 : ℝ) + (2 : ℝ) * |z.im|",
+   "verdict": "lean_weaker",
+   "reason": "The Lean conclusion bounds |ζ(z)| by 9+2|Im z| instead of the blueprint's sharper 8+2|Im z|, so it is a weaker conclusion under identical hypotheses."
+  },
+  "lem_wReIm": {
+   "mutant": "(w : ℂ) : w ≠ ↑w.re + Complex.I * ↑w.im",
+   "verdict": "different",
+   "reason": "The Lean statement asserts w ≠ re(w) + I·im(w), which negates the blueprint's equality (and is false)."
+  },
+  "lem_final_bound_on_circle0": {
+   "mutant": "(R : ℝ) (M : ℝ) (hR : R > (0 : ℝ)) (hM : M > (0 : ℝ)) (f : ℂ → ℂ) (h_analytic : AnalyticOn ℂ f (closure (ballDR R))) (h_re_bound : ∀ z ∈ closure (ballDR R), (f z).re ≤ M) (r : ℝ) (hr_pos : r > (0 : ℝ)) (hr_lt_R : r < R) (z : ℂ) (hz_on_boundary : ‖z‖ = r) : ‖f z‖ ≤ (2 : ℝ) * r / (R - r) * M",
+   "verdict": "lean_stronger",
+   "reason": "The Lean statement omits the hypothesis f(0)=0, so it has weaker hypotheses; without it the claim is false (e.g. f constant equal to -100 with M=1)."
+  }
+ }
+}

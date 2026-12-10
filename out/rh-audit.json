@@ -1,0 +1,327 @@
+{
+ "declarations": 1484733,
+ "missing (referenced, never declared)": 0,
+ "project declarations": 1270184,
+ "project declarations, excluding generated": 804632,
+ "project kinds": {
+  "theorem": 626780,
+  "def": 166653,
+  "constructor": 5668,
+  "inductive": 5531
+ },
+ "axioms in environment": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "targets": {
+  "riemannHypothesis": {
+   "uses (all)": 1478219,
+   "uses (project)": 1265256,
+   "uses (project, excluding generated)": 804611,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "only permitted axioms": true
+  },
+  "riemannZeta_eq_zero_re": {
+   "uses (all)": 1478221,
+   "uses (project)": 1265258,
+   "uses (project, excluding generated)": 804612,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "only permitted axioms": true
+  },
+  "LFunction_ne_zero_of_half_lt_re": {
+   "uses (all)": 1478211,
+   "uses (project)": 1265253,
+   "uses (project, excluding generated)": 804609,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "only permitted axioms": true
+  },
+  "LFunction_eq_zero_re": {
+   "uses (all)": 1478224,
+   "uses (project)": 1265264,
+   "uses (project, excluding generated)": 804619,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "only permitted axioms": true
+  },
+  "LFunction_eq_zero_re_of_isPrimitive": {
+   "uses (all)": 1478214,
+   "uses (project)": 1265256,
+   "uses (project, excluding generated)": 804612,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "only permitted axioms": true
+  }
+ },
+ "flags (project)": {
+  "reaches a non-permitted axiom (incl. sorryAx)": {
+   "count": 0,
+   "in a target's spine": 0,
+   "examples": []
+  },
+  "declared axiom": {
+   "count": 0,
+   "in a target's spine": 0,
+   "examples": []
+  },
+  "trivial_prop (def whose value is True)": {
+   "count": 10,
+   "in a target's spine": 10,
+   "examples": [
+    "GlobalTheory.Published.UnusedSlot72",
+    "GlobalTheory.Mem.Top.Bl.anyGeometry",
+    "UpperTheory.GalS.UnusedSlot55",
+    "GlobalTheory.BigTop.Fun.trivialTieCondition",
+    "Formalism.L2.Pj.trivialClassCondition",
+    "Formalism.L2.PjFree.trivialClassCondition",
+    "UpperTheory.One.M.TrivialCondition",
+    "GlobalTheory.IndefiniteRowSideFullHecke.UnusedSlot39.trivialClassCondition",
+    "UpperTheory.GalS.NoCondition",
+    "UpperTheory.V.U3.GCond.noCondition"
+   ]
+  },
+  "false_hypothesis": {
+   "count": 0,
+   "in a target's spine": 0,
+   "examples": []
+  },
+  "unsafe or partial": {
+   "count": 0,
+   "in a target's spine": 0,
+   "examples": []
+  },
+  "uses native code (ofReduceBool / trustCompiler)": {
+   "count": 0,
+   "in a target's spine": 0,
+   "examples": []
+  }
+ },
+ "project declarations no target uses": {
+  "count": 0,
+  "by kind": {},
+  "largest": []
+ },
+ "largest project declarations in the spine (expression nodes)": [
+  [
+   "GlobalTheory.HeightCounting.SideCopy.LamCopy.lam_copy",
+   5538632
+  ],
+  [
+   "GlobalTheory.HeightCounting.SideCopy.sigSpan_copy",
+   4598647
+  ],
+  [
+   "GlobalTheory.TwistChoice.goodTw_transfer",
+   2509848
+  ],
+  [
+   "GlobalTheory.TwistChoice.fullRk_basisOf_transfer",
+   2328334
+  ],
+  [
+   "GlobalTheory.TwInputs.Move.heckeTie_of_same",
+   2307256
+  ],
+  [
+   "Formalism.FourierDecayAlt.P.EtaleIntegralityFacts.Lim.ampLimit",
+   2167690
+  ],
+  [
+   "GlobalTheory.TwistChoice.same_basic",
+   2135618
+  ],
+  [
+   "GlobalTheory.HeightCounting.Up.SymmetryOfAgreementRelations.move_xd",
+   2036009
+  ],
+  [
+   "Formalism.FourierDecayAlt.P.EtaleIntegralityFacts.Lim.diff_key",
+   1526829
+  ],
+  [
+   "GlobalTheory.HeightCounting.Up.ListCarry.listPin_copy",
+   1456456
+  ],
+  [
+   "Formalism.L2.SG.Pf.CarrierXAll.ac_le",
+   1407230
+  ],
+  [
+   "GlobalTheory.HeightCounting.Rigid.transfer",
+   1185471
+  ],
+  [
+   "GlobalTheory.Mem.Top.Bl.bwit_cf_eq_alt",
+   983496
+  ],
+  [
+   "GlobalTheory.AddLaw.diagX_mul_negAddY",
+   981596
+  ],
+  [
+   "GlobalTheory.Div.PgTie.pgEq_of_linked_alt",
+   978422
+  ],
+  [
+   "GlobalTheory.Mem.R3.Rw.EqvMove.equivAll_enl",
+   967652
+  ],
+  [
+   "GlobalTheory.TwInputs.Move.SetupRel.good_of",
+   964645
+  ],
+  [
+   "GlobalTheory.Mem.R3.SelectionPairing.sp_pin",
+   955139
+  ],
+  [
+   "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+   897900
+  ],
+  [
+   "GlobalTheory.Mem.R3.twArgs_lev",
+   883280
+  ],
+  [
+   "GlobalTheory.TopVal.datVal_twArgs",
+   879944
+  ],
+  [
+   "GlobalTheory.Mem.R3.SelectionPairing.see_pin",
+   871285
+  ],
+  [
+   "GlobalTheory.Mem.R3.SelRealIn.exists_ratDat_nExpRealS",
+   857787
+  ],
+  [
+   "GlobalTheory.TopVal.TwSet.lev_twArgs",
+   855036
+  ],
+  [
+   "GlobalTheory.TopVal.Inj.eq_zero_twArgs",
+   854921
+  ]
+ ],
+ "most used project declarations (direct project users)": [
+  [
+   "Formalism.BasicNotions.D7",
+   157942
+  ],
+  [
+   "Formalism.BasicNotions.D7.R",
+   151085
+  ],
+  [
+   "Formalism.BasicNotions.D7.host",
+   123719
+  ],
+  [
+   "Formalism.BasicNotions.Ranks.toFrame",
+   123038
+  ],
+  [
+   "Formalism.HC.HostAx.toHostRaw",
+   121048
+  ],
+  [
+   "Formalism.BasicNotions.Host.toHostAx",
+   120828
+  ],
+  [
+   "Formalism.HC.HostRaw.instField",
+   119400
+  ],
+  [
+   "Formalism.HC.HostRaw.E",
+   119234
+  ],
+  [
+   "Formalism.HC.HostRaw.instNF",
+   72934
+  ],
+  [
+   "Formalism.HC.HostRaw.F",
+   69786
+  ],
+  [
+   "Formalism.BasicNotions.D7.what₂",
+   67711
+  ],
+  [
+   "Formalism.MainNotions.GlobalTheoryTheory.GenusMassVolumes.AF",
+   65045
+  ],
+  [
+   "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp",
+   55859
+  ],
+  [
+   "Formalism.BasicNotions.Host.cmStar",
+   51674
+  ],
+  [
+   "Formalism.BasicNotions.HSpace.rank",
+   43322
+  ],
+  [
+   "Formalism.BasicNotions.Ranks.m",
+   42206
+  ],
+  [
+   "Formalism.BasicNotions.Rows.Data.Tau",
+   36875
+  ],
+  [
+   "Formalism.BasicNotions.TH.HSp",
+   32965
+  ],
+  [
+   "Formalism.L2.Theta.AE",
+   28767
+  ],
+  [
+   "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host",
+   28576
+  ],
+  [
+   "Formalism.BasicNotions.CMData.sig",
+   28432
+  ],
+  [
+   "Formalism.L2.Theta.GA",
+   25928
+  ],
+  [
+   "Formalism.BasicNotions.Rows.Data.LL",
+   25613
+  ],
+  [
+   "Formalism.BasicNotions.Rows.Data.instLL",
+   25607
+  ],
+  [
+   "Formalism.BasicNotions.HSpace.gram",
+   24436
+  ]
+ ],
+ "Mathlib/core declarations used by the targets": 212964
+}

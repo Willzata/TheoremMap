@@ -1,0 +1,727 @@
+{
+  "targets": 151,
+  "accepted": 134,
+  "lines_before": 9552,
+  "lines_after": 4340,
+  "per_decl": {
+    "SmoothedChebyshevPull1": [
+      450,
+      380,
+      "llm"
+    ],
+    "Strong_PNT": [
+      595,
+      523,
+      "llm"
+    ],
+    "I3Bound": [
+      558,
+      405,
+      "llm"
+    ],
+    "SmoothedChebyshevClose_aux": [
+      337,
+      235,
+      "llm"
+    ],
+    "I1Bound": [
+      267,
+      94,
+      "llm"
+    ],
+    "triv_bound_zeta": [
+      234,
+      31,
+      "llm"
+    ],
+    "I4Bound": [
+      350,
+      295,
+      "llm"
+    ],
+    "log_pow_over_xsq_integral_bounded": [
+      245,
+      139,
+      "llm"
+    ],
+    "bound_on_Err": [
+      187,
+      56,
+      "llm"
+    ],
+    "ZetaZerosNearPoint_finite": [
+      187,
+      49,
+      "llm"
+    ],
+    "SmoothedChebyshevPull2": [
+      152,
+      93,
+      "llm"
+    ],
+    "lem_explicit1deltat": [
+      179,
+      62,
+      "llm"
+    ],
+    "bounded_on_compact_interval": [
+      156,
+      26,
+      "llm"
+    ],
+    "Z1bound": [
+      146,
+      43,
+      "llm"
+    ],
+    "isPathConnected_punctured_halfplane_re_gt": [
+      157,
+      46,
+      "llm"
+    ],
+    "dlog_riemannZeta_bdd_on_vertical_lines_generalized": [
+      144,
+      29,
+      "llm"
+    ],
+    "poisson_kernel_integrable": [
+      140,
+      5,
+      "llm"
+    ],
+    "lem_integralAnalytic": [
+      138,
+      58,
+      "llm"
+    ],
+    "I5Bound": [
+      128,
+      46,
+      "llm"
+    ],
+    "integral_evaluation": [
+      137,
+      27,
+      "llm"
+    ],
+    "lem_sum_m_rho_bound_c": [
+      115,
+      40,
+      "llm"
+    ],
+    "integral_evaluation'": [
+      98,
+      22,
+      "llm"
+    ],
+    "lem_integralConvergence": [
+      99,
+      26,
+      "llm"
+    ],
+    "dlog_riemannZeta_bdd_on_vertical_lines": [
+      100,
+      13,
+      "llm"
+    ],
+    "Z0bound_const": [
+      88,
+      27,
+      "llm"
+    ],
+    "limit_of_S_is_zero": [
+      75,
+      39,
+      "llm"
+    ],
+    "ZetaZeroFree_p": [
+      94,
+      33,
+      "llm"
+    ],
+    "lem_applyAbel": [
+      95,
+      31,
+      "llm"
+    ],
+    "dlog_riemannZeta_bdd_on_vertical_lines_explicit": [
+      87,
+      68,
+      "llm"
+    ],
+    "lem_ordernatcast2": [
+      74,
+      22,
+      "llm"
+    ],
+    "SmoothedChebyshevClose": [
+      77,
+      20,
+      "llm"
+    ],
+    "lem_bound_on_f_at_r_prime": [
+      62,
+      12,
+      "llm"
+    ],
+    "lem_abelSummation": [
+      75,
+      33,
+      "llm"
+    ],
+    "fc_m_order": [
+      86,
+      30,
+      "llm"
+    ],
+    "I_is_antiderivative": [
+      68,
+      24,
+      "llm"
+    ],
+    "SmoothedChebyshevDirichlet": [
+      87,
+      76,
+      "llm"
+    ],
+    "lem_mod_Bf_eq_mod_f_on_boundary": [
+      52,
+      20,
+      "llm"
+    ],
+    "ZetaNoZerosInBox'": [
+      75,
+      46,
+      "llm"
+    ],
+    "helper_norm_neg_logDeriv_eq_tsum_norm": [
+      68,
+      15,
+      "llm"
+    ],
+    "cauchy_for_rectangles": [
+      60,
+      33,
+      "llm"
+    ],
+    "Lf_deriv_step1": [
+      66,
+      22,
+      "llm"
+    ],
+    "real_between_as_convex_combination": [
+      74,
+      13,
+      "llm"
+    ],
+    "thm_final_result": [
+      59,
+      20,
+      "llm"
+    ],
+    "lem_zetaAnalyticContinuation": [
+      46,
+      17,
+      "llm"
+    ],
+    "lem_delta19": [
+      63,
+      13,
+      "llm"
+    ],
+    "riemannZeta_zeros_finite_of_compact": [
+      36,
+      16,
+      "llm"
+    ],
+    "lem341tsC": [
+      52,
+      21,
+      "llm"
+    ],
+    "final_ineq2": [
+      47,
+      16,
+      "llm"
+    ],
+    "lem_sum_bound_step2": [
+      63,
+      21,
+      "llm"
+    ],
+    "helper_sum_f_equals_sum_g": [
+      51,
+      9,
+      "llm"
+    ],
+    "lem_combine_bounds_on_Bf0": [
+      52,
+      10,
+      "llm"
+    ],
+    "lem_integralSplit": [
+      69,
+      20,
+      "llm"
+    ],
+    "final_inequality": [
+      34,
+      15,
+      "llm"
+    ],
+    "lem_Z1splitge": [
+      60,
+      21,
+      "llm"
+    ],
+    "LogDerivZetaBndUnif2": [
+      65,
+      23,
+      "llm"
+    ],
+    "If_is_differentiable_on": [
+      54,
+      17,
+      "llm"
+    ],
+    "LogDerivZetaBoundedAndHolo": [
+      59,
+      23,
+      "llm"
+    ],
+    "final_sum_bound": [
+      51,
+      29,
+      "llm"
+    ],
+    "limit_of_Err_ratio_is_zero": [
+      55,
+      15,
+      "llm"
+    ],
+    "apply_BC_to_Lf": [
+      42,
+      12,
+      "llm"
+    ],
+    "lem_zetaFormula": [
+      56,
+      10,
+      "llm"
+    ],
+    "Z341bounds_const": [
+      50,
+      17,
+      "llm"
+    ],
+    "lem_num_prod_never_zero_all": [
+      34,
+      16,
+      "llm"
+    ],
+    "logDeriv_Bf_is_sum": [
+      53,
+      33,
+      "llm"
+    ],
+    "lem_Cf_analytic_off_K": [
+      39,
+      17,
+      "llm"
+    ],
+    "lem_f_prime_bound_by_integral_of_constant": [
+      36,
+      12,
+      "llm"
+    ],
+    "SmoothedChebyshevDirichlet_aux_tsum_integral": [
+      49,
+      42,
+      "llm"
+    ],
+    "riemannZeta_not_eventually_zero_of_ne_one": [
+      53,
+      24,
+      "llm"
+    ],
+    "diff_If_zh_w": [
+      54,
+      14,
+      "llm"
+    ],
+    "lem_Z2bound": [
+      38,
+      8,
+      "llm"
+    ],
+    "If_diff_linearity": [
+      27,
+      13,
+      "llm"
+    ],
+    "abs_zeta_inequality": [
+      38,
+      12,
+      "llm"
+    ],
+    "helper_one_div_log_le_two_div_smallball": [
+      53,
+      16,
+      "llm"
+    ],
+    "lem_logDerivZetalogt0": [
+      37,
+      14,
+      "llm"
+    ],
+    "lem_logDerivZetalogt32": [
+      42,
+      13,
+      "llm"
+    ],
+    "SmoothedChebyshevPull1_aux_integrable": [
+      48,
+      44,
+      "llm"
+    ],
+    "differentiable_integrable_cpow_on_Icc": [
+      49,
+      13,
+      "llm"
+    ],
+    "blaschke_num_diff_nonzero": [
+      45,
+      13,
+      "llm"
+    ],
+    "cauchy_for_horizontal_strip": [
+      35,
+      7,
+      "llm"
+    ],
+    "helper_bound_sum_by_Klog": [
+      50,
+      12,
+      "llm"
+    ],
+    "lem_Kzetaempty": [
+      35,
+      12,
+      "llm"
+    ],
+    "fderiv_factorization_at_zero": [
+      34,
+      10,
+      "llm"
+    ],
+    "bound_on_Err_ratio": [
+      23,
+      6,
+      "llm"
+    ],
+    "Z0bound_aux": [
+      30,
+      11,
+      "llm"
+    ],
+    "lem_zetaBound2": [
+      45,
+      15,
+      "llm"
+    ],
+    "lem_log2Olog2": [
+      27,
+      13,
+      "llm"
+    ],
+    "no_zero_of_bound_one_and_center_one": [
+      44,
+      17,
+      "llm"
+    ],
+    "lem_Rerhotodeltarho": [
+      31,
+      14,
+      "llm"
+    ],
+    "lem_Bf_is_analytic": [
+      33,
+      18,
+      "llm"
+    ],
+    "DminusK": [
+      49,
+      18,
+      "llm"
+    ],
+    "lem_mod_Bf_at_0_ge_1": [
+      29,
+      8,
+      "llm"
+    ],
+    "lem_zfroms_conditions": [
+      37,
+      7,
+      "llm"
+    ],
+    "abs_zeta_ratio_eval": [
+      42,
+      30,
+      "llm"
+    ],
+    "lem_zetaFormulaAC": [
+      25,
+      9,
+      "llm"
+    ],
+    "lem_ZFRdelta": [
+      43,
+      15,
+      "llm"
+    ],
+    "helper_exists_limit_of_tail_bound": [
+      42,
+      11,
+      "llm"
+    ],
+    "lem_m_rho_is_nat": [
+      35,
+      13,
+      "llm"
+    ],
+    "lem_rhoDRe4": [
+      34,
+      12,
+      "llm"
+    ],
+    "integrable_kernel_at_param": [
+      40,
+      4,
+      "llm"
+    ],
+    "helper_intervalIntegrable_frac_kernel": [
+      38,
+      8,
+      "llm"
+    ],
+    "cauchy_formula_deriv": [
+      27,
+      12,
+      "llm"
+    ],
+    "If_diff_decomposition_final": [
+      32,
+      5,
+      "llm"
+    ],
+    "lem_sum_m_rho_1": [
+      33,
+      14,
+      "llm"
+    ],
+    "shifted_zeros_correspondence": [
+      29,
+      19,
+      "llm"
+    ],
+    "lem_ZFRnotK": [
+      27,
+      13,
+      "llm"
+    ],
+    "lem_zetacenterbd": [
+      37,
+      7,
+      "llm"
+    ],
+    "prod_num_mul_inv_den_eq_prod_ratio_fun_mem": [
+      26,
+      2,
+      "duplicate"
+    ],
+    "lem_tsum_norm_vonMangoldt_depends_on_Re_cast": [
+      22,
+      2,
+      "duplicate"
+    ],
+    "helper_T_open": [
+      10,
+      2,
+      "duplicate"
+    ],
+    "H_deriv_zero_on_closedBall": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "lem_mod_Bf_at_0_as_ratio": [
+      2,
+      1,
+      "llm"
+    ],
+    "CD_eq_fz_h": [
+      4,
+      2,
+      "duplicate"
+    ],
+    "lem_modulus_of_product2": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "jensen_sum_bound_strict": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "lem_f_prime_bound": [
+      2,
+      1,
+      "llm"
+    ],
+    "lem_R_div_mod_rho_ge_R_over_R1": [
+      4,
+      2,
+      "duplicate"
+    ],
+    "helper_fin_zero_g_is_image": [
+      7,
+      2,
+      "duplicate"
+    ],
+    "abs_add_Ile": [
+      8,
+      2,
+      "duplicate"
+    ],
+    "abs_le_add_of_abs_sub_le'": [
+      8,
+      2,
+      "duplicate"
+    ],
+    "If_ext_eq_taxicab_at_point": [
+      4,
+      2,
+      "duplicate"
+    ],
+    "lem_final_bound_on_circle": [
+      2,
+      1,
+      "llm"
+    ],
+    "complex_add_re_ofReal_mul_I": [
+      5,
+      2,
+      "duplicate"
+    ],
+    "zerosetKfR_subset_closedBall": [
+      5,
+      2,
+      "duplicate"
+    ],
+    "norm_div_eq": [
+      6,
+      2,
+      "duplicate"
+    ],
+    "helper_zetaNfinal": [
+      2,
+      1,
+      "llm"
+    ],
+    "lem_prod_power_ineq1": [
+      2,
+      1,
+      "llm"
+    ],
+    "kernel_integrable_param_of_re_pos": [
+      2,
+      1,
+      "llm"
+    ],
+    "lem_Rself": [
+      3,
+      2,
+      "duplicate"
+    ],
+    "inter_compl_singleton_eq_diff'": [
+      2,
+      1,
+      "llm"
+    ],
+    "lem_absdiv": [
+      2,
+      1,
+      "llm"
+    ],
+    "logDeriv_numerator_rearranged": [
+      2,
+      1,
+      "llm"
+    ],
+    "hasProd_nnreal_of_coe": [
+      2,
+      1,
+      "llm"
+    ],
+    "zeta_c_nonzero": [
+      2,
+      1,
+      "llm"
+    ],
+    "log_abs_two_pos": [
+      2,
+      1,
+      "llm"
+    ]
+  },
+  "rejected": [
+    "I2Bound",
+    "Zeta1_Zeta_Expand",
+    "Zeta1_Zeta_Expansion",
+    "complex_abs_real_cast",
+    "diff_If_w_z_initial_form",
+    "diff_If_w_z_initial_form_vertical",
+    "dlog_riemannZeta_bdd_on_vertical_lines'",
+    "integrable_kernel_at_param'",
+    "lem_Ztfinite",
+    "lem_frho_zero'",
+    "lem_modulus_sq_identity",
+    "lem_rho_in_disk_R1_repeat",
+    "lem_sumKdeltatlogt",
+    "lem_sumKlogt2",
+    "lem_sum_m_rho_zeta",
+    "log_Deriv_Expansion_Zeta",
+    "real_part_of_diffz"
+  ],
+  "final_check": {
+    "StrongPNT.PNT5_Strong": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.PNT1_ComplexAnalysis": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.PNT4_ZeroFreeRegion": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.PNT3_RiemannZeta": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.PNT2_LogDerivative": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.ZetaZeroFree": {
+      "accepted": true,
+      "failed": []
+    },
+    "StrongPNT.Z0": {
+      "accepted": true,
+      "failed": []
+    }
+  }
+}

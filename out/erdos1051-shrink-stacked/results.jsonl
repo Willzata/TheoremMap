@@ -1,0 +1,102 @@
+{"name": "round1_sub_lemma3", "old": 6, "new": 6, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sum_split_7870", "old": 11, "new": 11, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_aux", "old": 9, "new": 9, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_identity_a39d", "old": 0, "new": 0, "removed": 0, "accepted": false, "note": "not a tactic proof"}
+{"name": "round1_lemma_T_identity", "old": 18, "new": 18, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h2_8d71", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_exists_x_and_lower_bound", "old": 19, "new": 18, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_exists_R_converges_4eef", "old": 18, "new": 18, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma2_sum_bound", "old": 14, "new": 13, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_h_xn_nonneg", "old": 8, "new": 8, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h3_8ee9", "old": 9, "new": 9, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_get_contradiction_3f85", "old": 10, "new": 10, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma1_sum_log", "old": 5, "new": 5, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h2", "old": 8, "new": 8, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_summable_fbf3", "old": 35, "new": 30, "removed": 5, "accepted": true, "note": ""}
+{"name": "round1_h_main_ineq_5c86", "old": 18, "new": 15, "removed": 3, "accepted": true, "note": ""}
+{"name": "round1_h_prod_ge_one_nat", "old": 9, "new": 9, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_sum_decomposition", "old": 32, "new": 31, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_h_main", "old": 20, "new": 20, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma1_d8f2", "old": 31, "new": 28, "removed": 3, "accepted": true, "note": ""}
+{"name": "round1_h_main_0295", "old": 14, "new": 14, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_pow_gt_id", "old": 11, "new": 10, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_h1'", "old": 4, "new": 4, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h1_9221", "old": 9, "new": 9, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_5367", "old": 16, "new": 16, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_key_lemma", "old": 27, "new": 26, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_h2_ac08", "old": 7, "new": 7, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h3", "old": 10, "new": 9, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_sum_pos", "old": 22, "new": 19, "removed": 3, "accepted": true, "note": ""}
+{"name": "round1_tail_bound", "old": 43, "new": 39, "removed": 4, "accepted": true, "note": ""}
+{"name": "round1_h_sum_lower_bound", "old": 19, "new": 19, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_upper_bound", "old": 25, "new": 24, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_h2_f3dc", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_6aa1", "old": 14, "new": 14, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_exists_K_recurrence", "old": 19, "new": 19, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_7a50", "old": 16, "new": 16, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h1_988e", "old": 12, "new": 12, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sum_split_fde7", "old": 19, "new": 15, "removed": 3, "accepted": true, "note": ""}
+{"name": "round1_h1_d500", "old": 6, "new": 6, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_ebf0", "old": 15, "new": 15, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_telescoping_sum", "old": 16, "new": 16, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sum_upper_bound", "old": 26, "new": 25, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_h9", "old": 34, "new": 33, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_hR_nonneg", "old": 11, "new": 11, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_ineq_9cca", "old": 8, "new": 8, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma2_b9b4", "old": 32, "new": 32, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma1_9f53", "old": 35, "new": 33, "removed": 2, "accepted": true, "note": ""}
+{"name": "round1_T1_eq", "old": 0, "new": 0, "removed": 0, "accepted": false, "note": "not a tactic proof"}
+{"name": "round1_sub_lemma4", "old": 16, "new": 16, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_final", "old": 37, "new": 34, "removed": 2, "accepted": true, "note": ""}
+{"name": "round1_T2_eq", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h3_c582", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h1_251e", "old": 17, "new": 17, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h1", "old": 33, "new": 33, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma3_9883", "old": 13, "new": 13, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h2_8c70", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_ineq1", "old": 6, "new": 6, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h1_5a8f", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sum_ico_pow", "old": 3, "new": 3, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_6371", "old": 17, "new": 15, "removed": 2, "accepted": true, "note": ""}
+{"name": "round1_h_prod_ge_one", "old": 10, "new": 10, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_4c10", "old": 3, "new": 3, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sum_split", "old": 8, "new": 8, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_x_m_converges_to_0", "old": 25, "new": 24, "removed": 1, "accepted": true, "note": ""}
+{"name": "analysis_lemma", "old": 30, "new": 28, "removed": 2, "accepted": true, "note": ""}
+{"name": "round1_not_rational_implies_irrational", "old": 15, "new": 15, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma1", "old": 36, "new": 33, "removed": 3, "accepted": true, "note": ""}
+{"name": "round1_h_main_identity", "old": 29, "new": 27, "removed": 2, "accepted": true, "note": ""}
+{"name": "round1_lemma2_b154", "old": 11, "new": 11, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sum_geom", "old": 14, "new": 14, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_prod_pos", "old": 3, "new": 3, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_prod2", "old": 9, "new": 8, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_ratio_inequality", "old": 0, "new": 0, "removed": 0, "accepted": false, "note": "not a tactic proof"}
+{"name": "round1_lemma3_6abf", "old": 14, "new": 13, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_log_a_n_div_2_pow_n_converges_to_R_div_2", "old": 35, "new": 34, "removed": 1, "accepted": true, "note": ""}
+{"name": "round1_h_main_e2d5", "old": 20, "new": 20, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_826e", "old": 5, "new": 5, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_R_is_positive_79ab", "old": 3, "new": 3, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_prod1", "old": 9, "new": 9, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h2_8af1", "old": 30, "new": 30, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h3_491b", "old": 13, "new": 13, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma2", "old": 31, "new": 28, "removed": 2, "accepted": true, "note": ""}
+{"name": "round1_h_main_ineq", "old": 16, "new": 13, "removed": 2, "accepted": true, "note": ""}
+{"name": "erdos_1051_irrational", "old": 23, "new": 23, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_summable", "old": 24, "new": 21, "removed": 3, "accepted": true, "note": ""}
+{"name": "round1_h1_2d60", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_main_goal", "old": 32, "new": 32, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_summable_shift", "old": 7, "new": 7, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_hS_pos", "old": 21, "new": 18, "removed": 2, "accepted": true, "note": ""}
+{"name": "round1_h_pow_gt_x", "old": 7, "new": 7, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma_tsum_relation", "old": 7, "new": 7, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sum_telescoping", "old": 36, "new": 36, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_75b9", "old": 29, "new": 29, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_lemma_summable_from_ratio", "old": 7, "new": 7, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_sub", "old": 7, "new": 7, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h2'", "old": 6, "new": 6, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h4", "old": 2, "new": 2, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_sum_representation", "old": 0, "new": 0, "removed": 0, "accepted": false, "note": "not a tactic proof"}
+{"name": "round1_lemma3", "old": 8, "new": 8, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_summable_9d78", "old": 6, "new": 6, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_contradiction_from_convergence", "old": 20, "new": 20, "removed": 0, "accepted": false, "note": "nothing removable"}
+{"name": "round1_h_main_a15a", "old": 48, "new": 37, "removed": 9, "accepted": true, "note": ""}
