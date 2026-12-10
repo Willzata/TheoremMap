@@ -38,8 +38,18 @@ def key_steps(r: Report, root: str, k: int = 8, routine=None) -> list[str]:
     weight = {n: line_count(r.nodes[n]) + sum(line_count(r.nodes[m]) for m in r.graph.upstream(n))
               for n in upstream | {root}}
 
-    def children(n):
-        return sorted((m for m in r.graph.deps[n] if m in weight and not routine(m)), key=lambda m: -weight[m])
+    def children(n, depth=0):
+        """Non-routine dependencies; a routine one (often a one-line wrapper
+        such as `riemannHypothesis := rhOfAll`) is looked through to its own."""
+        out = []
+        for m in r.graph.deps[n]:
+            if m not in weight:
+                continue
+            if routine(m) and depth < 4:
+                out += [x for x in children(m, depth + 1) if x not in out]
+            elif not routine(m):
+                out.append(m)
+        return sorted(set(out), key=lambda m: -weight[m])
 
     chosen = children(root)[:k]
     opened = set()
@@ -67,7 +77,11 @@ def write_story(r: Report, root: str, cards: dict, k: int = 8, model: str | None
                 routine=None) -> dict:
     steps = key_steps(r, root, k, routine)
     uses = {n: sorted(m for m in steps if m in r.graph.upstream(n)) for n in steps}
-    prompt = (f"## Main theorem\n{card_text(r, root, cards)}\n## Key results (dependencies first)\n"
+    axioms = r.nodes[root].get("axioms") or []
+    facts = ("## Checked facts\nLean's kernel accepts the main theorem. Axioms it depends on: "
+             + (", ".join(sorted(axioms)) if axioms else "not recorded") + ". Do not speculate about"
+             " whether the proof is valid; describe how it is structured.\n\n")
+    prompt = (facts + f"## Main theorem\n{card_text(r, root, cards)}\n## Key results (dependencies first)\n"
               + "\n".join(card_text(r, n, cards) + f"Uses (among these): {', '.join(uses[n]) or 'none'}\n"
                           for n in steps))
     reply = ask(prompt, SYSTEM, model)

@@ -45,14 +45,17 @@ from .cli import lake
 
 def known_names(report: Report, name: str, src: str) -> set[str]:
     d = report.nodes[name]
-    names = set(d["value_deps"]) | set(d["type_deps"]) | {name}
+    # all_deps: the full dependency list when value_deps was cut to a subgraph (RH)
+    names = set(d["value_deps"]) | set(d["type_deps"]) | set(d.get("all_deps", [])) | {name}
     names |= {b["name"] for b in d["binders"]}
     # Allow suffixes: `prod_union` for `Finset.prod_union` (after `open`).
     names |= {n.split(".")[-1] for n in list(names)}
     for tok in re.findall(r"[A-Za-z_][\w'.]*", src):
-        # `abs_lt.mp` also mentions `abs_lt`; keep every dotted prefix.
+        # `abs_lt.mp` also mentions `abs_lt`; keep every dotted prefix, and
+        # every suffix (`_root_.A.B` names `A.B`; `open A` lets `B` stand for it).
         parts = tok.split(".")
         names |= {".".join(parts[: i + 1]) for i in range(len(parts))}
+        names |= {".".join(parts[i:]) for i in range(len(parts))}
     return names
 
 

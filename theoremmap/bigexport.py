@@ -217,6 +217,7 @@ def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_
             "name": n, "kind": "theorem" if g.kind[i] == "theorem" else g.kind[i], "module": mod,
             "is_unsafe": False, "is_partial": False, "implemented_by": None,
             "type_hash": hash(stmt) & 0xFFFFFFFF, "type": stmt, "type_deps": [], "value_deps": deps,
+            "all_deps": [g.names[j] for j in g.deps[i]],
             "axioms": [], "trivial_prop": bool(g.trivial[i]), "false_hypothesis": bool(g.false_hyp[i]),
             "conclusion": stmt, "binders": [], "start_line": s, "end_line": e,
         })

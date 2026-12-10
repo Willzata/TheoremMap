@@ -229,6 +229,10 @@ def run_eval(args) -> None:
         "mechanical_failures": {n: {k: v for k, v in m.items() if v and k != "pass"} for n, m in mech.items() if not m["pass"]},
     }
     eligible = sorted(n for n in cards if r.nodes[n]["conclusion"] and r.nodes[n]["binders"] and "error" not in cards[n])
+    if len(eligible) < args.sample:
+        # Graphs built from source text (RH) have no binder lists; use whole statements.
+        eligible = sorted(n for n in cards if r.nodes[n]["conclusion"] and r.nodes[n]["kind"] == "theorem"
+                          and "error" not in cards[n])
     rng = random.Random(args.seed)
     sample = rng.sample(eligible, min(args.sample, len(eligible)))
     decoy = {n: rng.choice([m for m in eligible if m != n]) for n in sample}
