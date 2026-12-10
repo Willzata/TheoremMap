@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Bundle, Decl, Topic } from "./types";
+import type { Bundle, Decl, Report, Topic } from "./types";
 import { ProofView, TeX } from "./Details";
 
 function headline(d: Decl): string {
@@ -56,6 +56,17 @@ function Card({
       <div className="card-head">
         <div className="card-title"><TeX text={headline(d)} /></div>
         <div className="card-badges">
+          {d.summary && (
+            <span
+              className={"ck " + (d.checks_ok === false ? "warn" : "ai")}
+              title={d.checks_ok === false
+                ? "AI-written summary that failed a mechanical check (it names something the proof does not use)."
+                : "AI-written summary. Not checked by Lean; tested by the evals (see the report card)."}
+            >
+              {d.checks_ok === false ? "AI · check failed" : "AI · tested"}
+            </span>
+          )}
+          {d.compressed && <span className="ck lean" title="shorter proof accepted by all seven Lean checks">Lean-checked ✂</span>}
           {d.cluster != null && topics.get(d.cluster) && topics.get(d.cluster)!.title !== "Other" && (
             <span className="badge topic" title={topics.get(d.cluster)!.summary}>
               {topics.get(d.cluster)!.title}
@@ -120,6 +131,79 @@ function Card({
   );
 }
 
+// Wilson 95% interval for k successes out of n, as percentages.
+function wilson(k: number, n: number): [number, number] {
+  if (!n) return [0, 100];
+  const z = 1.96, p = k / n, d = 1 + (z * z) / n;
+  const c = (p + (z * z) / (2 * n)) / d, h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+  return [Math.round(100 * Math.max(0, c - h)), Math.round(100 * Math.min(1, c + h))];
+}
+
+function Rate({ label, value }: { label: string; value?: string }) {
+  if (!value) return null;
+  const [k, n] = value.split("/").map(Number);
+  if (!n) return null;
+  const [lo, hi] = wilson(k, n);
+  return (
+    <li>
+      {label}: <strong>{value}</strong> <span className="muted">(95% interval {lo}–{hi}%)</span>
+    </li>
+  );
+}
+
+// First screen: what this proof is, three numbers, one surprise.
+function ReportCard({ r }: { r: Report }) {
+  const [a, b] = r.project_lines ?? r.proof_lines;
+  const cut = a ? Math.round((100 * (a - b)) / a) : 0;
+  const e = r.evals;
+  return (
+    <section className="report">
+      <div className="report-title">
+        <TeX text={r.title ?? ""} />
+      </div>
+      <div className="muted">
+        by {r.by}
+        {r.written_by && ` · written by ${r.written_by}`}
+      </div>
+      <div className="report-numbers">
+        <div>
+          <div className="big">{r.results.toLocaleString()}</div>
+          results · <span style={{ color: "#d64545" }}>{r.red} red</span> ·{" "}
+          <span style={{ color: "#b07a0a" }}>{r.amber} amber</span>
+          <div className="badge-line"><span className="ck lean">Lean</span> read from the proof, exact</div>
+        </div>
+        <div>
+          <div className="big">{a ? `−${cut}%` : "–"}</div>
+          {a ? `${a.toLocaleString()} → ${b.toLocaleString()} lines ${r.project_lines ? "(whole project)" : "(rewritten proofs)"}` : "not compressed yet"}
+          <div className="badge-line"><span className="ck lean">Lean-checked</span> every rewrite</div>
+        </div>
+        <div>
+          <div className="big">{r.summarised.toLocaleString()}</div>
+          plain-English summaries
+          <div className="badge-line"><span className="ck ai">AI · tested</span> not checked by Lean</div>
+        </div>
+      </div>
+      {r.surprise && (
+        <p className="surprise">
+          <strong>Surprise:</strong> <TeX text={r.surprise} />
+        </p>
+      )}
+      {e && Object.keys(e).length > 0 && (
+        <details>
+          <summary>How well the summaries hold up</summary>
+          <ul>
+            <Rate label="Summary matched to its real statement" value={e["full: real accepted"]} />
+            <Rate label="Statement altered by one symbol, caught" value={e["full: mutants rejected"]} />
+            <Rate label="Control: another result's summary, rejected" value={e["full: decoy rejected (control)"]} />
+            <Rate label="Mechanical checks passed (names it cites really exist and are used)" value={e["mechanical_pass"]} />
+          </ul>
+          <p className="muted">The judge is an AI too. See "How we check" for what each test does.</p>
+        </details>
+      )}
+    </section>
+  );
+}
+
 // Plain-English explanation of what the tool did to this proof, with its numbers.
 function Intro({ bundle }: { bundle: Bundle }) {
   const n = bundle.nodes.length;
@@ -130,9 +214,8 @@ function Intro({ bundle }: { bundle: Bundle }) {
   const after = comp.reduce((a, d) => a + d.compressed!.new_lines, 0);
   const summarised = bundle.nodes.filter((d) => d.summary).length;
   return (
-    <details className="intro" open={!localStorage.getItem("introSeen")}
-      onToggle={() => localStorage.setItem("introSeen", "1")}>
-      <summary>What you are looking at</summary>
+    <details className="intro">
+      <summary>How this works, in four steps</summary>
       <p>
         This is a proof written in <strong>Lean</strong>, a language in which a computer checks every step. Lean has
         accepted it, so it is correct. Correct is not the same as readable: proofs written by AI are long, repetitive
@@ -243,6 +326,7 @@ export default function Outline({
 
   return (
     <div className="outline">
+      {bundle.report && <ReportCard r={bundle.report} />}
       <Intro bundle={bundle} />
       <input
         className="search"

@@ -117,12 +117,36 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
             node["source"] = "\n".join(sources[d["module"]][d["start_line"] - 1 : d["end_line"]])
         nodes.append(node)
     root = root or default_root(r)
+
+    # Report card: who wrote it, three numbers, one surprise (targets.json),
+    # and the evals that back the summaries.
+    meta = (_load(Path(__file__).resolve().parent.parent / "targets.json") or {}).get(stem, {})
+    evals = _load(out_dir / f"{stem}-evals.json") or {}
+    mech_fail = set((evals.get("mechanical_failures") or {}).keys())
+    for node in nodes:
+        if "summary" in node:
+            node["checks_ok"] = node["id"] not in mech_fail
+    pruned = next((_load(out_dir / f"{stem}-{p}" / "summary.json") for p in ("pruned2", "pruned")
+                   if (out_dir / f"{stem}-{p}" / "summary.json").exists()), None)
+    comp_old = sum(n["compressed"]["old_lines"] for n in nodes if "compressed" in n)
+    comp_new = sum(n["compressed"]["new_lines"] for n in nodes if "compressed" in n)
+    report = {
+        **meta,
+        "results": len(nodes),
+        "red": sum(n["status"] == "red" for n in nodes),
+        "amber": sum(n["status"] == "amber" for n in nodes),
+        "compressed": sum("compressed" in n for n in nodes),
+        "proof_lines": [comp_old, comp_new],
+        "project_lines": pruned["lines"] if pruned and pruned.get("accepted") else None,
+        "summarised": sum("summary" in n for n in nodes),
+        "evals": {k: v for k, v in evals.items() if k not in ("sample", "mechanical_failures", "summaries")},
+    }
     story = _load(out_dir / f"{stem}-story.json")
     cl = _load(out_dir / f"{stem}-clusters.json")
     if cl:
         for node in nodes:
             node["cluster"] = cl["of"].get(node["id"])
-    return {"name": stem, "root": root, "story": story,
+    return {"name": stem, "root": root, "story": story, "report": report,
             "clusters": cl["clusters"] if cl else [], "nodes": nodes}
 
 

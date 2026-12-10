@@ -29,6 +29,22 @@ export interface Decl {
   source?: string;
   routine: boolean;
   cluster?: number | null;
+  checks_ok?: boolean;
+}
+
+export interface Report {
+  title?: string;
+  by?: string;
+  written_by?: string;
+  surprise?: string;
+  results: number;
+  red: number;
+  amber: number;
+  compressed: number;
+  proof_lines: [number, number];
+  project_lines: [number, number] | null;
+  summarised: number;
+  evals: Record<string, string>;
 }
 
 export interface Topic {
@@ -49,6 +65,7 @@ export interface Bundle {
   name: string;
   root: string;
   story: Story | null;
+  report?: Report;
   clusters?: Topic[];
   nodes: Decl[];
 }
