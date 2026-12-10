@@ -61,3 +61,17 @@ check exists. None got into an accepted result.
    creates a constant that no proof uses. Deleting its line broke every use
    of `ζ` in the file. Now only `theorem`, `def`, `lemma`, `instance` and
    similar are ever deleted.
+
+## Stacking: step deletion after the AI rewrite (Erdős)
+
+Step deletion run on the already compressed Erdős file (every result
+through all gates, against the original statements):
+
+| | Theorems shortened | Lines in those proofs |
+|---|---|---|
+| All 102 theorems of the compressed file | 30 | 773 → 701 |
+| Of those, proofs the AI had rewritten | 6 | 131 → 122 |
+
+So the AI's rewrites are nearly free of dead steps (7% more on 6 of 20),
+and the passes add up: rewrite first, then delete steps, then prune. The
+second pass removes 72 lines, about 3% of the compressed file.
