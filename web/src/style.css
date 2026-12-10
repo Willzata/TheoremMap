@@ -54,7 +54,11 @@ a.red { color: #d64545; } a.amber { color: #b07a0a; }
 .progress { display: inline-flex; gap: 8px; align-items: center; font-size: 11px; color: #555; }
 .bar { display: inline-block; width: 60px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; vertical-align: middle; }
 .bar > span { display: block; height: 100%; background: #3f9b5a; }
-.topicbox { padding: 8px; border-radius: 8px; border: 2px solid #888; font-weight: 600; text-align: center; }
+.topicbox { width: 300px; padding: 10px 12px; border-radius: 8px; border: 2px solid #888; cursor: pointer; }
+.topic-title { font-weight: 700; font-size: 14px; }
+.topic-size { font-size: 11px; color: #555; margin: 2px 0 4px; }
+.topic-summary { font-size: 11px; color: #333; max-height: 7.5em; overflow: hidden; }
+.chip-filter { background: #e8eefc; border-radius: 10px; padding: 2px 8px; font-size: 12px; }
 .proof-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
 .proof-bar button { border: 1px solid #bbb; background: #fff; padding: 2px 10px; cursor: pointer; border-radius: 3px; }
 .proof-bar button.on { background: #1a5fb4; color: #fff; border-color: #1a5fb4; }

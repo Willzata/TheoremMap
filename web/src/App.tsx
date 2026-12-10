@@ -14,6 +14,7 @@ import {
 import type { Bundle, Decl } from "./types";
 import Details from "./Details";
 import Outline from "./Outline";
+import { TeX } from "./tex";
 
 const COLOR = { red: "#d64545", amber: "#d99a1e", green: "#3f9b5a" };
 
@@ -76,22 +77,20 @@ function DeclBox({ data, selected }: NodeProps<DeclNode>) {
   );
 }
 
-type TopicNode = Node<{ title: string; size: number; id: number }, "topic">;
+type TopicNode = Node<{ title: string; size: number; id: number; summary: string }, "topic">;
 
 function TopicBox({ data }: NodeProps<TopicNode>) {
-  const w = 160 + 12 * Math.sqrt(data.size);
   return (
-    <div className="topicbox" style={{ width: w, background: topicColour(data.id), fontSize: 12 + Math.sqrt(data.size) / 2 }}>
+    <div className="topicbox" style={{ background: topicColour(data.id) }} title="click to see the results in this topic">
       <Handle type="target" position={Position.Top} />
-      {data.title}
-      <div style={{ fontWeight: 400, fontSize: 11 }}>{data.size} results</div>
+      <div className="topic-title"><TeX text={data.title} /></div>
+      <div className="topic-size">{data.size} results · click to open</div>
+      <div className="topic-summary"><TeX text={data.summary} /></div>
       <Handle type="source" position={Position.Bottom} />
     </div>
   );
 }
 
-// Below this zoom the map shows one box per topic instead of every declaration.
-const TOPIC_ZOOM = 0.18;
 
 const nodeTypes = { decl: DeclBox, topic: TopicBox };
 
@@ -122,9 +121,10 @@ export default function App() {
   const [pending, setPending] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [colourBy, setColourBy] = useState<ColourBy>("status");
-  // Only whether we are zoomed out past the topic threshold, updated when a
-  // pan or zoom ends: tracking the exact zoom re-rendered everything per frame.
-  const [zoomedOut, setZoomedOut] = useState(false);
+  // Which level of the map is shown. Chosen by the user, never by zoom:
+  // zooming in to read a box must not change what is on screen.
+  const [level, setLevel] = useState<"topics" | "results">("results");
+  const [topicFilter, setTopicFilter] = useState<number | null>(null);
   const flow = useReactFlow();
 
   useEffect(() => {
@@ -142,9 +142,13 @@ export default function App() {
     setBundle(null);
     setSelected(null);
     setFocus(false);
+    setTopicFilter(null);
     fetch(`/data/${name}.json`)
       .then((r) => r.json())
-      .then(setBundle);
+      .then((b: Bundle) => {
+        setLevel(b.clusters?.length && b.nodes.length > 300 ? "topics" : "results");
+        setBundle(b);
+      });
   }, [name]);
 
   const byId = useMemo(() => new Map(bundle?.nodes.map((d) => [d.id, d]) ?? []), [bundle]);
@@ -152,8 +156,9 @@ export default function App() {
   const visible = useMemo(() => {
     if (!bundle) return new Set<string>();
     if (focus && selected) return reach(byId, selected);
+    if (topicFilter != null) return new Set(bundle.nodes.filter((d) => d.cluster === topicFilter).map((d) => d.id));
     return new Set(bundle.nodes.map((d) => d.id));
-  }, [bundle, byId, focus, selected]);
+  }, [bundle, byId, focus, selected, topicFilter]);
 
   // Hovering lights up what a declaration relies on (blue) and what relies
   // on it (orange); everything else fades.
@@ -162,18 +167,23 @@ export default function App() {
     return { up: reach(byId, hovered, "deps"), down: reach(byId, hovered, "users") };
   }, [hovered, byId]);
 
-  const topicView = zoomedOut && !focus && !!bundle?.clusters?.length;
+  const topicView = level === "topics" && !focus && !!bundle?.clusters?.length;
 
   const topicNodes: TopicNode[] = useMemo(() => {
     if (!bundle?.clusters?.length) return [];
-    return bundle.clusters
-      .filter((t) => t.title !== "Other")
-      .map((t) => {
-        const ms = bundle.nodes.filter((d) => d.cluster === t.id);
-        const x = ms.reduce((a, d) => a + d.x, 0) / ms.length;
-        const y = ms.reduce((a, d) => a + d.y, 0) / ms.length;
-        return { id: `topic-${t.id}`, type: "topic" as const, position: { x, y }, data: { title: t.title, size: t.size, id: t.id } };
-      });
+    // Grid, deepest topics (closest to the main result) first.
+    const depth = (id: number) => {
+      const ms = bundle.nodes.filter((d) => d.cluster === id);
+      return ms.reduce((a, d) => a + d.depth, 0) / Math.max(1, ms.length);
+    };
+    const ts = bundle.clusters.filter((t) => t.title !== "Other").sort((a, b) => depth(b.id) - depth(a.id));
+    const cols = Math.max(1, Math.ceil(Math.sqrt(ts.length * 1.6)));
+    return ts.map((t, i) => ({
+      id: `topic-${t.id}`,
+      type: "topic" as const,
+      position: { x: (i % cols) * 340, y: Math.floor(i / cols) * 230 },
+      data: { title: t.title, size: t.size, id: t.id, summary: t.summary },
+    }));
   }, [bundle]);
 
   const topicEdges: Edge[] = useMemo(() => {
@@ -243,12 +253,14 @@ export default function App() {
       setPending(null);
       setTimeout(() => go(id), 50);
     } else flow.fitView({ duration: 300 });
-  }, [bundle, focus, view]);
+  }, [bundle, focus, view, level, topicFilter]);
 
   function go(id: string) {
     const d = byId.get(id);
     if (!d) return;
     if (focus && !visible.has(id)) setFocus(false);
+    if (topicFilter != null && d.cluster !== topicFilter) setTopicFilter(null);
+    setLevel("results");
     setSelected(id);
     flow.setCenter(d.x + 90, d.y + 25, { zoom: 1, duration: 400 });
   }
@@ -308,6 +320,22 @@ export default function App() {
         </span>
         {view === "map" && (
           <>
+        {!!bundle?.clusters?.length && (
+          <span className="tabs">
+            <button className={level === "topics" ? "on" : ""} onClick={() => { setLevel("topics"); setTopicFilter(null); }}>
+              Topics
+            </button>
+            <button className={level === "results" ? "on" : ""} onClick={() => setLevel("results")}>
+              All results
+            </button>
+          </span>
+        )}
+        {topicFilter != null && level === "results" && (
+          <span className="chip-filter">
+            topic: <TeX text={bundle?.clusters?.find((t) => t.id === topicFilter)?.title ?? ""} />{" "}
+            <a onClick={() => setTopicFilter(null)} title="show every result">✕</a>
+          </span>
+        )}
         <label>
           highlight{" "}
           <select value={highlight} onChange={(e) => setHighlight(e.target.value as Highlight)}>
@@ -369,10 +397,12 @@ export default function App() {
           <ReactFlow
             nodes={topicView ? (topicNodes as unknown as DeclNode[]) : nodes}
             edges={topicView ? topicEdges : edges}
-            onMoveEnd={(_, vp) => setZoomedOut(vp.zoom < TOPIC_ZOOM)}
             nodeTypes={nodeTypes}
             onNodeClick={(_, n) => {
-              if ((n.type as string) === "topic") flow.setCenter(n.position.x, n.position.y, { zoom: TOPIC_ZOOM * 2, duration: 400 });
+              if ((n.type as string) === "topic") {
+                setTopicFilter((n as unknown as TopicNode).data.id);
+                setLevel("results");
+              }
               else setSelected(n.id);
             }}
             onNodeMouseEnter={(_, n) => (n.type as string) !== "topic" && setHovered(n.id)}
