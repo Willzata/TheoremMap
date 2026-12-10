@@ -17,7 +17,7 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .cli import lake
+from .cli import extractor_for, lake
 
 COMPARE = Path(__file__).resolve().parent.parent / "extractor" / "Compare.lean"
 SCRATCH_MODULE = "TheoremMapScratch"
@@ -153,7 +153,7 @@ def check(
         if gates["compiles"]:
             out = tmp / "compare.json"
             r = subprocess.run(
-                [lake(), "env", "lean", "--run", str(COMPARE), module, SCRATCH_MODULE, decl, str(out), ",".join(deleted)],
+                [lake(), "env", "lean", "--run", str(extractor_for(project, COMPARE)), module, SCRATCH_MODULE, decl, str(out), ",".join(deleted)],
                 cwd=project, env=lean_env(tmp), capture_output=True, text=True, timeout=timeout,
             )
             if r.returncode != 0 or not out.exists():

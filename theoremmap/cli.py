@@ -22,12 +22,33 @@ def lake() -> str:
     return str(Path.home() / ".elan" / "bin" / "lake")
 
 
+def extractor_for(project: Path, script: Path | None = None) -> Path:
+    """A Lean script (default Extract.lean), patched for toolchains older
+    than 4.20: there `ConstantInfo.value?` has no `allowOpaque` and
+    `importModules` no `loadExts` (extensions load anyway)."""
+    import re
+    import tempfile
+
+    script = script or EXTRACTOR
+    tc = (project / "lean-toolchain").read_text() if (project / "lean-toolchain").exists() else ""
+    m = re.search(r"v4\.(\d+)", tc)
+    if not m or int(m.group(1)) >= 20:
+        return script
+    src = script.read_text()
+    src = src.replace("ci.value? (allowOpaque := true)",
+                      "(match ci with | .opaqueInfo o => some o.value | _ => ci.value?)")
+    src = src.replace(" (loadExts := true)", "")
+    out = Path(tempfile.mkdtemp(prefix="theoremmap-extractor-")) / script.name
+    out.write_text(src)
+    return out
+
+
 def extract(project: Path, prefix: str, out: Path) -> None:
     out = out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PATH=f"{Path.home() / '.elan' / 'bin'}:{os.environ['PATH']}")
     subprocess.run(
-        [lake(), "env", "lean", "--run", str(EXTRACTOR), prefix, str(out)],
+        [lake(), "env", "lean", "--run", str(extractor_for(project)), prefix, str(out)],
         cwd=project, env=env, check=True,
     )
 

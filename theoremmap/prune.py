@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 from .audit import audit
-from .cli import EXTRACTOR, lake
+from .cli import EXTRACTOR, extractor_for, lake
 from .verify import SCRATCH_MODULE, Verdict, check_module, lean_env
 
 
@@ -35,7 +35,7 @@ def graph_of_source(project: Path, source: str) -> dict:
         )
         out = tmp / "graph.json"
         subprocess.run(
-            [lake(), "env", "lean", "--run", str(EXTRACTOR), SCRATCH_MODULE, str(out)],
+            [lake(), "env", "lean", "--run", str(extractor_for(project)), SCRATCH_MODULE, str(out)],
             cwd=project, env=lean_env(tmp), check=True, capture_output=True,
         )
         return json.loads(out.read_text())
@@ -189,7 +189,7 @@ def _build_and_extract(ws: Path, prefix: str, sources: dict[str, str]) -> dict:
     if r.returncode != 0:
         raise RuntimeError(f"lake build failed:\n{(r.stdout + r.stderr)[-3000:]}")
     out = ws / "theoremmap-graph.json"
-    subprocess.run([lake(), "env", "lean", "--run", str(EXTRACTOR), prefix, str(out)],
+    subprocess.run([lake(), "env", "lean", "--run", str(extractor_for(ws)), prefix, str(out)],
                    cwd=ws, env=lean_env(), check=True, capture_output=True)
     return json.loads(out.read_text())
 
