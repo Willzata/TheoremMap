@@ -18,10 +18,21 @@ Three ways of making a proof shorter, all checked by the same Lean gates
 | Original | 28,407 | |
 | After AI rewrites (134 of 151 long or duplicate proofs) | 21,206 | −25% |
 | After merging 26 duplicates and deleting 326 unused declarations | 17,432 | −39% overall |
+| After retrying the 17 failed rewrites with 5 attempts (6 more accepted, 497 → 241 lines), then pruning again | 17,080 | −40% overall |
 
 The final project was rebuilt from scratch, every changed file passed every
 gate, and `Strong_PNT` has the same statement and only the three standard
 axioms.
+
+11 proofs still resist every attempt; they are the hardest targets left.
+
+## IMO 2025 (Seed-Prover, 11,028 lines)
+
+Before any AI rewriting: merging 46 duplicate theorems and deleting 10
+declarations the problem theorems do not use takes it to 10,674 lines
+(−3%), every gate passing and the project rebuilt. (Lean v4.14, so Mathlib
+was built from source; the cache tool for that version does not run on
+this macOS.)
 
 ## Erdős #1051 (Seed-Prover, 2,989 lines)
 

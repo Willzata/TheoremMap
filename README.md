@@ -152,7 +152,7 @@ The target project must be built first (`lake exe cache get && lake build`).
 | Target | Compression (every result passes all gates) | Summaries and evals |
 |---|---|---|
 | Erdős #1051 | AI rewrites: 20/21 long proofs, 978 → 224 lines. Step deletion alone: −8%. Prune: 10 declarations | 113 summaries; statement matching 15/15, mutants 30/30, control 15/15 |
-| Strong PNT | 28,407 → 17,432 lines (−39%): AI rewrites −25%, then 26 duplicates merged and 326 unused declarations deleted; whole project rebuilt | 834 summaries; matching 29/29, mutants 52/56, control 29/29; mechanical 799/834 |
+| Strong PNT | 28,407 → 17,080 lines (−40%): AI rewrites (140 of 151 targets), 26 duplicates merged, 326 unused declarations deleted; whole project rebuilt | 834 summaries; matching 29/29, mutants 52/56, control 29/29; mechanical 799/834 |
 | RH | 29% of source declarations (307k of 1.05M) not needed by any target; only standard axioms | Top 1,500 declarations: summaries in progress |
 
 Other findings, with details in `learn/`:
