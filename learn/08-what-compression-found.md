@@ -34,6 +34,10 @@ declarations the problem theorems do not use takes it to 10,674 lines
 was built from source; the cache tool for that version does not run on
 this macOS.)
 
+AI rewrites (still running at the time of writing): 69 of the first 73
+long proofs tried were accepted, 7,320 → 1,196 lines in those proofs
+(−84%). Seed-Prover's IMO proofs are the most compressible seen so far.
+
 ## Erdős #1051 (Seed-Prover, 2,989 lines)
 
 | Method | Proofs shortened | Lines in those proofs |
