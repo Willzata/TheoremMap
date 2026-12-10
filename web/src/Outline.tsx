@@ -54,7 +54,7 @@ function Card({
   return (
     <div className={"card " + d.status} id={`card-${id}`} style={{ marginLeft: depth ? 22 : 0 }}>
       <div className="card-head">
-        <div className="card-title">{headline(d)}</div>
+        <div className="card-title"><TeX text={headline(d)} /></div>
         <div className="card-badges">
           {d.cluster != null && topics.get(d.cluster) && topics.get(d.cluster)!.title !== "Other" && (
             <span className="badge topic" title={topics.get(d.cluster)!.summary}>
@@ -209,7 +209,7 @@ export default function Outline({
         <ul className="hits">
           {hits.map(({ d }) => (
             <li key={d.id}>
-              <a onClick={() => { setQ(""); reveal(d.id); }}>{headline(d)}</a>{" "}
+              <a onClick={() => { setQ(""); reveal(d.id); }}><TeX text={headline(d)} /></a>{" "}
               <span className="card-name">{d.id}</span>
             </li>
           ))}
@@ -217,7 +217,7 @@ export default function Outline({
       )}
       {story?.steps?.length ? (
         <section className="story">
-          <h2>{story.title ?? "How the proof works"}</h2>
+          <h2><TeX text={story.title ?? "How the proof works"} /></h2>
           {story.overview && (
             <p>
               <TeX text={story.overview} />
@@ -258,10 +258,10 @@ export default function Outline({
           {(bundle.clusters ?? []).map((t) => (
             <div key={t.id} className="topic-row">
               <button onClick={() => toggle(`topic|${t.id}`)}>
-                {open.has(`topic|${t.id}`) ? "▾" : "▸"} <strong>{t.title}</strong>{" "}
+                {open.has(`topic|${t.id}`) ? "▾" : "▸"} <strong><TeX text={t.title} /></strong>{" "}
                 <span className="muted">({t.size})</span>
               </button>{" "}
-              <span>{t.summary}</span>
+              <span><TeX text={t.summary} /></span>
               {open.has(`topic|${t.id}`) && (
                 <div className="card-kids">
                   {members(t.id)
