@@ -83,8 +83,30 @@ checked in a browser.
 | PrimeNumberTheoremAnd (human) | ✅ | ⚠️ tooling on Lean 4.36 | ❌ |
 | Riemann Hypothesis (Alpöge) | ✅ whole proof, audit | ❌ cannot build locally | 🔄 top 5,000 of ~800k |
 
+## From the external review (2026-12-10)
+
+- ❌ Same-basis IMO number (whole files, comparable with ProofOptimizer's 49%)
+- 🔄 Human baseline: PrimeNumberTheoremAnd sample of 40 long proofs
+- ❌ Report card per proof as the first screen; check badge on every claim
+  (Lean-checked / eval-passed with rate / unchecked)
+- ❌ Confidence intervals on every eval rate; a judge model different from
+  the writer; hand-check more drift verdicts; a mathematician rates a sample
+- ❌ Step-by-step compression for hard proofs: split into `have` steps, show
+  the goal state, let `exact?`/`apply?` search Mathlib
+- ❌ Read lsernau/grh-lean (reported 112,827-line condensed RH) before any
+  RH compression claim; answer "Not used elsewhere is not unused" (2611.37167)
+- ❌ Visuals: treemap of RH coloured by deleted/merged/shortened/unchanged;
+  topic map by depth with the walkthrough's spine; human vs AI dot plot;
+  one before/after animation; a page of our own eval failures
+- ❌ Hosting and an upstream PR (the user's decision)
+- ✅ Blank Strong PNT page (newline crash) fixed; RH walkthrough and RH evals
+  fixed in code, regenerate when the RH summaries finish
+
 ## Next, in order
 
+0. Review items above, in this order: same-basis IMO number, human
+   baseline, report card and badges, intervals and second judge,
+   step-by-step compression
 1. A person checks the viewer (everything marked †)
 2. Fix the Lean 4.36 gates; run the human vs AI compression comparison
 3. Finish IMO 2025: whole-file check, prune again, summaries
