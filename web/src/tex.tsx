@@ -44,8 +44,9 @@ function Prose({ text }: { text: string }) {
       {parts.map((p, i) => {
         if (p.startsWith("`") && p.endsWith("`")) return <code key={i}>{p.slice(1, -1)}</code>;
         return p.split(/(\s+)/).map((w, j) => {
-          const m = w.match(/^(.*?)([.,;:!?]*)$/)!;
-          const core = m[1], tail = m[2];
+          // [\s\S] so pieces containing a newline still match
+          const m = w.match(/^([\s\S]*?)([.,;:!?]*)$/);
+          const core = m ? m[1] : w, tail = m ? m[2] : "";
           if (core && looksLikeMath(core)) {
             const html = render(asciiToTex(core));
             if (html)
