@@ -76,7 +76,7 @@ function Card({
       </div>
       {s?.statement_latex && (
         <div className="card-stmt">
-          <TeX text={s.statement_latex} />
+          <TeX text={s.statement_latex} math />
         </div>
       )}
       {!s && <pre className="card-lean">{d.type}</pre>}
@@ -92,7 +92,7 @@ function Card({
         <button onClick={() => showOnMap(id)}>show on map</button>
         <span className="card-name">{id}</span>
       </div>
-      {open.has(key("idea")) && s?.idea && <p className="card-idea">{s.idea}</p>}
+      {open.has(key("idea")) && s?.idea && <p className="card-idea"><TeX text={s.idea} /></p>}
       {open.has(key("lean")) && (
         <>
           <pre className="card-lean">{d.type}</pre>

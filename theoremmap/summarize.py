@@ -28,7 +28,8 @@ Work only from the Lean code you are given. Do not rely on the declaration's nam
 Reply with one ```json block containing an object with these keys:
   "intuition": one plain-English sentence saying what the statement says. Avoid jargon where you can.
   "idea": one to three sentences on how the proof works (for a definition: what it defines and what it is for).
-  "statement_latex": the statement in LaTeX, faithful to the Lean: every hypothesis, the exact inequalities and quantifiers.
+  "statement_latex": the statement in LaTeX, faithful to the Lean: every hypothesis, the exact inequalities and quantifiers. Wrap every formula in $...$.
+In every field, write all mathematics (symbols, subscripts, powers, even a_n or 2^k) as LaTeX inside $...$; never as plain text.
   "ingredients": a list of {"name", "role"} for the lemmas the proof relies on. Each name must appear in the code you were given.
   "hypotheses": a list of {"name", "role"} for each named hypothesis of the statement, saying what it is used for."""
 

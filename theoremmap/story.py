@@ -23,7 +23,8 @@ theorem is proved from them.
 Rules:
 - Use only the results given. Cite each by its exact name in "names".
 - Every given result must be cited by at least one step.
-- Plain English first; LaTeX in $...$ only where a formula is clearer.
+- Plain English first. Write every formula, subscript or power as LaTeX
+  inside $...$ (never plain text like a_n or 2^k).
 - Say what each step contributes and why it is needed, not how Lean proves it.
 - Do not claim anything the summaries do not support.
 

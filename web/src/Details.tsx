@@ -1,4 +1,5 @@
-import katex from "katex";
+import { TeX } from "./tex";
+export { TeX };
 import { useState } from "react";
 import type { Decl } from "./types";
 import { lineDiff, withProof } from "./diff";
@@ -50,22 +51,6 @@ export function ProofView({ d }: { d: Decl }) {
   );
 }
 
-// Render $..$, $$..$$, \(..\) and \[..\] with KaTeX; everything else is text.
-export function TeX({ text }: { text: string }) {
-  const parts = text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/);
-  return (
-    <>
-      {parts.map((p, i) => {
-        const display = p.startsWith("$$") || p.startsWith("\\[");
-        const inline = !display && (p.startsWith("$") || p.startsWith("\\("));
-        if (!display && !inline) return <span key={i}>{p}</span>;
-        const body = display ? p.slice(2, -2) : p.startsWith("$") ? p.slice(1, -1) : p.slice(2, -2);
-        const html = katex.renderToString(body, { displayMode: display, throwOnError: false });
-        return <span key={i} dangerouslySetInnerHTML={{ __html: html }} />;
-      })}
-    </>
-  );
-}
 
 function Names({ names, go, byId }: { names: string[]; go: (id: string) => void; byId: Map<string, Decl> }) {
   if (!names.length) return <p className="muted">none</p>;
@@ -110,13 +95,13 @@ export default function Details({ decl: d, go, byId }: { decl: Decl; go: (id: st
           </h3>
           {s.statement_latex && (
             <p>
-              <TeX text={s.statement_latex} />
+              <TeX text={s.statement_latex} math />
             </p>
           )}
-          {s.intuition && <p>{s.intuition}</p>}
+          {s.intuition && <p><TeX text={s.intuition} /></p>}
           {s.idea && (
             <p>
-              <em>Proof idea.</em> {s.idea}
+              <em>Proof idea.</em> <TeX text={s.idea} />
             </p>
           )}
           {!!s.ingredients?.length && (
@@ -125,7 +110,7 @@ export default function Details({ decl: d, go, byId }: { decl: Decl; go: (id: st
               <ul>
                 {s.ingredients.map((x) => (
                   <li key={x.name}>
-                    {byId.has(x.name) ? <a onClick={() => go(x.name)}>{x.name}</a> : <code>{x.name}</code>} — {x.role}
+                    {byId.has(x.name) ? <a onClick={() => go(x.name)}>{x.name}</a> : <code>{x.name}</code>} — <TeX text={x.role} />
                   </li>
                 ))}
               </ul>
@@ -137,7 +122,7 @@ export default function Details({ decl: d, go, byId }: { decl: Decl; go: (id: st
               <ul>
                 {s.hypotheses.map((x) => (
                   <li key={x.name}>
-                    <code>{x.name}</code> — {x.role}
+                    <code>{x.name}</code> — <TeX text={x.role} />
                   </li>
                 ))}
               </ul>

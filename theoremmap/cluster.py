@@ -18,7 +18,7 @@ SYSTEM = """You name a group of related results from one formal proof.
 You get short summaries of the group's most important members.
 Reply with one ```json block: {"title": "<at most 6 words, plain English>",
 "summary": "<one sentence: what this group establishes and what it is for>"}.
-Use only what the summaries say."""
+Use only what the summaries say. Write any formula as LaTeX inside $...$."""
 
 
 def clusters(r: Report, cards: dict, min_size: int = 5, model: str | None = None, workers: int = 4) -> dict:
