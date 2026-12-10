@@ -126,7 +126,7 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
     for node in nodes:
         if "summary" in node:
             node["checks_ok"] = node["id"] not in mech_fail
-    pruned = next((_load(out_dir / f"{stem}-{p}" / "summary.json") for p in ("pruned2", "pruned")
+    pruned = next((_load(out_dir / f"{stem}-{p}" / "summary.json") for p in ("pruned3", "pruned2", "pruned")
                    if (out_dir / f"{stem}-{p}" / "summary.json").exists()), None)
     comp_old = sum(n["compressed"]["old_lines"] for n in nodes if "compressed" in n)
     comp_new = sum(n["compressed"]["new_lines"] for n in nodes if "compressed" in n)
