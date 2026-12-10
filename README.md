@@ -167,6 +167,8 @@ Other findings, with details in `learn/`:
 
 ## Status
 
+See [ROADMAP.md](ROADMAP.md) for every item of the original plan and what is done.
+
 - [x] Stages 1–4, gates, evals with controls, web viewer
 - [x] Erdős #1051, Strong PNT: extracted, compressed, pruned, summarised, evaluated, clustered
 - [x] RH: whole-proof graph from the export, audit, source index, top-of-proof subgraph

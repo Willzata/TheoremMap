@@ -1,0 +1,79 @@
+# Roadmap
+
+The original plan (the first README) item by item, with what is done.
+✅ done · 🔄 running · ⚠️ blocked · ❌ not started · † built but not yet
+checked in a browser.
+
+## Stage 1: Extract the proof's structure
+
+- ✅ Dependency graph of every `def`, `lemma`, `theorem` (`theoremmap extract`)
+- ✅ Exact Lean statement and proof per declaration
+- ✅ Line count, blast radius (what breaks if it is wrong), depth
+- ✅ Audit flags: `sorry`, custom axioms, `native_decide`, trivially true
+  statements, false hypotheses, duplicate statements, long proofs
+- ❌ Tactic count per declaration
+- ❌ Compile time per declaration
+- ❌ Flag non-standard imports
+
+## Stage 2: Compress proofs, Lean checks every rewrite
+
+- ✅ AI rewrite loop (`theoremmap compress`), 7 gates instead of "compiles
+  with no sorry": same statement, same kind, same axioms, no new
+  declarations, kernel replay, text scan
+- ✅ Dead steps removed without AI (`theoremmap shrink`)
+- ✅ Duplicate lemmas merged and unused declarations deleted, across a whole
+  project, with a full rebuild (`theoremmap prune-project`)
+- ⚠️ Gate checker on Lean 4.36 (PrimeNumberTheoremAnd): Compare.lean does
+  not compile there, and the text scan rejects `set_option` that the
+  original proofs already use
+
+## Stage 3: Bottom-up summaries
+
+- ✅ Intuition, proof idea, LaTeX statement, ingredients, hypotheses
+- ✅ Hallucination evals with controls (statement matching, blind
+  summaries, counterfeits, blueprint gold, mechanical checks)
+- ❌ Reduce cost before going deeper into RH: cheaper model for routine
+  declarations, template lines for structure fields and one-line wrappers,
+  summarise on demand from the viewer
+
+## Stage 4: Topics
+
+- ✅ Graph-based topics, named by AI (`theoremmap cluster`); checked against
+  the Strong PNT blueprint: NMI 0.71 vs sections (random 0.09)
+
+## Web viewer
+
+- ✅ Graph canvas with side panel
+- ✅ Colour by audit status or topic; size by impact
+- ✅ Hover: what it uses (blue), what uses it (orange) †
+- ✅ Zoom levels: topics when zoomed out † (macro), results (meso)
+- ❌ Zoom into a proof's `have` steps (micro)
+- ✅ Outline view with an AI walkthrough of the proof, citations checked
+- ✅ Plain-English search (outline) †
+- ❌ Search by Lean type or signature
+- ❌ Filter toggles: hide boilerplate coercions, show only custom
+  definitions, show compressed only
+- ✅ Progress bar: summarised and compressed † · ❌ human-review tracking
+- ✅ Details: summary, LaTeX, clickable ingredients, before/after diff †
+- ❌ Details as tabs (Intuition / Diff / Ask)
+- ❌ "Export a GitHub pull request" button for compressed proofs
+- ❌ "Ask this lemma": chat limited to the declaration and its dependencies
+
+## Targets
+
+| Proof | Map | Compressed | Summarised |
+|---|---|---|---|
+| Erdős #1051 (Seed-Prover) | ✅ | ✅ 978 → 224 lines in rewritten proofs | ✅ |
+| Strong PNT (Math Inc) | ✅ | ✅ 28,407 → 17,080 lines (−40%) | ✅ |
+| IMO 2025 (Seed-Prover) | ✅ | 🔄 97 of 103 accepted, 7,395 → 1,234 lines | ❌ |
+| PrimeNumberTheoremAnd (human) | ✅ | ⚠️ tooling on Lean 4.36 | ❌ |
+| Riemann Hypothesis (Alpöge) | ✅ whole proof, audit | ❌ cannot build locally | 🔄 top 5,000 of ~800k |
+
+## Next, in order
+
+1. A person checks the viewer (everything marked †)
+2. Fix the Lean 4.36 gates; run the human vs AI compression comparison
+3. Finish IMO 2025: whole-file check, prune again, summaries
+4. Viewer: tabs, "Ask this lemma", filter toggles, `have`-step zoom, PR export
+5. Cheaper summaries, then further into RH
+6. Stage 1 gaps: tactic count, compile time, import flags
