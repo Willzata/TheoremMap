@@ -3,6 +3,7 @@
 Every item from the original plan (the first README) and from the current
 README, with what is done. The README describes how things work; this file
 is the checklist.
+
 ✅ done · 🔄 running · ⚠️ blocked · ❌ not started · † built but not yet
 checked in a browser.
 
