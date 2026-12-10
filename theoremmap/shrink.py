@@ -90,7 +90,8 @@ class Workspace:
         self.scope = active_scope(prefix_text)
         self.n = 0
 
-    def compiles(self, decl: str) -> bool:
+    def run(self, decl: str) -> tuple[bool, str]:
+        """Compile `decl` after the prefix: (no errors and no sorry, Lean's messages)."""
         self.n += 1
         f = self.tmp / f"Cand{self.n}.lean"
         f.write_text(f"import {PREFIX}\n{self.scope}\n\n{decl}\n")
@@ -98,10 +99,14 @@ class Workspace:
             r = subprocess.run([lake(), "env", "lean", f"--root={self.tmp}", str(f)], cwd=self.project,
                                env=lean_env(self.tmp), capture_output=True, text=True, timeout=self.timeout)
         except subprocess.TimeoutExpired:
-            return False
+            return False, "timeout"
         finally:
             f.unlink(missing_ok=True)
-        return r.returncode == 0 and "declaration uses 'sorry'" not in r.stdout
+        out = r.stdout + r.stderr
+        return r.returncode == 0 and "declaration uses 'sorry'" not in out, out
+
+    def compiles(self, decl: str) -> bool:
+        return self.run(decl)[0]
 
     def close(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
