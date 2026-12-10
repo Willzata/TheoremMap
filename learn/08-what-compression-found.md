@@ -19,6 +19,7 @@ Three ways of making a proof shorter, all checked by the same Lean gates
 | After AI rewrites (134 of 151 long or duplicate proofs) | 21,206 | −25% |
 | After merging 26 duplicates and deleting 326 unused declarations | 17,432 | −39% overall |
 | After retrying the 17 failed rewrites with 5 attempts (6 more accepted, 497 → 241 lines), then pruning again | 17,080 | −40% overall |
+| After step-by-step compression of the 3 hardest proofs, then pruning again | 17,041 | −40.0% overall |
 
 The final project was rebuilt from scratch, every changed file passed every
 gate, and `Strong_PNT` has the same statement and only the three standard
@@ -115,3 +116,36 @@ do not overlap.
 Caveats: one human project; some of its code may itself have had AI help;
 line counts measure length, not readability. ProofOptimizer reports 49% on
 Seed-Prover's IMO proofs; that number is not yet on the same basis as ours.
+
+
+## Step-by-step compression: the proofs whole rewrites could not shorten
+
+After two rounds of whole-proof rewriting, 11 Strong PNT proofs were still
+unchanged. 8 of them were 1–7-line duplicates, which cannot get shorter and
+are merged by the prune step instead. The other 3 were long proofs made of
+many steps. `theoremmap stepwise` shortens such a proof one step at a time
+(every `have` or `calc` step ending in `:= by`), largest step first:
+
+1. Try standard tactics on that step alone, with no model: `simp`,
+   `linarith`, `nlinarith`, `positivity`, `gcongr` combinations, and Lean's
+   own lemma search `exact?`.
+2. If none works, show the model that step's exact goal and hypotheses (as
+   Lean prints them) and ask for a short proof of that step only.
+
+| Proof | Before | After | How |
+|---|---|---|---|
+| `Zeta1_Zeta_Expand` | 85 | 53 | a 31-line step became 6 lines written by the model from Lean's goal; two more steps closed by `simp_all` and `nlinarith` |
+| `log_Deriv_Expansion_Zeta` | 58 | 55 | one step closed by `field_simp` |
+| `lem_sumKdeltatlogt` | 34 | 32 | one step closed by `simp_all` |
+
+All three pass every gate. Whole-proof rewriting had failed on each of them
+8 times. One of the model's step proposals contained `sorry`; it was
+rejected like any other failing candidate.
+
+## An independent check of the final Strong PNT
+
+The final project (17,041 lines) was built from scratch and checked with
+`lean4checker` (v4.21.0, from the Lean developers), which replays every
+declaration through the kernel again, separately from the build. All seven
+modules pass, and `#print axioms Strong_PNT` lists only `propext`,
+`Classical.choice` and `Quot.sound`.

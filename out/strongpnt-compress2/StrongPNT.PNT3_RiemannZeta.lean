@@ -3095,10 +3095,7 @@ lemma log_Deriv_Expansion_Zeta (t : ℝ) (ht : |t| > 2)
   have hcancel_frac : (deriv (fun x => riemannZeta (x + c)) (z - c) / riemannZeta c)
         / (riemannZeta z / riemannZeta c)
         = deriv (fun x => riemannZeta (x + c)) (z - c) / riemannZeta z := by
-    have hc : riemannZeta c ≠ 0 := hζ_c_ne
-    have hy : riemannZeta z ≠ 0 := hzeta_ne
-    simpa using (frac_cancel_const (x := deriv (fun x => riemannZeta (x + c)) (z - c))
-              (y := riemannZeta z) (c := riemannZeta c) hc hy)
+    field_simp
   have hcancel_all : (deriv (fun x => riemannZeta (x + c)) (z - c) / riemannZeta c)
         / (riemannZeta z / riemannZeta c)
         = deriv riemannZeta z / riemannZeta z := by
@@ -3253,10 +3250,7 @@ lemma Zeta1_Zeta_Expand :
   -- Set B = b * |t| as mentioned in informal proof
   have htpos : (0 : ℝ) < |t| := by linarith [ht]
   have hBgt1 : b * |t| > 1 := by
-    have hb_pos : (0 : ℝ) < b := by linarith [hbgt1]
-    calc (1 : ℝ) < 1 * 2 := by norm_num
-    _ < b * 2 := mul_lt_mul_of_pos_right (by linarith [hbgt1]) (by norm_num)
-    _ < b * |t| := mul_lt_mul_of_pos_left ht hb_pos
+    nlinarith
 
   -- Apply zeta32upper to get bound on |ζ| in the ball
   have hbound_ball : ∀ s ∈ closedBall (3/2 + I * t) R, ‖riemannZeta s‖ < b * |t| := by
@@ -3288,46 +3282,17 @@ lemma Zeta1_Zeta_Expand :
     -- Apply zeta32lower_log bound
     have hA_bound := hA t
     have : -Real.log ‖riemannZeta (3/2 + I * t)‖ ≤ A := by
-      have eq_neg : Real.log (1 / ‖riemannZeta (3/2 + I * t)‖) = -Real.log ‖riemannZeta (3/2 + I * t)‖ := by
-        rw [Real.log_div (by norm_num) (ne_of_gt hζpos)]
-        simp
-      rw [← eq_neg]
-      exact hA_bound
+      simp_all
     linarith
 
   -- Need to show the coefficient is nonnegative
   have hcoeff_nonneg : (0 : ℝ) ≤ 16 * r^2 / ((r - r1)^3) + 1 / ((R^2 / R1 - R1) * Real.log (R / R1)) := by
+    have h1 : 0 < r - r1 := by linarith
+    have h2 : 0 ≤ R^2 / R1 - R1 := by rw [sub_nonneg, le_div_iff₀ (by linarith)]; nlinarith
+    have h3 : 0 ≤ Real.log (R / R1) := Real.log_nonneg (by rw [le_div_iff₀ (by linarith)]; linarith)
     apply add_nonneg
-    · apply div_nonneg
-      · apply mul_nonneg
-        · norm_num
-        · apply sq_nonneg
-      · apply le_of_lt
-        apply pow_pos
-        linarith [hr1_lt_r]
-    · apply div_nonneg
-      · norm_num
-      · apply le_of_lt
-        apply mul_pos
-        · -- Show R^2 / R1 - R1 > 0
-          have h_gt : R > R1 := hR1_lt_R
-          have h1_pos : (1 : ℝ) < R/R1 := by
-            rw [one_lt_div]
-            · exact h_gt
-            · exact hR1_pos
-          have h_sq_div : R^2/R1 = R * (R/R1) := by
-            field_simp [ne_of_gt hR1_pos]
-            ring
-          rw [h_sq_div]
-          have h_r_pos : (0 : ℝ) < R := by linarith [hR1_pos, h_gt]
-          have : R * (R/R1) > R * 1 := by
-            apply mul_lt_mul_of_pos_left h1_pos h_r_pos
-          simp at this
-          linarith [this]
-        · apply Real.log_pos
-          rw [one_lt_div]
-          · exact hR1_lt_R
-          · exact hR1_pos
+    · exact div_nonneg (by positivity) (pow_nonneg h1.le 3)
+    · exact div_nonneg zero_le_one (mul_nonneg h2 h3)
 
   -- Final calculation combining all bounds
   calc ‖logDerivZeta z - ∑ ρ ∈ hfin.toFinset,

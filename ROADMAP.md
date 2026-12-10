@@ -24,7 +24,7 @@ checked in a browser.
   with no sorry": same statement, same kind, same axioms, no new
   declarations, kernel replay, text scan
 - ✅ Kernel replay of rewritten declarations (`Environment.replay`)
-- ❌ Independent checker on the final result (lean4checker or comparator)
+- ✅ Independent checker on the final result: lean4checker, all 7 Strong PNT modules pass (other projects: not yet)
 - ✅ Dead steps removed without AI (`theoremmap shrink`)
 - ✅ Duplicate lemmas merged and unused declarations deleted, across a whole
   project, with a full rebuild (`theoremmap prune-project`)
@@ -78,7 +78,7 @@ checked in a browser.
 | Proof | Map | Compressed | Summarised |
 |---|---|---|---|
 | Erdős #1051 (Seed-Prover) | ✅ | ✅ 978 → 224 lines in rewritten proofs | ✅ |
-| Strong PNT (Math Inc) | ✅ | ✅ 28,407 → 17,080 lines (−40%) | ✅ |
+| Strong PNT (Math Inc) | ✅ | ✅ 28,407 → 17,041 lines (−40%), lean4checker passes | ✅ |
 | IMO 2025 (Seed-Prover) | ✅ | 🔄 97 of 103 accepted, 7,395 → 1,234 lines | ❌ |
 | PrimeNumberTheoremAnd (human) | ✅ | ✅ sample of 40: median cut 18% | ❌ |
 | Riemann Hypothesis (Alpöge) | ✅ whole proof, audit | ❌ cannot build locally | 🔄 top 5,000 of ~800k |
@@ -89,10 +89,12 @@ checked in a browser.
 - ✅ Human baseline: 40 longest PrimeNumberTheoremAnd proofs, median cut 18% vs 65–83% for AI proofs (learn/08)
 - ❌ Report card per proof as the first screen; check badge on every claim
   (Lean-checked / eval-passed with rate / unchecked)
-- ❌ Confidence intervals on every eval rate; a judge model different from
-  the writer; hand-check more drift verdicts; a mathematician rates a sample
-- ❌ Step-by-step compression for hard proofs: split into `have` steps, show
-  the goal state, let `exact?`/`apply?` search Mathlib
+- ✅ Confidence intervals (Wilson) on eval rates; a second judge (Sonnet,
+  n=58) agrees with the first · ❌ hand-check more drift verdicts; a
+  mathematician rates a sample
+- ✅ Step-by-step compression for hard proofs (`theoremmap/stepwise.py`):
+  the 3 long Strong PNT proofs whole rewrites could not shorten now pass
+  (85 → 53, 58 → 55, 34 → 32)
 - ❌ Read lsernau/grh-lean (reported 112,827-line condensed RH) before any
   RH compression claim; answer "Not used elsewhere is not unused" (2611.37167)
 - ❌ Visuals: treemap of RH coloured by deleted/merged/shortened/unchanged;

@@ -3454,9 +3454,7 @@ lemma lem_sumKdeltatlogt :
       (∑ ρ ∈ hfin.toFinset, ((analyticOrderAt riemannZeta ρ).toNat : ℝ) / ‖z - ρ‖)
         ≤ (1 / (2 * deltaz_t t)) * (∑ ρ ∈ hfin.toFinset, ((analyticOrderAt riemannZeta ρ).toNat : ℝ)) := h1
       _ ≤ (1 / (2 * deltaz_t t)) * (C_2 * Real.log |t|) := by
-          apply mul_le_mul_of_nonneg_left h2
-          apply div_nonneg (by norm_num)
-          apply mul_nonneg (by norm_num) (le_of_lt h_delta_pos)
+        simp_all
       _ = (C_2 / (2 * deltaz_t t)) * Real.log |t| := by ring
       _ ≤ (C_2 / deltaz_t t) * Real.log |t| := by
           apply mul_le_mul_of_nonneg_right _ (Real.log_nonneg h_t_ge_one)
