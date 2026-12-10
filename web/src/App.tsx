@@ -14,6 +14,7 @@ import {
 import type { Bundle, Decl } from "./types";
 import Details from "./Details";
 import Outline from "./Outline";
+import Checks from "./Checks";
 import { TeX } from "./tex";
 
 const COLOR = { red: "#d64545", amber: "#d99a1e", green: "#3f9b5a" };
@@ -117,7 +118,7 @@ export default function App() {
   const [focus, setFocus] = useState(false);
   const [highlight, setHighlight] = useState<Highlight>("none");
   const [query, setQuery] = useState("");
-  const [view, setView] = useState<"outline" | "map">("outline");
+  const [view, setView] = useState<"outline" | "map" | "checks">("outline");
   const [pending, setPending] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [colourBy, setColourBy] = useState<ColourBy>("status");
@@ -317,6 +318,9 @@ export default function App() {
           <button className={view === "map" ? "on" : ""} onClick={() => setView("map")}>
             Map
           </button>
+          <button className={view === "checks" ? "on" : ""} onClick={() => setView("checks")}>
+            How we check
+          </button>
         </span>
         {view === "map" && (
           <>
@@ -378,6 +382,11 @@ export default function App() {
           </>
         )}
       </header>
+      {view === "checks" && (
+        <main className="outline-main">
+          <Checks />
+        </main>
+      )}
       {view === "outline" && bundle && (
         <main className="outline-main">
           <Outline
