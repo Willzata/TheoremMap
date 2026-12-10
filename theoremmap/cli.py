@@ -84,7 +84,10 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--sample", type=int, default=30, help="declarations for the model-judged evals")
     ev.add_argument("--seed", type=int, default=0)
     ev.add_argument("--workers", type=int, default=3)
-    ev.add_argument("--model", default=None)
+    ev.add_argument("--model", default=None, help="model that writes the blind summaries")
+    ev.add_argument("--judge-model", default=None,
+                    help="model that judges statement matching; use a different one from the writer")
+    ev.add_argument("--out-suffix", default="", help="write <name>-evals<suffix>.json, to keep runs apart")
     gd = sub.add_parser("gold", help="eval: AI summaries vs a human Lean Blueprint, with controls")
     gd.add_argument("project", type=Path)
     gd.add_argument("graph", type=Path)
@@ -239,9 +242,9 @@ def run_eval(args) -> None:
     blind = Summarizer(project, r, model=args.model, blind=True)
 
     def one(n):
-        named = match_eval(r, n, cards[n], cards[decoy[n]], args.seed, args.model)
+        named = match_eval(r, n, cards[n], cards[decoy[n]], args.seed, args.judge_model or args.model)
         bcard = blind.summarize(n)
-        b = match_eval(r, n, bcard, None, args.seed, args.model, variants=(("prose", True),))
+        b = match_eval(r, n, bcard, None, args.seed, args.judge_model or args.model, variants=(("prose", True),))
         return n, named, b, bcard
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -269,7 +272,7 @@ def run_eval(args) -> None:
     report["blind prose: real accepted"] = rate(blind_rows, "prose", "real")
     report["blind prose: mutants rejected"] = rate(blind_rows, "prose", "mutants")
     report["sample"] = {n: {"named": a, "blind": b, "blind_card": c, "decoy": decoy[n]} for n, a, b, c in judged}
-    out = args.graph.parent / f"{args.graph.stem}-evals.json"
+    out = args.graph.parent / f"{args.graph.stem}-evals{args.out_suffix}.json"
     out.write_text(json.dumps(report, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in report.items() if k not in ("sample", "mechanical_failures")}, indent=2))
     for n, f in report["mechanical_failures"].items():
