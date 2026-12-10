@@ -59,10 +59,20 @@ def _pick_account() -> str:
         wake = min(blocked.values()) + 60
         print(f"[llm] usage at or above {MAX_UTIL:.0%} on every account; waiting until "
               f"{time.strftime('%H:%M', time.localtime(wake))}", file=sys.stderr, flush=True)
-        # Short steps against the wall clock: one long time.sleep does not
-        # advance while the Mac sleeps, so a 3-hour wait overran by hours.
+        # Short steps against the wall clock (one long time.sleep does not
+        # advance while the Mac sleeps), and a tiny probe every 10 minutes:
+        # windows can reset earlier than the last reported reset time.
+        last_probe = time.time()
         while time.time() < wake:
             time.sleep(60)
+            if time.time() - last_probe >= 600:
+                last_probe = time.time()
+                for a in ACCOUNTS:
+                    _run(["claude", "-p", "--output-format", "stream-json", "--verbose", "--tools", "",
+                          "--no-session-persistence", "--strict-mcp-config"], a, 120, "ok")
+                with _lock:
+                    if any(not _blocked_until(_usage.get(a, {})) for a in ACCOUNTS):
+                        break
 
 
 def _run(cmd: list[str], account: str, timeout: int, prompt: str = "") -> tuple[dict | None, str]:
