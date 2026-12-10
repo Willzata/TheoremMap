@@ -20,6 +20,13 @@ from .graph import Graph
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 # Axioms added by `native_decide` / compiler-trusting tactics.
 NATIVE_AXIOMS = {"Lean.ofReduceBool", "Lean.ofReduceNat", "Lean.trustCompiler"}
+
+
+def is_native(axiom: str) -> bool:
+    """Axioms that trust compiled code. Recent Lean (4.36) no longer routes
+    `native_decide` through `Lean.ofReduceBool`; each use creates its own
+    auxiliary axiom named `..._native.native_decide.ax_...`."""
+    return axiom in NATIVE_AXIOMS or "._native.native_decide." in axiom
 SORRY = "sorryAx"
 
 RED = {
@@ -83,9 +90,9 @@ def audit(data: dict) -> Report:
             f.add("depends_on_sorry")
         if d["kind"] == "axiom":
             f.add("declared_axiom")
-        elif axioms - STANDARD_AXIOMS - NATIVE_AXIOMS - {SORRY}:
+        elif {a for a in axioms if not is_native(a)} - STANDARD_AXIOMS - {SORRY}:
             f.add("nonstandard_axiom")
-        if axioms & NATIVE_AXIOMS:
+        if any(is_native(a) for a in axioms):
             f.add("native_decide")
         if d["implemented_by"]:
             f.add("implemented_by")

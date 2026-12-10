@@ -134,7 +134,7 @@ def analyse(graph: Path, mathlib_names: Path, targets: list[str], permitted: lis
         "false_hypothesis": [i for i in written if g.false_hyp[i]],
         "unsafe or partial": [i for i in project if g.safety[i] not in ("safe", "")],
         "uses native code (ofReduceBool / trustCompiler)": [
-            i for i in written if any(g.names[d] in NATIVE for d in g.deps[i])],
+            i for i in written if any(g.names[d] in NATIVE or "._native.native_decide." in g.names[d] for d in g.deps[i])],
     }
     out["flags (project)"] = {k: {"count": len(v), "in a target's spine": sum(any_target[i] for i in v),
                                   "examples": [g.names[i] for i in v[:15]]} for k, v in flagged.items()}

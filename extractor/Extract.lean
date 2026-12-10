@@ -190,10 +190,13 @@ def axiomsMemo (env : Environment) (roots : Array Name) : Std.HashMap Name NameS
             if w == v then break
           let mut acc : NameSet := {}
           for m in comp do
-            acc := (own m).fold (·.insert ·) acc
+            -- plain loops: `NameSet.fold` is gone in recent Lean versions
+            for a in own m do
+              acc := acc.insert a
             for d in children m do
               if let some ds := memo.get? d then
-                acc := ds.fold (·.insert ·) acc
+                for a in ds do
+                  acc := acc.insert a
           for m in comp do
             memo := memo.insert m acc
   return memo
