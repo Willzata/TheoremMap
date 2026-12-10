@@ -86,3 +86,15 @@ blockquote { border-left: 3px solid #ccc; margin: 6px 0; padding: 2px 10px; colo
 .ck.lean { background: #e3f6e8; color: #145a2a; }
 .ck.ai { background: #eef0ff; color: #333a8a; }
 .ck.warn { background: #fff1d6; color: #8a5a00; }
+
+/* Always-visible scroll bars on scrolling boxes (macOS hides overlay
+   scroll bars until you scroll, so long proofs looked complete). */
+pre, .proof, aside, .hits {
+  scrollbar-width: auto;
+  scrollbar-color: #9aa3ad #eceef0;
+}
+pre::-webkit-scrollbar, .proof::-webkit-scrollbar, aside::-webkit-scrollbar { width: 12px; height: 12px; }
+pre::-webkit-scrollbar-track, .proof::-webkit-scrollbar-track, aside::-webkit-scrollbar-track { background: #eceef0; border-radius: 6px; }
+pre::-webkit-scrollbar-thumb, .proof::-webkit-scrollbar-thumb, aside::-webkit-scrollbar-thumb { background: #9aa3ad; border-radius: 6px; border: 2px solid #eceef0; }
+pre.proof, .example pre { overflow-y: scroll; }
+.scroll-hint { font-size: 11px; color: #777; text-align: right; margin-top: -4px; }

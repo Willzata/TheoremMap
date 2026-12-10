@@ -37,7 +37,12 @@ export function ProofCompare({
         {note && <span className="muted">{note}</span>}
       </div>
       {!showNew ? (
-        <pre className="proof">{source}</pre>
+        <>
+          <pre className="proof">{source}</pre>
+          {source.split("\n").length > 30 && (
+            <div className="scroll-hint">{source.split("\n").length} lines · scroll inside the box for the rest ↓</div>
+          )}
+        </>
       ) : (
         <>
           <div className="muted">
@@ -50,6 +55,7 @@ export function ProofCompare({
               </div>
             ))}
           </pre>
+          {lines.length > 30 && <div className="scroll-hint">{lines.length} lines · scroll inside the box for the rest ↓</div>}
         </>
       )}
     </div>
