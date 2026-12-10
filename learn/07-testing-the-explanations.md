@@ -186,3 +186,23 @@ are limits of the checker, not invented content: hypotheses introduced after
 a `let` or under an `∃` in the statement have no binder name the checker can
 see, so a summary that names them (as the proof's `intro` does) is counted
 as wrong. The checker reads only the leading `∀` binders.
+
+### A second judge, and intervals (Strong PNT)
+
+The summaries were written by Opus and first judged by Opus. To check the
+judge is not just agreeing with itself, the statement-matching test was run
+again with Sonnet as the judge, on a larger sample (58 summaries, 113
+altered statements). 95% intervals are Wilson intervals.
+
+| Test | Opus judge (n=29) | Sonnet judge (n=58) | 95% interval (Sonnet) |
+|---|---|---|---|
+| Real statement matched | 29/29 | 58/58 | 94–100% |
+| Statement altered by one symbol, caught | 52/56 | 105/113 | 87–96% |
+| Control: another result's summary, rejected | 29/29 | 58/58 | 94–100% |
+| Prose only: altered statement caught | 51/56 | 94/113 | 75–89% |
+| Blind summary: altered statement caught | 48/56 | 98/113 | 79–92% |
+
+The two judges agree within their intervals. About 1 in 14 small changes
+to a statement still goes unnoticed when matched against the full summary,
+and about 1 in 6 against the prose alone. No mathematician has rated a
+summary yet; that remains the missing check.
