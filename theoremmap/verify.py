@@ -53,6 +53,17 @@ def scan(text: str) -> list[str]:
     return sorted({m.group(0) for m in FORBIDDEN.finditer(text)})
 
 
+def added_forbidden(old: str, new: str) -> list[str]:
+    """Forbidden tokens `new` has more of than `old`. A human proof may
+    already carry `set_option maxHeartbeats ... in`; keeping it is not a
+    cheat, adding another is."""
+    from collections import Counter
+
+    added = Counter(m.group(0) for m in FORBIDDEN.finditer(new))
+    added.subtract(Counter(m.group(0) for m in FORBIDDEN.finditer(old)))
+    return sorted(k for k, c in added.items() if c > 0)
+
+
 def split_decl(text: str) -> tuple[str, str] | None:
     """Split a declaration at the `:=` that starts its proof.
 
@@ -131,7 +142,7 @@ def check(
 
     lines = (source if source is not None else module_path(project, module).read_text()).splitlines(keepends=True)
     old = "".join(lines[start - 1 : end])
-    hits = scan(new_decl)
+    hits = added_forbidden(old, new_decl)
     gates["scan"] = not hits
     detail["scan_hits"] = hits
 

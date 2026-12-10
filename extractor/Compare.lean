@@ -84,6 +84,8 @@ unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let origEnv ← importModules #[{ module := origMod.toName }] {} (loadExts := true)
+  -- Recent Lean wants this before every extension-loading import, not once.
+  enableInitializersExecution
   let newEnv ← importModules #[{ module := scratchMod.toName }] {} (loadExts := true)
   let write (fields : List (String × Json)) : IO UInt32 := do
     IO.FS.writeFile outPath (Json.mkObj fields).compress
@@ -131,6 +133,7 @@ unsafe def main (args : List String) : IO UInt32 := do
   let some sIdx := newEnv.getModuleIdx? scratchMod.toName
     | write [("error", "scratch module not loaded")]
   let imports := newEnv.header.moduleData[sIdx.toNat]!.imports
+  enableInitializersExecution
   let baseEnv ← importModules imports {} (loadExts := true)
   let toReplay : Std.HashMap Name ConstantInfo := scratchConsts.foldl (fun m (c, ci) => m.insert c ci) {}
   let replay ← try

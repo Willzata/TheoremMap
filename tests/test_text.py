@@ -45,3 +45,12 @@ def test_mutants_differ_from_real_and_are_distinct():
     real = statement(d["binders"], d["conclusion"])
     ms = mutants(d, random.Random(0))
     assert len(ms) == len(set(ms)) >= 3 and real not in ms
+
+
+def test_scan_counts_only_added_tokens():
+    from theoremmap.verify import added_forbidden
+
+    old = "set_option maxHeartbeats 400000 in\ntheorem t : True := by\n  trivial\n"
+    assert added_forbidden(old, old.replace("by\n  trivial", "trivial")) == []
+    assert added_forbidden(old, "set_option debug.skipKernelTC true in\n" + old) == ["set_option"]
+    assert added_forbidden("theorem t : True := trivial", "theorem t : True := sorry") == ["sorry"]
