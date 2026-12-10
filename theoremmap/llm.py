@@ -59,7 +59,10 @@ def _pick_account() -> str:
         wake = min(blocked.values()) + 60
         print(f"[llm] usage at or above {MAX_UTIL:.0%} on every account; waiting until "
               f"{time.strftime('%H:%M', time.localtime(wake))}", file=sys.stderr, flush=True)
-        time.sleep(max(60, wake - time.time()))
+        # Short steps against the wall clock: one long time.sleep does not
+        # advance while the Mac sleeps, so a 3-hour wait overran by hours.
+        while time.time() < wake:
+            time.sleep(60)
 
 
 def _run(cmd: list[str], account: str, timeout: int, prompt: str = "") -> tuple[dict | None, str]:
