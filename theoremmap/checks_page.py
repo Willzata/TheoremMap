@@ -1,12 +1,14 @@
 """Data for the viewer's "How we check" tab: every check in plain English,
-each with a real example taken from our own runs or test suite."""
+each with a real example taken from our own runs or test suite.
+
+The page is a fixed write-up: run this once (`python -m theoremmap.checks_page`)
+and commit web/public/checks.json; it is not regenerated automatically."""
 
 from __future__ import annotations
 
 import glob
 import json
 import re
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,6 +62,28 @@ PLANTED = [
 ]
 
 
+PROJECTS = {  # attempts-log project name -> (graph, project directory)
+    "erdos1051": ("erdos1051.json", "erdos1051"),
+    "strongpnt": ("strongpnt.json", "strongpnt"),
+    "strongpnt-retry": ("strongpnt.json", "strongpnt"),
+    "imo2025": ("imo2025.json", "imo2025"),
+    "pntplus": ("pntplus.json", "PrimeNumberTheoremAnd"),
+}
+
+
+def _source(project: str, decl: str) -> str | None:
+    """The declaration as written in the original project."""
+    if project not in PROJECTS:
+        return None
+    graph, folder = PROJECTS[project]
+    nodes = {n["name"]: n for n in json.loads((OUT / graph).read_text())["nodes"]}
+    d = nodes.get(decl)
+    path = Path.home() / "prooflens-targets" / folder / (d["module"].replace(".", "/") + ".lean") if d else None
+    if not d or not path.exists():
+        return None
+    return "".join(path.read_text().splitlines(keepends=True)[d["start_line"] - 1 : d["end_line"]])
+
+
 def _attempts():
     rows = []
     for f in sorted(glob.glob(str(OUT / "*-compress*/attempts.jsonl"))):
@@ -79,16 +103,6 @@ def _first_error(text: str) -> str:
 
 def build() -> dict:
     rows = _attempts()
-    def label(r):
-        if r["accepted"]:
-            return "accepted"
-        if r["failed"]:
-            return ",".join(r["failed"])
-        if (r.get("error") or "").startswith("passed every gate"):
-            return "correct but not shorter"
-        return "check did not run"
-
-    outcome = Counter(label(r) for r in rows)
     acc = [r for r in rows if r["accepted"] and r["source"] == "llm" and r["old_lines"] and r["new_lines"]]
     best = max((r for r in acc if r["old_lines"] <= 90), key=lambda r: r["old_lines"] - r["new_lines"], default=None)
     rej = next((r for r in rows if r["failed"] == ["compiles"] and len(r["proof"]) < 500), None)
@@ -97,12 +111,14 @@ def build() -> dict:
     real = {}
     if best:
         real["accepted"] = {"project": best["project"], "decl": best["decl"], "old_lines": best["old_lines"],
-                            "new_lines": best["new_lines"], "proof": best["proof"]}
+                            "new_lines": best["new_lines"], "proof": best["proof"],
+                            "source": _source(best["project"], best["decl"])}
     if rej:
         real["compiles"] = {"project": rej["project"], "decl": rej["decl"], "proof": rej["proof"],
-                            "error": _first_error(rej["error"])}
+                            "error": _first_error(rej["error"]), "source": _source(rej["project"], rej["decl"])}
     if newdecl:
-        real["no_new_decls"] = {"project": newdecl["project"], "decl": newdecl["decl"], "proof": newdecl["proof"]}
+        real["no_new_decls"] = {"project": newdecl["project"], "decl": newdecl["decl"], "proof": newdecl["proof"],
+                                "source": _source(newdecl["project"], newdecl["decl"])}
 
     # Statement matching: one real example with its altered versions.
     match = None
@@ -131,7 +147,6 @@ def build() -> dict:
     return {
         "gates": [{"id": i, "title": t, "plain": p} for i, t, p in GATES],
         "planted": [{"what": w, "code": c, "caught_by": g} for w, c, g in PLANTED],
-        "attempts": {"total": len(rows), "outcomes": dict(outcome.most_common())},
         "real": real,
         "match": match,
         "counterfeit": counterfeit,
@@ -140,3 +155,7 @@ def build() -> dict:
 
 def write(path: Path) -> None:
     path.write_text(json.dumps(build(), ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    write(ROOT / "web" / "public" / "checks.json")

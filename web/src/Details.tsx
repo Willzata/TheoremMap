@@ -6,33 +6,38 @@ import { lineDiff, withProof } from "./diff";
 
 // The proof as written first; a button switches to the compressed version,
 // shown as a diff: cut lines greyed and struck through, new lines in green.
-export function ProofView({ d }: { d: Decl }) {
-  const [compressed, setCompressed] = useState(false);
-  const c = d.compressed;
-  if (!d.source) return null;
-  if (!c?.proof)
-    return (
-      <pre className="proof">{d.source}</pre>
-    );
-  const lines = lineDiff(d.source, withProof(d.source, c.proof));
+// A proof as written, with a button to switch to a rewritten version shown
+// as a diff: cut lines greyed and struck through, new lines in green.
+export function ProofCompare({
+  source,
+  proof,
+  before,
+  after,
+  note,
+}: {
+  source: string; // the declaration as written
+  proof: string; // the new proof body (after :=)
+  before: string; // button label for the original
+  after: string; // button label for the rewrite
+  note?: string;
+}) {
+  const [showNew, setShowNew] = useState(false);
+  const lines = lineDiff(source, withProof(source, proof));
   const cut = lines.filter((l) => l.kind === "removed").length;
   const added = lines.filter((l) => l.kind === "added").length;
   return (
     <div>
       <div className="proof-bar">
-        <button className={!compressed ? "on" : ""} onClick={() => setCompressed(false)}>
-          As written ({c.old_lines} lines)
+        <button className={!showNew ? "on" : ""} onClick={() => setShowNew(false)}>
+          {before}
         </button>
-        <button className={compressed ? "on" : ""} onClick={() => setCompressed(true)}>
-          Compressed ({c.new_lines} lines)
+        <button className={showNew ? "on" : ""} onClick={() => setShowNew(true)}>
+          {after}
         </button>
-        <span className="muted">
-          {c.source === "duplicate" ? "reuses an identical lemma" : "AI rewrite"}; Lean checked it proves the same
-          statement with no new assumptions
-        </span>
+        {note && <span className="muted">{note}</span>}
       </div>
-      {!compressed ? (
-        <pre className="proof">{d.source}</pre>
+      {!showNew ? (
+        <pre className="proof">{source}</pre>
       ) : (
         <>
           <div className="muted">
@@ -48,6 +53,21 @@ export function ProofView({ d }: { d: Decl }) {
         </>
       )}
     </div>
+  );
+}
+
+export function ProofView({ d }: { d: Decl }) {
+  const c = d.compressed;
+  if (!d.source) return null;
+  if (!c?.proof) return <pre className="proof">{d.source}</pre>;
+  return (
+    <ProofCompare
+      source={d.source}
+      proof={c.proof}
+      before={`As written (${c.old_lines} lines)`}
+      after={`Compressed (${c.new_lines} lines)`}
+      note={`${c.source === "duplicate" ? "reuses an identical lemma" : "AI rewrite"}; Lean checked it proves the same statement with no new assumptions`}
+    />
   );
 }
 

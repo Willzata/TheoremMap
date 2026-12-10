@@ -1,27 +1,21 @@
 import { useEffect, useState } from "react";
 import { TeX } from "./tex";
+import { ProofCompare } from "./Details";
 
 type Gate = { id: string; title: string; plain: string };
 type Planted = { what: string; code: string; caught_by: string[] };
 type ChecksData = {
   gates: Gate[];
   planted: Planted[];
-  attempts: { total: number; outcomes: Record<string, number> };
   real: {
-    accepted?: { project: string; decl: string; old_lines: number; new_lines: number; proof: string };
-    compiles?: { project: string; decl: string; proof: string; error: string };
-    no_new_decls?: { project: string; decl: string; proof: string };
+    accepted?: { project: string; decl: string; old_lines: number; new_lines: number; proof: string; source?: string };
+    compiles?: { project: string; decl: string; proof: string; error: string; source?: string };
+    no_new_decls?: { project: string; decl: string; proof: string; source?: string };
   };
   match: { decl: string; summary: string; real: string; altered: string[] } | null;
   counterfeit: { decl: string; statement: string; intuition: string } | null;
 };
 
-const OUTCOME_TEXT: Record<string, string> = {
-  accepted: "accepted: shorter, and passed every check",
-  compiles: "rejected: did not compile",
-  no_new_decls: "rejected: added a helper declaration",
-  "correct but not shorter": "correct, but not shorter, so not kept",
-};
 
 export default function Checks() {
   const [d, setD] = useState<ChecksData | null>(null);
@@ -57,19 +51,37 @@ export default function Checks() {
         <section className="example ok">
           <h3>A real accepted rewrite</h3>
           <p>
-            <code>{r.accepted.decl}</code> ({r.accepted.project}): {r.accepted.old_lines} lines became{" "}
-            {r.accepted.new_lines}. The new proof, which passed all seven checks:
+            <code>{r.accepted.decl}</code> from <code>{r.accepted.project}</code>: {r.accepted.old_lines} lines became{" "}
+            {r.accepted.new_lines}, and the new proof passed all seven checks. Switch between the two versions:
           </p>
-          <pre>{r.accepted.proof}</pre>
+          {r.accepted.source ? (
+            <ProofCompare
+              source={r.accepted.source}
+              proof={r.accepted.proof}
+              before={`${r.accepted.decl} (${r.accepted.project})`}
+              after={`${r.accepted.decl}_compressed (${r.accepted.project}_compressed)`}
+            />
+          ) : (
+            <pre>{r.accepted.proof}</pre>
+          )}
         </section>
       )}
       {r.compiles && (
         <section className="example bad">
           <h3>A real rejected rewrite: it did not work</h3>
           <p>
-            <code>{r.compiles.decl}</code> ({r.compiles.project}). The AI's shorter proof left a step unproved. Lean's
-            message, which is sent back to the AI for its next attempt:
+            <code>{r.compiles.decl}</code> from <code>{r.compiles.project}</code>. The AI's shorter proof left a step
+            unproved, so Lean rejected it and the original stays. The attempted rewrite:
           </p>
+          {r.compiles.source && (
+            <ProofCompare
+              source={r.compiles.source}
+              proof={r.compiles.proof}
+              before={`${r.compiles.decl} (${r.compiles.project})`}
+              after={`${r.compiles.decl}_attempted (rejected)`}
+            />
+          )}
+          <p>Lean's message, which goes back to the AI for its next attempt:</p>
           <pre>{r.compiles.error}</pre>
         </section>
       )}
@@ -77,31 +89,19 @@ export default function Checks() {
         <section className="example bad">
           <h3>A real rejected rewrite: it moved the work elsewhere</h3>
           <p>
-            <code>{r.no_new_decls.decl}</code> ({r.no_new_decls.project}). The proof compiled, but only because the AI
-            added a new helper lemma, which is not allowed.
+            <code>{r.no_new_decls.decl}</code> from <code>{r.no_new_decls.project}</code>. The rewrite compiled, but
+            only because the AI added new helper declarations next to it, which is not allowed. The attempted rewrite:
           </p>
+          {r.no_new_decls.source && (
+            <ProofCompare
+              source={r.no_new_decls.source}
+              proof={r.no_new_decls.proof}
+              before={`${r.no_new_decls.decl} (${r.no_new_decls.project})`}
+              after={`${r.no_new_decls.decl}_attempted (rejected)`}
+            />
+          )}
         </section>
       )}
-
-      <h3>Every rewrite attempted so far</h3>
-      <table className="outcomes">
-        <tbody>
-          {Object.entries(d.attempts.outcomes).map(([k, n]) => (
-            <tr key={k}>
-              <td>{OUTCOME_TEXT[k] ?? `rejected: ${k.split(",").map(title).join(", ")}`}</td>
-              <td className="num">{n}</td>
-            </tr>
-          ))}
-          <tr>
-            <td>
-              <strong>total</strong>
-            </td>
-            <td className="num">
-              <strong>{d.attempts.total}</strong>
-            </td>
-          </tr>
-        </tbody>
-      </table>
 
       <h3>Cheats we planted to test the checks</h3>
       <p>

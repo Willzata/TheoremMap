@@ -499,8 +499,6 @@ def run_gui(args) -> None:
     out = Path(__file__).resolve().parent.parent / "web" / "public" / "data" / f"{args.graph.stem}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False))
-    from .checks_page import write as write_checks
-    write_checks(out.parent.parent / "checks.json")  # the "How we check" tab, shared by all proofs
     (out.parent / "index.json").write_text(json.dumps(sorted(p.stem for p in out.parent.glob("*.json") if p.stem != "index")))
     print(f"{len(data['nodes'])} declarations -> {out} ({out.stat().st_size // 1024} KB)")
 

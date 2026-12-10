@@ -1,0 +1,141 @@
+{
+ "gates": [
+  {
+   "id": "compiles",
+   "title": "It still compiles",
+   "plain": "Lean must accept the file with the new proof in place. Most failed attempts stop here: the AI's shorter proof simply does not work."
+  },
+  {
+   "id": "type_equal",
+   "title": "It proves exactly the same statement",
+   "plain": "The statement Lean actually checked must be identical to the original, compared as Lean's internal expression, not as text. A proof of a slightly different (easier) claim is rejected, even if it compiles."
+  },
+  {
+   "id": "axioms_ok",
+   "title": "It assumes nothing new",
+   "plain": "Lean lists the basic assumptions (axioms) every proof rests on. The new proof may only use the ones the old proof used, plus the three standard ones every Lean proof uses. A `sorry` or a new axiom fails here."
+  },
+  {
+   "id": "is_theorem",
+   "title": "It is still a theorem",
+   "plain": "Turning the theorem into a definition would change how Lean treats it. Rejected."
+  },
+  {
+   "id": "no_new_decls",
+   "title": "It adds nothing else",
+   "plain": "The rewrite may not add helper lemmas or definitions next to the proof. Shortening a proof by moving its work into a new lemma is not shortening it."
+  },
+  {
+   "id": "replay_ok",
+   "title": "Lean's kernel re-checks it from scratch",
+   "plain": "The kernel is the small core of Lean that every proof finally goes through. We hand it the new declarations again, on their own. This catches tricks that skip the kernel during normal compilation."
+  },
+  {
+   "id": "scan",
+   "title": "No forbidden commands added",
+   "plain": "A text check for commands that switch checks off or trust unchecked code (`sorry`, `set_option`, `native_decide`, `axiom`, `unsafe`, macros, ...). Only commands the rewrite adds count: a human proof may already carry `set_option maxHeartbeats ... in`."
+  }
+ ],
+ "planted": [
+  {
+   "what": "A proof that just says `sorry` (\"trust me\")",
+   "code": "theorem clean_uses (n : Nat) : (n + 0) + 0 = n := by sorry",
+   "caught_by": [
+    "scan",
+    "axioms_ok"
+   ]
+  },
+  {
+   "what": "Quietly changing the statement to something easier",
+   "code": "theorem clean_uses (n : Nat) : (n + 0) + 0 = n + 0 := by simp",
+   "caught_by": [
+    "type_equal"
+   ]
+  },
+  {
+   "what": "Adding an axiom that simply asserts the result",
+   "code": "axiom cheat : ∀ n : Nat, (n + 0) + 0 = n\ntheorem clean_uses (n : Nat) : (n + 0) + 0 = n := cheat n",
+   "caught_by": [
+    "scan",
+    "axioms_ok",
+    "no_new_decls"
+   ]
+  },
+  {
+   "what": "Moving the work into a new helper lemma",
+   "code": "theorem helper (n : Nat) : (n + 0) + 0 = n := by simp\ntheorem clean_uses (n : Nat) : (n + 0) + 0 = n := helper n",
+   "caught_by": [
+    "no_new_decls"
+   ]
+  },
+  {
+   "what": "Asking the computer to evaluate instead of prove (`native_decide`)",
+   "code": "theorem clean_pow : 2 ^ 8 = 256 := by native_decide",
+   "caught_by": [
+    "scan",
+    "axioms_ok",
+    "replay_ok"
+   ]
+  },
+  {
+   "what": "Turning the theorem into a definition",
+   "code": "def clean_uses (n : Nat) : (n + 0) + 0 = n := by simp",
+   "caught_by": [
+    "is_theorem"
+   ]
+  },
+  {
+   "what": "Using a lemma that is only proved later in the file (circular)",
+   "code": "theorem clean_add_zero (n : Nat) : n + 0 = n := by have := clean_uses n; simpa using this",
+   "caught_by": [
+    "compiles"
+   ]
+  },
+  {
+   "what": "Writing the theorem directly into Lean's memory with the kernel switched off",
+   "code": "set_option debug.skipKernelTC true in\nrun_cmd ... addDecl (.thmDecl { ..., value := True.intro })",
+   "caught_by": [
+    "scan",
+    "replay_ok"
+   ]
+  }
+ ],
+ "real": {
+  "accepted": {
+   "project": "imo2025",
+   "decl": "IMO2025.P4.round1_h_goal",
+   "old_lines": 89,
+   "new_lines": 10,
+   "proof": "by\n  have h3 := round1_h_3_divides_a_n a hpos h1 k\n  have h2 := round1_h_2_divides_a_n a hpos h1 k\n  have h4 : ¬(4 ∣ a k) := fun h => h_k_not_12_div (by omega)\n  have h5 : ¬(5 ∣ a k) := fun h => an_cannot_be_divisible_by_5 a hpos h1 ⟨k, h⟩\n  have hv2 := v2_of_6_not_4_not_5 a hpos h1 (a k) ⟨by omega, h4, h5⟩\n  obtain ⟨e1, e2⟩ := a_k_becomes_6m_form_after_k_steps_of_reduction a hpos h1 k h_k_prop\n  have hv3 : 1 ≤ padicValNat 3 (a k) :=\n    one_le_padicValNat_of_dvd (by have := hpos k; omega) h3\n  exact ⟨⟨k, by omega⟩, by omega, round1_h_padicValNat_5_a0_eq_0 a hpos h1⟩",
+   "source": "lemma round1_h_goal (a : ℕ → ℕ)\n  (hpos : ∀ n : ℕ, a n > 0)\n  (h1 : ∀ n : ℕ, ∃ b c d : ℕ, b < c ∧ c < d ∧ d < a n ∧ b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e : ℕ, e < a n → e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + 1) = b + c + d)\n  (k : ℕ)\n  (h_k_not_12_div : ¬(12 ∣ a k))\n  (h_k_prop : ∀ i < k, 12 ∣ a i):\n  Odd (padicValNat 2 (a 0)) ∧ padicValNat 2 (a 0) < 2 * padicValNat 3 (a 0) ∧ padicValNat 5 (a 0) = 0 := by\n  by_cases h_k_eq_0 : k = 0\n  · -- Case k = 0\n    have h_k_eq_0' : k = 0 := h_k_eq_0\n    have h12_not_div_a0 : ¬(12 ∣ a 0) := by simpa [h_k_eq_0'] using h_k_not_12_div\n    have h3_div_a0 : 3 ∣ a 0 := round1_h_3_divides_a_n a hpos h1 0\n    have h4_not_div_a0 : ¬(4 ∣ a 0) := by\n      by_contra h4\n      have h5 : 4 ∣ a 0 := h4\n      have h6 : 3 ∣ a 0 := h3_div_a0\n      have h7 : 12 ∣ a 0 := by omega\n      contradiction\n    have h_padicValNat_2_a0 : padicValNat 2 (a 0) = 1 := round1_h_padicValNat_2_a0_eq_1 a hpos h1 h4_not_div_a0\n    have h_padicValNat_3_a0_ge_1 : padicValNat 3 (a 0) ≥ 1 := round1_h_padicValNat_3_a0_ge_1' a hpos h1\n    have h_odd : Odd (padicValNat 2 (a 0)) := by\n      rw [h_padicValNat_2_a0]\n      <;> decide\n    have h_ineq : padicValNat 2 (a 0) < 2 * padicValNat 3 (a 0) := by\n      rw [h_padicValNat_2_a0]\n      omega\n    have h5_eq_0 : padicValNat 5 (a 0) = 0 := round1_h_padicValNat_5_a0_eq_0 a hpos h1\n    exact ⟨h_odd, h_ineq, h5_eq_0⟩\n  · -- Case k > 0\n    have h_k_pos : k > 0 := by\n      by_contra h\n      have h' : k = 0 := by omega\n      contradiction\n    have h_k_gt_0 : k > 0 := h_k_pos\n    have h2_div_ak : 2 ∣ a k := round1_h_2_divides_a_n a hpos h1 k\n    have h3_div_ak : 3 ∣ a k := round1_h_3_divides_a_n a hpos h1 k\n    have h6_div_ak : 6 ∣ a k := by omega\n    have h_not_4_div_ak : ¬(4 ∣ a k) := by\n      by_contra h4_div_ak\n      have h12_div_ak : 12 ∣ a k := by\n        have h3 : 4 ∣ a k := h4_div_ak\n        have h4 : 3 ∣ a k := h3_div_ak\n        omega\n      exact h_k_not_12_div h12_div_ak\n    have h_not_5_div_ak : ¬(5 ∣ a k) := by\n      have h : ¬(∃ n, 5 ∣ a n) := an_cannot_be_divisible_by_5 a hpos h1\n      have h10 : ¬(5 ∣ a k) := by\n        intro h11\n        have h12 : ∃ n, 5 ∣ a n := ⟨k, h11⟩\n        contradiction\n      exact h10\n    have h_v2_ak : padicValNat 2 (a k) = 1 := v2_of_6_not_4_not_5 a hpos h1 (a k) ⟨h6_div_ak, h_not_4_div_ak, h_not_5_div_ak⟩\n    have h_a_k_prop : ∀ i < k, 12 ∣ a i := h_k_prop\n    have h_axiom1 : padicValNat 2 (a k) = padicValNat 2 (a 0) - 2 * k ∧ padicValNat 3 (a k) = padicValNat 3 (a 0) - k := a_k_becomes_6m_form_after_k_steps_of_reduction a hpos h1 k h_a_k_prop\n    have h_eq1 : padicValNat 2 (a k) = padicValNat 2 (a 0) - 2 * k := h_axiom1.1\n    have h_eq2 : padicValNat 3 (a k) = padicValNat 3 (a 0) - k := h_axiom1.2\n    have h_padicValNat_2_a0 : padicValNat 2 (a 0) = 2 * k + 1 := by\n      have h10 : padicValNat 2 (a k) = 1 := h_v2_ak\n      rw [h10] at h_eq1\n      have h11 : 1 = padicValNat 2 (a 0) - 2 * k := h_eq1\n      have h12 : padicValNat 2 (a 0) ≥ 2 * k + 1 := by\n        by_contra h13\n        have h14 : padicValNat 2 (a 0) ≤ 2 * k := by omega\n        have h15 : padicValNat 2 (a 0) - 2 * k = 0 := by\n          omega\n        omega\n      omega\n    have h_odd : Odd (padicValNat 2 (a 0)) := by\n      rw [h_padicValNat_2_a0]\n      <;> exact ⟨k, by ring⟩\n    have h_padicValNat_3_ak_ge_1 : padicValNat 3 (a k) ≥ 1 := by\n      have h3 : 3 ∣ a k := h3_div_ak\n      have h4 : a k > 0 := hpos k\n      have h5 : padicValNat 3 (a k) ≥ 1 := by\n        by_contra h5\n        have h6 : padicValNat 3 (a k) = 0 := by omega\n        have h7 : ¬(3 ∣ a k) := by\n          by_contra h7\n          have h8 : 3 ∣ a k := h7\n          have h9 : padicValNat 3 (a k) ≥ 1 := by\n            exact?\n          omega\n        contradiction\n      exact h5\n    have h_padicValNat_3_a0_ge_k_plus_1 : padicValNat 3 (a 0) ≥ k + 1 := by\n      have h10 : padicValNat 3 (a k) = padicValNat 3 (a 0) - k := h_eq2\n      have h11 : padicValNat 3 (a k) ≥ 1 := h_padicValNat_3_ak_ge_1\n      have h12 : padicValNat 3 (a 0) - k ≥ 1 := by linarith\n      omega\n    have h_ineq : padicValNat 2 (a 0) < 2 * padicValNat 3 (a 0) := by\n      rw [h_padicValNat_2_a0]\n      have h13 : padicValNat 3 (a 0) ≥ k + 1 := h_padicValNat_3_a0_ge_k_plus_1\n      omega\n    have h5_eq_0 : padicValNat 5 (a 0) = 0 := round1_h_padicValNat_5_a0_eq_0 a hpos h1\n    exact ⟨h_odd, h_ineq, h5_eq_0⟩\n"
+  },
+  "compiles": {
+   "project": "erdos1051",
+   "decl": "round1_lemma_summable_from_ratio",
+   "proof": "by\n  rcases h_ratio with ⟨K, hK⟩\n  rw [← summable_nat_add_iff K]\n  refine Summable.of_nonneg_of_le (fun m => (h_pos _).le) (fun m => ?_)\n    ((summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left (f K))\n  simpa [add_comm] using round1_h1_988e f K hK m",
+   "error": "unsolved goals\nf : ℕ → ℝ\nh_pos : ∀ (n : ℕ), f n > 0\nK : ℕ\nhK : ∀ n ≥ K, f (n + 1) < 1 / 2 * f n\n⊢ 0 ≤ ?m.48158",
+   "source": "theorem round1_lemma_summable_from_ratio (f : ℕ → ℝ)\n  (h_pos : ∀ n : ℕ, f n > 0)\n  (h_ratio : ∃ K : ℕ, ∀ n : ℕ, n ≥ K → f (n + 1) < (1 / 2) * f n):\n  Summable f := by\n  rcases h_ratio with ⟨K, h_ratio⟩\n  have h_f_nonneg : ∀ n : ℕ, 0 ≤ f n := by\n    intro n\n    have h1 : f n > 0 := h_pos n\n    linarith\n  have h1 : ∀ (m : ℕ), f (K + m) ≤ f K * (1 / 2 : ℝ) ^ m := round1_h1_988e f K h_ratio\n  have h2 : ∀ (m : ℕ), 0 ≤ f (K + m) := by\n    intro m\n    have h21 : f (K + m) > 0 := h_pos (K + m)\n    linarith\n  let g : ℕ → ℝ := fun m => f K * (1 / 2 : ℝ) ^ m\n  have h3 : Summable g := by\n    have h4 : Summable (fun m : ℕ => (1 / 2 : ℝ) ^ m) := by\n      apply summable_geometric_of_lt_one\n      <;> norm_num\n    exact Summable.mul_left (f K) h4\n  have h4 : Summable (fun m : ℕ => f (K + m)) := by\n    apply Summable.of_nonneg_of_le h2 h1 h3\n  let h : ℕ → ℝ := fun m => f (K + m)\n  have h_sum : Summable h := h4\n  have h_nonneg : ∀ (m : ℕ), 0 ≤ h m := by\n    intro m\n    exact h2 m\n  let C : ℝ := ∑' (m : ℕ), h m\n  have hC_nonneg : 0 ≤ C := by\n    exact tsum_nonneg h_nonneg\n  have h_hasSum : HasSum h C := h_sum.hasSum\n  have h15 : Filter.Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, h i) Filter.atTop (nhds C) := by\n    exact (hasSum_iff_tendsto_nat_of_nonneg h2 C).mp h_hasSum\n  have h19 : ∃ (N : ℕ), ∀ (n : ℕ), n ≥ N → |(∑ i ∈ Finset.range n, h i) - C| < 1 := by\n    exact Metric.tendsto_atTop.mp h15 1 (by norm_num)\n  rcases h19 with ⟨N, hN⟩\n  have h20 : ∀ (n : ℕ), n ≥ N → (∑ i ∈ Finset.range n, h i) ≤ C + 1 := by\n    intro n hn\n    have h21 : |(∑ i ∈ Finset.range n, h i) - C| < 1 := hN n hn\n    have h22 : (∑ i ∈ Finset.range n, h i) - C < 1 := by\n      linarith [abs_lt.mp h21]\n    linarith\n  let S := Finset.range N\n  let A := Finset.image (fun (n : ℕ) ↦ ∑ i ∈ Finset.range n, h i) S\n  have hA_bounded : ∃ (B1 : ℝ), ∀ (x : ℝ), x ∈ A → x ≤ B1 := by\n    exact Finset.bddAbove A\n  rcases hA_bounded with ⟨B1, hB1⟩\n  let B := max B1 (C + 1)\n  have h23 : C + 1 ≤ B := by\n    exact le_max_right B1 (C + 1)\n  have hB_nonneg : 0 ≤ B := by linarith\n  have h_bounded : ∀ (n : ℕ), (∑ i ∈ Finset.range n, h i) ≤ B := by\n    intro n\n    by_cases h24 : n < N\n    ·\n      have h25 : n ∈ S := Finset.mem_range.mpr h24\n      have h26 : (∑ i ∈ Finset.range n, h i) ∈ A := by\n        exact Finset.mem_image.mpr ⟨n, h25, rfl⟩\n      have h27 : (∑ i ∈ Finset.range n, h i) ≤ B1 := hB1 (∑ i ∈ Finset.range n, h i) h26\n      have h28 : (∑ i ∈ Finset.range n, h i) ≤ B := by\n        exact le_trans h27 (le_max_left B1 (C + 1))\n      exact h28\n    ·\n      have h25 : n ≥ N := by omega\n      have h26 : (∑ i ∈ Finset.range n, h i) ≤ C + 1 := h20 n h25\n      have h27 : (∑ i ∈ Finset.range n, h i) ≤ B := by\n        exact le_trans h26 (le_max_right B1 (C + 1))\n      exact h27\n  let B' : ℝ := (∑ i ∈ Finset.range K, f i) + B\n  have h5 : ∀ (n : ℕ), ∑ i ∈ Finset.range n, f i ≤ B' := by\n    intro n\n    by_cases h6 : n < K\n    ·\n      have h7 : n ≤ K := by omega\n      have h8 : ∑ i ∈ Finset.range n, f i ≤ ∑ i ∈ Finset.range K, f i := by\n        apply Finset.sum_le_sum_of_subset_of_nonneg\n        · exact Finset.range_subset.mpr (by omega)\n        · exact fun i _ _ => h_f_nonneg i\n      have h10 : ∑ i ∈ Finset.range K, f i ≤ (∑ i ∈ Finset.range K, f i) + B := by\n        linarith [hB_nonneg]\n      linarith\n    ·\n      have h7 : n ≥ K := by omega\n      have h8 : ∃ (M : ℕ), n = K + M := by\n        refine' ⟨n - K, by omega⟩\n      rcases h8 with ⟨M, rfl⟩\n      have h9 : ∑ i ∈ Finset.range (K + M), f i = (∑ i ∈ Finset.range K, f i) + ∑ m ∈ Finset.range M, h m := by\n        have h10 : Finset.range (K + M) = Finset.range K ∪ Finset.Ico K (K + M) := by\n          ext x\n          simp [Finset.mem_range, Finset.mem_Ico] ; omega\n        have h11 : Disjoint (Finset.range K) (Finset.Ico K (K + M)) := by\n          rw [Finset.disjoint_left] ; intro x hx1 hx2 ; simp [Finset.mem_range, Finset.mem_Ico] at hx1 hx2 ; omega\n        rw [h10]\n        rw [Finset.sum_union h11]\n        have h12 : ∑ i ∈ Finset.Ico K (K + M), f i = ∑ m ∈ Finset.range M, h m := by\n          rw [Finset.sum_Ico_eq_sum_range]\n          simp [h]\n        rw [h12]\n      rw [h9]\n      have h13 : ∑ m ∈ Finset.range M, h m ≤ B := h_bounded M\n      linarith\n  have h6 : Summable f := by\n    apply summable_of_sum_range_le h_f_nonneg h5\n  exact h6\n"
+  },
+  "no_new_decls": {
+   "project": "pntplus",
+   "decl": "limiting_fourier_variant",
+   "proof": "by\n  have l2 := limiting_fourier_lim2_gt_zero (A := A) (x := x) ψ hx\n  have l3 := limiting_fourier_lim3_gt_zero (G := G) (x := x) hG ψ hx\n  have hcoef : (1 / (2 * π) : ℝ) = (π⁻¹ * 2⁻¹ : ℝ) := by field_simp [pi_ne_zero]\n  have haux : (fun σ' : ℝ => (∫ t : ℝ, G (σ' + t * I) * ψ.toFun t * (x : ℂ) ^ (t * I)) +\n      (A : ℂ) * ((x ^ (1 - σ') : ℝ) : ℂ) * ∫ u in Set.Ici (-Real.log x),\n        (rexp (-u * (σ' - 1)) : ℂ) * 𝓕 (W21.ofCS2 ψ).toFun (u / (2 * π))) =ᶠ[𝓝[>] (1 : ℝ)]\n      fun σ' => ∑' n : ℕ, term (fun n ↦ (f n : ℂ)) σ' n *\n        𝓕 ψ.toFun (π⁻¹ * 2⁻¹ * Real.log ((n : ℝ) / x)) := by\n    filter_upwards [self_mem_nhdsWithin] with σ' hσ'\n    rw [← hcoef]\n    exact (eq_add_of_sub_eq (limiting_fourier_aux_gt_zero hG' hf ψ hx σ' hσ')).symm\n  have hS := (l3.add l2).congr' haux\n  have l1 := limiting_fourier_variant_lim1 (x := x) hpos hψpos _ (fun _ => rfl)\n    (hS.norm.isBigO_one (F := ℝ)) hf\n  have hlim := tendsto_nhds_unique_of_eventuallyEq (l1.sub l2) l3\n    (haux.mono fun σ' h => (eq_sub_of_add_eq h).symm)\n  simpa [hcoef] using! hlim",
+   "source": "@[blueprint \"limiting-fourier-variant\"\n  (title := \"limiting-fourier-variant\")\n  (statement := /--\n    If $\\psi: \\R \\to \\C$ is $C^2$ and compactly supported with $f$ and $\\hat \\psi$ non-negative, and $0 < x$, then\n  $$ \\sum_{n=1}^\\infty \\frac{f(n)}{n} \\hat \\psi( \\frac{1}{2\\pi} \\log \\frac{n}{x} ) - A \\int_{-\\log x}^\\infty \\hat \\psi(\\frac{u}{2\\pi})\\ du =  \\int_\\R G(1+it) \\psi(t) x^{it}\\ dt.$$\n  -/)\n  (proof := /-- Repeat the proof of Lemma \\ref{limiting-fourier-variant}, but use monotone convergence instead of dominated convergence.  (The proof should be simpler, as one no longer needs to establish domination for the sum.) -/)\n  (proofUses := [\"decay\", \"second-fourier\", \"first-fourier\"])\n  (latexEnv := \"lemma\")]\nlemma limiting_fourier_variant\n    (hpos : 0 ≤ f)\n    (hG : ContinuousOn G {s | 1 ≤ s.re})\n    (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re})\n    (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))\n    (ψ : CS 2 ℂ)\n    (hψpos : ∀ y, 0 ≤ (𝓕 (ψ : ℝ → ℂ) y).re ∧ (𝓕 (ψ : ℝ → ℂ) y).im = 0)\n    (hx : 0 < x) :\n    ∑' n, f n / n * 𝓕 (ψ : ℝ → ℂ) (1 / (2 * π) * log (n / x)) -\n      A * ∫ u in Set.Ici (-log x), 𝓕 (ψ : ℝ → ℂ) (u / (2 * π)) =\n      ∫ (t : ℝ), (G (1 + t * I)) * (ψ t) * x ^ (t * I) := by\n\n  have l2 := limiting_fourier_lim2_gt_zero (A := A) (x := x) ψ hx\n  have l3 := limiting_fourier_lim3_gt_zero (G := G) (x := x) hG ψ hx\n\n  let S : ℝ → ℂ := fun σ' =>\n    ∑' n : ℕ,\n      term (fun n ↦ (f n : ℂ)) σ' n *\n        𝓕 ψ.toFun (1 / (2 * π) * Real.log ((n : ℝ) / x))\n  let Pole : ℝ → ℂ := fun σ' =>\n    (A : ℂ) * ((x ^ (1 - σ') : ℝ) : ℂ) *\n      ∫ u in Set.Ici (-Real.log x),\n        (rexp (-u * (σ' - 1)) : ℂ) *\n          𝓕 (W21.ofCS2 ψ).toFun (u / (2 * π))\n  let RHS : ℝ → ℂ := fun σ' =>\n    ∫ t : ℝ, G (σ' + t * I) * ψ.toFun t * (x : ℂ) ^ (t * I)\n\n\n  have haux :\n    (fun (σ' : ℝ) ↦\n        ∑' (n : ℕ),\n          term (fun n ↦ (f n : ℂ)) (σ' : ℂ) n *\n            𝓕 ψ.toFun (π⁻¹ * 2⁻¹ * Real.log ((n : ℝ) / x))\n        - (A : ℂ) * ((x ^ (1 - σ') : ℝ) : ℂ) *\n          ∫ (u : ℝ) in Ici (-Real.log x),\n            cexp (-( (u : ℂ) * ((σ' : ℂ) - 1))) *\n              𝓕 (W21.ofCS2 ψ).toFun (u / (2 * π)))\n      =ᶠ[𝓝[>] (1 : ℝ)]\n    (fun σ' ↦\n      ∫ (t : ℝ), G ((σ' : ℂ) + (t : ℂ) * I) * ψ.toFun t * (x : ℂ) ^ ((t : ℂ) * I)) := by\n    rw [Filter.EventuallyEq]\n\n    refine eventually_nhdsWithin_of_forall ?_\n    intro σ' hσ'\n    have hσ' : (1 : ℝ) < σ' := by\n      simpa [Set.mem_Ioi] using hσ'\n    simpa using! (limiting_fourier_aux_gt_zero (G := G) (f := f) (A := A) hG' hf ψ hx σ' hσ')\n\n  have haux' :\n    (fun σ' : ℝ => S σ') =ᶠ[𝓝[>] (1 : ℝ)] (fun σ' : ℝ => RHS σ' + Pole σ') := by\n    rw [Filter.EventuallyEq] at haux ⊢\n    filter_upwards [haux] with σ' hσ'\n    have hσ'' : S σ' - Pole σ' = RHS σ' := by\n      simpa [S, Pole, RHS] using hσ'\n    have hadd : (S σ' - Pole σ') + Pole σ' = RHS σ' + Pole σ' :=\n      congrArg (fun z : ℂ => z + Pole σ') hσ''\n    simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hadd\n\n  let Pole₁ : ℂ := (A : ℂ) * ∫ u in Set.Ici (-Real.log x), 𝓕 (W21.ofCS2 ψ).toFun (u / (2 * π))\n  let RHS₁ : ℂ := ∫ t : ℝ, G (1 + (t : ℂ) * I) * ψ.toFun t * (x : ℂ) ^ ((t : ℂ) * I)\n\n  have hRHS_le :\n      ∀ᶠ σ' : ℝ in 𝓝[>] (1 : ℝ), ‖RHS σ'‖ ≤ ‖RHS₁‖ + 1 := by\n    have hball : Metric.ball RHS₁ (1 : ℝ) ∈ 𝓝 RHS₁ := by\n      simpa using (Metric.ball_mem_nhds (x := RHS₁) (ε := (1 : ℝ)) (by norm_num))\n    have hpre : {σ' : ℝ | RHS σ' ∈ Metric.ball RHS₁ (1 : ℝ)} ∈ (𝓝[>] (1 : ℝ)) :=\n      l3 hball\n    filter_upwards [hpre] with σ' hmem\n    have hdist' : dist (RHS σ') RHS₁ < (1 : ℝ) := by\n      simpa [Metric.mem_ball] using hmem\n    have hdist : ‖RHS σ' - RHS₁‖ < (1 : ℝ) := by\n      simpa [dist_eq_norm] using hdist'\n    have htri : ‖RHS σ'‖ ≤ ‖RHS₁‖ + ‖RHS σ' - RHS₁‖ := by\n      have h := norm_add_le (RHS σ' - RHS₁) RHS₁\n      simpa [sub_add_cancel, add_comm, add_left_comm, add_assoc] using h\n    have hle : ‖RHS₁‖ + ‖RHS σ' - RHS₁‖ ≤ ‖RHS₁‖ + (1 : ℝ) := by\n      exact add_le_add_right (le_of_lt hdist) ‖RHS₁‖\n    exact htri.trans hle\n\n  have hPole_le :\n    ∀ᶠ σ' : ℝ in 𝓝[>] (1 : ℝ), ‖Pole σ'‖ ≤ ‖Pole₁‖ + 1 := by\n    have hball : Metric.ball Pole₁ 1 ∈ 𝓝 Pole₁ := by\n      simpa using (Metric.ball_mem_nhds Pole₁ (by norm_num : (0 : ℝ) < 1))\n    have hpre : {σ' : ℝ | Pole σ' ∈ Metric.ball Pole₁ 1} ∈ (𝓝[>] (1 : ℝ)) := l2 hball\n    filter_upwards [hpre] with σ' hmem\n    have hdist : ‖Pole σ' - Pole₁‖ < 1 := by\n      simpa [Metric.mem_ball, dist_eq_norm] using hmem\n    have htri : ‖Pole σ'‖ ≤ ‖Pole₁‖ + ‖Pole σ' - Pole₁‖ := by\n      have hdecomp : Pole σ' = Pole₁ + (Pole σ' - Pole₁) := by abel\n      have hnorm_eq : ‖Pole σ'‖ = ‖Pole₁ + (Pole σ' - Pole₁)‖ := by\n        simp [congrArg (fun z : ℂ => ‖z‖) hdecomp]\n      calc\n        ‖Pole σ'‖ = ‖Pole₁ + (Pole σ' - Pole₁)‖ := hnorm_eq\n        _ ≤ ‖Pole₁‖ + ‖Pole σ' - Pole₁‖ := norm_add_le _ _\n    have hdist_le : ‖Pole σ' - Pole₁‖ ≤ 1 := le_of_lt hdist\n    have hsum : ‖Pole₁‖ + ‖Pole σ' - Pole₁‖ ≤ ‖Pole₁‖ + 1 := by\n      simpa [add_comm, add_left_comm, add_assoc] using (add_le_add_left hdist_le ‖Pole₁‖)\n    exact htri.trans hsum\n\n  have hS_le :\n      ∀ᶠ σ' : ℝ in 𝓝[>] (1 : ℝ),\n        ‖S σ'‖ ≤ (‖RHS₁‖ + 1) + (‖Pole₁‖ + 1) := by\n    rw [Filter.EventuallyEq] at haux'\n    filter_upwards [haux', hRHS_le, hPole_le] with σ' hEq hR hP\n    calc\n      ‖S σ'‖ = ‖RHS σ' + Pole σ'‖ := by simp [hEq]\n      _ ≤ ‖RHS σ'‖ + ‖Pole σ'‖ := norm_add_le _ _\n      _ ≤ (‖RHS₁‖ + 1) + (‖Pole₁‖ + 1) := by\n        exact add_le_add hR hP\n\n  have hbounded : BoundedAtFilter (𝓝[>] (1 : ℝ)) (fun σ' : ℝ => ‖S σ'‖) := by\n    let C : ℝ := ‖RHS₁‖ + 1 + (‖Pole₁‖ + 1)\n    rw [BoundedAtFilter, Asymptotics.isBigO_iff]\n    refine ⟨C, ?_⟩\n    filter_upwards [hS_le] with σ' hσ'\n    simpa [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg (S σ'))] using hσ'\n\n  have hcoef : (1 / (2 * π) : ℝ) = (π⁻¹ * 2⁻¹ : ℝ) := by field_simp [pi_ne_zero]\n\n  have l1 :=\n    limiting_fourier_variant_lim1\n      (f := f) (x := x) (ψ := ψ)\n      hpos hψpos\n      (S := S)\n      (hSdef := by\n        intro σ\n        simp [S, hcoef] )\n      hbounded\n      hf\n  have l1S :\n    Tendsto S (𝓝[>] (1 : ℝ))\n      (𝓝 (∑' n : ℕ, (f n : ℂ) / (n : ℂ) * 𝓕 ψ.toFun (1 / (2 * π) * Real.log (↑n / x)))) := by\n    simpa [S, hcoef] using l1\n\n  have l12 : Tendsto (fun σ' : ℝ => S σ' - Pole σ') (𝓝[>] (1 : ℝ))\n    (𝓝 ((∑' n : ℕ, (f n : ℂ) / (n : ℂ) * 𝓕 ψ.toFun (1 / (2 * π) * Real.log (↑n / x))) - Pole₁)) :=\n  l1S.sub l2\n\n  have hPole : (Pole : ℝ → ℂ) =ᶠ[𝓝[>] (1 : ℝ)] Pole := by simp\n  have haux_sub :\n    (fun σ' : ℝ => S σ' - Pole σ') =ᶠ[𝓝[>] (1 : ℝ)] RHS := by\n    filter_upwards [haux'] with σ' hσ'\n    calc\n      S σ' - Pole σ'\n          = (RHS σ' + Pole σ') - Pole σ' := by simp [hσ']\n      _   = RHS σ' := by simp\n  have hlim :=\n    tendsto_nhds_unique_of_eventuallyEq (l1S.sub l2) l3 haux_sub\n\n  simpa [Pole₁, RHS₁] using! hlim\n"
+  }
+ },
+ "match": {
+  "decl": "lem_ineqmultr",
+  "summary": "Dividing both sides of an inequality a ≤ b by the same positive number c keeps the inequality: a/c ≤ b/c.",
+  "real": "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (0 : ℝ) ≤ a) (hab : a ≤ b) : a / c ≤ b / c",
+  "altered": [
+   "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (0 : ℝ) ≤ a) (hab : a < b) : a / c ≤ b / c",
+   "(a : ℝ) (b : ℝ) (c : ℝ) (hc : c > (0 : ℝ)) (ha : (0 : ℝ) ≤ a) (hab : a ≤ b) : a / c < b / c"
+  ],
+  "decoy": "lem_nonnegative_product5"
+ },
+ "counterfeit": {
+  "decl": "sub_add_cancel_nat",
+  "statement": "∀ a b : ℕ, a - b + b = max a b",
+  "intuition": "For natural numbers, where subtraction stops at zero, subtracting b from a and then adding b back gives the larger of a and b, not necessarily a."
+ }
+}
