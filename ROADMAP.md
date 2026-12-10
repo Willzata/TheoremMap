@@ -1,6 +1,8 @@
 # Roadmap
 
-The original plan (the first README) item by item, with what is done.
+Every item from the original plan (the first README) and from the current
+README, with what is done. The README describes how things work; this file
+is the checklist.
 ✅ done · 🔄 running · ⚠️ blocked · ❌ not started · † built but not yet
 checked in a browser.
 
@@ -20,6 +22,8 @@ checked in a browser.
 - ✅ AI rewrite loop (`theoremmap compress`), 7 gates instead of "compiles
   with no sorry": same statement, same kind, same axioms, no new
   declarations, kernel replay, text scan
+- ✅ Kernel replay of rewritten declarations (`Environment.replay`)
+- ❌ Independent checker on the final result (lean4checker or comparator)
 - ✅ Dead steps removed without AI (`theoremmap shrink`)
 - ✅ Duplicate lemmas merged and unused declarations deleted, across a whole
   project, with a full rebuild (`theoremmap prune-project`)
@@ -32,6 +36,9 @@ checked in a browser.
 - ✅ Intuition, proof idea, LaTeX statement, ingredients, hypotheses
 - ✅ Hallucination evals with controls (statement matching, blind
   summaries, counterfeits, blueprint gold, mechanical checks)
+- ❌ Back-translation eval: summary → Lean statement → proved equivalent
+- ❌ Hypothesis-claims eval: delete a hypothesis and recompile
+- ❌ Regenerate summaries that fail an eval, and the summaries above them
 - ❌ Reduce cost before going deeper into RH: cheaper model for routine
   declarations, template lines for structure fields and one-line wrappers,
   summarise on demand from the viewer
@@ -77,3 +84,5 @@ checked in a browser.
 4. Viewer: tabs, "Ask this lemma", filter toggles, `have`-step zoom, PR export
 5. Cheaper summaries, then further into RH
 6. Stage 1 gaps: tactic count, compile time, import flags
+7. Evals and checks the README promises: back-translation, hypothesis
+   claims, regenerating failed summaries, an independent checker

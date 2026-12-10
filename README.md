@@ -25,6 +25,7 @@ A ladder of real AI-generated proofs, all in or near number theory.
 | 2 | [Strong PNT](https://github.com/math-inc/strongpnt) by Math Inc's Gauss | 28k lines, ~1.1k decls | v4.21.0 | AI-written *and* has a human blueprint to score summaries against |
 | 3 | [Alpöge's Riemann Hypothesis release](https://github.com/tamnd/riemann-lean) | 17.4M lines, ~1.06M decls | v4.33.1 | The final boss: kernel-checked, not yet understood by humans |
 | + | [Seed-Prover IMO 2025](https://github.com/ByteDance-Seed/Seed-Prover/tree/main/SeedProver/imo2025) | 11k lines | v4.14.0 | More AI-written proofs of hard problems |
+| + | [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd) | 2.8k decls | v4.36.0 | Human-written: a baseline for how much AI proofs compress |
 
 Targets are cloned to `~/prooflens-targets/` (outside the repo).
 
@@ -61,13 +62,23 @@ one-line proof that applies the earlier copy; long proofs go to the model,
 which gets Lean's error back on failure (up to 3 attempts). Checks run in a
 worker pool. See `learn/06-checking-a-rewrite.md`.
 
-An LLM proposes a shorter proof for a long or duplicated declaration. A
-rewrite is accepted only if all gates pass:
+A rewrite is accepted only if all seven gates pass (`theoremmap/verify.py`,
+`extractor/Compare.lean`):
 
-1. The elaborated type of the declaration is unchanged (compared as a Lean `Expr`, not as text).
-2. Its axioms are a subset of the original's (no `sorry`, no new axioms, no `native_decide`).
-3. No new declarations, no `set_option` that weakens checking, no `implemented_by`/`extern`/`unsafe`, no local instances or macros.
-4. The whole project still builds, and an independent checker replays it (lean4checker or comparator).
+1. `scan`: no `sorry`, `set_option`, `native_decide`, `implemented_by`, `extern`, `unsafe`, macros, local instances or attributes added.
+2. `compiles`: the module compiles with the rewrite.
+3. `type_equal`: the elaborated type is unchanged (compared as a Lean `Expr`, not as text).
+4. `is_theorem`: it is still a theorem.
+5. `axioms_ok`: its axioms are a subset of the original's plus the three standard ones.
+6. `no_new_decls`: no new declarations.
+7. `replay_ok`: Lean's kernel re-checks the new declarations (`Environment.replay`).
+
+An independent checker (lean4checker, comparator) is not run yet; see ROADMAP.
+
+Two passes need no model: `theoremmap shrink` deletes proof steps Lean does
+not need, and `theoremmap prune-project` merges duplicate theorems and
+deletes declarations the main results no longer use, then rebuilds the whole
+project.
 
 ### Stage 3: Bottom-up summaries (eval-scored)
 
@@ -76,8 +87,8 @@ rewrite is accepted only if all gates pass:
 Walk the graph from the leaves up. Each declaration is summarised from its own
 formal statement plus its direct dependencies' formal statements *and*
 summaries. Output per declaration: a one-line intuition, the mathematical
-idea, and the statement in LaTeX. A summary that fails an eval is regenerated,
-and so are the summaries above it.
+idea, and the statement in LaTeX. Summaries that fail an eval are reported;
+regenerating them (and the summaries above them) is planned, not built.
 
 ### Stage 4: Concept clusters
 
@@ -106,9 +117,9 @@ against its 15 sections (shuffled control 0.09).
 | Name-blind invariance | Model summarises from the name, not the code | Rename all project declarations to `lemma_0417`, strip comments, summarise again, compare |
 | Counterfeit theorems | Model recites a famous result from memory | Declarations named like famous theorems but stating something else (or something vacuous) |
 | Statement matching | Vague or wrong summaries | A judge sees the summary and one statement: the real one, a mutant (`≤`↔`<`, dropped hypothesis, `∀`↔`∃`), or the real one with another declaration's summary (control). Multiple choice was dropped: it passed its control 20/20, i.e. measured nothing |
-| Back-translation | Wrong formal statement | Turn the summary's statement back into Lean and prove it equivalent to the original. A pass is a "statement-verified" badge |
+| Back-translation (planned) | Wrong formal statement | Turn the summary's statement back into Lean and prove it equivalent to the original. A pass is a "statement-verified" badge |
 | Blueprint gold | Summary quality on real mathematics | Strong PNT: compare with the human blueprint text for the same declaration |
-| Hypothesis claims | Chat says a hypothesis is needed when it is not | Delete the hypothesis and recompile |
+| Hypothesis claims (planned) | Chat says a hypothesis is needed when it is not | Delete the hypothesis and recompile |
 | Audit recall | Missed `sorry`/axiom/vacuity | Planted-fixture suite (already in `tests/`) |
 
 ## LLM access
@@ -153,7 +164,9 @@ The target project must be built first (`lake exe cache get && lake build`).
 |---|---|---|
 | Erdős #1051 | AI rewrites: 20/21 long proofs, 978 → 224 lines. Step deletion alone: −8%. Prune: 10 declarations | 113 summaries; statement matching 15/15, mutants 30/30, control 15/15 |
 | Strong PNT | 28,407 → 17,080 lines (−40%): AI rewrites (140 of 151 targets), 26 duplicates merged, 326 unused declarations deleted; whole project rebuilt | 834 summaries; matching 29/29, mutants 52/56, control 29/29; mechanical 799/834 |
-| RH | 29% of source declarations (307k of 1.05M) not needed by any target; only standard axioms | Top 1,500 declarations: summaries in progress |
+| IMO 2025 | Duplicates merged and unused deleted: 11,028 → 10,674 lines. AI rewrites in progress: 97 of 103 accepted, 7,395 → 1,234 lines in those proofs | Not started |
+| PrimeNumberTheoremAnd | Blocked: gates do not yet run on Lean 4.36 | Not started; audit: 9 `sorry`, 552 `native_decide` |
+| RH | 29% of source declarations (307k of 1.05M) not needed by any target; only standard axioms | Top 5,000 declarations in progress |
 
 Other findings, with details in `learn/`:
 
@@ -167,11 +180,5 @@ Other findings, with details in `learn/`:
 
 ## Status
 
-See [ROADMAP.md](ROADMAP.md) for every item of the original plan and what is done.
-
-- [x] Stages 1–4, gates, evals with controls, web viewer
-- [x] Erdős #1051, Strong PNT: extracted, compressed, pruned, summarised, evaluated, clustered
-- [x] RH: whole-proof graph from the export, audit, source index, top-of-proof subgraph
-- [ ] RH: summaries beyond the top 1,500 declarations
-- [ ] IMO 2025 (Seed-Prover) and PrimeNumberTheoremAnd (human-written, for comparison)
-- [ ] Back-translation eval (summary → Lean → proved equivalent)
+[ROADMAP.md](ROADMAP.md) is the checklist: every item of the original plan
+and of this README, with what is done, running, blocked or not started.
