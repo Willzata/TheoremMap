@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Bundle, Decl, Topic } from "./types";
-import { TeX } from "./Details";
+import { ProofView, TeX } from "./Details";
 
 function headline(d: Decl): string {
   const t = d.summary?.intuition;
@@ -88,7 +88,7 @@ function Card({
           </button>
         )}
         {s?.idea && <button onClick={() => toggle(key("idea"))}>proof idea</button>}
-        <button onClick={() => toggle(key("lean"))}>Lean</button>
+        <button onClick={() => toggle(key("lean"))}>{d.compressed ? "Lean proof ✂" : "Lean proof"}</button>
         <button onClick={() => showOnMap(id)}>show on map</button>
         <span className="card-name">{id}</span>
       </div>
@@ -96,18 +96,7 @@ function Card({
       {open.has(key("lean")) && (
         <>
           <pre className="card-lean">{d.type}</pre>
-          {d.compressed?.proof && (
-            <>
-              <div className="muted">compressed proof</div>
-              <pre className="card-lean">{d.compressed.proof}</pre>
-            </>
-          )}
-          {d.source && (
-            <details>
-              <summary>original source ({d.lines} lines)</summary>
-              <pre className="card-lean">{d.source}</pre>
-            </details>
-          )}
+          <ProofView d={d} />
         </>
       )}
       {expanded && (
@@ -128,6 +117,61 @@ function Card({
         </div>
       )}
     </div>
+  );
+}
+
+// Plain-English explanation of what the tool did to this proof, with its numbers.
+function Intro({ bundle }: { bundle: Bundle }) {
+  const n = bundle.nodes.length;
+  const flagged = bundle.nodes.filter((d) => d.status !== "green").length;
+  const red = bundle.nodes.filter((d) => d.status === "red").length;
+  const comp = bundle.nodes.filter((d) => d.compressed);
+  const before = comp.reduce((a, d) => a + d.compressed!.old_lines, 0);
+  const after = comp.reduce((a, d) => a + d.compressed!.new_lines, 0);
+  const summarised = bundle.nodes.filter((d) => d.summary).length;
+  return (
+    <details className="intro" open={!localStorage.getItem("introSeen")}
+      onToggle={() => localStorage.setItem("introSeen", "1")}>
+      <summary>What you are looking at</summary>
+      <p>
+        This is a proof written in <strong>Lean</strong>, a language in which a computer checks every step. Lean has
+        accepted it, so it is correct. Correct is not the same as readable: proofs written by AI are long, repetitive
+        and uncommented. This page is a map of this one, made in four steps.
+      </p>
+      <dl>
+        <dt>1. Take it apart</dt>
+        <dd>
+          The proof is made of {n.toLocaleString()} named results (theorems, lemmas, definitions), each using others.
+          We read exactly which uses which from Lean itself, so this part involves no guessing.
+        </dd>
+        <dt>2. Check for problems</dt>
+        <dd>
+          Each result is checked for things that would weaken trust: a step left unproved (<code>sorry</code>), an
+          extra assumption (axiom), a shortcut that trusts compiled code, or a statement that is trivially true.{" "}
+          {red ? `${red} results have such a problem (red).` : "None has such a problem."} {flagged - red} more are
+          worth a look (amber): the same statement proved twice, or a proof of 50 lines or more.
+        </dd>
+        <dt>3. Shorten the proofs</dt>
+        <dd>
+          {comp.length
+            ? `An AI rewrote ${comp.length} long proofs; together they went from ${before.toLocaleString()} to ${after.toLocaleString()} lines. `
+            : "No proofs have been shortened yet. "}
+          A rewrite is kept only if Lean checks that it proves exactly the same statement with no new assumptions.
+          Open a result marked ✂ and press "Compressed" to see what was cut.
+        </dd>
+        <dt>4. Explain in English</dt>
+        <dd>
+          {summarised.toLocaleString()} results have a plain-English summary, written by AI starting from the simplest
+          results and working up, so each summary can lean on the ones below it. Lean cannot check English, so the
+          summaries are tested instead: for example, a judge must tell a result's real statement from a slightly
+          altered one using only the summary. Treat them as a guide, not as proof.
+        </dd>
+      </dl>
+      <p className="muted">
+        Below: an AI-written walkthrough of the whole proof, the topics it falls into, and the main result, which you
+        can open up step by step. The Map tab shows every result at once.
+      </p>
+    </details>
   );
 }
 
@@ -199,6 +243,7 @@ export default function Outline({
 
   return (
     <div className="outline">
+      <Intro bundle={bundle} />
       <input
         className="search"
         placeholder="search in plain English, e.g. zero-free region, Euler product, contradiction"

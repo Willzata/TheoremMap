@@ -17,7 +17,8 @@ from pathlib import Path
 from .audit import Report, line_count
 
 X_GAP = 220
-Y_GAP = 140
+Y_GAP = 110
+ROW_MAX = 40
 
 
 def layout(r: Report) -> dict[str, tuple[float, float]]:
@@ -41,11 +42,19 @@ def layout(r: Report) -> dict[str, tuple[float, float]]:
     for level in range(top - 1, -1, -1):
         order(level, lambda n: r.graph.users[n])
 
+    # Wrap long rows into blocks of ROW_MAX so the map stays roughly square
+    # (Strong PNT has a row of 477). Deeper levels go on top.
     out = {}
-    for level, names in rows.items():
-        offset = -(len(names) - 1) / 2
-        for i, n in enumerate(names):
-            out[n] = ((offset + i) * X_GAP, (top - level) * Y_GAP)
+    y = 0.0
+    for level in range(top, -1, -1):
+        names = rows.get(level, [])
+        for k in range(0, len(names), ROW_MAX):
+            chunk = names[k : k + ROW_MAX]
+            offset = -(len(chunk) - 1) / 2
+            for i, n in enumerate(chunk):
+                out[n] = ((offset + i) * X_GAP, y)
+            y += Y_GAP
+        y += Y_GAP * 0.5  # extra gap between depth levels
     return out
 
 

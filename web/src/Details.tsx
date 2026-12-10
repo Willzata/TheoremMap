@@ -1,5 +1,54 @@
 import katex from "katex";
+import { useState } from "react";
 import type { Decl } from "./types";
+import { lineDiff, withProof } from "./diff";
+
+// The proof as written first; a button switches to the compressed version,
+// shown as a diff: cut lines greyed and struck through, new lines in green.
+export function ProofView({ d }: { d: Decl }) {
+  const [compressed, setCompressed] = useState(false);
+  const c = d.compressed;
+  if (!d.source) return null;
+  if (!c?.proof)
+    return (
+      <pre className="proof">{d.source}</pre>
+    );
+  const lines = lineDiff(d.source, withProof(d.source, c.proof));
+  const cut = lines.filter((l) => l.kind === "removed").length;
+  const added = lines.filter((l) => l.kind === "added").length;
+  return (
+    <div>
+      <div className="proof-bar">
+        <button className={!compressed ? "on" : ""} onClick={() => setCompressed(false)}>
+          As written ({c.old_lines} lines)
+        </button>
+        <button className={compressed ? "on" : ""} onClick={() => setCompressed(true)}>
+          Compressed ({c.new_lines} lines)
+        </button>
+        <span className="muted">
+          {c.source === "duplicate" ? "reuses an identical lemma" : "AI rewrite"}; Lean checked it proves the same
+          statement with no new assumptions
+        </span>
+      </div>
+      {!compressed ? (
+        <pre className="proof">{d.source}</pre>
+      ) : (
+        <>
+          <div className="muted">
+            {cut} lines cut (grey, struck through), {added} new lines (green)
+          </div>
+          <pre className="proof diff">
+            {lines.map((l, i) => (
+              <div key={i} className={`dl ${l.kind}`}>
+                {l.text || " "}
+              </div>
+            ))}
+          </pre>
+        </>
+      )}
+    </div>
+  );
+}
 
 // Render $..$, $$..$$, \(..\) and \[..\] with KaTeX; everything else is text.
 export function TeX({ text }: { text: string }) {
@@ -114,30 +163,11 @@ export default function Details({ decl: d, go, byId }: { decl: Decl; go: (id: st
         </>
       )}
 
-      {d.compressed && (
+      {d.source && (
         <>
-          <h3>
-            Compressed proof: {d.compressed.old_lines} → {d.compressed.new_lines} lines{" "}
-            <span className="muted">({d.compressed.source === "duplicate" ? "reuses an identical lemma" : "AI rewrite"}, accepted by every Lean check)</span>
-          </h3>
-          <div className="before-after">
-            <div>
-              <div className="muted">before</div>
-              <pre>{d.source ?? "(source not bundled)"}</pre>
-            </div>
-            <div>
-              <div className="muted">after (proof only)</div>
-              <pre>{d.compressed.proof ?? "(not recorded)"}</pre>
-            </div>
-          </div>
+          <h3>Proof</h3>
+          <ProofView d={d} />
         </>
-      )}
-
-      {d.source && !d.compressed && (
-        <details>
-          <summary>Source</summary>
-          <pre>{d.source}</pre>
-        </details>
       )}
 
       <h3>Uses ({d.deps.length})</h3>

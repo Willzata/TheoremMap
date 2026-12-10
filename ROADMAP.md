@@ -62,7 +62,13 @@ checked in a browser.
 - ❌ Filter toggles: hide boilerplate coercions, show only custom
   definitions, show compressed only
 - ✅ Progress bar: summarised and compressed † · ❌ human-review tracking
-- ✅ Details: summary, LaTeX, clickable ingredients, before/after diff †
+- ✅ Details: summary, LaTeX, clickable ingredients
+- ✅ Proof shown as written, with a "Compressed" button that greys out and
+  strikes through cut lines and highlights new ones †
+- ✅ "What you are looking at": plain-English explanation of the four steps,
+  with this proof's numbers †
+- ✅ Map layout wraps long rows (Strong PNT was 105,000 px wide); zoom no
+  longer re-renders every frame †
 - ❌ Details as tabs (Intuition / Diff / Ask)
 - ❌ "Export a GitHub pull request" button for compressed proofs
 - ❌ "Ask this lemma": chat limited to the declaration and its dependencies

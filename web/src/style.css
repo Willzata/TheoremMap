@@ -48,9 +48,6 @@ a.red { color: #d64545; } a.amber { color: #b07a0a; }
 .topic-row { margin: 6px 0; }
 .topic-row > button { border: none; background: none; cursor: pointer; font-size: 13px; padding: 0; }
 .legend { font-size: 11px; color: #666; }
-.before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.before-after pre { max-height: 420px; overflow: auto; font-size: 10px; }
-aside:has(.before-after) { width: 760px; }
 .search { width: 100%; padding: 6px 10px; font-size: 14px; margin: 6px 0; border: 1px solid #bbb; border-radius: 4px; }
 .hits { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 6px 10px 6px 26px; }
 .hits li { margin: 3px 0; }
@@ -58,3 +55,14 @@ aside:has(.before-after) { width: 760px; }
 .bar { display: inline-block; width: 60px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; vertical-align: middle; }
 .bar > span { display: block; height: 100%; background: #3f9b5a; }
 .topicbox { padding: 8px; border-radius: 8px; border: 2px solid #888; font-weight: 600; text-align: center; }
+.proof-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+.proof-bar button { border: 1px solid #bbb; background: #fff; padding: 2px 10px; cursor: pointer; border-radius: 3px; }
+.proof-bar button.on { background: #1a5fb4; color: #fff; border-color: #1a5fb4; }
+.proof { font-size: 11px; max-height: 520px; overflow: auto; }
+.proof.diff { white-space: pre; }
+.dl.removed { color: #aaa; text-decoration: line-through; background: #f3f3f3; }
+.dl.added { background: #e3f6e8; color: #145a2a; }
+.intro { background: #eef3fb; border: 1px solid #cfdcef; border-radius: 6px; padding: 4px 16px 10px; margin: 8px 0; }
+.intro summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.intro dt { font-weight: 600; margin-top: 8px; }
+.intro dd { margin: 2px 0 0 0; }

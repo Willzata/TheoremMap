@@ -122,7 +122,9 @@ export default function App() {
   const [pending, setPending] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [colourBy, setColourBy] = useState<ColourBy>("status");
-  const [zoom, setZoom] = useState(1);
+  // Only whether we are zoomed out past the topic threshold, updated when a
+  // pan or zoom ends: tracking the exact zoom re-rendered everything per frame.
+  const [zoomedOut, setZoomedOut] = useState(false);
   const flow = useReactFlow();
 
   useEffect(() => {
@@ -160,7 +162,7 @@ export default function App() {
     return { up: reach(byId, hovered, "deps"), down: reach(byId, hovered, "users") };
   }, [hovered, byId]);
 
-  const topicView = zoom < TOPIC_ZOOM && !focus && !!bundle?.clusters?.length;
+  const topicView = zoomedOut && !focus && !!bundle?.clusters?.length;
 
   const topicNodes: TopicNode[] = useMemo(() => {
     if (!bundle?.clusters?.length) return [];
@@ -367,7 +369,7 @@ export default function App() {
           <ReactFlow
             nodes={topicView ? (topicNodes as unknown as DeclNode[]) : nodes}
             edges={topicView ? topicEdges : edges}
-            onMove={(_, vp) => setZoom(vp.zoom)}
+            onMoveEnd={(_, vp) => setZoomedOut(vp.zoom < TOPIC_ZOOM)}
             nodeTypes={nodeTypes}
             onNodeClick={(_, n) => {
               if ((n.type as string) === "topic") flow.setCenter(n.position.x, n.position.y, { zoom: TOPIC_ZOOM * 2, duration: 400 });
