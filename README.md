@@ -165,7 +165,7 @@ The target project must be built first (`lake exe cache get && lake build`).
 | Erdős #1051 | AI rewrites: 20/21 long proofs, 978 → 224 lines. Step deletion alone: −8%. Prune: 10 declarations | 113 summaries; statement matching 15/15, mutants 30/30, control 15/15 |
 | Strong PNT | 28,407 → 17,080 lines (−40%): AI rewrites (140 of 151 targets), 26 duplicates merged, 326 unused declarations deleted; whole project rebuilt | 834 summaries; matching 29/29, mutants 52/56, control 29/29; mechanical 799/834 |
 | IMO 2025 | Duplicates merged and unused deleted: 11,028 → 10,674 lines. AI rewrites in progress: 97 of 103 accepted, 7,395 → 1,234 lines in those proofs | Not started |
-| PrimeNumberTheoremAnd | Blocked: gates do not yet run on Lean 4.36 | Not started; audit: 9 `sorry`, 552 `native_decide` |
+| PrimeNumberTheoremAnd (human-written) | 40 longest proofs: 34 accepted, 5,965 → 4,174 lines; median cut per proof 18%, against 65–83% for the AI-written projects | Not started; audit: 9 `sorry`, 552 `native_decide` |
 | RH | 29% of source declarations (307k of 1.05M) not needed by any target; only standard axioms | Top 5,000 declarations in progress |
 
 Other findings, with details in `learn/`:

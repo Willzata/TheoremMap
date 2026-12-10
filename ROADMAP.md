@@ -80,13 +80,13 @@ checked in a browser.
 | Erdős #1051 (Seed-Prover) | ✅ | ✅ 978 → 224 lines in rewritten proofs | ✅ |
 | Strong PNT (Math Inc) | ✅ | ✅ 28,407 → 17,080 lines (−40%) | ✅ |
 | IMO 2025 (Seed-Prover) | ✅ | 🔄 97 of 103 accepted, 7,395 → 1,234 lines | ❌ |
-| PrimeNumberTheoremAnd (human) | ✅ | ⚠️ tooling on Lean 4.36 | ❌ |
+| PrimeNumberTheoremAnd (human) | ✅ | ✅ sample of 40: median cut 18% | ❌ |
 | Riemann Hypothesis (Alpöge) | ✅ whole proof, audit | ❌ cannot build locally | 🔄 top 5,000 of ~800k |
 
 ## From the external review (2026-12-10)
 
 - ❌ Same-basis IMO number (whole files, comparable with ProofOptimizer's 49%)
-- 🔄 Human baseline: PrimeNumberTheoremAnd sample of 40 long proofs
+- ✅ Human baseline: 40 longest PrimeNumberTheoremAnd proofs, median cut 18% vs 65–83% for AI proofs (learn/08)
 - ❌ Report card per proof as the first screen; check badge on every claim
   (Lean-checked / eval-passed with rate / unchecked)
 - ❌ Confidence intervals on every eval rate; a judge model different from

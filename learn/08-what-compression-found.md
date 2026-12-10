@@ -90,3 +90,28 @@ through all gates, against the original statements):
 So the AI's rewrites are nearly free of dead steps (7% more on 6 of 20),
 and the passes add up: rewrite first, then delete steps, then prune. The
 second pass removes 72 lines, about 3% of the compressed file.
+
+## Human-written proofs compress far less (PrimeNumberTheoremAnd)
+
+The same AI rewrite loop and the same seven gates, run on the 40 longest
+proofs of PrimeNumberTheoremAnd, a project written by people. 34 of 40
+rewrites were accepted, 5,965 → 4,174 lines, and every touched file passed
+the whole-file check.
+
+Per proof, comparing like with like (each project's 40 longest proofs,
+failed rewrites counted as a 0% cut):
+
+| Project | Written by | Median length | Accepted | Median cut |
+|---|---|---|---|---|
+| IMO 2025 | AI (Seed-Prover) | 113 lines | 40/40 | 83% |
+| Strong PNT | AI (Gauss) | 133 lines | 36/40 | 65% |
+| PrimeNumberTheoremAnd | people | 143 lines | 34/40 | 18% |
+
+Over all accepted proofs of 10 lines or more, with a bootstrap 95%
+interval for the median cut: IMO 82% (79–85%), Erdős 76% (74–82%),
+Strong PNT 66% (65–69%), PrimeNumberTheoremAnd 21% (13–33%). The intervals
+do not overlap.
+
+Caveats: one human project; some of its code may itself have had AI help;
+line counts measure length, not readability. ProofOptimizer reports 49% on
+Seed-Prover's IMO proofs; that number is not yet on the same basis as ours.
