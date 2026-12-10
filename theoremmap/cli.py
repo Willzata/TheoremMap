@@ -38,6 +38,7 @@ def extractor_for(project: Path, script: Path | None = None) -> Path:
     src = src.replace("ci.value? (allowOpaque := true)",
                       "(match ci with | .opaqueInfo o => some o.value | _ => ci.value?)")
     src = src.replace(" (loadExts := true)", "")
+    src = re.sub(r"(\w+)\.isDefinition", r"(\1 matches .defnInfo _)", src)
     out = Path(tempfile.mkdtemp(prefix="theoremmap-extractor-")) / script.name
     out.write_text(src)
     return out
