@@ -28,9 +28,8 @@ checked in a browser.
 - ✅ Dead steps removed without AI (`theoremmap shrink`)
 - ✅ Duplicate lemmas merged and unused declarations deleted, across a whole
   project, with a full rebuild (`theoremmap prune-project`)
-- ⚠️ Gate checker on Lean 4.36 (PrimeNumberTheoremAnd): Compare.lean does
-  not compile there, and the text scan rejects `set_option` that the
-  original proofs already use
+- ✅ Gate checker on Lean 4.14, 4.21, 4.22, 4.33 and 4.36
+- ✅ Step-by-step compression for long proofs (`theoremmap stepwise`)
 
 ## Stage 3: Bottom-up summaries
 
@@ -79,16 +78,15 @@ checked in a browser.
 |---|---|---|---|
 | Erdős #1051 (Seed-Prover) | ✅ | ✅ 978 → 224 lines in rewritten proofs | ✅ |
 | Strong PNT (Math Inc) | ✅ | ✅ 28,407 → 17,041 lines (−40%), lean4checker passes | ✅ |
-| IMO 2025 (Seed-Prover) | ✅ | 🔄 97 of 103 accepted, 7,395 → 1,234 lines | ❌ |
+| IMO 2025 (Seed-Prover) | ✅ | ⏸ 99 of 103 accepted, 7,487 → 1,216 lines (paused) | ❌ |
 | PrimeNumberTheoremAnd (human) | ✅ | ✅ sample of 40: median cut 18% | ❌ |
-| Riemann Hypothesis (Alpöge) | ✅ whole proof, audit | ❌ cannot build locally | 🔄 top 5,000 of ~800k |
+| Riemann Hypothesis (Alpöge) | ✅ whole proof, audit | ❌ needs a local build (multi-day) | ⏸ top 5,000: 4,657 done (paused) |
 
 ## From the external review (2026-12-10)
 
 - ❌ Same-basis IMO number (whole files, comparable with ProofOptimizer's 49%)
 - ✅ Human baseline: 40 longest PrimeNumberTheoremAnd proofs, median cut 18% vs 65–83% for AI proofs (learn/08)
-- ❌ Report card per proof as the first screen; check badge on every claim
-  (Lean-checked / eval-passed with rate / unchecked)
+- ✅ Report card per proof as the first screen; check badge on every card
 - ✅ Confidence intervals (Wilson) on eval rates; a second judge (Sonnet,
   n=58) agrees with the first · ❌ hand-check more drift verdicts; a
   mathematician rates a sample
@@ -104,16 +102,66 @@ checked in a browser.
 - ✅ Blank Strong PNT page (newline crash) fixed; RH walkthrough and RH evals
   fixed in code, regenerate when the RH summaries finish
 
-## Next, in order
+## Web UI cleanup (to do)
 
-0. Review items above, in this order: same-basis IMO number, human
-   baseline, report card and badges, intervals and second judge,
-   step-by-step compression
-1. A person checks the viewer (everything marked †)
-2. Fix the Lean 4.36 gates; run the human vs AI compression comparison
-3. Finish IMO 2025: whole-file check, prune again, summaries
-4. Viewer: tabs, "Ask this lemma", filter toggles, `have`-step zoom, PR export
-5. Cheaper summaries, then further into RH
-6. Stage 1 gaps: tactic count, compile time, import flags
-7. Evals and checks the README promises: back-translation, hypothesis
-   claims, regenerating failed summaries, an independent checker
+Goal: someone opens the page once and understands in under a minute what
+TheoremMap is, what it found, and the argument of the proof.
+
+Less text on the main page
+1. ❌ Delete the "Words used here" glossary block; put each definition in a
+   hover tooltip (?) on the term where it appears (results, red/amber,
+   AI · tested, Lean-checked, blueprint, 95% interval).
+2. ❌ "How this works, in four steps" becomes a one-line banner at the top
+   ("New here? How TheoremMap works"), dismissible, remembered once closed.
+3. ❌ The summary test table and the "What we compare" text move to the
+   "How we check" tab. The main page keeps one line each: "Summaries:
+   58/58 matched, 105/113 altered statements caught" and "Lean vs
+   blueprint: 498 of 616 the same" with a link to the details.
+
+Three layers on the Outline page
+4. ❌ Hero strip: title and author, the three stat cards, the yellow
+   headline finding (with its two texts side by side and the blueprint link).
+5. ❌ The proof walkthrough directly under the hero, in its own card, with
+   the search box at its top.
+6. ❌ Two columns below: topics on the left (title and count only, click to
+   expand), result cards on the right.
+
+Bugs and loose ends
+7. ❌ Topic descriptions: LaTeX written without `$` (`u \mapsto ...`,
+   `e^(J(z))`) still shows raw. Re-name topics with the new `$...$` prompt,
+   and widen the renderer's detection of bare LaTeX in prose.
+8. ❌ "Group of 10", "Group of 5": these groups are declarations without
+   summaries (off the main chain, mostly deleted by the prune). Name them
+   from their Lean names without AI, or merge groups under 10 into "Other".
+9. ❌ Map tab: confirm the topic/results levels and zoom work for a person.
+10. ❌ One check in a real browser of every item above before calling it done.
+
+## Core mathematics roadmap
+
+In order. Strong PNT is finished: 28,407 → 17,041 lines, every change
+through the seven gates, project rebuilt, lean4checker passes in quick and
+from-scratch modes.
+
+1. ❌ RH, setup
+   - read lsernau/grh-lean (reported 112,827-line condensed RH) first
+   - build the RH project locally (Mathlib cache plus several days of
+     building, with retries and sleep prevention)
+   - re-extract RH from the build: exact statements and lines instead of
+     the source-text index, and a real answer to "not used elsewhere is
+     not unused" (2611.37167)
+2. ❌ RH, compression with the Strong PNT primitives: duplicate merge and
+   prune first (no model), then whole-proof and step-by-step rewrites on
+   the longest proofs, then lean4checker on the result
+3. ❌ RH, explanation: cheaper summaries (Sonnet or Haiku for routine
+   results, templates for structure fields and one-line wrappers), finish
+   the top 5,000 then go deeper; walkthrough, topics, evals with the
+   second judge
+4. ❌ IMO 2025: finish the last 4 targets, prune again, a same-basis token
+   number to compare with ProofOptimizer's 49%, summaries
+5. ❌ Stronger checks on summaries: back-translation (summary → Lean
+   statement → proved equivalent), hypothesis claims (delete a hypothesis
+   and recompile), regenerate failed summaries, hand-check more blueprint
+   differences, a mathematician rates a sample
+6. ❌ Stage 1 gaps: tactic count, compile time, non-standard imports
+
+Your decisions: hosting, and sending an upstream pull request.
