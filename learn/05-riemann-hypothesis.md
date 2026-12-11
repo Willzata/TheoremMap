@@ -144,6 +144,29 @@ describe what the authors had in mind, the content is one statement that
 must be proved further down. It took three hops through the graph to see
 this, which is the kind of question TheoremMap is for.
 
+
+### A rewritten RH already exists: lsernau/grh-lean (read 2026-12-11)
+
+`github.com/lsernau/grh-lean` is not a pruned copy of the release. Its
+README calls it "a shorter rewriting of Levent Alpöge's Lean proof" that
+"follows that proof's method; many steps are proved by other arguments".
+It was written by Claude with Anthropic colleagues (Apache 2.0, Anthropic).
+
+- Two editions proving the same five theorems: `grh-compact`, "about
+  76,000 lines of code" (113,000 lines in all), and `grh`, "about 300,000
+  lines of code" with "more than 20,000 declarations".
+- Lean v4.35.0, Mathlib 56a00585. Only the three standard axioms. The
+  compact edition was accepted by Comparator; the readable edition's export
+  by the independent checkers nanoda, con-leche and con-ron.
+- "A build takes one to two hours on 12 cores with 24 GB of memory."
+- "No mathematician has read it through, and no paper comes with it."
+
+What this means for TheoremMap: compressing the 17-million-line release
+would at best repeat, less well, a reduction that has been done (by a
+rewrite, not by pruning). The open problem it leaves is the one TheoremMap
+is for: explaining the argument. The rewrite is small enough to build here
+in hours and to summarise completely.
+
 ## Practical problems
 
 - **Building:** this Mac has 18 cores and 36 GB of RAM. The repo's estimate is
