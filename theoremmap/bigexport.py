@@ -157,7 +157,8 @@ def analyse(graph: Path, mathlib_names: Path, targets: list[str], permitted: lis
 
 
 def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_root: Path,
-           limit: int) -> tuple[dict, dict]:
+           limit: int, only: list[str] | None = None, extra_edges: dict | None = None,
+           big=None) -> tuple[dict, dict]:
     """The top of the proof in the extractor's graph format.
 
     Breadth-first from the targets over project declarations, keeping the
@@ -169,7 +170,7 @@ def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_
     """
     from .verify import split_decl
 
-    g = Big(graph)
+    g = big or Big(graph)
     lib = set(Path(mathlib_names).read_text().split())
 
     def place(name):
@@ -185,7 +186,12 @@ def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_
         n = g.names[i]
         return n not in lib and not GENERATED.search(n) and g.kind[i] in ("theorem", "def", "inductive", "opaque")
 
-    order, seen = [], bytearray(len(g.names))
+    if only is not None:  # a given set (e.g. the dominator skeleton) instead of breadth-first
+        order = [g.ids[x] for x in only if x in g.ids and place(x)]
+        targets = []
+    else:
+        order = []
+    seen = bytearray(len(g.names))
     q = deque(g.ids[t] for t in targets if t in g.ids)
     for i in q:
         seen[i] = 1
@@ -213,6 +219,8 @@ def subset(graph: Path, mathlib_names: Path, targets: list[str], idx: dict, src_
         if owner != n:  # a field: do not reuse the structure's text as its statement
             stmt = f"field `{n[len(owner) + 1:]}` of `{owner}`"
         deps = [g.names[j] for j in g.deps[i] if j in keep]
+        if extra_edges:  # e.g. dominator-tree children, to keep the skeleton connected
+            deps = sorted(set(deps) | {x for x in extra_edges.get(n, ()) if g.ids.get(x) in keep})
         nodes.append({
             "name": n, "kind": "theorem" if g.kind[i] == "theorem" else g.kind[i], "module": mod,
             "is_unsafe": False, "is_partial": False, "implemented_by": None,

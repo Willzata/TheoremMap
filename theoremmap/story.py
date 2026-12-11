@@ -36,8 +36,13 @@ Reply with one ```json block:
 def key_steps(r: Report, root: str, k: int = 8, routine=None) -> list[str]:
     routine = routine or (lambda n: False)
     upstream = r.graph.upstream(root)
-    weight = {n: line_count(r.nodes[n]) + sum(line_count(r.nodes[m]) for m in r.graph.upstream(n))
-              for n in upstream | {root}}
+    if any(r.nodes[n].get("weight_share") for n in upstream):
+        # dominator weights (share of the proof hanging on each result) when known
+        weight = {n: r.nodes[n].get("weight_share") or 0.0 for n in upstream | {root}}
+        routine = (lambda f: (lambda n: f(n) or (r.nodes[n]["kind"] != "theorem")))(routine)
+    else:
+        weight = {n: line_count(r.nodes[n]) + sum(line_count(r.nodes[m]) for m in r.graph.upstream(n))
+                  for n in upstream | {root}}
 
     def children(n, depth=0):
         """Non-routine dependencies; a routine one (often a one-line wrapper

@@ -148,7 +148,16 @@ analysis across all of them.
 ### 1. RH on the platform (neutral framing: what the code does, not "RH is proved")
 
 - ✅ Original release (17M lines): whole-proof audit from the export
-- 🔄 Original release: top 5,000 summaries (4,700 done), walkthrough, topics, evals
+- ✅ Original release: top 5,000 by breadth-first order. Withdrawn as an
+  account of the proof: breadth-first reaches wrappers and data bundles,
+  not where the work is.
+- 🔄 Original release, done properly: dominator tree of the whole export
+  (1.27M project results, weighted by proof size) gives the spine; the 150
+  results carrying at least 0.5% of the proof each, plus the 637
+  definitions their statements use, are summarised bottom-up; walkthrough
+  picks steps by weight; then compared with nasqret's independent account
+- ❌ New definitions on the spine ("a hidden definition of the integers"),
+  ranked by dominator weight, judged
 - 🔄 The 76k-line rewrite `lsernau/grh-lean` (grh-compact, Lean 4.35):
   build here, then the full pipeline: extract, audit, compress, summaries,
   walkthrough, topics, evals, lean4checker, export
