@@ -192,7 +192,7 @@ export default function Checks({ bundle }: { bundle: Bundle | null }) {
           it names must exist.
         </li>
         <li>
-          <strong>Human blueprint:</strong> for Strong PNT, the mathematicians' own description of each result is the
+          <strong>Blueprint:</strong> for Strong PNT, the project's plan (which it says humans provided) describes each result; it is the
           answer key.
         </li>
       </ul>

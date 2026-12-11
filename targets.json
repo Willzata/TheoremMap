@@ -9,7 +9,7 @@
     "title": "Strong Prime Number Theorem",
     "by": "Gauss (Math Inc)",
     "written_by": "AI",
-    "surprise": "The Lean code does not always prove what the mathematicians' plan says. Here the plan claims a bound for every real number $t$; the Lean result proves it only for $|t| > 2$.",
+    "surprise": "The Lean code does not always prove what the blueprint (the project's plan) says. Here the blueprint claims a bound for every real number $t$; the Lean result proves it only for $|t| > 2$.",
     "surprise_decl": "lem_Z2bound",
     "blueprint_url": "https://math-inc.github.io/strongpnt/blueprint/",
     "blueprint_pages": {

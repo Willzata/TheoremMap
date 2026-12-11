@@ -1,7 +1,7 @@
 # Primes and the zeta function: a map of the Strong PNT proof
 
 Source: `~/prooflens-targets/strongpnt`. About 28k lines, mostly written by
-Math Inc's Gauss agent from a human blueprint (`blueprint/src/PNT/*.tex`).
+Math Inc's Gauss agent from a human blueprint (`blueprint/src/PNT/*.tex`). The project's README says "Humans provided the high-level blueprint" and that the blueprint was "used by the autoformalizer". Its public history is a single commit, so the order in which blueprint and code were written cannot be checked from the repository.
 
 ## 1. Counting primes
 

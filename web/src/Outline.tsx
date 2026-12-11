@@ -138,7 +138,7 @@ export const DEFS: Record<string, string> = {
   amber: "Worth a look, not wrong: the same statement proved twice, or a proof of 50 lines or more.",
   lines: "Shorter proofs of the same statements, plus duplicates and unused results removed. Lean checked every change, then the whole project was rebuilt and re-checked independently.",
   summaries: "A plain-English explanation of each result, written by AI from the Lean code. Lean cannot check English, so the summaries are tested instead.",
-  blueprint: "The plan the mathematicians wrote before the Lean code, in ordinary maths notation, like a paper. Each entry is tagged with the Lean result meant to formalise it.",
+  blueprint: "The plan of the proof in ordinary maths notation, like a paper. Each entry is tagged with the Lean result meant to formalise it. For Strong PNT, the project says humans provided it and the AI formalised from it; its public history is a single commit, so the timing cannot be checked.",
   judge: "A separate AI call used only for testing: it sees two texts and answers one yes/no question, and we know the right answer.",
   aitested: "Written by AI. Not checked by Lean; tested (see How we check).",
   leanchecked: "Shorter proof accepted only after Lean checked it proves exactly the same statement with no new assumptions.",
@@ -195,9 +195,10 @@ export function Compared({ r }: { r: Report }) {
             open it ↗
           </a>
           <p className="def">
-            The plan the mathematicians wrote first, in ordinary maths notation, like a paper: every lemma stated and
-            proved by hand, in the order the proof needs them. Each entry is tagged with the name of the Lean result
-            meant to formalise it ({r.blueprint_entries?.toLocaleString()} tagged here).
+            The plan of the proof in ordinary maths notation, like a paper, lemma by lemma. Each entry is tagged with
+            the Lean result meant to formalise it ({r.blueprint_entries?.toLocaleString()} tagged here). The project
+            says humans provided this blueprint and the AI formalised from it. Its public history is a single commit, so
+            we cannot check what was written when.
           </p>
         </div>
       </div>
@@ -252,8 +253,8 @@ export function Glossary() {
         <dd>The Lean code that shows the statement is true. Lean checks it.</dd>
         <dt>Blueprint</dt>
         <dd>
-          A document the mathematicians wrote in ordinary maths notation before the Lean code existed: the plan of the
-          proof, result by result. Each Lean result is tagged with the blueprint entry it is meant to formalise. Only
+          The plan of the proof in ordinary maths notation, result by result, with each entry tagged with the Lean
+          result meant to formalise it. For Strong PNT the project says humans provided it as input to the AI. Only
           some projects have one; Strong PNT's is at{" "}
           <a href="https://math-inc.github.io/strongpnt/blueprint/" target="_blank" rel="noreferrer">
             math-inc.github.io/strongpnt/blueprint

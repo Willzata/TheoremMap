@@ -167,7 +167,7 @@ export default function Details({ decl: d, go, byId }: { decl: Decl; go: (id: st
               </a>
             )}
           </h3>
-          <p className="def">The mathematicians' hand-written statement of this result, from the project's plan.</p>
+          <p className="def">This result's entry in the project's blueprint (its plan in ordinary maths notation).</p>
           {d.drift && (
             <p className={d.drift.verdict === "same" ? "ok" : "warn"}>
               Lean vs blueprint: <strong>{d.drift.verdict ?? "unparsed"}</strong>
