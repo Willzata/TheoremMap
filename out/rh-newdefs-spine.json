@@ -1,0 +1,602 @@
+[
+ {
+  "name": "UpperTheory.EveryCharacter",
+  "kind": "def",
+  "users": 6,
+  "weight": 3.947181084013969,
+  "source": "def UpperTheory.EveryCharacter : Prop :=\n  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0",
+  "answer": "no",
+  "what": "A proposition stating the Generalized Riemann Hypothesis for Dirichlet L-functions in the form that no Dirichlet L-function vanishes at any s with real part greater than 1/2 (excluding the pole of the trivial character at s = 1).",
+  "standard_name": "Generalized Riemann Hypothesis for Dirichlet L-functions"
+ },
+ {
+  "name": "UpperTheory.Zero.LLC.RecTExists",
+  "kind": "def",
+  "users": 37,
+  "weight": 1.6823452029536796,
+  "source": "def RecTExists : Prop :=\n  ∀ (E Ω : Type) [Field E] [NumberField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω] (A : ValuationSubring Ω)\n    (w : HeightOneSpectrum (𝓞 E)) (h : IsPlaceOver A w), ∃ rc, IsRecT h rc",
+  "answer": "no",
+  "what": "A proposition asserting that for every number field E, algebraic closure Ω, valuation subring A of Ω lying over a finite place w of E, there exists some datum rc satisfying the predicate IsRecT (likely a local reciprocity/class-field-theory map) at that place.",
+  "standard_name": "existence of a local reciprocity map (local class field theory) at each finite place"
+ },
+ {
+  "name": "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.LocalMatching",
+  "kind": "def",
+  "users": 10,
+  "weight": 1.593920514585591,
+  "source": "def LocalMatching : Prop :=\n  ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) (B : Base F E) (a a' : ℕ)\n    (G : Geo σ a a') (X : Chars F E) om om', IsTriple B G X om om' → ∃ R Rf, IsMatched B G X om om' R Rf",
+  "answer": "no",
+  "what": "A Prop-valued hypothesis asserting that for every pair of number fields E/F with an automorphism σ and every admissible triple of local data (base, geometric datum, characters), there exist matched objects R, Rf; it is a local matching/transfer statement in a Weil-representation/Hecke setting.",
+  "standard_name": "local matching (fundamental-lemma-style transfer) hypothesis"
+ },
+ {
+  "name": "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.ThetaIntegralsAgree",
+  "kind": "def",
+  "users": 10,
+  "weight": 1.593920514585591,
+  "source": "def ThetaIntegralsAgree : Prop :=\n  (∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) (B : Base F E)\n    (a a' : ℕ) (G : Geo σ a a') (X : Chars F E) om om', IsTriple B G X om om' → Decay B G om om' ∧\n      ∀ R Rf, IsMatched B G X om om' R Rf → OneConst B G X om om' R Rf ∧ Coinv B G X om om' Rf) ∧\n  (∃ e₁ e₂ s : ℤˣ, ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E),\n    StepBeta σ e₁ e₂ s) ∧\n  ∃ e₁ e₂ s : ℤˣ, ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E),\n    StepAlpha σ e₁ e₂ s",
+  "answer": "no",
+  "what": "A bundled hypothesis (Prop) asserting that theta-integral/Weil-representation conditions hold for all number field pairs: decay, constant-term and coinvariance properties for matched triples, plus existence of unit signs making step identities StepBeta and StepAlpha hold.",
+  "standard_name": "Siegel–Weil / theta correspondence hypotheses (assumption bundle)"
+ },
+ {
+  "name": "GlobalTheory.Fc.BundleCondition",
+  "kind": "structure",
+  "users": 24,
+  "weight": 1.1276967330174468,
+  "source": "structure BundleCondition (D : D7) (O : Obj D) (c : ℝ) : Type 1 where\n  R : _root_.Formalism.L2.RecTAlt O.ex\n  S : _root_.Formalism.L2.SG.SpectralTiesReal.STiesRAlt R\n  P : Formalism.L2.Rows.RowSideFamily O.ex\n  pin : _root_.Formalism.L2.Rows.RowSideDeterminedAlt R.T P\n  DH : {p : ℕ × ℕ // D.s.Del = (p.1 : ℚ) ∧ O.L.etaSz = (D.R.m : ℝ) * (p.2 : ℝ)}\n  C : _root_.GlobalTheory.Cp.SquareIntegrableColumns R.T P\n  B : _root_.Formalism.IndefR.RealTBAlt R P C.c.face C.Sp (zsc P DH.1.1 DH.1.2 c) S",
+  "answer": "no",
+  "what": "A data bundle that packages several components into one hypothesis record for an object O with parameter c: a recursion/transfer structure, a spectral-ties datum, a row-side family pinned by R, a natural-number pair witnessing two numeric identities (Del and etaSz), square-integrable columns, and a real indefinite-form compatibility datum.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.BasicNotions.D7.R",
+  "kind": "def",
+  "users": 43,
+  "weight": 1.043816437124425,
+  "source": "structure D7 where\n\n  R : Ranks\n\n  host : Host R\n\n  sp : @Spaces R host.F host.E _ _ _ _ host.cmStar _\n\n  vol : @HSpace host.E _ _ host.cmStar → ℝ\n  vol_pos : ∀ W, 0 < vol W\n\n  what₂ : Rows.Data R\n\n  eTau : what₂.Tau ≃ (R.Psi)\n\n  hc : what₂.Tau → HCParam R\n\n  [wordFin : Fintype what₂.Word]\n  u₀ : what₂.Word\n\n  hcW : what₂.Word → what₂.Tau → HCParam R\n  hcW_base : hcW u₀ = hc\n  hcW_v : ∀ u τ, (hcW u τ).v = (hc τ).v\n  hcW_b : ∀ u τ, (hcW u τ).b = (hc τ).b\n  hcW_e : ∀ u τ, (hcW u τ).e = (hc τ).e\n  hcW_first : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨0, h⟩ = (hc τ).u ⟨0, h⟩\n  hcW_last : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨R.k - 1, by omega⟩ = (hc τ).u ⟨R.k - 1, by omega⟩\n\n  mem : ∀ u : what₂.Word, Member R what₂.Tau (hcW u)\n\n  [nfLL : NumberField what₂.LL]\n  [starLL : StarRing what₂.LL]\n  [tcLL : NumberField.IsTotallyComplex what₂.LL]\n\n  [galLL : IsGalois ℚ what₂.LL]\n\n  starLL_cx : ∀ x : what₂.LL, what₂.embLL (star x) = starRingEnd ℂ (what₂.embLL x)\n\n  div : DivData what₂.LL what₂.Word\n\n  div_good : (∀ v, IsUnit (div.RR.X v).det) ∧ ∀ u v, IsUnit ((div.Nu u).X v).det",
+  "answer": "no",
+  "what": "D7.R is the rank-data field (of type Ranks) of the D7 structure, which bundles ranks, a host space, volume, row data, Hodge-type parameters, a totally complex Galois number field with star structure, and division data together with their compatibility conditions.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Mem.Top.Ctx",
+  "kind": "structure",
+  "users": 35,
+  "weight": 1.0371599313877355,
+  "source": "structure Ctx : Type 1 where\n  s : Scale\n  C : FC\n  cD : ℝ\n  ch : ℝ\n  P : PreCh\n  q1 : ℕ\n  a : P.R.A → ℤ\n  b : P.R.A → ℤ\n  c : P.Word → Fin (P.R.k - 2) → Bool\n  std : Std C\n  ok : ChOK s C cD ch P q1 a b c\n  Lv : LevCh P\n  du_eq : ∀ u, (Lv.duStar u : ℝ) = duP P u\n  Ds_eq : Lv.Dstar = DsP P\n  Gam_eq : Lv.GamP = GamS C s P.R",
+  "answer": "no",
+  "what": "A context bundle that packages a scale, a field configuration, real constants, a pre-chain with integer-valued labelings a and b and a Boolean coloring, plus validity proofs and equalities tying a level-chain's derived quantities to their defining formulas.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Mem.Base.toPre",
+  "kind": "def",
+  "users": 36,
+  "weight": 1.0233323670812837,
+  "source": "structure Base extends Pre where\n\n  LL : Type\n  [instLL : Field LL]\n  [nfLL : NumberField LL]\n  [starLL : StarRing LL]\n  [galLL : IsGalois ℚ LL]\n\n  embLL : LL →+* ℂ\n\n  starLL_cx : ∀ x : LL, embLL (star x) = starRingEnd ℂ (embLL x)\n\n  embE : host.E →+* LL\n  embE_φ₀ : embLL.comp embE = host.φ₀\n\n  LL0 : IntermediateField ℚ LL\n  coeffGaloisSubfield_isGalois : IsGalois ℚ LL0\n\n  Ks : IntermediateField ℚ LL\n  Ks_le : Ks ≤ LL0\n  E_le_Ks : ∀ x : host.E, embE x ∈ Ks\n\n  roots_Ks : ∀ N ∈ [toPre.restRowsFiniteGroupCard, host.g 0 * (host.g 0 - 1), host.g 1 * (host.g 1 - 1), 3 ^ 4, 5 ^ 4],\n    ∃ z ∈ Ks, embLL z = Complex.exp (2 * Real.pi * Complex.I / (N : ℕ))\n\n  roots_Ks' : ∀ N ∈ [host.pde, host.pde', classNumber host.E],\n    ∃ z ∈ Ks, embLL z = Complex.exp (2 * Real.pi * Complex.I / (N : ℕ))\n\n  capit : ∀ 𝔞 : Ideal (𝓞 host.E), ∃ β : Ks,\n    Submodule.span (𝓞 Ks) {β} = Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (a : host.E)}\n\n  kPsi : ∀ j, 1 ≤ j → j ≤ R.m → ∀ 𝔞 : Ideal (𝓞 host.E), 𝔞 ≠ ⊥ → ∃ β : Ks, β ≠ 0 ∧\n    Submodule.span (𝓞 Ks) {β} =\n      ∏ g : Tau R,\n        (Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (host.sigmaOf g (a : host.E))} ^ (R.sigW j).1 *\n          Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (host.sigmaOf g (host.conj (a : host.E)))} ^\n            (R.sigW j).2) ∧\n    ∀ σ : Ks →+* ℂ, ‖σ β‖ ^ 2 = (Ideal.absNorm 𝔞 : ℝ) ^ ((R.sigW j).1 + (R.sigW j).2)\n\n  rootOfUnity_eightQ_mem_coeffGaloisSubfield : ∃ z ∈ LL0, embLL z = Complex.exp (2 * Real.pi * Complex.I / (toPre.ramOrder : ℕ))\n",
+  "answer": "no",
+  "what": "A data bundle extending `Pre` that fixes an auxiliary Galois CM-type number field LL with a complex embedding, an embedding of the host field E, and subfields containing required roots of unity and principalizing (capitulating) ideals of E, including a Shimura-type reflex-norm condition.",
+  "standard_name": "Auxiliary number field / Galois closure with capitulation (Hilbert class field–style principalization) data"
+ },
+ {
+  "name": "UpperTheory.GalStar.Row0b",
+  "kind": "def",
+  "users": 5,
+  "weight": 1.0009541865604372,
+  "source": "def Row0b : Prop :=\n  ∀ (E Ω : Type) [Field E] [NumberField E] [IsCMField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω]\n    (l : ℕ) [Fact l.Prime] (ι : Qbar l ≃+* ℂ) (a : ℕ), 1 ≤ a →\n    ∀ (π : CuspSub E a) (χ : HChar (maximalRealSubfield E)), (CG.mk π).IsRegAlg → GlobalTheory.ContraPair.PolarizedPair π χ →\n      ∃ (r : G E Ω →* GL (Fin a) (Qbar l)) (wt : ℤ) (HT : (E →+* Qbar l) → Multiset ℤ), PropsB Rc π ι r wt HT",
+  "answer": "no",
+  "what": "A proposition stating the existence of l-adic Galois representations attached to regular algebraic, polarized cuspidal automorphic representations of GL_a over a CM field, with prescribed local-global compatibility properties (a row of a theorem table).",
+  "standard_name": "Existence of Galois representations attached to RAESDC/polarized automorphic representations (Harris–Taylor, Chenevier–Harris, Shin et al.)"
+ },
+ {
+  "name": "Formalism.BasicNotions.D7.what₂",
+  "kind": "def",
+  "users": 40,
+  "weight": 0.9986035411160289,
+  "source": "structure D7 where\n\n  R : Ranks\n\n  host : Host R\n\n  sp : @Spaces R host.F host.E _ _ _ _ host.cmStar _\n\n  vol : @HSpace host.E _ _ host.cmStar → ℝ\n  vol_pos : ∀ W, 0 < vol W\n\n  what₂ : Rows.Data R\n\n  eTau : what₂.Tau ≃ (R.Psi)\n\n  hc : what₂.Tau → HCParam R\n\n  [wordFin : Fintype what₂.Word]\n  u₀ : what₂.Word\n\n  hcW : what₂.Word → what₂.Tau → HCParam R\n  hcW_base : hcW u₀ = hc\n  hcW_v : ∀ u τ, (hcW u τ).v = (hc τ).v\n  hcW_b : ∀ u τ, (hcW u τ).b = (hc τ).b\n  hcW_e : ∀ u τ, (hcW u τ).e = (hc τ).e\n  hcW_first : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨0, h⟩ = (hc τ).u ⟨0, h⟩\n  hcW_last : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨R.k - 1, by omega⟩ = (hc τ).u ⟨R.k - 1, by omega⟩\n\n  mem : ∀ u : what₂.Word, Member R what₂.Tau (hcW u)\n\n  [nfLL : NumberField what₂.LL]\n  [starLL : StarRing what₂.LL]\n  [tcLL : NumberField.IsTotallyComplex what₂.LL]\n\n  [galLL : IsGalois ℚ what₂.LL]\n\n  starLL_cx : ∀ x : what₂.LL, what₂.embLL (star x) = starRingEnd ℂ (what₂.embLL x)\n\n  div : DivData what₂.LL what₂.Word\n\n  div_good : (∀ v, IsUnit (div.RR.X v).det) ∧ ∀ u v, IsUnit ((div.Nu u).X v).det",
+  "answer": "no",
+  "what": "`what₂` is a field of the large configuration structure `D7` that holds a `Rows.Data R` package (index types `Tau` and `Word`, a number field `LL`, and an embedding `embLL` into ℂ); it only bundles data and does not give a new representation of the integers or of arithmetic.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.BasicNotions.Ranks.m",
+  "kind": "def",
+  "users": 34,
+  "weight": 0.9475248999913324,
+  "source": "structure Ranks extends Formalism.HC.Frame where\n  k : ℕ\n  m : ℕ\n  t : ℕ\n  k_even : Even k\n  m_even : Even m\n  t_odd : Odd t\n  two_le_m : 2 ≤ m\n  m_add_three_le_k : m + 3 ≤ k\n\n  rank_add_five_le : k + m - 1 + 5 ≤ t\n  three_m_lt_t : 3 * m < t\n\n  m_le_f : m ≤ 2 * ord\n  f_le_k : 2 * ord ≤ k\n\n  m_sq_le_N : m ^ 2 ≤ k + m * (t + 1)",
+  "answer": "no",
+  "what": "A parameter bundle extending a frame with natural-number ranks k, m, t and parity and inequality constraints among them (and relative to 2·ord); the field m is one of these ranks.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Mem.Base",
+  "kind": "structure",
+  "users": 30,
+  "weight": 0.943583108859595,
+  "source": "structure Base extends Pre where\n\n  LL : Type\n  [instLL : Field LL]\n  [nfLL : NumberField LL]\n  [starLL : StarRing LL]\n  [galLL : IsGalois ℚ LL]\n\n  embLL : LL →+* ℂ\n\n  starLL_cx : ∀ x : LL, embLL (star x) = starRingEnd ℂ (embLL x)\n\n  embE : host.E →+* LL\n  embE_φ₀ : embLL.comp embE = host.φ₀\n\n  LL0 : IntermediateField ℚ LL\n  coeffGaloisSubfield_isGalois : IsGalois ℚ LL0\n\n  Ks : IntermediateField ℚ LL\n  Ks_le : Ks ≤ LL0\n  E_le_Ks : ∀ x : host.E, embE x ∈ Ks\n\n  roots_Ks : ∀ N ∈ [toPre.restRowsFiniteGroupCard, host.g 0 * (host.g 0 - 1), host.g 1 * (host.g 1 - 1), 3 ^ 4, 5 ^ 4],\n    ∃ z ∈ Ks, embLL z = Complex.exp (2 * Real.pi * Complex.I / (N : ℕ))\n\n  roots_Ks' : ∀ N ∈ [host.pde, host.pde', classNumber host.E],\n    ∃ z ∈ Ks, embLL z = Complex.exp (2 * Real.pi * Complex.I / (N : ℕ))\n\n  capit : ∀ 𝔞 : Ideal (𝓞 host.E), ∃ β : Ks,\n    Submodule.span (𝓞 Ks) {β} = Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (a : host.E)}\n\n  kPsi : ∀ j, 1 ≤ j → j ≤ R.m → ∀ 𝔞 : Ideal (𝓞 host.E), 𝔞 ≠ ⊥ → ∃ β : Ks, β ≠ 0 ∧\n    Submodule.span (𝓞 Ks) {β} =\n      ∏ g : Tau R,\n        (Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (host.sigmaOf g (a : host.E))} ^ (R.sigW j).1 *\n          Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (host.sigmaOf g (host.conj (a : host.E)))} ^\n            (R.sigW j).2) ∧\n    ∀ σ : Ks →+* ℂ, ‖σ β‖ ^ 2 = (Ideal.absNorm 𝔞 : ℝ) ^ ((R.sigW j).1 + (R.sigW j).2)\n\n  rootOfUnity_eightQ_mem_coeffGaloisSubfield : ∃ z ∈ LL0, embLL z = Complex.exp (2 * Real.pi * Complex.I / (toPre.ramOrder : ℕ))\n",
+  "answer": "no",
+  "what": "A data bundle extending a prior setup with an auxiliary Galois number field LL, its complex embedding and complex conjugation, intermediate subfields containing specified roots of unity, and hypotheses that ideals of the CM field E capitulate to principal ideals (with norm conditions) in a subfield Ks.",
+  "standard_name": "Galois number field containing required roots of unity and capitulating ideals (auxiliary field data for CM/Hecke-character constructions)"
+ },
+ {
+  "name": "Formalism.BasicNotions.Rows.Data.LL",
+  "kind": "def",
+  "users": 34,
+  "weight": 0.9343006406778018,
+  "source": "structure Data (R : Ranks) where\n\n  LL : Type\n  [instLL : Field LL]\n  embLL : LL →+* ℂ\n  places : Places LL\n\n  O : Type\n  [instO : CommRing O]\n  OtoLL : O →+* LL\n\n  Tau : Type\n  [instTau : Fintype Tau]\n  card_Tau : Fintype.card Tau = R.f\n\n  Tup : Type\n  mu0 : Tup\n  muStar : Tup\n  muStar' : Tup\n  muAt : places.Pl → Tup\n  muAt_conj : ∀ w, muAt (places.conj w) = muAt w\n\n  muTw : places.Pl → Tup\n  muTw_conj : ∀ w, muTw (places.conj w) = muTw w\n  muAt_or : ∀ w, muAt w = mu0 ∨ muAt w = muTw w\n\n  EE : Type\n  [instEE : NormedAddCommGroup EE]\n  [instEEi : InnerProductSpace ℂ EE]\n  [instEEf : FiniteDimensional ℂ EE]\n  Drows : ℕ\n  onb : OrthonormalBasis (Fin Drows) ℂ EE\n  Dall : ℕ\n  delp : ℝ\n  delp_le_one : delp ≤ 1\n  D_eq : (Drows : ℝ) = (1 - delp) * Dall\n\n  EE0 : Type\n  [instEE0 : NormedAddCommGroup EE0]\n  [instEE0i : InnerProductSpace ℂ EE0]\n  [instEE0f : FiniteDimensional ℂ EE0]",
+  "answer": "no",
+  "what": "A structure bundling the setup data for a construction: a field LL with an embedding into ℂ and its places, a commutative ring O mapping into LL, a finite index type of size R.f, weight tuples per place with conjugation-invariance conditions, and finite-dimensional complex inner product spaces with dimension parameters.",
+  "standard_name": "data bundle for a number field / CM-field setup (field with complex embedding, ring of integers, archimedean places)"
+ },
+ {
+  "name": "GlobalTheory.Mem.Top.TwDat",
+  "kind": "structure",
+  "users": 29,
+  "weight": 0.9147894091174933,
+  "source": "structure TwDat (B : Base) where\n  pl : Finset ℕ\n  Q : B.places.Pl → Finset (HeightOneSpectrum (𝓞 B.host.E))\n  k : B.places.Pl → ℕ\n  psi : B.places.Pl → HChar B.host.E\n  psi_is : ∀ w, IsPsi (H := B.host) (B.places.resChar w) (Q w) (psi w)\n  psi_ord : ∀ w, (psi w).OrderDvd (B.places.resChar w ^ k w)\n  psi_tw : ∀ w, Chr.IsTwist B.host (offSet B.toPre) (psi w)\n  Q_l : ∀ w, ∀ v ∈ Q w, ((B.places.resChar w : ℕ) : 𝓞 B.host.E) ∉ v.asIdeal\n  off : ∀ w, B.places.resChar w ∉ pl → psi w = 1 ∧ k w = 0\n  conj : ∀ w, psi (B.places.conj w) = psi w ∧ k (B.places.conj w) = k w",
+  "answer": "no",
+  "what": "A data bundle that assigns to each place a finite set of primes of the host number field's ring of integers, an exponent, and a Hecke-type character, satisfying order, twist, coprimality, vanishing-off-a-set, and conjugation-symmetry conditions, recording twisting data for a global argument.",
+  "standard_name": "auxiliary twisting data (choice of characters/primes for a twisting argument)"
+ },
+ {
+  "name": "Formalism.MainNotions.FamP",
+  "kind": "structure",
+  "users": 19,
+  "weight": 0.899606519795134,
+  "source": "structure FamP (eps : ℝ) extends FamCore eps where\n\n  params : ∀ x, x1 < x → ∀ i : Ix x, ParameterChoice' (D x i) (L x i)\n  PK : List ℝ\n  params_K : ∀ x (hx : x1 < x) i, parConsts (params x hx i) = PK\n\n  parT : ∀ x (hx : x1 < x) (i : Ix x), ParamsT (D x i) (L x i) (params x hx i)\n  PT : List ℝ\n  parT_K : ∀ x (hx : x1 < x) i, [(parT x hx i).CP, (parT x hx i).eP, (parT x hx i).Cp, (parT x hx i).Cb,\n    (parT x hx i).cTO, (parT x hx i).ChT, (parT x hx i).CbN] = PT\n\n  CTu : ℝ\n\n  sizes : ∀ x, x1 < x → ∀ i : Ix x, SizesAt (L x i)\n\n  ties : ∀ x (i : Ix x), Ties (D x i)\n\n  gatT : ∀ x (i : Ix x), GatTies (D x i)\n\n  X : ∀ x (i : Ix x), DivX (D x i)\n\n  Gx : ∀ x (i : Ix x), G.Inst (D x i) (L x i)\n  Gy : ∀ x (i : Ix x), G.LatInst (D x i)\n  GK : G.Consts\n  GK_nonneg : GK.Nonneg\n\n  supp_sat : ∀ x, x1 < x → ∀ (i : Ix x) w,\n    (((D x i).what₂.places.resChar w : ℕ) : ℝ) ≤ (L x i).sc.X'' (D x i).R.n → w ∈ (L x i).supp\n\n  tw_supp : ∀ x, x1 < x → ∀ (i : Ix x) w, (D x i).what₂.muAt w ≠ (D x i).what₂.mu0 → w ∈ (L x i).supp\n\n  fills : ∀ x, x1 < x → ∀ (i : Ix x) w, G.ParametersFill (Gx x i) GK w\n  lats0 : ∀ x, x1 < x → ∀ (i : Ix x) w u,\n    G.VV (Gx x i) GK (G.aL (L x i)) (G.bL (L x i)) ((D x i).what₂.places.resChar w) = ∅ →\n    (D x i).what₂.places.resChar w ≠ ((D x i).mem u).A.T → (L x i).lenMN u w = 0\n\n  latTied : ∀ x, x1 < x → ∀ i : Ix x, G.LatTied (gatT x i) (Gx x i) (Gy x i)\n\n  Csz : ℝ\n  nuDef : ∀ x, x1 < x → ∀ i : Ix x, DV.NuDef (D x i) (L x i)\n  nprimeDef : ∀ x, x1 < x → ∀ i : Ix x, DV.NprimeDef (D x i) (L x i)",
+  "answer": "no",
+  "what": "A large data bundle that extends a core family structure with parameter choices, constant lists, size bounds, tie and lattice instances, and support and definitional hypotheses for each index of a parametrized family of objects.",
+  "standard_name": ""
+ },
+ {
+  "name": "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Coeff.F",
+  "kind": "def",
+  "users": 29,
+  "weight": 0.8724010117769929,
+  "source": "structure Coeff (l : Level H) where\n  F : IntermediateField ℚ ℂ\n  fin : FiniteDimensional ℚ F\n  conj : ∀ (τ : E →+* ℂ) (a : E), τ a ∈ F\n  zeta_mem : zeta l.M' ∈ F\n  le : KA l ≤ F",
+  "answer": "no",
+  "what": "A data bundle choosing a finite-dimensional subfield F of ℂ over ℚ that contains all complex embeddings of E, the root of unity zeta(M'), and the field KA l, used as a coefficient field.",
+  "standard_name": "number field (finite extension of ℚ inside ℂ) containing a Galois closure and cyclotomic field"
+ },
+ {
+  "name": "Formalism.BasicNotions.NChoice",
+  "kind": "structure",
+  "users": 19,
+  "weight": 0.8603450528776863,
+  "source": "structure NChoice (D : D7) where\n\n  twI : D.what₂.places.Pl → D.ntw.Tw\n  twI_l : ∀ w, D.ntw.l (twI w) = D.what₂.places.resChar w\n  sd : D.what₂.places.Pl → Bool\n\n  Q : D.what₂.places.Pl → Finset (PlE D.host)\n  k' : D.what₂.places.Pl → ℕ\n  psi' : ∀ w, D.ntw.RCG (twI w) (Q w) →* (D.ntw.Ok (twI w) (k' w))ˣ\n\n  Oe : D.what₂.places.Pl → Type\n  [crOe : ∀ w, CommRing (Oe w)]\n  [domOe : ∀ w, IsDomain (Oe w)]\n  [dvrOe : ∀ w, IsDiscreteValuationRing (Oe w)]\n  [algOe : ∀ w, Algebra (D.ntw.Ok (twI w) (k' w)) (Oe w)]\n  [algOOe : ∀ w, Algebra (D.ntw.O (twI w)) (Oe w)]\n  [towOe : ∀ w, IsScalarTower (D.ntw.O (twI w)) (D.ntw.Ok (twI w) (k' w)) (Oe w)]\n  Oe_inj : ∀ w, Function.Injective (algebraMap (D.ntw.Ok (twI w) (k' w)) (Oe w))\n  Oe_fin : ∀ w, Module.Finite (D.ntw.Ok (twI w) (k' w)) (Oe w)\n  Oe_loc : ∀ w, IsLocalHom (algebraMap (D.ntw.Ok (twI w) (k' w)) (Oe w))\n\n  embW : ∀ w, D.what₂.LL →+* FractionRing (Oe w)\n  embW_w : ∀ w (x : D.what₂.LL), 0 ≤ D.what₂.places.val w x ↔\n    embW w x ∈ (algebraMap (Oe w) (FractionRing (Oe w))).range\n\n  eMt : ∀ w j, D.what₂.MtL (D.what₂.muTw w) j →ₛₗ[embW w]\n    FractionRing (Oe w) ⊗[D.ntw.Ok (twI w) (k' w)]\n      D.nexp.MtV (twI w) j (sd w) (k' w) (Q w) ((psi' w).comp (D.ntw.art (twI w) (Q w)))\n  eMt_basis : ∀ w j, D.what₂.muAt w ≠ D.what₂.mu0 → 1 ≤ j → j ≤ D.R.m →\n    ∀ b : Module.Basis (Module.Free.ChooseBasisIndex D.what₂.LL (D.what₂.MtL (D.what₂.muTw w) j))\n      D.what₂.LL (D.what₂.MtL (D.what₂.muTw w) j),\n    LinearIndependent (FractionRing (Oe w)) (fun i => eMt w j (b i)) ∧\n      Submodule.span (FractionRing (Oe w)) (Set.range fun i => eMt w j (b i)) = ⊤\n  eMt_lat : ∀ w j, D.what₂.muAt w ≠ D.what₂.mu0 → 1 ≤ j → j ≤ D.R.m → Submodule.span (Oe w)\n      (eMt w j '' {x | D.what₂.jMt (D.what₂.muTw w) j x ∈ (D.what₂.MtLat (D.what₂.muTw w) j).gen}) =\n    Submodule.span (Oe w)\n      ((TensorProduct.mk (D.ntw.Ok (twI w) (k' w)) (FractionRing (Oe w))\n          (D.nexp.MtV (twI w) j (sd w) (k' w) (Q w) ((psi' w).comp (D.ntw.art (twI w) (Q w)))) 1) ''\n        (D.nexp.MtLat (twI w) j (sd w) (k' w) (Q w) ((psi' w).comp (D.ntw.art (twI w) (Q w))) :\n          Set (D.nexp.MtV (twI w) j (sd w) (k' w) (Q w) ((psi' w).comp (D.ntw.art (twI w) (Q w))))))",
+  "answer": "no",
+  "what": "A data bundle that, for each place w, fixes local choices: a twist, a ray class group character, a finite extension DVR Oe w of the coefficient ring, an embedding of the field into its fraction field, and semilinear embeddings of motive realizations matching bases and lattices.",
+  "standard_name": "choice of local coefficient extensions and comparison isomorphisms (period/lattice comparison data)"
+ },
+ {
+  "name": "Formalism.L2.Pj.Core.Q",
+  "kind": "def",
+  "users": 29,
+  "weight": 0.8598111839833233,
+  "source": "structure Core (D : D7) : Type 1 where\n  Q : Par D\n  U : ∀ j (σ : Q.c.F →+* ℂ), Unf (Q.Xo j) Q.c σ D.R.r\n  V : ℕ → (Q.c.F →+* ℂ) → HSp D\n  dict : ∀ j σ, GA D (V j σ) → Σ k, Frame ((U j σ).X k).Ψ D.R.r\n  mu : ∀ j σ, GA D (V j σ) → ℂ\n  Kf : ∀ j σ, Subgroup (GA D (V j σ))\n  pb : Fin 2 → HeightOneSpectrum (𝓞 D.host.K)",
+  "answer": "no",
+  "what": "The field projection returning the parameter package `Q : Par D` from a `Core D` structure, which bundles analytic and arithmetic data (embeddings, Hilbert spaces, subgroups, primes of 𝓞 K).",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.L2.Pj.Par.H",
+  "kind": "def",
+  "users": 27,
+  "weight": 0.8393588288173164,
+  "source": "structure Par (D : D7) : Type 1 where\n  H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host D.host.E\n  l : Level H\n  c : Coeff l\n  Dw : ℕ → Datum H\n  Xo : ∀ j, Moduli (Dw j) l\n  eO : 𝓞 c.F ≃+* D.what₂.O",
+  "answer": "no",
+  "what": "A parameter bundle that packages a torus-type host object, a level, a coefficient field datum, a sequence of data with associated moduli, and a ring isomorphism identifying the ring of integers of the coefficient field with a given ring O.",
+  "standard_name": "data bundle (structure of parameters); ring of integers 𝓞 F with a ring isomorphism"
+ },
+ {
+  "name": "Formalism.L2.Pj.Par.c",
+  "kind": "def",
+  "users": 27,
+  "weight": 0.8393588288173164,
+  "source": "structure Par (D : D7) : Type 1 where\n  H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host D.host.E\n  l : Level H\n  c : Coeff l\n  Dw : ℕ → Datum H\n  Xo : ∀ j, Moduli (Dw j) l\n  eO : 𝓞 c.F ≃+* D.what₂.O",
+  "answer": "no",
+  "what": "A structure bundling parameters for a construction: a host geometric object, a level, a coefficient field, a sequence of data with moduli at that level, and a ring isomorphism identifying the ring of integers of the coefficient field with a given ring O; `Par.c` is the coefficient field projection.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.L2.Pj.Par.l",
+  "kind": "def",
+  "users": 27,
+  "weight": 0.8393588288173164,
+  "source": "structure Par (D : D7) : Type 1 where\n  H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host D.host.E\n  l : Level H\n  c : Coeff l\n  Dw : ℕ → Datum H\n  Xo : ∀ j, Moduli (Dw j) l\n  eO : 𝓞 c.F ≃+* D.what₂.O",
+  "answer": "no",
+  "what": "`Par.l` is the field projection returning the level `l : Level H` from a `Par D` structure, which bundles a host, level, coefficient field, data, moduli and a ring isomorphism between the coefficient field's ring of integers and a given ring.",
+  "standard_name": "structure field projection (level of an automorphic/modular datum)"
+ },
+ {
+  "name": "Formalism.BasicNotions.Rows.Places.Pl",
+  "kind": "def",
+  "users": 14,
+  "weight": 0.753951096439616,
+  "source": "structure Places (LL : Type) [Field LL] where\n  Pl : Type\n  val : Pl → AddValuation LL (WithTop ℤ)\n  conj : Pl → Pl\n  conj_conj : ∀ w, conj (conj w) = w\n  resChar : Pl → ℕ\n  resChar_prime : ∀ w, (resChar w).Prime\n  ramIdx : Pl → ℕ\n  ramIdx_pos : ∀ w, 0 < ramIdx w\n\n  val_surj : ∀ w (n : ℤ), ∃ x : LL, val w x = ((n : ℤ) : WithTop ℤ)\n\n  val_resChar : ∀ w, val w ((resChar w : ℕ) : LL) = (((ramIdx w : ℕ) : ℤ) : WithTop ℤ)",
+  "answer": "no",
+  "what": "A structure bundling, for a field LL, an index type of places, each carrying a surjective ℤ-valued additive valuation, an involutive conjugation on places, a prime residue characteristic, and a positive ramification index with v(p) = e.",
+  "standard_name": "set of finite places (normalized discrete valuations) of a number field, with complex-conjugation action, residue characteristic and ramification index"
+ },
+ {
+  "name": "GlobalTheory.Mem.Base.LL",
+  "kind": "def",
+  "users": 14,
+  "weight": 0.753951096439616,
+  "source": "structure Base extends Pre where\n\n  LL : Type\n  [instLL : Field LL]\n  [nfLL : NumberField LL]\n  [starLL : StarRing LL]\n  [galLL : IsGalois ℚ LL]\n\n  embLL : LL →+* ℂ\n\n  starLL_cx : ∀ x : LL, embLL (star x) = starRingEnd ℂ (embLL x)\n\n  embE : host.E →+* LL\n  embE_φ₀ : embLL.comp embE = host.φ₀\n\n  LL0 : IntermediateField ℚ LL\n  coeffGaloisSubfield_isGalois : IsGalois ℚ LL0\n\n  Ks : IntermediateField ℚ LL\n  Ks_le : Ks ≤ LL0\n  E_le_Ks : ∀ x : host.E, embE x ∈ Ks\n\n  roots_Ks : ∀ N ∈ [toPre.restRowsFiniteGroupCard, host.g 0 * (host.g 0 - 1), host.g 1 * (host.g 1 - 1), 3 ^ 4, 5 ^ 4],\n    ∃ z ∈ Ks, embLL z = Complex.exp (2 * Real.pi * Complex.I / (N : ℕ))\n\n  roots_Ks' : ∀ N ∈ [host.pde, host.pde', classNumber host.E],\n    ∃ z ∈ Ks, embLL z = Complex.exp (2 * Real.pi * Complex.I / (N : ℕ))\n\n  capit : ∀ 𝔞 : Ideal (𝓞 host.E), ∃ β : Ks,\n    Submodule.span (𝓞 Ks) {β} = Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (a : host.E)}\n\n  kPsi : ∀ j, 1 ≤ j → j ≤ R.m → ∀ 𝔞 : Ideal (𝓞 host.E), 𝔞 ≠ ⊥ → ∃ β : Ks, β ≠ 0 ∧\n    Submodule.span (𝓞 Ks) {β} =\n      ∏ g : Tau R,\n        (Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (host.sigmaOf g (a : host.E))} ^ (R.sigW j).1 *\n          Submodule.span (𝓞 Ks) {x : Ks | ∃ a ∈ 𝔞, (x : LL) = embE (host.sigmaOf g (host.conj (a : host.E)))} ^\n            (R.sigW j).2) ∧\n    ∀ σ : Ks →+* ℂ, ‖σ β‖ ^ 2 = (Ideal.absNorm 𝔞 : ℝ) ^ ((R.sigW j).1 + (R.sigW j).2)\n\n  rootOfUnity_eightQ_mem_coeffGaloisSubfield : ∃ z ∈ LL0, embLL z = Complex.exp (2 * Real.pi * Complex.I / (toPre.ramOrder : ℕ))\n",
+  "answer": "no",
+  "what": "A data bundle that packages an auxiliary Galois number field LL with a complex embedding, complex conjugation, an embedding of the host field E, intermediate subfields containing specified roots of unity, and principalization/norm properties of ideals needed for later arguments.",
+  "standard_name": "number field with chosen embedding and capitulation field (data bundle)"
+ },
+ {
+  "name": "GlobalTheory.Mem.Pre.R",
+  "kind": "def",
+  "users": 24,
+  "weight": 0.7243850782336398,
+  "source": "structure Pre where\n\n  R : Ranks\n\n  host : Host R\n\n  ccK_top : host.ccK = ⊤\n\n  level_cond : ∀ p ∈ host.levelPrimes, p.Prime ∧ p % (host.QS * host.q * host.d) = 1\n\n  BB_disj : Disjoint (Formalism.CyclotomicNorms.BB R.r (host.g 0)) (Formalism.CyclotomicNorms.BB R.r (host.g 1))\n\n  sp : @Spaces R host.F host.E _ _ _ _ host.cmStar _\n\n  Y_sigval : letI := host.cmStar; ∀ j, j ≤ R.m → ∀ τ : host.E →+* ℂ, (sp.Y j).sig τ = sigYD R j\n\n  auxiliaryFrame : letI := host.cmStar; ∀ j, 0 < j → j < R.m → HasHyperbolicAuxiliaryFrame sp j\n\n  V_pos : letI := host.cmStar; ∀ j, 1 ≤ j → j ≤ R.m → sp.Vneg j = false\n\n  z_norm : letI := host.cmStar; (sp.X R.m).hT sp.z sp.z = (sp.T : host.E)\n\n  Word : Type\n  [wordFin : Fintype Word]\n\n  u₀ : Word\n\n  hc : Tau R → HCParam R\n\n  hcW : Word → Tau R → HCParam R\n  hcW_base : hcW u₀ = hc\n  hcW_v : ∀ u τ, (hcW u τ).v = (hc τ).v\n  hcW_b : ∀ u τ, (hcW u τ).b = (hc τ).b\n  hcW_e : ∀ u τ, (hcW u τ).e = (hc τ).e\n  hcW_first : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨0, h⟩ = (hc τ).u ⟨0, h⟩\n  hcW_last : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨R.k - 1, by omega⟩ = (hc τ).u ⟨R.k - 1, by omega⟩\n\n  T : Word → ℕ\n  T_level : ∀ u, T u ∈ host.levelPrimes\n\n  T_norm : ∀ u, ∃ π : 𝓞 host.E, (π : host.E) ∈ host.K ∧",
+  "answer": "no",
+  "what": "The field `R` is the `Ranks` parameter record (dimension/rank data) inside a large data bundle `Pre` that collects a host number field, level primes, spaces, Hecke-character parameters and word-indexed auxiliary data for a global construction.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.BasicNotions.D7",
+  "kind": "structure",
+  "users": 51,
+  "weight": 0.7213981069110535,
+  "source": "structure D7 where\n\n  R : Ranks\n\n  host : Host R\n\n  sp : @Spaces R host.F host.E _ _ _ _ host.cmStar _\n\n  vol : @HSpace host.E _ _ host.cmStar → ℝ\n  vol_pos : ∀ W, 0 < vol W\n\n  what₂ : Rows.Data R\n\n  eTau : what₂.Tau ≃ (R.Psi)\n\n  hc : what₂.Tau → HCParam R\n\n  [wordFin : Fintype what₂.Word]\n  u₀ : what₂.Word\n\n  hcW : what₂.Word → what₂.Tau → HCParam R\n  hcW_base : hcW u₀ = hc\n  hcW_v : ∀ u τ, (hcW u τ).v = (hc τ).v\n  hcW_b : ∀ u τ, (hcW u τ).b = (hc τ).b\n  hcW_e : ∀ u τ, (hcW u τ).e = (hc τ).e\n  hcW_first : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨0, h⟩ = (hc τ).u ⟨0, h⟩\n  hcW_last : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨R.k - 1, by omega⟩ = (hc τ).u ⟨R.k - 1, by omega⟩\n\n  mem : ∀ u : what₂.Word, Member R what₂.Tau (hcW u)\n\n  [nfLL : NumberField what₂.LL]\n  [starLL : StarRing what₂.LL]\n  [tcLL : NumberField.IsTotallyComplex what₂.LL]\n\n  [galLL : IsGalois ℚ what₂.LL]\n\n  starLL_cx : ∀ x : what₂.LL, what₂.embLL (star x) = starRingEnd ℂ (what₂.embLL x)\n\n  div : DivData what₂.LL what₂.Word\n\n  div_good : (∀ v, IsUnit (div.RR.X v).det) ∧ ∀ u v, IsUnit ((div.Nu u).X v).det",
+  "answer": "no",
+  "what": "A large configuration structure that bundles rank data, a host space, a positive volume function, row data with parameter families indexed by a finite word type, a Galois totally complex number field with compatible complex conjugation, and division data with invertible determinants.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.L2.DIV.FamIn3.A",
+  "kind": "def",
+  "users": 21,
+  "weight": 0.6860899165257148,
+  "source": "structure FamIn3 (K : Type) [Field K] [NumberField K] [StarRing K] (G : Type) [Group G] [Fintype G]\n    (Pl0 I0 Ty T : Type) (m : ℕ) where\n\n  A : FamIn K G Pl0 T m\n\n  okI : T → Set I0\n\n  heckeRI : ∀ τ, okI τ × Ty → Module.End K (A.MtildeCSD τ).Forms\n\n  heckeLI : ∀ j τ, okI τ × Ty → Module.End K (A.MtCSD j τ).Forms\n\n  trI : Fin m → (I0 × Ty → K) → I0 × Ty → K",
+  "answer": "no",
+  "what": "A data bundle that extends a family of automorphic-form spaces over a number field with index sets, Hecke operator families acting on those form spaces, and trace maps; the field A is just the underlying family.",
+  "standard_name": "Hecke algebra action on spaces of automorphic forms (data bundle)"
+ },
+ {
+  "name": "GlobalTheory.Fc.S0.RowRat",
+  "kind": "def",
+  "users": 4,
+  "weight": 0.6521106483127411,
+  "source": "def RowRat : Prop :=\n  StepW Start fun K B f T w => ∀ (Z : w.Lt) (hX : B.fields.Ok) (Wt : Set B.places.Pl) (z : GlobalTheory.Mem.R3.Dat (w.st Z) w.I hX T Wt), GrpTrue Z.N f → GlobalTheory.Mem.R3.GrpAt (w.st Z) w.I → DV.KapDef (w.D Z) → z.R.toRealDat.ExAt → GlobalTheory.RealGeo.InGeo z.geo → CoreP z → GIs2 K w Z.G → Wt = z.W1 (F0K K.s (w.D Z)) → (∀ v ∈ Wt, B.places.resChar v ∈ T.pl) → Formalism.IndefR.Rat.RowTest (z.R.toCx3 z.F)",
+  "answer": "no",
+  "what": "A proposition stating that, along every step of a process starting at `Start`, a rationality row test (`Formalism.IndefR.Rat.RowTest`) holds for an associated complex datum whenever a long list of technical hypotheses on fields, places, geometry and group conditions is satisfied.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.BasicNotions.Ranks.r",
+  "kind": "def",
+  "users": 18,
+  "weight": 0.637738726458678,
+  "source": "def r : ℕ := R.k + R.m - 1",
+  "answer": "no",
+  "what": "A natural-number parameter r defined as k + m − 1 from two fields of a structure R, a routine derived quantity (likely a rank or dimension count).",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.IndefR.Links.RealDat3.toRealDat",
+  "kind": "def",
+  "users": 17,
+  "weight": 0.6348232773994404,
+  "source": "structure RealDat3 (Ks : Type) [Field Ks] [NumberField Ks] [Algebra Ks D.what₂.LL] extends RealDat D A3.A Ks where\n\n  plI : I0 → Pl D.host.E\n\n  SF : Finset (HeightOneSpectrum (𝓞 D.host.F))\n\n  phs : Fin D.R.m → ℂ\n\n  lam3 : Fin D.R.m → T → A3.fam3.base3.Ix → InfinitePlace D.what₂.LL → ℝ",
+  "answer": "no",
+  "what": "The auto-generated parent projection from RealDat3 to RealDat: it extracts the underlying RealDat data from a structure that adds place, prime-set, phase and real-weight fields.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.IndefR.Links.RealDat.toLevCh",
+  "kind": "def",
+  "users": 14,
+  "weight": 0.6207367165243887,
+  "source": "structure RealDat (Ks : Type) [Field Ks] [NumberField Ks] [Algebra Ks D.what₂.LL] extends LevCh D T where\n\n  hv0 : A.v0 = InfinitePlace.mk D.what₂.embLL\n\n  eG : G ≃* G0 Pg D.R.r\n\n  pl : Pl0 → Pl D.host.E\n\n  Sb : Finset (Pl D.host.E)\n\n  θ : InfFam D\n\n  ψ : AddChar (AF D.host.F) ℂ\n\n  MY : ∀ j, DSModel (Yc D j) (parB (Ptw D) (min j D.R.m))\n\n  MX : DSModel D.sp.X' (parB (Ptw D) D.R.m)\n\n  MW : ∀ i σ, DSModel (Wc D i) (parAt (Wc D i) σ)\n\n  cX : CoefA D.sp.X'\n\n  cV : ∀ i, CoefA (Vc D i)\n\n  B : Bridge.FamReal D A cX.coef (fun i => (cV i).coef) (fun t => levEnvOf D.sp.X' βX (toLevCh.datXt t) pl (A.ok t))\n    (fun i t => levEnvOf (Vc D i) (βV i) (toLevCh.datVt i t) pl (A.ok t))\n\n  prX : cX.W →ₗ[ℂ] SmT MX →ₗ[ℂ] ℂ\n\n  HX : T → HMod (Bridge.Gf D.sp.X' → cX.W)\n\n  HV : ∀ i, T → HMod (Bridge.Gf (Vc D i) → (cV i).W)\n\n  HE : HMod (MMap (MY 0))\n\n  HW : ∀ i σ, HMod (MMap (MW i σ))\n\n  gE : Representation ℂ G HE.H\n\n  gW : ∀ i σ, Representation ℂ G (HW i σ).H\n",
+  "answer": "no",
+  "what": "The `toLevCh` parent-projection of `RealDat`, a large data bundle that extends level-character data with places, characters, models, coefficient data, Hecke modules and representations for an automorphic/realization setup.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Fc.DefiniteSideCondition",
+  "kind": "def",
+  "users": 5,
+  "weight": 0.6081482285025289,
+  "source": "def DefiniteSideCondition : _root_.GlobalTheory.Fc.R1.DefiniteSideType := fun D O c b C CH =>\n  ∀ (hok1 : b.P.A3.fam3.Ok3 1) (hsep : b.P.A3.fam3.TypesSep3)\n    (hP : CovolumeOntoIsometryConditions (_root_.GlobalTheory.Fc.qRealOfBundle b).Rl (faceT b.P b.C.toS.c.face b.C.toS.Sp (zsc b.P b.DH.1.1 b.DH.1.2 c)) (_root_.GlobalTheory.Fc.qRealOfBundle b).sEE (hkCan b.P.A3) C CH) (hI : PassIn3 (_root_.GlobalTheory.Fc.qRealOfBundle b).Rl (faceT b.P b.C.toS.c.face b.C.toS.Sp (zsc b.P b.DH.1.1 b.DH.1.2 c)) C CH)\n    (lam0 C0 ce Sw C1 : ℝ) (H : ∀ u, (ofRecord D O.L b.DH.1.1 b.DH.1.2).NumFacts (letterOf D O.L b.DH.1.1 b.DH.1.2 u) O.L.Nc lam0 C0 ce c Sw C1)\n    (NuC : ∀ w, Submodule (𝓞 D.what₂.LL) (Fin ((b.C.toS.c.face (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).Zs).a w) → D.what₂.LL))\n    (I : DivisionCompatibilityDataThreeSided D b.P.A3 b.P.P0 b.P.ψ0 b.P.Ps b.P.ψs (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).Zs (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).core.base.toIndefData\n      (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).core.cols.toIndefData O.ex.p0 (b.C.toS.c.face (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).Zs)),\n    DivTied3 D b.P.A3 b.P.P0 b.P.ψ0 b.P.Ps b.P.ψs (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).Zs (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).core.base.toIndefData\n      (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).core.cols.toIndefData O.ex.p0 (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI).core.cols.col NuC I →\n    HEq I b.P.I → ∀ u, RowsU b.C.toS.c (_root_.Formalism.L2.RowDataTransport.packageOfPrimitiveLinks (_root_.GlobalTheory.Fc.qRealOfBundle b) hok1 hsep C CH hP hI) (RecNums.ofNum (ofRecord D O.L b.DH.1.1 b.DH.1.2) (Equiv.refl _)\n          (letterOf D O.L b.DH.1.1 b.DH.1.2 u) (D.mem u).A.T O.L.Nc lam0 C0 ce c Sw C1 (H u)) (I.wU u) (Cons.nuOf O.L u (I.eNu u))",
+  "answer": "no",
+  "what": "A side-condition predicate stating that, under various compatibility and covolume hypotheses on a bundle, every tied three-sided division-compatibility datum equal to the bundle's datum yields the required row conditions for each index u.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Fc.HypsAlt",
+  "kind": "structure",
+  "users": 4,
+  "weight": 0.5699756128126136,
+  "source": "structure HypsAlt (N : FamClass → Prop) (DR : _root_.GlobalTheory.Fc.R1.DefiniteSideType) : Type 1 where\n  𝒜 : FamClass\n  σ : RawSel _root_.GlobalTheory.Fc.BundleCondition 𝒜\n  cT : ℝ → ℝ → ℝ\n  hEx : MinkDiv → UpperTheory.Top.ExS 𝒜 cT\n  hduty : ∀ {eps : ℝ} (Fm : FamP eps), 𝒜 Fm → Duty Fm\n  hRB : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : ((_root_.GlobalTheory.Fc.familySelection σ) Fm hc).1 ≤ x) (i : Fm.Ix x),\n      _root_.Formalism.IndefR.IndefiniteRealisationBoundedRows ((_root_.GlobalTheory.Fc.selectionBundleOfRawSelection σ) Fm hc x hx h i)\n  hTw : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : ((_root_.GlobalTheory.Fc.familySelection σ) Fm hc).1 ≤ x) (i : Fm.Ix x),\n      Formalism.L2.DIV.TieTwRec (Fm.L x i) ((_root_.GlobalTheory.Fc.baseLevelChoiceOfRawSelection σ) Fm hc x hx h i).1.S0.Tw\n  hPA : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : (_root_.GlobalTheory.Fc.familySelection σ Fm hc).1 ≤ x) (i : Fm.Ix x),\n      Formalism.IndefR.Links.PrimRows3 (_root_.GlobalTheory.Fc.selectionBundleOfRawSelection σ Fm hc x hx h i).Q.Rl (_root_.GlobalTheory.Fc.selectionBundleOfRawSelection σ Fm hc x hx h i).Q.F ∧ (_root_.GlobalTheory.Fc.baseLevelChoiceOfRawSelection σ Fm hc x hx h i).1.A3.fam3.TypesSep3\n  hLamP : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : ((_root_.GlobalTheory.Fc.familySelection σ) Fm hc).1 ≤ x) (i : Fm.Ix x),\n      Formalism.L2.Rows.RowsHoldLam3 ((_root_.GlobalTheory.Fc.baseLevelChoiceOfRawSelection σ) Fm hc x hx h i).1\n  hDivG : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : ((_root_.GlobalTheory.Fc.familySelection σ) Fm hc).1 ≤ x) (i : Fm.Ix x),\n      DivRows3G ((_root_.GlobalTheory.Fc.baseLevelChoiceOfRawSelection σ) Fm hc x hx h i).1\n  hDcPtG : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : ((_root_.GlobalTheory.Fc.familySelection σ) Fm hc).1 ≤ x) (i : Fm.Ix x),\n      DcPtG ((_root_.GlobalTheory.Fc.baseLevelChoiceOfRawSelection σ) Fm hc x hx h i).1\n  hTu : Closed (WithTw (WithSm (WithChN 𝒜))) fun {eps} Fm _ => cT eps Fm.CYL ≤ Fm.CTu → TuSize Fm\n  hn4 : Closed (WithTw (WithSm (WithChN 𝒜))) fun Fm _ => ∀ x (hx : Fm.x1 < x) (i : Fm.Ix x),\n      StandardLattice.ClassNumberFormula₂ (Fm.D x i) (Fm.ex x hx i).lev\n  hLit : LitThin\n  hWu : Formalism.L2.SG.Pf.WuDecayOfGap\n  hRF : Formalism.L2.SG.RowsDef.RowsFinDim\n  hTF : Closed (D3 3 𝒜) fun Fm _ => Formalism.MainNotions.PX.TFrame Fm (Fm.CYL + 1) (1 / 4) 3 (1 / 2) Fm.CTu 3\n  c30 : List ℝ → Formalism.MainNotions.S.CountingConstants\n  hc30 : ∀ {eps : ℝ} (Fm : FamP eps), 0 ≤ (c30 Fm.cOut).C ∧ 2 * (Fm.CYL + 1) ≤ (c30 Fm.cOut).A\n  sTy : Formalism.L2.SG.RowsPos.TypeP\n  sNG : Formalism.L2.SG.RowsPos.RowNGP\n  sM : Formalism.L2.SG.RowsPos.RowMainEqP\n  sLp : Formalism.L2.SG.ThmSOwn.LoopRowS 3 (D3 3 𝒜) (fun Fm hc => ⟨((_root_.GlobalTheory.Fc.familySelection σ) Fm (d3_a hc)).1, fun x hx h i => ((_root_.GlobalTheory.Fc.spectralConditionOfRawSelection σ) Fm (d3_a hc) x hx h i).toSTies⟩)\n  sO : Closed (D3 3 𝒜) fun Fm _ => ∀ hc : D3 3 𝒜 Fm, Formalism.L2.SG.ThmSOwn.TheoremSSelected Fm 3\n      ⟨((_root_.GlobalTheory.Fc.familySelection σ) Fm (d3_a hc)).1, fun x hx h i => ((_root_.GlobalTheory.Fc.spectralConditionOfRawSelection σ) Fm (d3_a hc) x hx h i).toSTies⟩\n  h30 : Closed (D3 3 𝒜) fun Fm _ => Formalism.MainNotions.S.CountE.CountAllPointsClass Formalism.L2.SG.ThmSOwn.PLevT' Fm (c30 Fm.cOut).n0 (c30 Fm.cOut).A\n      (c30 Fm.cOut).C (c30 Fm.cOut).c (c30 Fm.cOut).cb\n  hInstR : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : ((_root_.GlobalTheory.Fc.familySelection σ) Fm hc).1 ≤ x) (i : Fm.Ix x),\n      Formalism.L2.GlobalTheoryTheory.GenusMassVolumes.VolSigIndep (Fm.D x i) ∧ Formalism.L2.GlobalTheoryTheory.GenusMassVolumes.ClassItemsAt (Fm.D x i) ((Fm.D x i).sp.Y 0).rank\n  selJ : ∀ {eps : ℝ} (Fm : FamP eps) (hc : 𝒜 Fm) (x : ℝ) (hx : Fm.x1 < x) (h : (_root_.GlobalTheory.Fc.familySelection σ Fm hc).1 ≤ x) (i : Fm.Ix x),\n      _root_.Formalism.L2.SG.JoinSI.IndefiniteRealisationJoin (R := (_root_.GlobalTheory.Fc.familySelection σ Fm hc).2 x hx h i) (S := _root_.GlobalTheory.Fc.spectralConditionOfRawSelection σ Fm hc x hx h i) (Q := (_root_.GlobalTheory.Fc.selectionBundleOfRawSelection σ Fm hc x hx h i).Q)\n  jOn : Closed (D3 3 𝒜) fun Fm _ => ∃ x0 : ℝ, ∀ x ≥ x0, ∀ i : Fm.Ix x, ((Fm.D x i).what₂.V0 (Fm.D x i).what₂.mu0).map ((Fm.D x i).what₂.iota (Fm.D x i).what₂.mu0) = ⊤\n  hMt : ∀ {eps : ℝ} (Fm : FamP eps), 𝒜 Fm → ∃ x0 : ℝ, ∀ x ≥ x0, ∀ (i : Fm.Ix x) (μ : (Fm.D x i).what₂.Tup) (a : NumberField.RingOfIntegers (Fm.D x i).what₂.LL),",
+  "answer": "no",
+  "what": "A large bundle of hypotheses (a family class, a raw selection, constants, and many closure, row-bound, class-number and counting conditions) packaged as one structure for use as assumptions in downstream global-theory results.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Mem.Top.Ctx.s",
+  "kind": "def",
+  "users": 6,
+  "weight": 0.550418970171719,
+  "source": "structure Ctx : Type 1 where\n  s : Scale\n  C : FC\n  cD : ℝ\n  ch : ℝ\n  P : PreCh\n  q1 : ℕ\n  a : P.R.A → ℤ\n  b : P.R.A → ℤ\n  c : P.Word → Fin (P.R.k - 2) → Bool\n  std : Std C\n  ok : ChOK s C cD ch P q1 a b c\n  Lv : LevCh P\n  du_eq : ∀ u, (Lv.duStar u : ℝ) = duP P u\n  Ds_eq : Lv.Dstar = DsP P\n  Gam_eq : Lv.GamP = GamS C s P.R",
+  "answer": "no",
+  "what": "The field `s` is the projection that gives the `Scale` component of `Ctx`, a structure that bundles a scale, constants, a pre-chain, integer-valued coefficient maps, and consistency proofs as context for a proof.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.IndefiniteRowSideFullHecke.LevelPlusSubgroup.FunctionalsSeparate",
+  "kind": "def",
+  "users": 5,
+  "weight": 0.41524815668321696,
+  "source": "def FunctionalsSeparate : Prop :=\n  ∀ ε CF : ℝ, 6510 ≤ CF → ∃ x₀ : ℝ, ∀ (D : D7) (large₂ : SizeData₂ D), large₂.sc.eps = ε → x₀ ≤ large₂.sc.x → SizeRows large₂ →\n    GlobalTheory.GLq.ESerTie D →\n    ∀ (Γ : Type) [Group Γ] [Fintype Γ] (Pl0 T : Type) (A : FamIn D.what₂.LL Γ Pl0 T D.R.m)\n      (Ks : Type) [Field Ks] [NumberField Ks] [Algebra Ks D.what₂.LL] (R : RealDat D A Ks),\n      R.toLevCh.Is A.μ0 → R.grp_record →\n      ∀ (G : GridData R.toLevCh ⟨1, CF, large₂.sc.b⟩) (W : G.Weil), W.Over R → ∀ M : Vol G, M.IsRow →\n        ∀ w : SmT (R.MY 0), w ≠ 0 →\n          ∃ (ρ : G.RealVec) (ξ : Module.Dual ℂ (coefPlus G W.θ).W), Separates R W M w ρ ξ",
+  "answer": "no",
+  "what": "A proposition stating that for any epsilon and constant CF ≥ 6510 there is a threshold x₀ beyond which, for all suitably large data, Weil data and nonzero test vectors, some real vector and complex linear functional on the coefficient space satisfy a separation condition.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Published.DiscreteSeriesCover",
+  "kind": "def",
+  "users": 25,
+  "weight": 0.40558479029835953,
+  "source": "def DiscreteSeriesCover : Prop :=\n  ∀ (p q : ℕ), 1 ≤ p + q → ∀ T : GrpData p q,\n    ∃ D : {lam : Ix p q → ℚ // IsParam lam} → DSRep T,\n      (∀ lam, HasTypes (D lam) lam.1) ∧ ∀ R : DSRep T, ∃ lam, UnitEquiv R (D lam)",
+  "answer": "no",
+  "what": "A proposition stating that for every real group of signature (p,q) with p+q ≥ 1, discrete series representations are parametrized by admissible rational parameters (Harish-Chandra parameters) with prescribed K-types, and every discrete series representation is unitarily equivalent to one in this family.",
+  "standard_name": "Harish-Chandra's classification of discrete series representations (for U(p,q)/SO(p,q)-type groups)"
+ },
+ {
+  "name": "GlobalTheory.BigTop.Fun.Fld",
+  "kind": "def",
+  "users": 3,
+  "weight": 0.40315530485036655,
+  "source": "def Fld : FldT := fun p _ G W => ∃ (n : ℕ) (a : SlopeTestRemainingChoices p G W n), a.OK",
+  "answer": "no",
+  "what": "A predicate saying that for given parameters p, G, W there is some number n and a choice of remaining slope-test data that passes its validity check (OK); it is an existential wrapper over a search procedure.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Published.HarishChandraModules",
+  "kind": "def",
+  "users": 25,
+  "weight": 0.38466458466127434,
+  "source": "def HarishChandraModules : Prop :=\n  (∀ (p q : ℕ), 1 ≤ p + q → ∀ T : GrpData p q, HarishChandraModulesOn T) ∧ KFiniteAnalyticUJ",
+  "answer": "no",
+  "what": "A proposition bundling an assumed published result: for every signature (p,q) with p+q≥1 and every group datum T, a Harish-Chandra module property holds on T, together with a K-finite analytic U(j) statement.",
+  "standard_name": "Harish-Chandra modules / (g,K)-modules (representation-theory hypothesis)"
+ },
+ {
+  "name": "GlobalTheory.Published.CasselmanWallach",
+  "kind": "def",
+  "users": 22,
+  "weight": 0.3631627758202681,
+  "source": "def CasselmanWallach : Prop :=\n  ∀ (n : ℕ) (ε : Fin n → Bool)\n    (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (σ : Matrix (Fin n) (Fin n) ℂ → (H →L[ℂ] H)), IsURepOn (UJset ε) σ → IsIrredOn (UJset ε) σ →\n    ∀ (E : Type) [AddCommGroup E] [Module ℂ E] [UniformSpace E] [IsUniformAddGroup E] [CompleteSpace E] [T2Space E]\n      (p : ℕ → Seminorm ℂ E) (π dπ : Matrix (Fin n) (Fin n) ℂ → (E →L[ℂ] E)), IsSmoothModRep ε p π dπ →\n      ∀ T₀ : H →ₗ[ℂ] E, IsGKMap ε σ π dπ T₀ →\n        ∃ T : H →ₗ[ℂ] E, (∀ v, IsKFin ε σ v → T v = T₀ v) ∧ IsSmoothGMap ε σ p π T ∧\n          (∀ T' : H →ₗ[ℂ] E, (∀ v, IsKFin ε σ v → T' v = T₀ v) → IsSmoothGMap ε σ p π T' →\n            ∀ w, SmoothVec (lieSet ε) σ w → T' w = T w) ∧\n          IsClosed (T '' {w | SmoothVec (lieSet ε) σ w}) ∧\n          ((∃ v, IsKFin ε σ v ∧ T₀ v ≠ 0) →\n            ∀ S : List (List (Matrix (Fin n) (Fin n) ℂ)), (∀ l ∈ S, ∀ X ∈ l, X ∈ lieSet ε) →\n              ∃ q : Seminorm ℂ E, Continuous q ∧ ∀ w, SmoothVec (lieSet ε) σ w → sobNorm σ S w ≤ q (T w))",
+  "answer": "no",
+  "what": "A Prop stating the Casselman–Wallach globalization theorem for unitary groups U(J_ε): every (g,K)-module map from the K-finite vectors of an irreducible unitary representation into a smooth moderate-growth Fréchet representation extends uniquely to a continuous G-map on smooth vectors, with closed image and Sobolev-norm bounds.",
+  "standard_name": "Casselman–Wallach theorem (smooth globalization of Harish-Chandra modules)"
+ },
+ {
+  "name": "Formalism.MainNotions.StandardLattice.SiegelMassRatioCM",
+  "kind": "def",
+  "users": 4,
+  "weight": 0.2685379421167502,
+  "source": "def SiegelMassRatioCM : Prop :=\n  ∀ (K : Type) [Field K] [NumberField K] [StarRing K], Formalism.HermitianLatticesTheory.IsCMUnram K → ∀ M : ℕ, 3 ≤ M →\n    Formalism.HermitianLatticesTheory.mass (stdForm K M) (stdLat K M) / Formalism.HermitianLatticesTheory.mass (stdForm K (M - 1)) (stdLat K (M - 1)) =\n      Formalism.HermitianLatticesTheory.massRatioRightSide K M",
+  "answer": "no",
+  "what": "A proposition stating that for every unramified CM number field K and every M ≥ 3, the ratio of the masses of the standard Hermitian lattices of rank M and M−1 equals an explicit right-hand-side formula.",
+  "standard_name": "Siegel mass formula (mass ratio of standard unimodular Hermitian lattices)"
+ },
+ {
+  "name": "GlobalTheory.Published.HarishChandraFinite",
+  "kind": "def",
+  "users": 17,
+  "weight": 0.25776902943902147,
+  "source": "def HarishChandraFinite : Prop :=\n  ∀ (D : D7) (θ : D.what₂.Tau → (Ainf D.host.F ⊗[D.host.F] D.host.E →+* ℂ)), IsInfFam θ →\n  ∀ (V : HSp D) (U : Subgroup (GA D V)), IsOpen (U : Set (GA D V)) →\n  ∀ (ε : D.what₂.Tau → Fin V.rank → Bool) (fr : D.what₂.Tau → Matrix (Fin V.rank) (Fin V.rank) ℂ),\n    IsFrameFam V ε fr →\n  ∀ (W : D.what₂.Tau → Type) [∀ τ, AddCommGroup (W τ)] [∀ τ, Module ℂ (W τ)] [∀ τ, FiniteDimensional ℂ (W τ)]\n    (ρ : ∀ τ, Representation ℂ (Formalism.REAL.KG (ε τ)) (W τ)), (∀ τ, IsContRep (ρ τ)) →\n  ∀ c : D.what₂.Tau → ℕ → ℂ,\n    FiniteDimensional ℂ (Submodule.span ℂ (forms θ V U ε fr ρ c))",
+  "answer": "no",
+  "what": "A proposition asserting Harish-Chandra's finiteness theorem: for every datum, infinitesimal character family, Hermitian space, open compact subgroup and K-type data, the span of the corresponding automorphic forms is finite-dimensional over ℂ.",
+  "standard_name": "Harish-Chandra finiteness theorem for automorphic forms"
+ },
+ {
+  "name": "GlobalTheory.Published.DiscreteSeriesClassification",
+  "kind": "def",
+  "users": 11,
+  "weight": 0.25014113454369613,
+  "source": "def DiscreteSeriesClassification : Prop :=\n  ∀ n : ℕ, ∃ (H : (Fin n → Bool) → (Fin n → ℝ) → Type) (_ : ∀ ε lam, NormedAddCommGroup (H ε lam))\n    (_ : ∀ ε lam, InnerProductSpace ℂ (H ε lam))\n    (π : ∀ ε lam, Matrix (Fin n) (Fin n) ℂ → (H ε lam →L[ℂ] H ε lam)),\n    (∀ (ε : Fin n → Bool) (lam : Fin n → ℝ),\n      (StrictAnti lam ∧ ∀ a, ∃ m : ℤ, lam a - ((n : ℝ) - 1) / 2 = (m : ℝ)) →\n\n      (CompleteSpace (H ε lam) ∧ Nontrivial (H ε lam) ∧ IsURepOn (UJset ε) (π ε lam) ∧\n          IsIrredOn (UJset ε) (π ε lam) ∧ IsSqIntOn ε (π ε lam)) ∧\n\n        HasInfChar ε (fun a => (lam a : ℂ)) (π ε lam) ∧\n\n        (∃! S : Submodule ℂ (H ε lam), IsKTypeOf ε (π ε lam) (lam + rhoN ε - rhoC ε) S) ∧\n\n        ∀ (μ : Fin n → ℝ) (S : Submodule ℂ (H ε lam)), IsKTypeOf ε (π ε lam) μ S →\n          ∃ c : Fin n → Fin n → ℕ, (∀ a b, c a b ≠ 0 → a < b) ∧\n            μ = (lam + rhoN ε - rhoC ε) + ∑ a, ∑ b, (c a b : ℝ) • root a b) ∧\n\n    ∀ (ε : Fin n → Bool) (H' : Type) [NormedAddCommGroup H'] [InnerProductSpace ℂ H']\n      (σ : Matrix (Fin n) (Fin n) ℂ → (H' →L[ℂ] H')),\n      (CompleteSpace H' ∧ Nontrivial H' ∧ IsURepOn (UJset ε) σ ∧ IsIrredOn (UJset ε) σ ∧ IsSqIntOn ε σ) →\n      ∃ (s : Equiv.Perm (Fin n)) (mu : Fin n → ℝ),\n        (StrictAnti mu ∧ ∀ a, ∃ m : ℤ, mu a - ((n : ℝ) - 1) / 2 = (m : ℝ)) ∧\n        (∀ a b, a < b → ε (s a) = ε (s b) → s a < s b) ∧\n        ∃ T : H' ≃ₗᵢ[ℂ] H (ε ∘ s) mu, ∀ g ∈ UJset (ε ∘ s), ∀ v,\n          T (σ (g.submatrix s.symm s.symm) v) = π (ε ∘ s) mu g (T v)",
+  "answer": "no",
+  "what": "A Prop asserting Harish-Chandra's classification of discrete series representations of U(p,q)-type groups: for each sign pattern and admissible integral/half-integral strictly decreasing parameter there exists an irreducible square-integrable unitary representation with prescribed infinitesimal character and lowest K-type, and every such representation arises this way up to permutation and unitary equivalence.",
+  "standard_name": "Harish-Chandra classification of discrete series (for U(p,q))"
+ },
+ {
+  "name": "GlobalTheory.Published.StrongApproxSU",
+  "kind": "def",
+  "users": 12,
+  "weight": 0.24895850288136603,
+  "source": "def StrongApproxSU : Prop :=\n  ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E),\n    IsCMExt F E σ → ∀ (M : ℕ) (J : Matrix (Fin M) (Fin M) E), 2 ≤ M → IsHermND σ J →\n    ∀ (S₁ : Finset (InfinitePlace F)) (S₂ : Finset (HeightOneSpectrum (𝓞 F))) (ε : AF F), IsPlacesIdem S₁ S₂ ε →\n      ¬ IsCompact (SUSupp σ J ε) →\n      ∀ g ∈ SUAdelic σ J, g ∈ closure {x : HA (AF F) σ J | ∃ γ ∈ SURat σ J, ∃ h ∈ SUSupp σ J ε, x = γ * h}",
+  "answer": "no",
+  "what": "A Prop-valued statement asserting strong approximation for special unitary groups of nondegenerate Hermitian forms (rank ≥ 2) over a CM extension of number fields: rational points times a non-compact local support subgroup are dense in the adelic group.",
+  "standard_name": "Strong approximation theorem for SU(J) (as a cited/assumed published result)"
+ },
+ {
+  "name": "Formalism.IndefR.IndefiniteRealisation.sEE",
+  "kind": "def",
+  "users": 10,
+  "weight": 0.23755148167465684,
+  "source": "structure IndefiniteRealisation (Rc : _root_.Formalism.L2.RecTAlt ex) (P : RowSideFamily ex) (Dcf : ∀ Zs : DefSub P.A3.fam3.amb3, DefCols (P.A3.side3 P.Ps P.ψs Zs))\n    (Spf : ∀ Zs : DefSub P.A3.fam3.amb3, SPer (Dcf Zs)) (Zscf : DefSub P.A3.fam3.amb3 → IndefScale P.A3.fam3.base3)\n    (S : _root_.Formalism.L2.SG.SpectralTiesReal.STiesRAlt Rc) (Ks : Type) [Field Ks] [NumberField Ks] [Algebra Ks D.what₂.LL] : Type 1 where\n  Rl : RealDat3 D P.A3 Ks\n  sEE : (Rl.toCx3 (faceT P Dcf Spf Zscf)).EE →ₗ⋆[ℂ] ((faceT P Dcf Spf Zscf).fc (Rl.toCx3 (faceT P Dcf Spf Zscf)).zs).Sp.HH\n  charW : Rl.WeakCharacterisation (faceT P Dcf Spf Zscf)\n  zs : (Rl.toCx3 (faceT P Dcf Spf Zscf)).zs = P.Zs\n  s0 : HEq ((Rl.toCx3 (faceT P Dcf Spf Zscf)).data (faceT P Dcf Spf Zscf).cr false) P.S0\n  s1 : HEq ((Rl.toCx3 (faceT P Dcf Spf Zscf)).data (faceT P Dcf Spf Zscf).cr true) P.S1\n  dc : Dcf P.Zs = P.Dc\n  sp : HEq (Spf P.Zs) P.Sp\n  col : HEq ((Rl.toCx3 (faceT P Dcf Spf Zscf)).colOf (faceT P Dcf Spf Zscf).cr\n      ((Rl.toCx3 (faceT P Dcf Spf Zscf)).colDef\n        (fun u t => (zetaEps (Rl.toCx3 (faceT P Dcf Spf Zscf)) (faceT P Dcf Spf Zscf).cr sEE u t)⁻¹) sEE)) P.C\n  allPlaces : Rl.AllPlaces\n  trSem : (∃ tr, Rl.TrISem (faceT P Dcf Spf Zscf) tr ∧ TrISepWith P.A3 tr) →\n    Rl.TrISem (faceT P Dcf Spf Zscf) P.A3.trI ∧ P.A3.fam3.TrISep\n  stdChar : Formalism.L2.Theta.IsStdChar D Rl.ψ (-1)\n  psiPin : Rl.ψ = Rc.T.theta.W.ψ\n  signs : Formalism.IndefR.Mi.SignsAtG Rl.toRealDat (faceT P Dcf Spf Zscf).lv2\n  wdD : P.Dc.Mem → D.what₂.Word\n  wdD_wU : ∀ u, wdD (P.I.wU u) = u\n  wU_wdD : ∀ x, P.I.wU (wdD x) = x\n  hin : ∀ u, Formalism.L2.SG.PoincareInHH.PoincareSetting.InHH S.X u S.Y.hK\n  bR : ∀ x, Fin (P.Dc.a x) → (D.mem (wdD x)).A.Mram\n  spPin : HEq P.Sp (Formalism.IndefR.Cx.spOf (X := S.X) (twAt D.what₂.embLL P.A3.A.v0) P.Dc S.Y.hK S.G wdD (fun x => _root_.Formalism.IndefR.pwOf_alt S hin (wdD x)) bR)\n  frames : Formalism.IndefR.Seed.Frm.FramesExistDiagonal D Rl.Pg → Formalism.IndefR.Mi.FramesOKg2 Rl\n  cG : Formalism.L2.DIV.G0 Rl.Pg D.R.r ≃* G0g D.nd\n  Sx : Formalism.IndefR.NX.RatDat D.ntw\n  nexp : Formalism.IndefR.NX.NExpRealS Rl cG Sx\n  stdV : ∀ i, (∀ a b, (Vc D i).hT ((Vc D i).frame a) ((Vc D i).frame b) = if a = b then 1 else 0) ∧\n    (Vc D i).L0 = Submodule.span (𝓞 D.host.E) (Set.range (Vc D i).frame)\n  stdX : (∀ a b, D.sp.X'.hT (D.sp.X'.frame a) (D.sp.X'.frame b) = if a = b then 1 else 0) ∧\n    D.sp.X'.L0 = Submodule.span (𝓞 D.host.E) (Set.range D.sp.X'.frame)\n  tS : Formalism.L2.Theta.GA D (Yc D 0)\n  cS : ℝ\n  κS : ℝ\n  ιS : Formalism.L2.Theta.GA D (Yc D 0) ≃* S.X.B.I.GA\n  instEq : S.X.B.I = Formalism.IndefR.RationalEmbedding.inst D\n  ιS_eq : HEq ιS (Formalism.IndefR.RationalEmbedding.iota D).toMulEquiv\n  sEEc : Tw (twAt D.what₂.embLL P.A3.A.v0) Rl.HE.H →ₗ⋆[ℂ] Tw (twAt D.what₂.embLL P.A3.A.v0) (Formalism.L2.SG.PoincareInHH.PoincareSetting.HHX S.X)",
+  "answer": "no",
+  "what": "A field of a large data-bundle structure holding a conjugate-linear (star-linear) map from a realisation's space EE into a Hilbert space HH attached to a face, part of packaging realisation data for an indefinite theta/automorphic setting.",
+  "standard_name": "conjugate-linear map (semilinear map over complex conjugation)"
+ },
+ {
+  "name": "GlobalTheory.CompanionTheory.Ar.GR.ZarhinStatement",
+  "kind": "def",
+  "users": 6,
+  "weight": 0.2281315051331633,
+  "source": "def ZarhinStatement : Prop :=\n  ∀ (C : Type) [Field C] [IsAlgClosed C] (v : Valuation C NNReal) (R : Type) [CommRing R]\n    [Algebra R C], v.Integers R →\n    ∀ (A : Over (Spec (CommRingCat.of R))) [GrpObj A] (L : LB A.left),\n      IsAbelianScheme A → L.IsLB → Out.RelAmple A L →\n      ∃ (P : Out.PolAV (Spec (CommRingCat.of R))) (i : A ⟶ P.A) (r : P.A ⟶ A),\n        IsMonHom i ∧ IsMonHom r ∧ i ≫ r = 𝟙 A",
+  "answer": "no",
+  "what": "A proposition asserting that over the valuation ring R of an algebraically closed valued field, every abelian scheme with a relatively ample line bundle is a group-homomorphism retract of some polarized abelian variety (Zarhin's trick-style statement).",
+  "standard_name": "Zarhin's trick (abelian varieties being direct factors of principally polarized ones)"
+ },
+ {
+  "name": "Formalism.BasicNotions.SizeData₂",
+  "kind": "structure",
+  "users": 17,
+  "weight": 0.2251121059449594,
+  "source": "structure SizeData₂ (D : D7) where\n  sc : Scale\n\n  aT : D.host.TT → ℤ\n  aT_win : ∀ t, sc.a ≤ (aT t : ℝ) ∧ (aT t : ℝ) ≤ sc.a + sc.a / ((D.R.k : ℝ) * sc.x ^ (Scale.A / 2))\n\n  bT : D.host.TT → ℤ\n  bT_ge : ∀ t, sc.b' ≤ (bT t : ℝ)\n\n  top_u : ∀ τ (t : D.host.TT) (h0 : 0 < D.R.k), (D.eTau τ : D.R.GG) = D.R.tau1 t →\n    (((D.hc τ).u ⟨0, h0⟩ : ℚ) : ℝ) = aT t + ((D.R.k : ℝ) - 1) / 2 ∧\n    (((D.hc τ).u ⟨D.R.k - 1, by omega⟩ : ℚ) : ℝ) = -(bT t : ℝ) - ((D.R.k : ℝ) - 1) / 2\n  top_b : ∀ τ (t : D.host.TT) (hm : 0 < D.R.m), (D.eTau τ : D.R.GG) = D.R.tau1 t →\n    (((D.hc τ).b ⟨0, hm⟩ : ℚ) : ℝ) - (bT t : ℝ) > ((D.R.k : ℝ) - 1) / 2 + 3\n\n  supp : Finset D.what₂.places.Pl\n\n  gain : ℕ → D.what₂.places.Pl → ℝ\n  F : ℕ → D.what₂.places.Pl → ℝ\n  E : D.what₂.Word → ℕ → D.what₂.places.Pl → ℝ\n  tau : D.what₂.places.Pl → ℝ\n  io : D.what₂.places.Pl → ℝ\n  gain_supp : ∀ j w, w ∉ supp → gain j w = 0\n  F_supp : ∀ j w, w ∉ supp → F j w = 0\n  E_supp : ∀ u j w, w ∉ supp → E u j w = 0\n  tau_supp : ∀ w, w ∉ supp → tau w = 0\n  io_supp : ∀ w, w ∉ supp → io w = 0\n\n  gain_g : ∀ j w, D.what₂.places.resChar w ∈ ({D.host.g 0, D.host.g 1} : Finset ℕ) → gain j w = 0\n\n  b_le : ∀ τ j, (((D.hc τ).b j : ℚ) : ℝ) ≤ sc.b ^ 2\n\n  untwisted : ∀ w, D.what₂.muAt w = D.what₂.mu0 → ∀ j, 1 ≤ j → j ≤ D.R.m → D.what₂.Aj j w = 0 ∧ F j w = 0\n\n  not_inert : ∀ w, D.host.cls (D.what₂.places.resChar w) ≠ .signal →\n    D.host.cls (D.what₂.places.resChar w) ≠ .inertClass → (∀ j, gain j w = 0) ∧ tau w = 0 ∧ io w = 0\n\n  drop : Set ℕ\n  drop_alt : ∀ u, (D.mem u).A.T ∉ drop\n\n  F_conj : ∀ j w, F j (D.what₂.places.conj w) = F j w",
+  "answer": "no",
+  "what": "A data bundle for a specific proof configuration D: a scale, integer-valued size parameters aT and bT with window bounds, finitely supported real-valued weight functions on places (gain, F, E, tau, io) with vanishing and symmetry conditions, and a dropped index set.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Hk3.HoweUnram",
+  "kind": "def",
+  "users": 12,
+  "weight": 0.22406137068663112,
+  "source": "def HoweUnram : Prop :=\n  ∀ (L : Type) [Field L] [CharZero L] [Valued L (WithZero (Multiplicative ℤ))] [CompleteSpace L] (ϖ : L) (σ : L →+* L) (q : ℕ) (δ : L)\n    (n n' : ℕ) (JS : GL (Fin n) L) (JT : GL (Fin n') L) (ψ : AddChar L ℂ) (M : Type) [AddCommGroup M] [Module ℂ M]\n    (ρ : Matrix (Fin n') (Fin n) L → Module.End ℂ M)\n    (ω : Formalism.UG.UJ σ (JS : Matrix (Fin n) (Fin n) L) × Formalism.UG.UJ σ (JT : Matrix (Fin n') (Fin n') L) →* Module.End ℂ M),\n    LocPair ϖ σ q δ JS JT ψ ρ ω → ∀ s : M, s ≠ 0 → LocVac ρ s → Submodule.span ℂ (Set.range fun x => ρ x s) = ⊤ →\n      (∀ w : M, (∀ g : Formalism.UG.UJ σ (JS : Matrix (Fin n) (Fin n) L),\n          (g : GL (Fin n) L) ∈ Formalism.UG.GLint (Fin n) (Formalism.UG.intL L) → ω (g, 1) w = w) →\n        w ∈ Submodule.span ℂ (Set.range fun h => ω (1, h) s)) ∧\n      ∀ w : M, (∀ h : Formalism.UG.UJ σ (JT : Matrix (Fin n') (Fin n') L),\n          (h : GL (Fin n') L) ∈ Formalism.UG.GLint (Fin n') (Formalism.UG.intL L) → ω (1, h) w = w) →\n        w ∈ Submodule.span ℂ (Set.range fun g => ω (g, 1) s)",
+  "answer": "no",
+  "what": "A Prop stating a Howe-duality-type property for unramified local theta/Weil-type pairs: given a local pair with a nonzero vacuum vector that generates the module, any vector fixed by the integral (hyperspecial) subgroup on one side lies in the span of the other group's orbit of the vacuum.",
+  "standard_name": "Howe duality / unramified theta correspondence (spherical vectors in the Weil representation)"
+ },
+ {
+  "name": "GlobalTheory.Fc.BundleCondition.R",
+  "kind": "def",
+  "users": 10,
+  "weight": 0.22123802285757743,
+  "source": "structure BundleCondition (D : D7) (O : Obj D) (c : ℝ) : Type 1 where\n  R : _root_.Formalism.L2.RecTAlt O.ex\n  S : _root_.Formalism.L2.SG.SpectralTiesReal.STiesRAlt R\n  P : Formalism.L2.Rows.RowSideFamily O.ex\n  pin : _root_.Formalism.L2.Rows.RowSideDeterminedAlt R.T P\n  DH : {p : ℕ × ℕ // D.s.Del = (p.1 : ℚ) ∧ O.L.etaSz = (D.R.m : ℝ) * (p.2 : ℝ)}\n  C : _root_.GlobalTheory.Cp.SquareIntegrableColumns R.T P\n  B : _root_.Formalism.IndefR.RealTBAlt R P C.c.face C.Sp (zsc P DH.1.1 DH.1.2 c) S",
+  "answer": "no",
+  "what": "The field `R` of the `BundleCondition` structure, which stores a `RecTAlt` object over `O.ex`; the structure itself bundles this with spectral ties, row-side data, a pinning condition, a natural-number pair witness, square-integrable columns and a compatibility condition.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Published.UnramifiedDoublingGL",
+  "kind": "def",
+  "users": 10,
+  "weight": 0.21196851885378074,
+  "source": "def UnramifiedDoublingGL : Prop :=\n  ∀ (k : Type) [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k] [CharZero k]\n    (n : ℕ) [MeasurableSpace (GL (Fin n) k)] [BorelSpace (GL (Fin n) k)]\n    (μ : Measure (GL (Fin n) k)) [μ.IsHaarMeasure], μ (KO k (Fin n)) = 1 →\n    ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (π : Representation ℂ (GL (Fin n) k) V) (α : Fin n → ℂˣ),\n      HasSatake π α → ∀ ω : GL (Fin n) k → ℂ, IsZonal π (KO k (Fin n)) ω →\n      ∃ s₀ : ℝ, ∀ s : ℂ, s₀ < s.re →\n        Integrable (fun g => sphSection k (Fin n) s (io k (Fin n) (g, 1)) * ω g) μ ∧\n        ∫ g, sphSection k (Fin n) s (io k (Fin n) (g, 1)) * ω g ∂μ =\n          lFactor (resCard k) α (s + 1 / 2) * lFactor (resCard k) α⁻¹ (s + 1 / 2) *\n            invNormFactor (resCard k) n s",
+  "answer": "no",
+  "what": "A proposition stating the unramified computation of the doubling-method zeta integral for GL_n over a p-adic field: for an unramified representation with Satake parameter α and its normalized spherical matrix coefficient, the integral of the spherical section against the coefficient converges for Re s large and equals L(s+1/2, π)·L(s+1/2, π^∨) times a normalizing factor.",
+  "standard_name": "Unramified computation of the doubling zeta integral (Piatetski-Shapiro–Rallis doubling method) for GL_n"
+ },
+ {
+  "name": "GlobalTheory.Published.WeilSiegelFormulaUnitary",
+  "kind": "def",
+  "users": 10,
+  "weight": 0.21196851885378074,
+  "source": "def WeilSiegelFormulaUnitary : Prop :=\n  ∀ (D : D7) (A B : HSp D) (m : Measure (GA D B)), m.IsHaarMeasure → 1 ≤ A.rank →\n    (Formalism.MainNotions.SchurIrreducible.wittIdx B = 0 ∨ A.rank + Formalism.MainNotions.SchurIrreducible.wittIdx B < B.rank) →\n    (∀ (d : ℕ) (ε : Module.Basis (Fin d) D.host.F D.host.E),\n      ∃ ν : Seminorm ℂ (WeilM.schA D.host.F (Fin B.rank × Fin A.rank × Fin d)), IsContSeminorm ν ∧\n        ∀ φ : WeilM.schA D.host.F (Fin B.rank × Fin A.rank × Fin d),\n          absThetaInt B m (φ.1 ∘ coord ε) ≤ ENNReal.ofReal (ν φ)) ∧\n    ∀ (ψ : AddChar (AF D.host.F) ℂ) (χ : (AE D)ˣ →* Circle)\n      (ω : GA D (dblSp A) × GA D B →* Module.End ℂ (WO (dblSp A) B → ℂ)),\n      IsWeilDatumO ψ (dblSp A) B 1 χ ω → ∀ f, IsThetaFunO ψ (dblSp A) B f →\n      (∀ g, Integrable (descend (GQ B) fun h => thetaKO ω g h f) (autMeasure B m)) ∧\n      (2 * A.rank < B.rank → ∀ ν 𝓖, IsCovolOne (ratL B A) ν 𝓖 →\n        LeftInv (siegelQ A) (swSection A B ν 𝓖 ω f) ∧ ∀ g, CosetConv (siegel A) (GQ (dblSp A)) (swSection A B ν 𝓖 ω f) g ∧\n          cosetSum (siegel A) (GQ (dblSp A)) (swSection A B ν 𝓖 ω f) g = ⨍ q, descend (GQ B) (fun h => thetaKO ω g h f) q ∂autMeasure B m)",
+  "answer": "no",
+  "what": "A proposition stating the Siegel–Weil formula for unitary dual pairs: theta integrals converge (bounded by a continuous seminorm on Schwartz functions), and in the convergent range the Siegel Eisenstein series built from a Schwartz section equals the average of the theta kernel over the automorphic quotient.",
+  "standard_name": "Siegel–Weil formula (Weil's convergence theorem and the Siegel–Weil identity for unitary groups)"
+ },
+ {
+  "name": "GlobalTheory.Mem.PreX",
+  "kind": "structure",
+  "users": 20,
+  "weight": 0.20649602190679928,
+  "source": "structure PreX (B : Pre) where\n  piG : Fin 2 → 𝓞 B.host.E\n  piG_K : ∀ i, (piG i : B.host.E) ∈ B.host.K\n  piG_norm : ∀ i, (piG i : B.host.E) * B.host.conj (piG i : B.host.E) = (B.host.g i : B.host.E)\n  piG_cong : ∀ i, ((B.host.QS * B.host.q * B.host.d : ℕ) : 𝓞 B.host.E) ∣ piG i - 1\n  piT : B.Word → 𝓞 B.host.E\n  piT_K : ∀ u, (piT u : B.host.E) ∈ B.host.K\n  piT_norm : ∀ u, (piT u : B.host.E) * B.host.conj (piT u : B.host.E) = (B.T u : B.host.E)\n  piT_cong : ∀ u, ((B.host.QS * B.host.q * B.host.d * (B.host.g 0 * B.host.g 1) ^ 2 : ℕ) : 𝓞 B.host.E) ∣ piT u - 1\n  pde_split : (Ideal.primesOver (Ideal.span {(B.host.pde : ℤ)}) (𝓞 B.host.E)).ncard = Module.finrank ℚ B.host.E ∧\n    (Ideal.primesOver (Ideal.span {(B.host.pde' : ℤ)}) (𝓞 B.host.E)).ncard = Module.finrank ℚ B.host.E\n  ccK_top : B.host.ccK = ⊤\n  e_even : ∀ j : Fin B.R.m, UpperTheory.MUQ (fun τ : Tau B.R => B.host.emb (τ : B.R.GG)) (fun τ => (B.hc τ).e j)\n\n  hcW_inj : Function.Injective B.hcW\n\n  a : ℝ\n  g_big : ∀ i, 2 * B.R.f * B.R.k < B.host.g i - 1\n  T_gt : ∀ u, 4 * a < (B.T u : ℝ)\n  a_gt : ((2 * B.R.f * B.R.N B.R.m + 1 : ℕ) : ℝ) < 4 * a\n  spread_le : ∀ u j, j ≤ B.R.m → ∀ τ, ((Formalism.BasicNotions.Examples₂.lamOf (B.hcW u τ) j).spread : ℝ) ≤ 2 * a",
+  "answer": "no",
+  "what": "A data bundle of auxiliary parameters for a construction: algebraic integers in a number field with prescribed norms and congruences, splitting conditions on two primes, an injectivity hypothesis, and a real bound `a` with associated inequalities.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.BasicNotions.D7.s",
+  "kind": "def",
+  "users": 8,
+  "weight": 0.19841475074538634,
+  "source": "structure D7 where\n\n  R : Ranks\n\n  host : Host R\n\n  sp : @Spaces R host.F host.E _ _ _ _ host.cmStar _\n\n  vol : @HSpace host.E _ _ host.cmStar → ℝ\n  vol_pos : ∀ W, 0 < vol W\n\n  what₂ : Rows.Data R\n\n  eTau : what₂.Tau ≃ (R.Psi)\n\n  hc : what₂.Tau → HCParam R\n\n  [wordFin : Fintype what₂.Word]\n  u₀ : what₂.Word\n\n  hcW : what₂.Word → what₂.Tau → HCParam R\n  hcW_base : hcW u₀ = hc\n  hcW_v : ∀ u τ, (hcW u τ).v = (hc τ).v\n  hcW_b : ∀ u τ, (hcW u τ).b = (hc τ).b\n  hcW_e : ∀ u τ, (hcW u τ).e = (hc τ).e\n  hcW_first : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨0, h⟩ = (hc τ).u ⟨0, h⟩\n  hcW_last : ∀ u τ (h : 0 < R.k), (hcW u τ).u ⟨R.k - 1, by omega⟩ = (hc τ).u ⟨R.k - 1, by omega⟩\n\n  mem : ∀ u : what₂.Word, Member R what₂.Tau (hcW u)\n\n  [nfLL : NumberField what₂.LL]\n  [starLL : StarRing what₂.LL]\n  [tcLL : NumberField.IsTotallyComplex what₂.LL]\n\n  [galLL : IsGalois ℚ what₂.LL]\n\n  starLL_cx : ∀ x : what₂.LL, what₂.embLL (star x) = starRingEnd ℂ (what₂.embLL x)\n\n  div : DivData what₂.LL what₂.Word\n\n  div_good : (∀ v, IsUnit (div.RR.X v).det) ∧ ∀ u v, IsUnit ((div.Nu u).X v).det",
+  "answer": "no",
+  "what": "A data bundle that packages ranks, a host space, a positive volume function, row data with a CM-type totally complex Galois number field, word-indexed parameter families agreeing with a base family on fixed fields, and invertibility conditions on divisor data.",
+  "standard_name": ""
+ },
+ {
+  "name": "Formalism.IndefR.RealTBAlt.Q",
+  "kind": "def",
+  "users": 8,
+  "weight": 0.19841475074538634,
+  "source": "structure RealTBAlt (Rc : _root_.Formalism.L2.RecTAlt ex) (P : RowSideFamily ex) (Dcf : ∀ Zs : DefSub P.A3.fam3.amb3, DefCols (P.A3.side3 P.Ps P.ψs Zs))\n    (Spf : ∀ Zs : DefSub P.A3.fam3.amb3, SPer (Dcf Zs)) (Zscf : DefSub P.A3.fam3.amb3 → IndefScale P.A3.fam3.base3)\n    (S : _root_.Formalism.L2.SG.SpectralTiesReal.STiesRAlt Rc) : Type 1 where\n  T : CoreJ D\n  [alg : Algebra T.Q.c.F D.what₂.LL]\n  Q : _root_.Formalism.IndefR.IndefiniteRealisation Rc P Dcf Spf Zscf S T.Q.c.F\n  κ : ∀ i : Fin D.R.m, WeightFamilies.Wt D ((i : ℕ) + 1)\n  v₀ : ∀ (i : Fin D.R.m) (σ : D.what₂.LL →+* ℂ), (Q.Rl.toRealDat.MW i σ).Vec\n  fw : FWTie T Q.Rl.toRealDat κ v₀\n  bar : BarTie fw\n  O : ∀ i, OMDat T.toCore Q.Rl.toRealDat i Unit (fun _ => P.A3.A.μ0)\n  pins : ∀ i, OMPins T Q.Rl.toRealDat κ v₀ O i\n  rhoGeo : RhoGeo fw O\n  equivAll : EquivAll T Q.Rl.toRealDat κ O\n  cTie : ∀ i, CTie T Q.Rl.toRealDat κ v₀ O i\n  phase : ∀ i, Q.Rl.toRealDat.LUnif → PhaseTie T Q.Rl.toRealDat κ v₀ O (phEff Q.Rl) i",
+  "answer": "no",
+  "what": "The field `Q` of the `RealTBAlt` structure holds an `IndefiniteRealisation` over the field `T.Q.c.F`, one component in a large data bundle that ties together realisation, weight, period and phase data.",
+  "standard_name": ""
+ },
+ {
+  "name": "GlobalTheory.Fc.BundleCondition.S",
+  "kind": "def",
+  "users": 8,
+  "weight": 0.19841475074538634,
+  "source": "structure BundleCondition (D : D7) (O : Obj D) (c : ℝ) : Type 1 where\n  R : _root_.Formalism.L2.RecTAlt O.ex\n  S : _root_.Formalism.L2.SG.SpectralTiesReal.STiesRAlt R\n  P : Formalism.L2.Rows.RowSideFamily O.ex\n  pin : _root_.Formalism.L2.Rows.RowSideDeterminedAlt R.T P\n  DH : {p : ℕ × ℕ // D.s.Del = (p.1 : ℚ) ∧ O.L.etaSz = (D.R.m : ℝ) * (p.2 : ℝ)}\n  C : _root_.GlobalTheory.Cp.SquareIntegrableColumns R.T P\n  B : _root_.Formalism.IndefR.RealTBAlt R P C.c.face C.Sp (zsc P DH.1.1 DH.1.2 c) S",
+  "answer": "no",
+  "what": "The field S of the BundleCondition structure, a spectral-ties datum (STiesRAlt) attached to the chosen RecTAlt object R, one component of a bundle of hypotheses for an object O.",
+  "standard_name": ""
+ },
+ {
+  "name": "HeckeCharacterZeroLocus.SiegelWeilU.SiegelWeilUnitaryConvergent",
+  "kind": "def",
+  "users": 8,
+  "weight": 0.19305880281101653,
+  "source": "def SiegelWeilUnitaryConvergent : Prop :=\n  ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]\n    (σ : E →ₐ[F] E), IsCMExt F E σ → ∀ (M : ℕ) (J : Matrix (Fin M) (Fin M) E), IsHermND σ J →\n      SiegelWeilAt F E σ M J",
+  "answer": "no",
+  "what": "A proposition asserting that the Siegel–Weil formula holds for every CM extension E/F of number fields and every nondegenerate Hermitian matrix J over E, in the convergent range.",
+  "standard_name": "Siegel–Weil formula for unitary groups (convergent case)"
+ },
+ {
+  "name": "GlobalTheory.CompanionTheory.Ar.Top.VolumeTheoremX",
+  "kind": "def",
+  "users": 8,
+  "weight": 0.18532938122919135,
+  "source": "def VolumeTheoremX : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧\n    ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] [IsAbelianGalois ℚ E] (H : Host E) (D : Datum H)\n      (Xo : ∀ l : Level H, Moduli D l) (l : Level H) (c : Coeff l) (Y : Model (Xo l) c (algebraMap (𝓞 c.F) c.F))\n      [DecidableEq (CMType H)] (T : RootTower (CMType H) (D.p + D.q)) (o : GoodOrigin Y T) (II : IntersectionSystem),\n      IsGlobal Xo l c Y → o.Extra → IsFullIntersectionSystem II → 1 ≤ D.q →\n      3 * D.q + 1 ≤ D.p + D.q → T.bad.card ≤ 4 * Fintype.card (CMType H) * (D.p + D.q) ^ 2 →\n        T.Proportional ∧ T.VolEq ∧ T.T1 II ∧ T.ThmB II (hhFl (CMType H) (D.p + D.q) II) ∧\n          T.T2 II C (hostRd E) (hostLval H) ∧ T.MeanSlope II C (hostRd E) (hostLval H)",
+  "answer": "no",
+  "what": "A Prop bundling the statement of a 'volume theorem': there is a constant C ≥ 0 such that, for every CM abelian number field with the given host/datum/model/tower data meeting the side conditions, the root tower satisfies proportionality, volume-equality, slope and intersection-theory properties with that constant.",
+  "standard_name": ""
+ },
+ {
+  "name": "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum",
+  "kind": "structure",
+  "users": 10,
+  "weight": 0.1760896711642878,
+  "source": "structure Datum (H : Host E) where\n  La : Type\n  [acg : AddCommGroup La]\n  [mod : Module (𝓞 E) La]\n  fin : Module.Finite (𝓞 E) La\n  proj : Module.Projective (𝓞 E) La\n  EF : LinearMap.BilinForm ℤ La\n  alt : ∀ x, EF x x = 0\n  unimod : Function.Bijective EF\n  adj : ∀ (a : 𝓞 E) x y, EF (a • x) y = EF x (H.bar a • y)\n  p : ℕ\n  q : ℕ\n  rank : Module.finrank (𝓞 E) La = p + q\n  dom : ∃ J : ℝ ⊗[ℤ] La →ₗ[ℝ] ℝ ⊗[ℤ] La, (∀ x, J (J x) = -x) ∧\n    (∀ x y, EF.baseChange ℝ (J x) (J y) = EF.baseChange ℝ x y) ∧\n    (∀ x, x ≠ 0 → 0 < EF.baseChange ℝ (J x) x) ∧\n    ∀ (a : 𝓞 E) (A : ℝ ⊗[ℤ] La →ₗ[ℝ] ℝ ⊗[ℤ] La) (t : ℂ), (∀ x : La, A (1 ⊗ₜ x) = 1 ⊗ₜ (a • x)) →\n      t = ∑ τ ∈ Finset.univ.filter (fun τ : E →+* ℂ => τ (H.rt : E) = H.rt0),\n        ((p : ℂ) * τ (a : E) + (q : ℂ) * starRingEnd ℂ (τ (a : E))) →\n      J ∘ₗ A = A ∘ₗ J ∧ LinearMap.trace ℝ _ A = 2 * t.re ∧ LinearMap.trace ℝ _ (J ∘ₗ A) = -2 * t.im",
+  "answer": "no",
+  "what": "A data bundle for a projective O_E-lattice with a unimodular alternating Z-bilinear form for which the O_E-action is adjoint via the CM involution, plus a compatible positive complex structure whose O_E-action has signature (p,q); this is the linear-algebra datum of a principally polarized abelian variety with O_E-action of signature (p,q) used for unitary Shimura varieties.",
+  "standard_name": "Hermitian (unitary) lattice of signature (p,q) with a polarized complex structure (PEL-type unitary datum)"
+ },
+ {
+  "name": "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host",
+  "kind": "structure",
+  "users": 10,
+  "weight": 0.1760896711642878,
+  "source": "structure Host (E : Type) [Field E] [NumberField E] [IsCMField E] where\n  d : ℕ\n  d_mod : d % 16 = 7\n  d_prime : d.Prime\n  rt : 𝓞 E\n  rt_sq : rt ^ 2 = -(d : 𝓞 E)\n  w0 : 𝓞 E\n  two_weight_eq_one_add_root : 2 * w0 = 1 + rt\n  bar : 𝓞 E ≃+* 𝓞 E\n  bar_eq : ∀ a : 𝓞 E, ((bar a : 𝓞 E) : E) = IsCMField.complexConj E (a : E)\n  unram : Algebra.Unramified (𝓞 (maximalRealSubfield E)) (𝓞 E)\n  rt0 : ℂ\n  sqrt_neg_disc_sq : rt0 ^ 2 = -(d : ℂ)",
+  "answer": "no",
+  "what": "A data bundle for a CM number field E that records a prime d ≡ 7 mod 16, a square root of -d in its ring of integers, an element w0 with 2·w0 = 1 + √-d, the complex-conjugation ring automorphism, unramifiedness over the maximal real subfield, and a complex square root of -d.",
+  "standard_name": "CM field containing Q(√-d) (with ring-of-integers generator (1+√-d)/2), unramified over its maximal real subfield"
+ },
+ {
+  "name": "ReciprocityTheory.ChartRestriction.G.ArakelovGeometry.MoriwakiBigStatement",
+  "kind": "def",
+  "users": 4,
+  "weight": 0.17341546256650806,
+  "source": "def MoriwakiBigStatement : Prop :=\n  ∀ (K : Type) [Fintype K] (ι : K → Type) [∀ k, Fintype (ι k)] (Ω : Type) [Field Ω]\n    (y : (Σ k, ι k) → Ω) (D : ℕ) (A : HermLine ι) (P0 : Ideal (MRing ι)) (II : IntersectionSystem),\n    IsIntersectionSystem II → IsArithVar (mCoordIdeal y) (D + 1) → Birational y →\n    P0 ≤ mCoordIdeal y → IsSemipositiveRel P0 (mCoordIdeal y) A → IsConjInvariantH A →\n    NefOnFibres (mCoordIdeal y) A.a → NefOnGeneric (mCoordIdeal y) A →\n    II K ι (mCoordIdeal y) (D + 1) (fun _ => A) ≤\n      arVolP (IsSmallH (mCoordIdeal y) y A) (chartLat y A.a) 1 D",
+  "answer": "no",
+  "what": "A proposition stating Moriwaki's arithmetic bigness inequality: for a semipositive, nef hermitian line bundle on an arithmetic variety, the arithmetic self-intersection number is bounded above by the arithmetic volume.",
+  "standard_name": "Arithmetic Siu inequality / Moriwaki's arithmetic bigness criterion (arithmetic Hilbert–Samuel bound)"
+ },
+ {
+  "name": "GlobalTheory.CompanionTheory.Ar.Top.GoodTowerExistsX",
+  "kind": "def",
+  "users": 6,
+  "weight": 0.16398904218955437,
+  "source": "def GoodTowerExistsX : Prop :=\n  ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (H : Host E) (D : Datum H) (Xo : ∀ l : Level H, Moduli D l)\n    (l : Level H) (c : Coeff l) (Y : Model (Xo l) c (algebraMap (𝓞 c.F) c.F)) [DecidableEq (CMType H)],\n    IsGlobal Xo l c Y → SplitComps Y → 1 ≤ D.p → 1 ≤ D.q →\n      ∃ (T : RootTower (CMType H) (D.p + D.q)) (o : GoodOrigin Y T), o.Extra",
+  "answer": "no",
+  "what": "A proposition asserting that for every CM number field and every global, split model over a moduli datum with signature p,q ≥ 1, there is a root tower on the CM types of length p+q together with a good origin satisfying an extra condition; it is an existence hypothesis, not a representation of integers or arithmetic.",
+  "standard_name": ""
+ },
+ {
+  "name": "PositivityTheory.Rg.BcN.BaseChangeIsobaricN",
+  "kind": "def",
+  "users": 2,
+  "weight": 0.163369408862398,
+  "source": "def BaseChangeIsobaricN : Prop :=\n  ∀ (E : Type) [Field E] [NumberField E] [IsCMField E],\n    (∀ w : HeightOneSpectrum (𝓞 E), Algebra.IsUnramifiedAt (𝓞 (maximalRealSubfield E)) w.asIdeal) →\n    ∀ n : ℕ, 1 ≤ n → ∀ π : Submodule ℂ (UA E n → ℂ), IsAutRepU π →\n      ∃ (c : ℕ) (N : Fin c → ℕ) (h : ∑ i, N i = n) (V : ∀ i, Submodule ℂ (Sm E (N i)))\n        (σ : ∀ i (w : HeightOneSpectrum (𝓞 E)), SmIrr (GL (Fin (N i)) (w.adicCompletion E)))\n        (m : Fin c → (E →+* ℂ) → Multiset ℂ)\n        (P : ∀ w : HeightOneSpectrum (𝓞 E), SmIrr (GL (Fin n) (w.adicCompletion E))), IsBaseChangeN π h V σ m P",
+  "answer": "no",
+  "what": "A Prop-valued hypothesis asserting that every automorphic representation of a unitary group over a CM field E (unramified over its maximal real subfield) has an isobaric base change to GL_n over E, given by a partition of n with local components and Hecke/infinitesimal data.",
+  "standard_name": "Base change (Langlands functoriality) from unitary groups to GL_n, isobaric sum decomposition"
+ }
+]

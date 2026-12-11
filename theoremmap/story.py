@@ -57,6 +57,25 @@ def key_steps(r: Report, root: str, k: int = 8, routine=None) -> list[str]:
                 out.append(m)
         return sorted(set(out), key=lambda m: -weight[m])
 
+    if any(r.nodes[n].get("own_size") for n in upstream):
+        # Large proofs whose spine is thin: half the steps from the top of the
+        # spine (the logic), half from the largest proofs (where the work is).
+        thms = [n for n in upstream if r.nodes[n]["kind"] == "theorem"]
+        chain = sorted(thms, key=lambda n: -weight.get(n, 0))
+        heavy = sorted(thms, key=lambda n: -(r.nodes[n].get("own_size") or 0))
+        chosen = []
+        for n in chain:
+            if len(chosen) >= k // 2:
+                break
+            if not routine(n) and (r.nodes[n].get("own_size") or 0) > 50:
+                chosen.append(n)
+        for n in heavy:
+            if len(chosen) >= k:
+                break
+            if n not in chosen:
+                chosen.append(n)
+        order = {n: i for i, n in enumerate(r.graph.topo_order())}
+        return sorted(chosen, key=lambda n: order[n])
     chosen = children(root)[:k]
     opened = set()
     while len(chosen) < k:

@@ -11,6 +11,9 @@ out/*
 !out/*-evals.json
 !out/*-evals-*.json
 !out/*-lens-*.json
+!out/*-newdefs*.json
+!out/rh-dominators.json
+!out/rhcore*.json
 !out/*-drift.json
 !out/*-gold.json
 !out/counterfeit*.json
