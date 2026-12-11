@@ -37,6 +37,7 @@ export interface Report {
   by?: string;
   written_by?: string;
   surprise?: string;
+  surprise_decl?: string;
   results: number;
   red: number;
   amber: number;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { TeX } from "./tex";
 import { ProofCompare } from "./Details";
+import { Glossary } from "./Outline";
 
 type Gate = { id: string; title: string; plain: string };
 type Planted = { what: string; code: string; caught_by: string[] };
@@ -33,6 +34,8 @@ export default function Checks() {
         produce a "proof" that cheats, and a summary can say something the proof does not. This page shows every check
         we run, with real examples.
       </p>
+
+      <Glossary />
 
       <h2>1. Checking a shortened proof</h2>
       <p>

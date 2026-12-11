@@ -152,10 +152,105 @@ function Rate({ label, value }: { label: string; value?: string }) {
 }
 
 // First screen: what this proof is, three numbers, one surprise.
-function ReportCard({ r }: { r: Report }) {
+// The words this page uses, defined once. Shown on the report card and on
+// the "How we check" page.
+export function Glossary() {
+  return (
+    <details className="glossary">
+      <summary>Words used here</summary>
+      <dl>
+        <dt>Lean</dt>
+        <dd>A programming language for mathematics. A computer checks every step of a proof written in it.</dd>
+        <dt>Result</dt>
+        <dd>One named piece of the proof: a theorem, a lemma (a smaller theorem used along the way) or a definition.</dd>
+        <dt>Statement</dt>
+        <dd>
+          What a result claims, exactly as written in Lean: its assumptions and its conclusion. For example{" "}
+          <code>(t : ℝ) (ht : |t| &gt; 2) : … ≤ C · log(|t|+2)</code>.
+        </dd>
+        <dt>Proof</dt>
+        <dd>The Lean code that shows the statement is true. Lean checks it.</dd>
+        <dt>Blueprint</dt>
+        <dd>
+          A document the mathematicians wrote in ordinary maths notation before the Lean code existed: the plan of the
+          proof, result by result. Each Lean result is tagged with the blueprint entry it is meant to formalise. Only
+          some projects have one (Strong PNT does).
+        </dd>
+        <dt>Summary</dt>
+        <dd>
+          The plain-English explanation we generate for each result, written by an AI from the Lean statement and
+          proof. Lean cannot check English, so summaries are tested instead.
+        </dd>
+        <dt>Judge</dt>
+        <dd>
+          A separate AI call used only for testing. It sees two texts and answers one yes/no question; it never sees
+          the proof.
+        </dd>
+        <dt>Altered statement</dt>
+        <dd>
+          A copy of a real statement with one symbol changed on purpose, so that it says something different: for
+          example <code>&lt;</code> turned into <code>≤</code>, or "for all" into "there exists".
+        </dd>
+        <dt>Control</dt>
+        <dd>
+          A run of a test where the right answer is known to be "no". If a test also says "yes" there, it is not
+          measuring anything.
+        </dd>
+        <dt>Red / amber</dt>
+        <dd>
+          Red: something that weakens trust (a step left unproved, an extra assumption, a statement that is trivially
+          true). Amber: worth a look (the same statement proved twice, or a proof of 50+ lines).
+        </dd>
+        <dt>Rewrite</dt>
+        <dd>A shorter proof of the same statement. It is kept only if Lean checks it proves exactly the same thing.</dd>
+        <dt>95% interval</dt>
+        <dd>The range the true rate is likely in, given how many cases we tested. Fewer cases, wider range.</dd>
+      </dl>
+    </details>
+  );
+}
+
+function Test({
+  name,
+  shown,
+  question,
+  right,
+  value,
+}: {
+  name: string;
+  shown: string;
+  question: string;
+  right: string;
+  value?: string;
+}) {
+  if (!value) return null;
+  const [k, n] = value.split("/").map(Number);
+  if (!n) return null;
+  const [lo, hi] = wilson(k, n);
+  return (
+    <tr>
+      <td>
+        <strong>{name}</strong>
+      </td>
+      <td>{shown}</td>
+      <td>{question}</td>
+      <td>{right}</td>
+      <td className="num">
+        <strong>{value}</strong>
+        <div className="muted">
+          {lo}–{hi}%
+        </div>
+      </td>
+    </tr>
+  );
+}
+
+// First screen: what this proof is, three numbers, one surprise.
+function ReportCard({ r, byId }: { r: Report; byId: Map<string, Decl> }) {
   const [a, b] = r.project_lines ?? r.proof_lines;
   const cut = a ? Math.round((100 * (a - b)) / a) : 0;
   const e = r.evals;
+  const sd = r.surprise_decl ? byId.get(r.surprise_decl) : undefined;
   return (
     <section className="report">
       <div className="report-title">
@@ -170,36 +265,105 @@ function ReportCard({ r }: { r: Report }) {
           <div className="big">{r.results.toLocaleString()}</div>
           results · <span style={{ color: "#d64545" }}>{r.red} red</span> ·{" "}
           <span style={{ color: "#b07a0a" }}>{r.amber} amber</span>
-          <div className="badge-line"><span className="ck lean">Lean</span> read from the proof, exact</div>
+          <p className="def">
+            Named pieces of the proof (theorems, lemmas, definitions). Read directly from Lean, so exact.
+          </p>
         </div>
         <div>
           <div className="big">{a ? `−${cut}%` : "–"}</div>
           {a ? `${a.toLocaleString()} → ${b.toLocaleString()} lines ${r.project_lines ? "(whole project)" : "(rewritten proofs)"}` : "not compressed yet"}
-          <div className="badge-line"><span className="ck lean">Lean-checked</span> every rewrite</div>
+          <p className="def">
+            Shorter proofs of the same statements, plus duplicates and unused results removed. Lean checked every change.
+          </p>
         </div>
         <div>
           <div className="big">{r.summarised.toLocaleString()}</div>
           plain-English summaries
-          <div className="badge-line"><span className="ck ai">AI · tested</span> not checked by Lean</div>
+          <p className="def">Written by an AI. Lean cannot check English, so they are tested instead (below).</p>
         </div>
       </div>
       {r.surprise && (
-        <p className="surprise">
-          <strong>Surprise:</strong> <TeX text={r.surprise} />
-        </p>
+        <div className="surprise">
+          <p>
+            <strong>Surprise:</strong> <TeX text={r.surprise} />
+          </p>
+          {sd?.blueprint?.statement && (
+            <div className="compare2">
+              <div>
+                <div className="muted">The blueprint (the mathematicians' plan) says:</div>
+                <div className="bp">
+                  <TeX text={sd.blueprint.statement} />
+                </div>
+              </div>
+              <div>
+                <div className="muted">
+                  The Lean result <code>{sd.id}</code> proves:
+                </div>
+                <pre>{sd.type}</pre>
+              </div>
+            </div>
+          )}
+          {sd && (
+            <p className="muted">
+              Found by comparing each Lean statement with its blueprint entry (an AI judge flags differences; this one
+              was checked by hand).
+            </p>
+          )}
+        </div>
       )}
       {e && Object.keys(e).length > 0 && (
         <details>
-          <summary>How well the summaries hold up</summary>
-          <ul>
-            <Rate label="Summary matched to its real statement" value={e["full: real accepted"]} />
-            <Rate label="Statement altered by one symbol, caught" value={e["full: mutants rejected"]} />
-            <Rate label="Control: another result's summary, rejected" value={e["full: decoy rejected (control)"]} />
-            <Rate label="Mechanical checks passed (names it cites really exist and are used)" value={e["mechanical_pass"]} />
-          </ul>
-          <p className="muted">The judge is an AI too. See "How we check" for what each test does.</p>
+          <summary>How the summaries were tested</summary>
+          <p className="def">
+            Each test picks a random sample of results. A judge (a separate AI call) sees two texts and answers one
+            yes/no question. We know the right answer in every case, so we can count how often the judge got it right.
+          </p>
+          <table className="tests">
+            <thead>
+              <tr>
+                <th>Test</th>
+                <th>The judge is shown</th>
+                <th>and asked</th>
+                <th>Right answer</th>
+                <th>Got right (95% interval)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <Test
+                name="Real match"
+                shown="a result's summary and its real Lean statement"
+                question="Does this summary describe this statement?"
+                right="yes"
+                value={e["full: real accepted"]}
+              />
+              <Test
+                name="Altered statement"
+                shown="the same summary and the statement with one symbol changed"
+                question="Does this summary describe this statement?"
+                right="no"
+                value={e["full: mutants rejected"]}
+              />
+              <Test
+                name="Control"
+                shown="the statement and the summary of a different result"
+                question="Does this summary describe this statement?"
+                right="no"
+                value={e["full: decoy rejected (control)"]}
+              />
+            </tbody>
+          </table>
+          <p className="def">
+            <strong>Mechanical check</strong> (no AI involved): every lemma a summary says the proof uses must really be
+            used by it, and every assumption it names must exist. Passed: <strong>{e["mechanical_pass"]}</strong>.
+          </p>
+          <p className="muted">
+            Reading the results: a summary that passes "real match" and "altered statement" is specific enough to tell
+            the statement apart from a near miss. "Control" shows the judge does not say yes to everything. Examples of
+            each on the "How we check" tab.
+          </p>
         </details>
       )}
+      <Glossary />
     </section>
   );
 }
@@ -326,7 +490,7 @@ export default function Outline({
 
   return (
     <div className="outline">
-      {bundle.report && <ReportCard r={bundle.report} />}
+      {bundle.report && <ReportCard r={bundle.report} byId={byId} />}
       <Intro bundle={bundle} />
       <input
         className="search"
