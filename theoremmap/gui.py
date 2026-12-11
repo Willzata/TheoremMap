@@ -126,7 +126,8 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
 
     # Report card: who wrote it, three numbers, one surprise (targets.json),
     # and the evals that back the summaries.
-    evals = _load(out_dir / f"{stem}-evals.json") or {}
+    # Prefer the run judged by a different model from the writer (larger sample).
+    evals = _load(out_dir / f"{stem}-evals-judge-sonnet.json") or _load(out_dir / f"{stem}-evals.json") or {}
     mech_fail = set((evals.get("mechanical_failures") or {}).keys())
     for node in nodes:
         if "summary" in node:

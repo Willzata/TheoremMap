@@ -30,13 +30,40 @@ function render(tex: string, display = false): string | null {
   }
 }
 
-// Plain-text maths to TeX: function names upright, unicode operators as commands.
+// Plain-text maths to TeX: x^(a+b) becomes x^{a+b}, function names upright,
+// unicode symbols as commands.
+const UNI: Record<string, string> = {
+  "−": "-", "·": "\\cdot ", "⋯": "\\cdots ", "…": "\\ldots ", "↦": "\\mapsto ", "→": "\\to ",
+  "≤": "\\le ", "≥": "\\ge ", "≠": "\\ne ", "∞": "\\infty ", "ε": "\\varepsilon ", "δ": "\\delta ",
+  "σ": "\\sigma ", "ρ": "\\rho ", "ζ": "\\zeta ", "∈": "\\in ", "∑": "\\sum ", "∏": "\\prod ",
+};
+
+function bracePowers(s: string): string {
+  // ^( ... ) and _( ... ) with balanced parentheses become ^{ ... } and _{ ... }
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    if ((s[i] === "^" || s[i] === "_") && s[i + 1] === "(") {
+      let depth = 0, j = i + 1;
+      for (; j < s.length; j++) {
+        if (s[j] === "(") depth++;
+        else if (s[j] === ")" && --depth === 0) break;
+      }
+      if (j < s.length) {
+        out += s[i] + "{" + s.slice(i + 2, j) + "}";
+        i = j;
+        continue;
+      }
+    }
+    out += s[i];
+  }
+  return out;
+}
+
 function asciiToTex(s: string): string {
-  return s
-    .replace(/\b(log|exp|sin|cos|tan|max|min|lim|sup|inf|deg|gcd)\b/g, "\\$1 ")
-    .replace(/⋯/g, "\\cdots ")
-    .replace(/·/g, "\\cdot ")
-    .replace(/…/g, "\\ldots ");
+  s = bracePowers(s);
+  s = s.replace(/[−·⋯…↦→≤≥≠∞εδσρζ∈∑∏]/g, (c) => UNI[c] ?? c);
+  return s.replace(/\b(log|exp|sin|cos|tan|max|min|lim|sup|inf|deg|gcd|frac|Re|Im)\b(?=\s*[({])/g, (m) =>
+    m === "frac" ? "\\operatorname{frac}" : m === "Re" || m === "Im" ? `\\operatorname{${m}}` : `\\${m} `);
 }
 
 function looksLikeMath(word: string): boolean {

@@ -384,7 +384,7 @@ export default function App() {
       </header>
       {view === "checks" && (
         <main className="outline-main">
-          <Checks />
+          <Checks bundle={bundle} />
         </main>
       )}
       {view === "outline" && bundle && (
@@ -393,6 +393,7 @@ export default function App() {
             key={bundle.name}
             bundle={bundle}
             byId={byId}
+            onChecks={() => setView("checks")}
             showOnMap={(id) => {
               setPending(id);
               setView("map");

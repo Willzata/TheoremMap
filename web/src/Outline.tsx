@@ -131,6 +131,27 @@ function Card({
   );
 }
 
+// Short definitions shown on hover, instead of a glossary on the page.
+export const DEFS: Record<string, string> = {
+  results: "Named pieces of the proof: theorems, lemmas (smaller theorems used along the way) and definitions. Read directly from Lean, so exact.",
+  red: "Something that weakens trust: a step left unproved (sorry), an extra assumption (axiom), code trusted without proof, or a statement that is trivially true.",
+  amber: "Worth a look, not wrong: the same statement proved twice, or a proof of 50 lines or more.",
+  lines: "Shorter proofs of the same statements, plus duplicates and unused results removed. Lean checked every change, then the whole project was rebuilt and re-checked independently.",
+  summaries: "A plain-English explanation of each result, written by AI from the Lean code. Lean cannot check English, so the summaries are tested instead.",
+  blueprint: "The plan the mathematicians wrote before the Lean code, in ordinary maths notation, like a paper. Each entry is tagged with the Lean result meant to formalise it.",
+  judge: "A separate AI call used only for testing: it sees two texts and answers one yes/no question, and we know the right answer.",
+  aitested: "Written by AI. Not checked by Lean; tested (see How we check).",
+  leanchecked: "Shorter proof accepted only after Lean checked it proves exactly the same statement with no new assumptions.",
+};
+
+export function Tip({ k }: { k: keyof typeof DEFS }) {
+  return (
+    <span className="tip" tabIndex={0}>
+      ?<span className="tip-text">{DEFS[k]}</span>
+    </span>
+  );
+}
+
 // Wilson 95% interval for k successes out of n, as percentages.
 function wilson(k: number, n: number): [number, number] {
   if (!n) return [0, 100];
@@ -139,17 +160,6 @@ function wilson(k: number, n: number): [number, number] {
   return [Math.round(100 * Math.max(0, c - h)), Math.round(100 * Math.min(1, c + h))];
 }
 
-function Rate({ label, value }: { label: string; value?: string }) {
-  if (!value) return null;
-  const [k, n] = value.split("/").map(Number);
-  if (!n) return null;
-  const [lo, hi] = wilson(k, n);
-  return (
-    <li>
-      {label}: <strong>{value}</strong> <span className="muted">(95% interval {lo}–{hi}%)</span>
-    </li>
-  );
-}
 
 const VERDICT: Record<string, string> = {
   same: "say the same thing",
@@ -160,7 +170,7 @@ const VERDICT: Record<string, string> = {
 };
 
 // What the two documents are, and what is compared with what.
-function Compared({ r }: { r: Report }) {
+export function Compared({ r }: { r: Report }) {
   const d = r.drift ?? {};
   const total = Object.values(d).reduce((a, b) => a + b, 0);
   const decoy = r.drift_controls?.["control: other blueprint (should not be same)"];
@@ -319,85 +329,17 @@ function Test({
   );
 }
 
-// First screen: what this proof is, three numbers, one surprise.
-function ReportCard({ r, byId }: { r: Report; byId: Map<string, Decl> }) {
-  const [a, b] = r.project_lines ?? r.proof_lines;
-  const cut = a ? Math.round((100 * (a - b)) / a) : 0;
-  const e = r.evals;
-  const sd = r.surprise_decl ? byId.get(r.surprise_decl) : undefined;
+// For the "How we check" tab: this proof's summary tests and blueprint comparison.
+export function ProofChecks({ r }: { r: Report }) {
+  const e = r.evals ?? {};
   return (
-    <section className="report">
-      <div className="report-title">
-        <TeX text={r.title ?? ""} />
-      </div>
-      <div className="muted">
-        by {r.by}
-        {r.written_by && ` · written by ${r.written_by}`}
-      </div>
-      <div className="report-numbers">
-        <div>
-          <div className="big">{r.results.toLocaleString()}</div>
-          results · <span style={{ color: "#d64545" }}>{r.red} red</span> ·{" "}
-          <span style={{ color: "#b07a0a" }}>{r.amber} amber</span>
-          <p className="def">
-            Named pieces of the proof (theorems, lemmas, definitions). Read directly from Lean, so exact.
-          </p>
-        </div>
-        <div>
-          <div className="big">{a ? `−${cut}%` : "–"}</div>
-          {a ? `${a.toLocaleString()} → ${b.toLocaleString()} lines ${r.project_lines ? "(whole project)" : "(rewritten proofs)"}` : "not compressed yet"}
-          <p className="def">
-            Shorter proofs of the same statements, plus duplicates and unused results removed. Lean checked every change.
-          </p>
-        </div>
-        <div>
-          <div className="big">{r.summarised.toLocaleString()}</div>
-          plain-English summaries
-          <p className="def">Written by an AI. Lean cannot check English, so they are tested instead (below).</p>
-        </div>
-      </div>
-      {r.blueprint_url && <Compared r={r} />}
-      {r.surprise && (
-        <div className="surprise">
-          <p>
-            <strong>Surprise:</strong> <TeX text={r.surprise} />
-          </p>
-          {sd?.blueprint?.statement && (
-            <div className="compare2">
-              <div>
-                <div className="muted">
-                  The blueprint (the mathematicians' plan) says
-                  {sd.blueprint.url && (
-                    <>
-                      {" "}
-                      (<a href={sd.blueprint.url} target="_blank" rel="noreferrer">open this entry in the blueprint ↗</a>)
-                    </>
-                  )}
-                  :
-                </div>
-                <div className="bp">
-                  <TeX text={sd.blueprint.statement} />
-                </div>
-              </div>
-              <div>
-                <div className="muted">
-                  The Lean result <code>{sd.id}</code> proves:
-                </div>
-                <pre>{sd.type}</pre>
-              </div>
-            </div>
-          )}
-          {sd && (
-            <p className="muted">
-              Found by comparing each Lean statement with its blueprint entry (an AI judge flags differences; this one
-              was checked by hand).
-            </p>
-          )}
-        </div>
-      )}
-      {e && Object.keys(e).length > 0 && (
-        <details>
-          <summary>How the summaries were tested</summary>
+    <section>
+      <h2>
+        For this proof: <TeX text={r.title ?? ""} />
+      </h2>
+      {Object.keys(e).length > 0 && (
+        <>
+          <h3>How the summaries were tested</h3>
           <p className="def">
             Each test picks a random sample of results. A judge (a separate AI call) sees two texts and answers one
             yes/no question. We know the right answer in every case, so we can count how often the judge got it right.
@@ -413,47 +355,120 @@ function ReportCard({ r, byId }: { r: Report; byId: Map<string, Decl> }) {
               </tr>
             </thead>
             <tbody>
-              <Test
-                name="Real match"
-                shown="a result's summary and its real Lean statement"
-                question="Does this summary describe this statement?"
-                right="yes"
-                value={e["full: real accepted"]}
-              />
-              <Test
-                name="Altered statement"
-                shown="the same summary and the statement with one symbol changed"
-                question="Does this summary describe this statement?"
-                right="no"
-                value={e["full: mutants rejected"]}
-              />
-              <Test
-                name="Control"
-                shown="the statement and the summary of a different result"
-                question="Does this summary describe this statement?"
-                right="no"
-                value={e["full: decoy rejected (control)"]}
-              />
+              <Test name="Real match" shown="a result's summary and its real Lean statement"
+                question="Does this summary describe this statement?" right="yes" value={e["full: real accepted"]} />
+              <Test name="Near miss" shown="the same summary and the statement with one symbol changed"
+                question="Does this summary describe this statement?" right="no" value={e["full: mutants rejected"]} />
+              <Test name="Control" shown="the statement and the summary of a different result"
+                question="Does this summary describe this statement?" right="no" value={e["full: decoy rejected (control)"]} />
             </tbody>
           </table>
           <p className="def">
-            <strong>Mechanical check</strong> (no AI involved): every lemma a summary says the proof uses must really be
-            used by it, and every assumption it names must exist. Passed: <strong>{e["mechanical_pass"]}</strong>.
+            <strong>Mechanical check</strong> (no AI): every lemma a summary says the proof uses must really be used, and
+            every assumption it names must exist. Passed: <strong>{e["mechanical_pass"]}</strong>.
           </p>
-          <p className="muted">
-            Reading the results: a summary that passes "real match" and "altered statement" is specific enough to tell
-            the statement apart from a near miss. "Control" shows the judge does not say yes to everything. Examples of
-            each on the "How we check" tab.
-          </p>
-        </details>
+        </>
       )}
-      <Glossary />
+      {r.blueprint_url && <Compared r={r} />}
     </section>
   );
 }
 
-// Plain-English explanation of what the tool did to this proof, with its numbers.
+// First screen: what this proof is, three numbers, one finding.
+function ReportCard({ r, byId, onChecks }: { r: Report; byId: Map<string, Decl>; onChecks: () => void }) {
+  const [a, b] = r.project_lines ?? r.proof_lines;
+  const cut = a ? Math.round((100 * (a - b)) / a) : 0;
+  const e = r.evals ?? {};
+  const sd = r.surprise_decl ? byId.get(r.surprise_decl) : undefined;
+  const same = r.drift?.same;
+  const compared = r.drift ? Object.values(r.drift).reduce((x, y) => x + y, 0) : 0;
+  return (
+    <section className="report">
+      <div className="report-title">
+        <TeX text={r.title ?? ""} />
+      </div>
+      <div className="muted">
+        by {r.by}
+        {r.written_by && ` · written by ${r.written_by}`}
+      </div>
+      <div className="report-numbers">
+        <div className="stat">
+          <div className="big">{r.results.toLocaleString()}</div>
+          results <Tip k="results" />
+          <div>
+            <span style={{ color: "#d64545" }}>{r.red} red</span> <Tip k="red" /> ·{" "}
+            <span style={{ color: "#b07a0a" }}>{r.amber} amber</span> <Tip k="amber" />
+          </div>
+        </div>
+        <div className="stat">
+          <div className="big">{a ? `−${cut}%` : "–"}</div>
+          {a ? `${a.toLocaleString()} → ${b.toLocaleString()} lines` : "not compressed yet"} <Tip k="lines" />
+          <div>
+            <span className="ck lean">Lean-checked</span>
+          </div>
+        </div>
+        <div className="stat">
+          <div className="big">{r.summarised.toLocaleString()}</div>
+          plain-English summaries <Tip k="summaries" />
+          <div>
+            <span className="ck ai">AI · tested</span>
+          </div>
+        </div>
+      </div>
+      {r.surprise && (
+        <div className="surprise">
+          <p>
+            <strong>Finding:</strong> <TeX text={r.surprise} />
+          </p>
+          {sd?.blueprint?.statement && (
+            <div className="compare2">
+              <div>
+                <div className="muted">
+                  Blueprint <Tip k="blueprint" />
+                  {sd.blueprint.url && (
+                    <>
+                      {" · "}
+                      <a href={sd.blueprint.url} target="_blank" rel="noreferrer">open ↗</a>
+                    </>
+                  )}
+                </div>
+                <div className="bp">
+                  <TeX text={sd.blueprint.statement} />
+                </div>
+              </div>
+              <div>
+                <div className="muted">
+                  Lean: <code>{sd.id}</code>
+                </div>
+                <pre>{sd.type}</pre>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="trust">
+        {e["full: real accepted"] && (
+          <span>
+            Summaries: <strong>{e["full: real accepted"]}</strong> matched their statement,{" "}
+            <strong>{e["full: mutants rejected"]}</strong> near misses caught
+          </span>
+        )}
+        {compared > 0 && (
+          <span>
+            Lean vs blueprint <Tip k="blueprint" />: <strong>{same}</strong> of {compared} say the same thing
+          </span>
+        )}
+        <a onClick={onChecks}>how we check →</a>
+      </div>
+    </section>
+  );
+}
+
+// One line for newcomers; the four steps open on click; closing it is remembered.
 function Intro({ bundle }: { bundle: Bundle }) {
+  const [hidden, setHidden] = useState(() => localStorage.getItem("introClosed") === "1");
+  const [open, setOpen] = useState(false);
+  if (hidden) return null;
   const n = bundle.nodes.length;
   const flagged = bundle.nodes.filter((d) => d.status !== "green").length;
   const red = bundle.nodes.filter((d) => d.status === "red").length;
@@ -462,47 +477,47 @@ function Intro({ bundle }: { bundle: Bundle }) {
   const after = comp.reduce((a, d) => a + d.compressed!.new_lines, 0);
   const summarised = bundle.nodes.filter((d) => d.summary).length;
   return (
-    <details className="intro">
-      <summary>How this works, in four steps</summary>
-      <p>
-        This is a proof written in <strong>Lean</strong>, a language in which a computer checks every step. Lean has
-        accepted it, so it is correct. Correct is not the same as readable: proofs written by AI are long, repetitive
-        and uncommented. This page is a map of this one, made in four steps.
-      </p>
+    <div className="intro-banner">
+      <span>
+        <strong>New here?</strong> TheoremMap takes a huge computer-checked proof, finds problems, shortens it and
+        explains it in English.{" "}
+        <a onClick={() => setOpen(!open)}>{open ? "hide the 4 steps" : "how it works (4 steps)"}</a>
+      </span>
+      <button className="close" title="don't show again" onClick={() => { localStorage.setItem("introClosed", "1"); setHidden(true); }}>
+        ×
+      </button>
+      {open && (
       <dl>
-        <dt>1. Take it apart</dt>
-        <dd>
-          The proof is made of {n.toLocaleString()} named results (theorems, lemmas, definitions), each using others.
-          We read exactly which uses which from Lean itself, so this part involves no guessing.
-        </dd>
-        <dt>2. Check for problems</dt>
-        <dd>
-          Each result is checked for things that would weaken trust: a step left unproved (<code>sorry</code>), an
-          extra assumption (axiom), a shortcut that trusts compiled code, or a statement that is trivially true.{" "}
-          {red ? `${red} results have such a problem (red).` : "None has such a problem."} {flagged - red} more are
-          worth a look (amber): the same statement proved twice, or a proof of 50 lines or more.
-        </dd>
-        <dt>3. Shorten the proofs</dt>
-        <dd>
-          {comp.length
-            ? `An AI rewrote ${comp.length} long proofs; together they went from ${before.toLocaleString()} to ${after.toLocaleString()} lines. `
-            : "No proofs have been shortened yet. "}
-          A rewrite is kept only if Lean checks that it proves exactly the same statement with no new assumptions.
-          Open a result marked ✂ and press "Compressed" to see what was cut.
-        </dd>
-        <dt>4. Explain in English</dt>
-        <dd>
-          {summarised.toLocaleString()} results have a plain-English summary, written by AI starting from the simplest
-          results and working up, so each summary can lean on the ones below it. Lean cannot check English, so the
-          summaries are tested instead: for example, a judge must tell a result's real statement from a slightly
-          altered one using only the summary. Treat them as a guide, not as proof.
-        </dd>
-      </dl>
-      <p className="muted">
-        Below: an AI-written walkthrough of the whole proof, the topics it falls into, and the main result, which you
-        can open up step by step. The Map tab shows every result at once.
-      </p>
-    </details>
+          <dt>1. Take it apart</dt>
+          <dd>
+            The proof is made of {n.toLocaleString()} named results (theorems, lemmas, definitions), each using others.
+            We read exactly which uses which from Lean itself, so this part involves no guessing.
+          </dd>
+          <dt>2. Check for problems</dt>
+          <dd>
+            Each result is checked for things that would weaken trust: a step left unproved (<code>sorry</code>), an
+            extra assumption (axiom), a shortcut that trusts compiled code, or a statement that is trivially true.{" "}
+            {red ? `${red} results have such a problem (red).` : "None has such a problem."} {flagged - red} more are
+            worth a look (amber): the same statement proved twice, or a proof of 50 lines or more.
+          </dd>
+          <dt>3. Shorten the proofs</dt>
+          <dd>
+            {comp.length
+              ? `An AI rewrote ${comp.length} long proofs; together they went from ${before.toLocaleString()} to ${after.toLocaleString()} lines. `
+              : "No proofs have been shortened yet. "}
+            A rewrite is kept only if Lean checks that it proves exactly the same statement with no new assumptions.
+            Open a result marked ✂ and press "Compressed" to see what was cut.
+          </dd>
+          <dt>4. Explain in English</dt>
+          <dd>
+            {summarised.toLocaleString()} results have a plain-English summary, written by AI starting from the simplest
+            results and working up, so each summary can lean on the ones below it. Lean cannot check English, so the
+            summaries are tested instead: for example, a judge must tell a result's real statement from a slightly
+            altered one using only the summary. Treat them as a guide, not as proof.
+          </dd>
+        </dl>
+      )}
+    </div>
   );
 }
 
@@ -510,10 +525,12 @@ export default function Outline({
   bundle,
   byId,
   showOnMap,
+  onChecks,
 }: {
   bundle: Bundle;
   byId: Map<string, Decl>;
   showOnMap: (id: string) => void;
+  onChecks: () => void;
 }) {
   const [open, setOpen] = useState<Set<string>>(new Set([`${bundle.root}|kids`]));
   const [q, setQ] = useState("");
@@ -572,13 +589,11 @@ export default function Outline({
       .slice(0, 15);
   })();
 
-  return (
-    <div className="outline">
-      {bundle.report && <ReportCard r={bundle.report} byId={byId} />}
-      <Intro bundle={bundle} />
+  const searchBox = (
+    <>
       <input
         className="search"
-        placeholder="search in plain English, e.g. zero-free region, Euler product, contradiction"
+        placeholder="search the proof in plain English, e.g. zero-free region, Euler product"
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />
@@ -592,69 +607,71 @@ export default function Outline({
           ))}
         </ul>
       )}
-      {story?.steps?.length ? (
-        <section className="story">
-          <h2><TeX text={story.title ?? "How the proof works"} /></h2>
-          {story.overview && (
-            <p>
-              <TeX text={story.overview} />
-            </p>
-          )}
-          <ol>
-            {story.steps.map((st, i) => (
-              <li key={i}>
-                <TeX text={st.text} />{" "}
-                {st.names.map((n) => (
-                  <a
-                    key={n}
-                    className="step-ref"
-                    onClick={() => reveal(n)}
-                    title="open this result in the outline below"
-                  >
-                    {n}
-                  </a>
-                ))}
-              </li>
-            ))}
-          </ol>
-          <p className="muted">
-            Written by AI from the checked statements and summaries of the results it cites
-            {story.check && !story.check.ok && " (warning: it cites names outside the selected steps)"}.
-          </p>
-        </section>
-      ) : (
-        <p className="muted">No walkthrough yet: run `theoremmap story` for this proof.</p>
-      )}
-      {topics.size > 0 && (
-        <section>
-          <h2>Topics</h2>
-          <p className="muted">
-            Groups of results that mostly use each other, found from the dependency graph; names written by AI from the
-            members' summaries.
-          </p>
-          {(bundle.clusters ?? []).map((t) => (
-            <div key={t.id} className="topic-row">
-              <button onClick={() => toggle(`topic|${t.id}`)}>
-                {open.has(`topic|${t.id}`) ? "▾" : "▸"} <strong><TeX text={t.title} /></strong>{" "}
-                <span className="muted">({t.size})</span>
-              </button>{" "}
-              <span><TeX text={t.summary} /></span>
-              {open.has(`topic|${t.id}`) && (
-                <div className="card-kids">
-                  {members(t.id)
-                    .slice(0, 12)
-                    .map((d) => (
-                      <Card key={d.id} {...{ id: d.id, byId, weight, open, toggle, showOnMap, depth: 1, topics }} />
+    </>
+  );
+  const named = (bundle.clusters ?? []).filter((t) => t.title !== "Other" && !/^Group of \d+$/.test(t.title));
+  return (
+    <div className="outline wide">
+      <Intro bundle={bundle} />
+      {bundle.report && <ReportCard r={bundle.report} byId={byId} onChecks={onChecks} />}
+
+      <section className="story">
+        {searchBox}
+        {story?.steps?.length ? (
+          <>
+            <h2><TeX text={story.title ?? "How the proof works"} /></h2>
+            {story.overview && (
+              <p>
+                <TeX text={story.overview} />
+              </p>
+            )}
+            <ol>
+              {story.steps.map((st, i) => (
+                <li key={i}>
+                  <TeX text={st.text} />{" "}
+                  {st.names.map((n) => (
+                    <a key={n} className="step-ref" onClick={() => reveal(n)} title="open this result below">
+                      {n}
+                    </a>
+                  ))}
+                </li>
+              ))}
+            </ol>
+            <p className="muted">Written by AI from the results it cites; each name opens that result below.</p>
+          </>
+        ) : (
+          <p className="muted">No walkthrough for this proof yet.</p>
+        )}
+      </section>
+
+      <div className="explorer">
+        {named.length > 0 && (
+          <aside className="topics">
+            <h3>Topics</h3>
+            {named.map((t) => (
+              <div key={t.id} className="topic-row">
+                <a onClick={() => toggle(`topic|${t.id}`)}>
+                  <TeX text={t.title} /> <span className="muted">{t.size}</span>
+                </a>
+                {open.has(`topic|${t.id}`) && (
+                  <div className="topic-open">
+                    <p className="def"><TeX text={t.summary} /></p>
+                    {members(t.id).slice(0, 8).map((d) => (
+                      <div key={d.id}>
+                        <a onClick={() => reveal(d.id)} className="topic-member"><TeX text={headline(d)} /></a>
+                      </div>
                     ))}
-                  {t.size > 12 && <p className="muted">showing the 12 most used of {t.size}</p>}
-                </div>
-              )}
-            </div>
-          ))}
-        </section>
-      )}
-      <h2>The main result and what it rests on</h2>
-      <Card {...{ id: bundle.root, byId, weight, open, toggle, showOnMap, depth: 0, topics }} />
+                  </div>
+                )}
+              </div>
+            ))}
+          </aside>
+        )}
+        <div className="cards">
+          <h3>The main result and what it rests on</h3>
+          <Card {...{ id: bundle.root, byId, weight, open, toggle, showOnMap, depth: 0, topics }} />
+        </div>
+      </div>
     </div>
   );
 }

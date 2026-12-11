@@ -113,3 +113,18 @@ pre.proof, .example pre { overflow-y: scroll; }
 .compared h3 { margin: 6px 0; }
 .docbox { border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; background: #fafafa; }
 .verdicts { columns: 2; font-size: 12px; margin: 4px 0; }
+.outline.wide { max-width: 1250px; }
+.tip { display: inline-block; position: relative; width: 14px; height: 14px; line-height: 14px; text-align: center; font-size: 10px; border-radius: 50%; background: #e6e8eb; color: #555; cursor: help; vertical-align: 1px; }
+.tip-text { display: none; position: absolute; z-index: 20; left: 50%; top: 18px; transform: translateX(-50%); width: 260px; padding: 8px 10px; background: #222; color: #fff; font-size: 12px; line-height: 1.4; border-radius: 6px; text-align: left; font-weight: normal; }
+.tip:hover .tip-text, .tip:focus .tip-text { display: block; }
+.report-numbers .stat { border: 1px solid #eee; border-radius: 8px; padding: 8px 12px; }
+.trust { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: #444; margin-top: 8px; align-items: center; }
+.intro-banner { background: #eef3fb; border: 1px solid #cfdcef; border-radius: 6px; padding: 6px 12px; margin: 6px 0; position: relative; font-size: 13px; }
+.intro-banner .close { position: absolute; right: 8px; top: 4px; border: none; background: none; font-size: 16px; cursor: pointer; color: #666; }
+.intro-banner dl { margin-top: 8px; }
+.explorer { display: grid; grid-template-columns: 35% 1fr; gap: 18px; margin-top: 16px; align-items: start; }
+.explorer .topics { position: sticky; top: 8px; max-height: calc(100vh - 80px); overflow-y: auto; border-right: 1px solid #eee; padding-right: 10px; width: auto; border-left: none; }
+.explorer h3 { margin: 4px 0 8px; }
+.topic-row { margin: 5px 0; font-size: 13px; }
+.topic-open { margin: 4px 0 8px 10px; }
+.topic-member { font-size: 12px; }

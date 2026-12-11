@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { TeX } from "./tex";
 import { ProofCompare } from "./Details";
-import { Glossary } from "./Outline";
+import { Glossary, ProofChecks } from "./Outline";
+import type { Bundle } from "./types";
 
 type Gate = { id: string; title: string; plain: string };
 type Planted = { what: string; code: string; caught_by: string[] };
@@ -18,7 +19,7 @@ type ChecksData = {
 };
 
 
-export default function Checks() {
+export default function Checks({ bundle }: { bundle: Bundle | null }) {
   const [d, setD] = useState<ChecksData | null>(null);
   useEffect(() => {
     fetch("/checks.json").then((r) => r.json()).then(setD);
@@ -35,7 +36,7 @@ export default function Checks() {
         we run, with real examples.
       </p>
 
-      <Glossary />
+      {bundle?.report && <ProofChecks r={bundle.report} />}
 
       <h2>1. Checking a shortened proof</h2>
       <p>
@@ -195,6 +196,7 @@ export default function Checks() {
           answer key.
         </li>
       </ul>
+      <Glossary />
       <p className="muted">Details and all numbers: learn/06, learn/07 and learn/08 in the repository.</p>
     </div>
   );

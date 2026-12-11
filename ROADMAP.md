@@ -108,29 +108,29 @@ Goal: someone opens the page once and understands in under a minute what
 TheoremMap is, what it found, and the argument of the proof.
 
 Less text on the main page
-1. ❌ Delete the "Words used here" glossary block; put each definition in a
+1. ✅ Delete the "Words used here" glossary block; put each definition in a
    hover tooltip (?) on the term where it appears (results, red/amber,
    AI · tested, Lean-checked, blueprint, 95% interval).
-2. ❌ "How this works, in four steps" becomes a one-line banner at the top
+2. ✅ "How this works, in four steps" becomes a one-line banner at the top
    ("New here? How TheoremMap works"), dismissible, remembered once closed.
-3. ❌ The summary test table and the "What we compare" text move to the
+3. ✅ The summary test table and the "What we compare" text move to the
    "How we check" tab. The main page keeps one line each: "Summaries:
    58/58 matched, 105/113 altered statements caught" and "Lean vs
    blueprint: 498 of 616 the same" with a link to the details.
 
 Three layers on the Outline page
-4. ❌ Hero strip: title and author, the three stat cards, the yellow
+4. ✅ Hero strip: title and author, the three stat cards, the yellow
    headline finding (with its two texts side by side and the blueprint link).
-5. ❌ The proof walkthrough directly under the hero, in its own card, with
+5. ✅ The proof walkthrough directly under the hero, in its own card, with
    the search box at its top.
-6. ❌ Two columns below: topics on the left (title and count only, click to
+6. ✅ Two columns below: topics on the left (title and count only, click to
    expand), result cards on the right.
 
 Bugs and loose ends
-7. ❌ Topic descriptions: LaTeX written without `$` (`u \mapsto ...`,
+7. 🔄 Topic descriptions: LaTeX written without `$` (`u \mapsto ...`,
    `e^(J(z))`) still shows raw. Re-name topics with the new `$...$` prompt,
    and widen the renderer's detection of bare LaTeX in prose.
-8. ❌ "Group of 10", "Group of 5": these groups are declarations without
+8. 🔄 "Group of 10", "Group of 5": these groups are declarations without
    summaries (off the main chain, mostly deleted by the prune). Name them
    from their Lean names without AI, or merge groups under 10 into "Other".
 9. ❌ Map tab: confirm the topic/results levels and zoom work for a person.
