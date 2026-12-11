@@ -167,6 +167,58 @@ rewrite, not by pruning). The open problem it leaves is the one TheoremMap
 is for: explaining the argument. The rewrite is small enough to build here
 in hours and to summarise completely.
 
+
+### The spine of the original release (dominator tree, 2026-12-11)
+
+Breadth-first sampling from the main theorem mostly reaches wrappers and
+data bundles, so it was withdrawn as an account of the proof. Instead: the
+dominator tree of all 1.27M project results reachable from the five main
+theorems, weighted by proof size. Result X dominates Y if every chain of
+uses from the main theorem to Y passes through X; the weight under X is
+the part of the proof that hangs on X alone.
+
+| Share hanging on it | Result |
+|---|---|
+| 100% | `everyCharacter` (GRH for every Dirichlet character) |
+| 79.5% | `everyCharacter_of_row` (from a statement called `Row`) |
+| 69.2% | `every_character_of_literature_of_vWin` |
+| 44.7% | `every_character_of_theta_integrals_local_matching` |
+| 39.1% | `nonempty_hyps_definite_side_of_closed_bound` |
+
+Shape: the top of the spine is thin routing (`allChi` carries 100% with a
+2-node proof term) and the work is spread wide: the largest proofs have
+50,000 to 220,000 terms but each carries under 1% on its own. Unlike the
+76k rewrite (one step carrying 93%, per lean-proof-xray), no single junction
+holds the original up.
+
+The 150 results carrying at least 0.5% each, the 40 largest proofs above
+0.2%, and the 1,375 definitions their statements mention (1,564 results)
+were summarised bottom-up. The walkthrough built from them shows the
+logical routing: `EveryCharacter` is the conclusion of conditional results
+whose inputs are bundles of named "published" claims and project
+statements (`ThetaIntegralsAgree`, `LocalMatching`, `CovolumeBoundOfX`,
+`VWin`, `OpenLiteratureStatements`). Where those inputs are finally proved
+lies below this spine.
+
+### Compared with the independent account (nasqret.github.io/riemann-rev)
+
+That account describes the 76k rewrite, not this release, in five stages.
+Searching the 1,564 summaries of the release's spine for each:
+
+| Stage in the independent account | Seen in the release's spine? |
+|---|---|
+| a one-sided bound, with Landau's positivity lemma | a "definite side" condition is central (39%); Landau is not named in any summary |
+| about √x theta lifts | theta integrals and the Siegel-Weil formula appear (13 summaries); the √x count does not |
+| a covolume bounded on both sides | yes: `CovolumeBoundOfX` and related results (13 summaries) |
+| lower bound via the product formula for heights | heights are among the fifteen claims behind the covolume bound; "product formula" in 1 summary |
+| twists chosen through Galois representations and Selmer groups | yes: Galois representations (29 summaries), Selmer-type statements (7), crystalline lattices (Bhatt-Scholze, Fontaine) in the heaviest proof |
+
+So the release's spine contains the same ingredients as the independent
+account of the rewrite, but at this depth it shows them as hypotheses being
+routed, not as the analytic argument (the Landau step and the √x lifts are
+not visible). That fits the finding that the rewrite "follows that proof's
+method" but restructured it.
+
 ## Practical problems
 
 - **Building:** this Mac has 18 cores and 36 GB of RAM. The repo's estimate is

@@ -1,0 +1,104 @@
+{
+ "title": "How `riemannHypothesis` is assembled from a chain of conditional results",
+ "overview": "The main theorem is closed by a single term, `rhOfAll`, which is not among the results shown. The results given here build, in layers, toward `EveryCharacter`: no Dirichlet $L$-function vanishes at any $s$ with $\\mathrm{Re}(s) > 1/2$, apart from the pole of the trivial character. Each layer is proved only relative to hypotheses, either bundles of 'published' claims or project statements such as `VWin` and `OpenLiteratureStatements`, so these results show the logical routing but not where those hypotheses are discharged.",
+ "steps": [
+  {
+   "names": [
+    "GlobalTheory.TheoremT.liftF_of_isGood"
+   ],
+   "text": "This is the most concrete local ingredient. It assumes two published claims, `BhattScholzeCrystallineLattices` and `FontaineBcris`. Under them, for a surjection $g : T_1 \\to T_2$ between two 'good' Galois lattices, every finite cocycle $c$ of $T_2$ satisfies $l^{7(Nr+\\eta(N+r))} c \\in \\mathrm{Im}_g$, where $r = \\mathrm{maxPeriod}(l,\\Sigma)$. The lower layers use this as a lifting result with an explicit bound on the power of $l$."
+  },
+  {
+   "names": [
+    "GlobalTheory.T.geometricHalf_to_analyticData_enlargedBase",
+    "GlobalTheory.Mem.R3.Rw.ExtBuild.exists_ext_build"
+   ],
+   "text": "These two results are transport statements. Both assume seven representation-theoretic published claims. The first says a `GeoHalf` package built over a base $B$ can be rebuilt over an enlarged base $B'$ with the same weights, vectors and coordinates. The second uses it to produce, from a good data record $z$ over $B$, a good record $z'$ over $B'$ with $\\mathrm{ExtN}(z,z')$. Their role is to let later arguments pass to a larger base without losing data already built."
+  },
+  {
+   "names": [
+    "GlobalTheory.HeightCounting.SerCarry.serAt_move",
+    "GlobalTheory.HeightCounting.SerCarry.series_restage_of_carry_alt"
+   ],
+   "text": "`serAt_move` carries a `SerAt` record from a package $D$ to a matching copy $D'$. It assumes such a record already exists and does not construct one from nothing. `series_restage_of_carry_alt` uses it to move the whole series bundle (an `NExpRealS` identification, an `NExpTied` package, a Hecke-type law and a `SerAt` record) from a level datum $x$ over $B$ to a twisted datum $x''$ over $B'$. The summary notes that this result never uses several of its hypotheses."
+  },
+  {
+   "names": [
+    "GlobalTheory.HeightCounting.Up.secondNo_of_sMt_sRat_sCusp_sFinl"
+   ],
+   "text": "This result derives the project claim $\\mathrm{SecondNonvanishing}(h_L, c_{\\mathrm{Dep}})$ from thirteen named hypotheses together with $\\mathrm{RecTExists}$. Its proof lifts data to an enlarged base and carries the series bundle across using the two transport results above, which yields a level-3 object."
+  },
+  {
+   "names": [
+    "GlobalTheory.Fam.colSide_alt"
+   ],
+   "text": "This result assumes `DiscreteSeriesCover` and `HarishChandraModules`. For a well-formed, 'true' geometric family whose matrix $\\mathrm{iA}$ is the identity, and for rows that are all well-formed and pairwise the same, it supplies a column choice and tuples $w_0, w, F$ that pass both the column condition and the column-output condition. It is one more input the next layer depends on."
+  },
+  {
+   "names": [
+    "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt"
+   ],
+   "text": "This result collects the layers above. It assumes `UnitaryGroupThirdPlaceHypotheses`, `RowRat` and three `LinkedAt` conditions. From these it concludes that the record $\\mathrm{HypsAlt}(\\mathrm{NL}, \\mathrm{DefiniteSideCondition})$ is nonempty. It does so by moving open conditions to a stronger parameter package $P_*$, obtaining all 26 rows of `AllRowsAlt`, and packaging them."
+  },
+  {
+   "names": [
+    "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound"
+   ],
+   "text": "This result derives the same nonemptiness conclusion from a different set of inputs: two theta-related bundles, `ThetaIntegralsAgree`, `LocalMatching`, `CovolumeBoundOfX`, $\\mathrm{RecTExists}$, and the norm condition for every real $c_{\\mathrm{Dep}}$. It fixes $c = \\max(C_{F,0}, C_{F,1})$, produces the functional and covolume conditions at $c$, and calls the previous result. Only the norm condition at that one value of $c$ is actually used."
+  },
+  {
+   "names": [
+    "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt"
+   ],
+   "text": "This result supplies the input `CovolumeBoundOfX`, but only as a consequence of fifteen separately stated claims about resolution, toroidal compactification, heights and positivity, among others. The proof is bookkeeping: it gathers those claims into the hypothesis bundles needed by a more general covolume theorem."
+  },
+  {
+   "names": [
+    "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+    "UpperTheory.One.vwin_of_row"
+   ],
+   "text": "`VWin` means: for every $\\chi \\in \\mathrm{PChar}$, $\\mathrm{VWinAt}$ holds with parameter $401$. Both results derive it conditionally. The first derives it from the bundle `HypothesesH'`. The second reduces it to one hypothesis, a Galois-representation existence statement $\\mathrm{Row0b}$ for regular algebraic polarized cuspidal objects over CM fields. In the chain shown, `VWin` enters the next steps as an assumption."
+  },
+  {
+   "names": [
+    "UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+   ],
+   "text": "This is the first appearance of the analytic conclusion `EveryCharacter`: $L(s,\\chi) \\neq 0$ for every Dirichlet character $\\chi$ and every $s$ with $\\mathrm{Re}(s) > 1/2$, except the pole at $s = 1$ for the trivial character. It assumes the two large bundles, `ThetaIntegralsAgree`, `LocalMatching`, `CovolumeBoundOfX`, $\\mathrm{RecTExists}$ and `VWin`. It builds a `HypsAlt` record with the closed-bound result and feeds that record, `Green` and `VWin` to `every_character_of_green_v_win`."
+  },
+  {
+   "names": [
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+   ],
+   "text": "This result reduces the inputs of the previous one to two: the bundle `OpenLiteratureStatements` and `VWin`. It derives the other inputs through helper lemmas, including the covolume bound via `topCovolSlim2_use_alt_alt`. The summary notes that about fifteen claims are extracted from a bundle with only three fields. Either those helper lemmas prove most of the claims outright, or the bundle is stronger than its shape suggests. The results shown do not settle which."
+  },
+  {
+   "names": [
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+    "UpperTheory.One.vwin_of_row"
+   ],
+   "text": "The final step to `riemannHypothesis` is not shown. The proof term `rhOfAll` presumably takes the trivial character in a statement `allChi` of `EveryCharacter` type. Turning 'no zeros in $\\mathrm{Re}(s) > 1/2$' into '$\\mathrm{Re}(s) = 1/2$ for every nontrivial zero' would also need the reflection $s \\mapsto 1 - s$ from the functional equation. The kernel accepts the theorem using only the standard axioms. Even so, the results given here do not show how `VWin`, `OpenLiteratureStatements` or the published-claim hypotheses are discharged. A reader should therefore check `rhOfAll`, `allChi` and the definitions of these hypothesis bundles directly."
+  }
+ ],
+ "root": "riemannHypothesis",
+ "key_steps": [
+  "GlobalTheory.TheoremT.liftF_of_isGood",
+  "GlobalTheory.T.geometricHalf_to_analyticData_enlargedBase",
+  "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+  "GlobalTheory.HeightCounting.SerCarry.serAt_move",
+  "GlobalTheory.Fam.colSide_alt",
+  "GlobalTheory.Mem.R3.Rw.ExtBuild.exists_ext_build",
+  "GlobalTheory.HeightCounting.SerCarry.series_restage_of_carry_alt",
+  "UpperTheory.One.vwin_of_row",
+  "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt",
+  "GlobalTheory.HeightCounting.Up.secondNo_of_sMt_sRat_sCusp_sFinl",
+  "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+  "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+  "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+  "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+ ],
+ "check": {
+  "unknown names cited": [],
+  "key steps never cited": [],
+  "ok": true
+ }
+}
