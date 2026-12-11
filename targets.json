@@ -128,5 +128,29 @@
         "text": "10 definitions on the path to the main theorems are simply True, including one used for a field named after a published theorem. A structure called \"open literature statements\" assumes nothing from the literature: two of its three fields are filled with the same internal statement."
       }
     ]
+  },
+  "rhcore": {
+    "title": "Riemann Hypothesis: the spine of the 17M-line release",
+    "by": "Levent Alpöge (release)",
+    "written_by": "see release notes",
+    "surprise": "The top of the proof is thin routing: one 2-node step carries all of it, while the real work is spread over results that each carry under 1%. No single step holds the argument up.",
+    "findings": [
+      {
+        "title": "Where the work is",
+        "text": "Of 1.27 million project results reachable from the five main theorems, the chain that everything hangs on runs through GRH for every character (100%), a statement called Row (79.5%), theta integrals and local matching (44.7%) and a one-sided ('definite side') bound (39.1%). Below that the work fans out: the largest proofs (50,000-220,000 terms) each carry under 1%."
+      },
+      {
+        "title": "Same ingredients as the independent account",
+        "text": "The spine contains the ingredients nasqret.github.io/riemann-rev describes for the rewrite: theta lifts, a covolume bound, heights, Galois representations and Selmer-type statements. At this depth they appear as hypotheses being routed; the Landau step and the √x lifts are not visible."
+      },
+      {
+        "title": "No new definition of the integers found",
+        "text": "The 60 most heavily used definitions on the spine that mention integers or number rings were each read by a judge: none is a new or non-standard representation. They are standard notions under project names (local reciprocity, theta and Siegel-Weil hypotheses, Galois representations) and data bundles."
+      },
+      {
+        "title": "Bigger than Mathlib, a quarter unused",
+        "text": "About 805,000 declarations of its own (Mathlib has 771,000), only the three standard axioms; about 307,000 of the 1.05 million source declarations are not used by any main theorem (matched by name, so approximate)."
+      }
+    ]
   }
 }
