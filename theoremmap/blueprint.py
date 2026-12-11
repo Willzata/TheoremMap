@@ -40,6 +40,7 @@ def parse(blueprint_dir: Path) -> dict[str, dict]:
                 "proof": clean(proof or ""),
                 "file": f.name,
                 "section": f.name + " / " + next((t for pos, t in reversed(sections) if pos < m.start()), ""),
+                "label": (re.search(r"\\label\{([^}]*)\}", body) or [None, None])[1],
             }
             for name in tags.group(1).split(","):
                 out[name.strip()] = entry

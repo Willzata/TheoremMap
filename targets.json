@@ -10,7 +10,15 @@
     "by": "Gauss (Math Inc)",
     "written_by": "AI",
     "surprise": "The Lean code does not always prove what the mathematicians' plan says. Here the plan claims a bound for every real number $t$; the Lean result proves it only for $|t| > 2$.",
-    "surprise_decl": "lem_Z2bound"
+    "surprise_decl": "lem_Z2bound",
+    "blueprint_url": "https://math-inc.github.io/strongpnt/blueprint/",
+    "blueprint_pages": {
+      "PNT1_ComplexAnalysis.tex": "complex_analysis.html",
+      "PNT2_LogDerivative.tex": "log_derivative.html",
+      "PNT3_RiemannZeta.tex": "riemann_zeta.html",
+      "PNT4_ZeroFreeRegion.tex": "zero_free_region.html",
+      "PNT5_Strong.tex": "strong_pnt.html"
+    }
   },
   "imo2025": {
     "title": "IMO 2025, problems 1, 3, 4 and 5",

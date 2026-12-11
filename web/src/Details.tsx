@@ -159,7 +159,15 @@ export default function Details({ decl: d, go, byId }: { decl: Decl; go: (id: st
 
       {d.blueprint && (
         <>
-          <h3>Blueprint {d.blueprint.kind}</h3>
+          <h3>
+            Blueprint {d.blueprint.kind}{" "}
+            {d.blueprint.url && (
+              <a href={d.blueprint.url} target="_blank" rel="noreferrer" className="muted">
+                open in the blueprint ↗
+              </a>
+            )}
+          </h3>
+          <p className="def">The mathematicians' hand-written statement of this result, from the project's plan.</p>
           {d.drift && (
             <p className={d.drift.verdict === "same" ? "ok" : "warn"}>
               Lean vs blueprint: <strong>{d.drift.verdict ?? "unparsed"}</strong>

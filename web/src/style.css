@@ -109,3 +109,7 @@ pre.proof, .example pre { overflow-y: scroll; }
 .tests th { text-align: left; font-weight: 600; border-bottom: 1px solid #ddd; padding: 4px 8px 4px 0; }
 .tests td { vertical-align: top; padding: 4px 8px 4px 0; border-bottom: 1px solid #f0f0f0; }
 .tests .num { text-align: right; white-space: nowrap; }
+.compared { margin: 10px 0; }
+.compared h3 { margin: 6px 0; }
+.docbox { border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; background: #fafafa; }
+.verdicts { columns: 2; font-size: 12px; margin: 4px 0; }

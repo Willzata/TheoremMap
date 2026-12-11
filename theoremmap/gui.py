@@ -11,6 +11,7 @@ sweep up (by dependencies) and one down (by users) is enough for reading.
 from __future__ import annotations
 
 import json
+from collections import Counter
 from collections import defaultdict
 from pathlib import Path
 
@@ -89,6 +90,8 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
     proofs = best_proofs(comp_dir / "attempts.jsonl") if (comp_dir / "attempts.jsonl").exists() else {}
     sources: dict[str, list[str]] = {}
     pos = layout(r)
+    meta = (_load(Path(__file__).resolve().parent.parent / "targets.json") or {}).get(stem, {})
+    bp_url, bp_pages = meta.get("blueprint_url"), meta.get("blueprint_pages", {})
 
     nodes = []
     for n, d in r.nodes.items():
@@ -110,6 +113,9 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
             node["drift"] = drift[n]
         if blueprint and n in blueprint:
             node["blueprint"] = {k: blueprint[n][k] for k in ("kind", "title", "statement") if k in blueprint[n]}
+            page = bp_pages.get(blueprint[n].get("file"))
+            if bp_url and page and blueprint[n].get("label"):
+                node["blueprint"]["url"] = f"{bp_url}{page}#{blueprint[n]['label']}"
         if project and d["start_line"]:
             if d["module"] not in sources:
                 path = project / (d["module"].replace(".", "/") + ".lean")
@@ -120,7 +126,6 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
 
     # Report card: who wrote it, three numbers, one surprise (targets.json),
     # and the evals that back the summaries.
-    meta = (_load(Path(__file__).resolve().parent.parent / "targets.json") or {}).get(stem, {})
     evals = _load(out_dir / f"{stem}-evals.json") or {}
     mech_fail = set((evals.get("mechanical_failures") or {}).keys())
     for node in nodes:
@@ -139,6 +144,11 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
         "proof_lines": [comp_old, comp_new],
         "project_lines": pruned["lines"] if pruned and pruned.get("accepted") else None,
         "summarised": sum("summary" in n for n in nodes),
+        "blueprint_entries": sum("blueprint" in n for n in nodes),
+        "drift_controls": {k: v for k, v in ((_load(out_dir / f"{stem}-drift.json") or {}).get("report") or {}).items()
+                           if k.startswith("control")},
+        "drift": dict(Counter((n.get("drift") or {}).get("verdict") or "not compared"
+                              for n in nodes if "blueprint" in n)),
         "evals": {k: v for k, v in evals.items() if k not in ("sample", "mechanical_failures", "summaries")},
     }
     story = _load(out_dir / f"{stem}-story.json")

@@ -25,7 +25,7 @@ export interface Decl {
   summary?: Card;
   compressed?: { old_lines: number; new_lines: number; source: string; proof?: string | null };
   drift?: { verdict: string | null; reason: string };
-  blueprint?: { kind?: string; title?: string; statement?: string };
+  blueprint?: { kind?: string; title?: string; statement?: string; url?: string };
   source?: string;
   routine: boolean;
   cluster?: number | null;
@@ -38,6 +38,10 @@ export interface Report {
   written_by?: string;
   surprise?: string;
   surprise_decl?: string;
+  blueprint_url?: string;
+  blueprint_entries?: number;
+  drift?: Record<string, number>;
+  drift_controls?: Record<string, Record<string, number>>;
   results: number;
   red: number;
   amber: number;

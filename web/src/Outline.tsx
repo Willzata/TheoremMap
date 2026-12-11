@@ -151,7 +151,77 @@ function Rate({ label, value }: { label: string; value?: string }) {
   );
 }
 
-// First screen: what this proof is, three numbers, one surprise.
+const VERDICT: Record<string, string> = {
+  same: "say the same thing",
+  lean_stronger: "Lean proves more than the plan (fewer assumptions or a stronger conclusion)",
+  lean_weaker: "Lean proves less than the plan (extra assumptions or a weaker conclusion)",
+  different: "say different things",
+  "not compared": "judge's answer could not be read",
+};
+
+// What the two documents are, and what is compared with what.
+function Compared({ r }: { r: Report }) {
+  const d = r.drift ?? {};
+  const total = Object.values(d).reduce((a, b) => a + b, 0);
+  const decoy = r.drift_controls?.["control: other blueprint (should not be same)"];
+  const planted = r.drift_controls?.["control: mutated Lean (should not be same)"];
+  const notSame = (x?: Record<string, number>) => (x ? Object.entries(x).filter(([k]) => k !== "same").reduce((a, [, v]) => a + v, 0) : 0);
+  const sum = (x?: Record<string, number>) => (x ? Object.values(x).reduce((a, b) => a + b, 0) : 0);
+  return (
+    <div className="compared">
+      <h3>What we compare</h3>
+      <p>This project comes with two descriptions of the same mathematics, written by different people for different readers:</p>
+      <div className="compare2">
+        <div className="docbox">
+          <strong>The Lean code</strong>
+          <p className="def">
+            The formal proof, written mostly by an AI (Gauss). Lean has checked every step, so it is correct, but it is
+            long and hard to read. From it we produce a plain-English <em>summary</em> of every result.
+          </p>
+        </div>
+        <div className="docbox">
+          <strong>The blueprint</strong>{" "}
+          <a href={r.blueprint_url} target="_blank" rel="noreferrer">
+            open it ↗
+          </a>
+          <p className="def">
+            The plan the mathematicians wrote first, in ordinary maths notation, like a paper: every lemma stated and
+            proved by hand, in the order the proof needs them. Each entry is tagged with the name of the Lean result
+            meant to formalise it ({r.blueprint_entries?.toLocaleString()} tagged here).
+          </p>
+        </div>
+      </div>
+      <p>
+        <strong>Lean statement vs blueprint statement.</strong> For each of the {total.toLocaleString()} tagged results,
+        an AI judge reads the Lean statement and the blueprint's statement of the same result and says whether they
+        claim the same thing. This finds places where the code proves something other than what the plan says.
+      </p>
+      <ul className="verdicts">
+        {Object.entries(d)
+          .sort((a, b) => b[1] - a[1])
+          .map(([k, v]) => (
+            <li key={k}>
+              <strong>{v}</strong> {VERDICT[k] ?? k}
+            </li>
+          ))}
+      </ul>
+      {decoy && planted && (
+        <p className="def">
+          Controls: shown a Lean statement with the blueprint entry of a <em>different</em> result, the judge said "not the
+          same" {notSame(decoy)} times out of {sum(decoy)}. Shown a Lean statement we had altered on purpose, it said
+          "not the same" {notSame(planted)} out of {sum(planted)}, so about 1 real difference in {Math.round(sum(planted) / Math.max(1, sum(planted) - notSame(planted)))} goes
+          unnoticed. Three of the flagged differences were checked by hand and were real.
+        </p>
+      )}
+      <p className="def">
+        Separately, our English summaries were checked against the blueprint as an answer key: for 15 sampled results,
+        12 said the same thing as the blueprint and the other 3 turned out to be places where the Lean code itself
+        differs from the plan.
+      </p>
+    </div>
+  );
+}
+
 // The words this page uses, defined once. Shown on the report card and on
 // the "How we check" page.
 export function Glossary() {
@@ -174,7 +244,11 @@ export function Glossary() {
         <dd>
           A document the mathematicians wrote in ordinary maths notation before the Lean code existed: the plan of the
           proof, result by result. Each Lean result is tagged with the blueprint entry it is meant to formalise. Only
-          some projects have one (Strong PNT does).
+          some projects have one; Strong PNT's is at{" "}
+          <a href="https://math-inc.github.io/strongpnt/blueprint/" target="_blank" rel="noreferrer">
+            math-inc.github.io/strongpnt/blueprint
+          </a>
+          .
         </dd>
         <dt>Summary</dt>
         <dd>
@@ -282,6 +356,7 @@ function ReportCard({ r, byId }: { r: Report; byId: Map<string, Decl> }) {
           <p className="def">Written by an AI. Lean cannot check English, so they are tested instead (below).</p>
         </div>
       </div>
+      {r.blueprint_url && <Compared r={r} />}
       {r.surprise && (
         <div className="surprise">
           <p>
@@ -290,7 +365,16 @@ function ReportCard({ r, byId }: { r: Report; byId: Map<string, Decl> }) {
           {sd?.blueprint?.statement && (
             <div className="compare2">
               <div>
-                <div className="muted">The blueprint (the mathematicians' plan) says:</div>
+                <div className="muted">
+                  The blueprint (the mathematicians' plan) says
+                  {sd.blueprint.url && (
+                    <>
+                      {" "}
+                      (<a href={sd.blueprint.url} target="_blank" rel="noreferrer">open this entry in the blueprint ↗</a>)
+                    </>
+                  )}
+                  :
+                </div>
                 <div className="bp">
                   <TeX text={sd.blueprint.statement} />
                 </div>
