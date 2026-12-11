@@ -13,9 +13,18 @@ const DELIMITED = /(\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\
 const LEAN_NAME = /^[A-Za-z][\w']*(?:[._][A-Za-z][\w']{2,})+$/;
 const LATEX_CMD = /\\[a-zA-Z]+/;
 
+// Shorthands used by the projects' blueprints (Strong PNT's macros file).
+const MACROS: Record<string, string> = {
+  "\\C": "\\mathbb{C}", "\\R": "\\mathbb{R}", "\\Q": "\\mathbb{Q}", "\\Z": "\\mathbb{Z}",
+  "\\N": "\\mathbb{N}", "\\F": "\\mathbb{F}", "\\E": "\\mathbb{E}", "\\T": "\\mathbb{T}",
+  "\\D": "\\mathbb{D}", "\\Cx": "\\mathbb{C}", "\\1": "\\mathbf{1}", "\\eps": "\\varepsilon",
+  "\\re": "\\operatorname{Re}", "\\im": "\\operatorname{Im}", "\\rad": "\\operatorname{rad}",
+  "\\diag": "\\operatorname{diag}", "\\Arg": "\\operatorname{Arg}",
+};
+
 function render(tex: string, display = false): string | null {
   try {
-    return katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: "ignore" });
+    return katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: "ignore", macros: { ...MACROS } });
   } catch {
     return null;
   }
