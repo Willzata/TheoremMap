@@ -69,7 +69,7 @@ checked in a browser.
 - ✅ Map layout wraps long rows (Strong PNT was 105,000 px wide); zoom no
   longer re-renders every frame †
 - ❌ Details as tabs (Intuition / Diff / Ask)
-- ❌ "Export a GitHub pull request" button for compressed proofs
+- ✅ Download the compressed proof (zip in the project's own layout, with diffs, checks and a README) and a copy button on every compressed proof · ❌ open a pull request from it
 - ❌ "Ask this lemma": chat limited to the declaration and its dependencies
 
 ## Targets
@@ -135,6 +135,8 @@ Bugs and loose ends
    from their Lean names without AI, or merge groups under 10 into "Other".
 9. ❌ Map tab: confirm the topic/results levels and zoom work for a person.
 10. ❌ One check in a real browser of every item above before calling it done.
+
+11. ✅ "What we found": plain-English findings on each proof's page, from verified results (targets.json)
 
 ## Core mathematics roadmap
 

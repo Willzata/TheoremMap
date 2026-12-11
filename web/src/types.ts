@@ -42,6 +42,8 @@ export interface Report {
   blueprint_entries?: number;
   drift?: Record<string, number>;
   drift_controls?: Record<string, Record<string, number>>;
+  findings?: { title: string; text: string; decl?: string }[];
+  export?: { zip: string; files: string[]; note: string; bytes: number } | null;
   topic_flow?: {
     nodes: { id: number; layer: number; x: number; y: number; needed: number; main: boolean }[];
     edges: { from: number; to: number; weight: number; bridges: string[] }[];

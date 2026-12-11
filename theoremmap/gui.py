@@ -159,6 +159,11 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
             node["cluster"] = cl["of"].get(node["id"])
     if cl:
         report["topic_flow"] = topic_flow(r, cl, root)
+    report["findings"] = meta.get("findings", [])
+    if meta.get("export"):
+        from .export import build as build_export
+        report["export"] = build_export(out_dir, stem, meta["export"],
+                                        Path(__file__).resolve().parent.parent / "web" / "public" / "exports")
     return {"name": stem, "root": root, "story": story, "report": report,
             "clusters": cl["clusters"] if cl else [], "nodes": nodes}
 

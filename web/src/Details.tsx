@@ -37,6 +37,15 @@ export function ProofCompare({
         <button className={showNew ? "on" : ""} onClick={() => setShowNew(true)}>
           {after}
         </button>
+        {showNew && (
+          <button
+            className="copy"
+            onClick={() => navigator.clipboard.writeText(withProof(source, proof))}
+            title="copy the whole shortened declaration, ready to paste into the Lean file"
+          >
+            copy
+          </button>
+        )}
         {note && <span className="muted">{note}</span>}
       </div>
       {!showNew ? (

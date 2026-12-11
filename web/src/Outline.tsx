@@ -461,6 +461,44 @@ function ReportCard({ r, byId, onChecks }: { r: Report; byId: Map<string, Decl>;
         )}
         <a onClick={onChecks}>how we check →</a>
       </div>
+      {r.export && (
+        <div className="export">
+          <a className="download" href={"/" + r.export.zip} download>
+            ⬇ Download the compressed proof (.zip, {Math.round(r.export.bytes / 1024)} KB)
+          </a>
+          <span className="def">
+            {r.export.note} {r.export.files.length} Lean file{r.export.files.length === 1 ? "" : "s"}, laid out like the
+            original project, with diffs and a README.
+          </span>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// "What we found": a few plain-English findings per proof, from verified results.
+function Findings({ r, reveal }: { r: Report; reveal: (id: string) => void }) {
+  if (!r.findings?.length) return null;
+  return (
+    <section className="findings">
+      <h2>What we found</h2>
+      <div className="finding-grid">
+        {r.findings.map((f) => (
+          <div className="finding" key={f.title}>
+            <h3>
+              <TeX text={f.title} />
+            </h3>
+            <p>
+              <TeX text={f.text} />
+            </p>
+            {f.decl && (
+              <a onClick={() => reveal(f.decl!)} className="def">
+                see <code>{f.decl}</code> →
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -615,6 +653,7 @@ export default function Outline({
     <div className="outline wide">
       <Intro bundle={bundle} />
       {bundle.report && <ReportCard r={bundle.report} byId={byId} onChecks={onChecks} />}
+      {bundle.report && <Findings r={bundle.report} reveal={reveal} />}
 
       <section className="story">
         {searchBox}

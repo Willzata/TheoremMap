@@ -3,7 +3,30 @@
     "title": "Erdős problem #1051",
     "by": "Seed-Prover 1.5 (ByteDance)",
     "written_by": "AI",
-    "surprise": "8 pairs of lemmas prove exactly the same statement twice."
+    "surprise": "8 pairs of lemmas prove exactly the same statement twice.",
+    "findings": [
+      {
+        "title": "Most of each long proof can go",
+        "text": "20 of the 21 proofs targeted (the long ones and the duplicates) were rewritten, from 978 lines to 224. Deleting 10 declarations nothing used and merging duplicate lemmas takes the file from 2,989 to 2,166 lines."
+      },
+      {
+        "title": "A subtlety hidden in the statement",
+        "text": "The theorem assumes $\\liminf a_n^{1/2^n} > 1$. In Lean the lower limit of a sequence that goes to infinity is 0, so sequences growing faster than doubly exponentially are excluded by that hypothesis, even though the result is true for them too. The AI summary of the main theorem noticed this.",
+        "decl": "erdos_1051_irrational"
+      },
+      {
+        "title": "The argument is the classic proof that e is irrational",
+        "text": "Assume the sum is a fraction $P/Q$; multiply by a large product so everything becomes a whole number except a tiny tail; the tail must then be a positive whole number smaller than 1, which is impossible. The walkthrough above shows where each step lives."
+      }
+    ],
+    "export": {
+      "dir": "erdos1051-compress",
+      "only": [
+        "Erdos1051.Main.pruned"
+      ],
+      "note": "Compressed and pruned Erdos1051/Main.lean; whole-file check passed.",
+      "repo": "https://github.com/ByteDance-Seed/Seed-Prover/tree/main/SeedProver-1.5"
+    }
   },
   "strongpnt": {
     "title": "Strong Prime Number Theorem",
@@ -18,24 +41,92 @@
       "PNT3_RiemannZeta.tex": "riemann_zeta.html",
       "PNT4_ZeroFreeRegion.tex": "zero_free_region.html",
       "PNT5_Strong.tex": "strong_pnt.html"
+    },
+    "findings": [
+      {
+        "title": "The code and its plan disagree more often than you would think",
+        "text": "Of 616 results tagged with a blueprint entry, an AI judge found 117 whose Lean statement differs from the blueprint: 55 prove more than planned, 38 prove less, 24 say something else. The three we checked by hand were all real differences.",
+        "decl": "lem_Z2bound"
+      },
+      {
+        "title": "A third of the project was not needed",
+        "text": "327 declarations are never used by the main theorem and 26 lemmas prove a statement that was already proved elsewhere. Removing them, and shortening 143 proofs, takes the project from 28,407 to 17,041 lines (−40%). The result was rebuilt and passed an independent checker."
+      },
+      {
+        "title": "The AI's proofs are long-winded, not wrong",
+        "text": "Deleting proof steps one at a time removes almost nothing: the steps are each needed. The length comes from taking the long way round (40 lines of manual inequalities where one tactic or library lemma does the job). Per proof, rewriting cut a median of 65%, against 18% for proofs written by people (PrimeNumberTheoremAnd)."
+      },
+      {
+        "title": "The proof is a set of islands joined by a few bridges",
+        "text": "Only 95 of 1,874 dependency links cross between topics. Each topic is nearly self-contained and passes its result on through one or two key lemmas; the topic map on the Map tab labels them. About half of the 1,129 results are general complex analysis (Cauchy's formula, factorising out zeros, the maximum modulus principle) rather than number theory."
+      }
+    ],
+    "export": {
+      "dir": "strongpnt-pruned3",
+      "note": "Final compressed Strong PNT: every change through all seven checks, the whole project rebuilt, lean4checker passes.",
+      "repo": "https://github.com/math-inc/strongpnt"
     }
   },
   "imo2025": {
     "title": "IMO 2025, problems 1, 3, 4 and 5",
     "by": "Seed-Prover (ByteDance)",
     "written_by": "AI",
-    "surprise": "46 of its 234 results restate something already proved elsewhere in the same files."
+    "surprise": "46 of its 234 results restate something already proved elsewhere in the same files.",
+    "findings": [
+      {
+        "title": "The most compressible proofs we have seen",
+        "text": "99 of the 103 long or duplicated proofs were rewritten; those proofs went from 7,487 lines to 1,216 (−84%). The median proof lost 83% of its lines."
+      },
+      {
+        "title": "The same fact, proved again and again",
+        "text": "46 of the 234 results prove a statement that is already proved elsewhere in the same files. Merging them, and removing 10 results nothing uses, takes the files from 11,028 to 10,674 lines before any rewriting."
+      }
+    ],
+    "export": {
+      "dir": "imo2025-pruned",
+      "note": "Duplicates merged and unused results removed (no AI rewrites merged yet).",
+      "repo": "https://github.com/ByteDance-Seed/Seed-Prover/tree/main/SeedProver/imo2025"
+    }
   },
   "pntplus": {
     "title": "PrimeNumberTheoremAnd",
     "by": "Alex Kontorovich, Terence Tao and contributors",
     "written_by": "people",
-    "surprise": "Written by people: the same compressor cuts only 18% from its longest proofs, against 65–83% for AI-written ones."
+    "surprise": "Written by people: the same compressor cuts only 18% from its longest proofs, against 65–83% for AI-written ones.",
+    "findings": [
+      {
+        "title": "Proofs written by people compress far less",
+        "text": "On its 40 longest proofs, the same rewriting cut a median of 18%, against 65–83% for the AI-written projects. 34 of the 40 rewrites passed every check."
+      },
+      {
+        "title": "Still a work in progress",
+        "text": "9 results are left unproved (sorry) and 7 more depend on them. 552 results rest on native_decide (directly or through lemmas they use), which trusts compiled code rather than Lean's kernel; it enters through tables of numerical bounds on logarithms and exponentials."
+      }
+    ],
+    "export": {
+      "dir": "pntplus-compress",
+      "note": "Sample: rewrites of the 40 longest proofs, each file checked whole.",
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    }
   },
   "rh": {
     "title": "Riemann Hypothesis (top 5,000 of about 800,000 results)",
     "by": "Levent Alpöge (release)",
     "written_by": "see release notes",
-    "surprise": "A structure called \"open literature statements\", whose fields are named after published theorems, assumes nothing: two of its fields are filled with the same internal statement."
+    "surprise": "A structure called \"open literature statements\", whose fields are named after published theorems, assumes nothing: two of its fields are filled with the same internal statement.",
+    "findings": [
+      {
+        "title": "Bigger than all of Mathlib",
+        "text": "The release has about 805,000 declarations of its own (Mathlib, the whole standard library of formal mathematics, has 771,000). Every one of the five main theorems uses only the three standard axioms."
+      },
+      {
+        "title": "A quarter of the code is not needed",
+        "text": "About 307,000 of the 1.05 million declarations in the source are not used by any of the five main theorems (matched by name, so approximate)."
+      },
+      {
+        "title": "Names that promise more than they hold",
+        "text": "10 definitions on the path to the main theorems are simply True, including one used for a field named after a published theorem. A structure called \"open literature statements\" assumes nothing from the literature: two of its three fields are filled with the same internal statement."
+      }
+    ]
   }
 }

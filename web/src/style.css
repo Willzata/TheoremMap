@@ -134,3 +134,11 @@ pre.proof, .example pre { overflow-y: scroll; }
 .topicbox.unused { border-style: dashed; }
 .topic-flag { font-size: 10px; font-weight: 600; color: #1a5fb4; text-transform: uppercase; letter-spacing: 0.03em; }
 .topicbox.unused .topic-flag { color: #777; }
+.export { margin-top: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.download { background: #1a5fb4; color: #fff !important; padding: 5px 12px; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 13px; }
+.findings h2 { margin: 18px 0 8px; }
+.finding-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.finding { background: #fff; border: 1px solid #ddd; border-left: 4px solid #1a5fb4; border-radius: 6px; padding: 4px 14px 10px; }
+.finding h3 { font-size: 14px; margin: 8px 0 4px; }
+.finding p { font-size: 13px; margin: 0 0 6px; }
+.proof-bar .copy { font-size: 11px; }
