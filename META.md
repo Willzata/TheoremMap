@@ -19,7 +19,16 @@ judgement is labelled as a pointer, not a finding.
    the same theorem? (The question behind "does AI see something we do
    not": answered only with evidence of different routes, never asserted.)
 
-## Prior work to read first
+## Prior work (read; see learn/09-prior-work.md)
+
+Lean Census already reports proof length, inline claims, tactic steps,
+fan-in, instances and private declarations for AI against human libraries,
+without controlling for subject and without matched pairs. TheoremMap's
+own contributions are: measured redundancy (gated compression), matched
+pairs of the same theorem, plan against code, what carries a proof
+(dominators, concept lenses), and the reliability of AI explanations.
+
+### Original notes
 
 - **Lean Census** (arXiv 2611.28430, github.com/project-numina/lean-census):
   "a distributional analysis of AI-generated Lean code" against Mathlib and
@@ -87,7 +96,7 @@ built yet. Sizes are approximate.
 | Duplication | share of theorems whose statement is proved more than once (exact printed statement) | ✅ |
 | Unused share | declarations the main results do not need | ✅ |
 | Re-proving the library | share of lemmas whose statement already exists in Mathlib (type match, then `exact?`) | ❌ |
-| Tactic profile | share of automation (`simp`, `linarith`, `omega`, `aesop`, ...) vs manual steps per proof line | ❌ |
+| Tactic profile | share of automation (`simp`, `linarith`, `omega`, `aesop`, ...) vs manual steps per proof line | ❌ (Lean Census covers related statistics; compute only for comparison) |
 | Shape | depth, share of links crossing topics (islands and bridges), fan-in of key lemmas | ✅ partly |
 | Plan vs code | blueprint drift with its two controls, where a blueprint exists | ✅ Strong PNT |
 | Concepts | share of the main result resting on each concept lens, with judged precision | ✅ RH |
