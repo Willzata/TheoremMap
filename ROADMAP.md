@@ -140,24 +140,57 @@ Bugs and loose ends
 
 ## Core mathematics roadmap
 
-In order. Strong PNT is finished: 28,407 → 17,041 lines, every change
-through the seven gates, project rebuilt, lean4checker passes in quick and
-from-scratch modes.
+Direction (2026-12-11): TheoremMap becomes a meta-analysis of AI-written
+formal proofs. RH is done first, to show the tools handle any proof; then
+as many AI proofs as possible, each with a human-written baseline, and
+analysis across all of them.
 
-1. 🔄 RH, setup (started 2026-12-11 11:54)
-   - 🔄 read lsernau/grh-lean (reported 112,827-line condensed RH)
-   - 🔄 build the RH project locally (Mathlib cache plus several days of
-     building, with retries and sleep prevention)
-   - re-extract RH from the build: exact statements and lines instead of
-     the source-text index, and a real answer to "not used elsewhere is
-     not unused" (2611.37167)
-2. ❌ RH, compression with the Strong PNT primitives: duplicate merge and
-   prune first (no model), then whole-proof and step-by-step rewrites on
-   the longest proofs, then lean4checker on the result
-3. ❌ RH, explanation: cheaper summaries (Sonnet or Haiku for routine
-   results, templates for structure fields and one-line wrappers), finish
-   the top 5,000 then go deeper; walkthrough, topics, evals with the
-   second judge
+### 1. RH on the platform (neutral framing: what the code does, not "RH is proved")
+
+- ✅ Original release (17M lines): whole-proof audit from the export
+- 🔄 Original release: top 5,000 summaries (4,700 done), walkthrough, topics, evals
+- 🔄 The 76k-line rewrite `lsernau/grh-lean` (grh-compact, Lean 4.35):
+  build here, then the full pipeline: extract, audit, compress, summaries,
+  walkthrough, topics, evals, lean4checker, export
+- ❌ Release vs rewrite: which results of the original survive, what
+  replaced them; link out to nasqret.github.io/riemann-rev and the
+  rewrite's README for the mathematics
+- ⏹ Multi-day build of the release: stopped; not needed for the above
+
+### 2. Corpus: as many AI-written proofs as possible, each with a human baseline
+
+Candidates (to check for public Lean source and buildable versions):
+- AI: Seed-Prover (IMO 2025 ✅, Erdős ✅, imo_all, miniCTX-v2, PutnamBench),
+  Delta-Prover, AlphaProof (IMO 2024), Aristotle (Harmonic, IMO 2025),
+  Gauss (Strong PNT ✅, other Math Inc releases), DeepSeek-Prover /
+  Kimina / Goedel-Prover outputs, the RH release and rewrite
+- Human: PrimeNumberTheoremAnd ✅, Mathlib itself, FLT, Carleson, sphere
+  packing, Compfiles (human IMO solutions, the direct match for AI IMO proofs)
+
+### 3. Meta-analysis: what is different about proofs written by AI
+
+Measured the same way on every project, AI against human, with intervals:
+- compressibility per proof (whole rewrite, step deletion, pruning)
+- duplication: the same statement proved more than once
+- re-proving the library: lemmas whose statement already exists in Mathlib
+- tactic profile: which tactics each writes (automation vs manual steps)
+- shape of the dependency graph: islands and bridges, depth, how much is unused
+- plan vs code: blueprint drift where a blueprint exists
+- unusual routes: where an AI proof's decomposition differs from the human
+  proof of the same theorem (IMO: AI vs Compfiles), and any AI-made general
+  lemmas worth upstreaming
+
+Open question to test, not assume: do AI proofs show any pattern that
+suggests a different "understanding" of mathematics, rather than a
+different style? Claims only where the measurement supports them.
+
+### 4. Remaining items from before
+
+Strong PNT is finished: 28,407 → 17,041 lines, every change through the
+seven gates, project rebuilt, lean4checker passes in quick and
+from-scratch modes. (The earlier RH plan, a multi-day build of the release
+and compression of it, is replaced by section 1.)
+
 4. ❌ IMO 2025: finish the last 4 targets, prune again, a same-basis token
    number to compare with ProofOptimizer's 49%, summaries
 5. ❌ Stronger checks on summaries: back-translation (summary → Lean
