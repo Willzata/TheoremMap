@@ -1,0 +1,14 @@
+{
+  "arakelov": {
+    "title": "Integers as a curve (Arakelov geometry)",
+    "question": "Does this result use the idea of treating the integers (or a number field) like a curve, with the real absolute value as an extra point: heights, the product formula over all places, metrized (Hermitian) line bundles, arithmetic degrees or arithmetic intersection numbers, Chow forms, or an arithmetic Hilbert-Samuel theorem?",
+    "names": "(?<!One)(?<!one)[Hh]eight(?!One)|[Pp]roduct_?[Ff]ormula|[Aa]rakelov|[Mm]etri[sz]ed|FubiniStudy|[Aa]rith(metic)?(Inter|Deg|Kleiman|HilbertSamuel)|arithDeg|ChowForm|ChowHeight|HilbertSamuel",
+    "summaries": "\\bheights?\\b|product formula|Arakelov|metri[sz]ed (line )?bundle|Hermitian (line bundle|metric)|Fubini.Study|arithmetic (degree|intersection|Hilbert|volume)|Chow form|Hilbert.Samuel"
+  },
+  "contour": {
+    "title": "Contour integration and complex analysis on discs",
+    "question": "Does this result use complex analysis on discs or contours: Cauchy's integral formula, contour or circle integrals, the maximum modulus principle, Jensen's formula, or Borel-Caratheodory type bounds?",
+    "names": "[Cc]auchy|[Cc]ontour|circleIntegral|[Mm]ax(imum)?[Mm]odulus|[Jj]ensen|[Bb]orel|[Cc]aratheodory",
+    "summaries": "Cauchy('s)? (integral )?formula|contour|circle integral|maximum modulus|Jensen|Borel.Carath"
+  }
+}

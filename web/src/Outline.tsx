@@ -461,6 +461,19 @@ function ReportCard({ r, byId, onChecks }: { r: Report; byId: Map<string, Decl>;
         )}
         <a onClick={onChecks}>how we check →</a>
       </div>
+      {r.lenses && r.lenses.length > 0 && (
+        <div className="lenses">
+          {r.lenses.map((l) => (
+            <div key={l.key} className="def">
+              <strong>Concept: {l.concept}.</strong> {l.count.toLocaleString()} results
+              {l.nearest_to_main != null && `, the nearest ${l.nearest_to_main} steps from the main result`};{" "}
+              {Math.round(100 * l.share_of_main_resting_on_it)}% of what the main result uses rests on them. A judge found{" "}
+              {l.precision.yes}/{l.precision.n} of a sample use the idea directly (the rest are supporting lemmas around it).
+              Highlight them on the Map tab.
+            </div>
+          ))}
+        </div>
+      )}
       {r.export && (
         <div className="export">
           <a className="download" href={"/" + r.export.zip} download>

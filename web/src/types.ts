@@ -30,6 +30,7 @@ export interface Decl {
   routine: boolean;
   cluster?: number | null;
   checks_ok?: boolean;
+  lenses?: string[];
 }
 
 export interface Report {
@@ -43,6 +44,10 @@ export interface Report {
   drift?: Record<string, number>;
   drift_controls?: Record<string, Record<string, number>>;
   findings?: { title: string; text: string; decl?: string }[];
+  lenses?: {
+    key: string; concept: string; count: number; nearest_to_main: number | null;
+    share_of_main_resting_on_it: number; precision: { yes: number; n: number; interval: [number, number] };
+  }[];
   export?: { zip: string; files: string[]; note: string; bytes: number } | null;
   topic_flow?: {
     nodes: { id: number; layer: number; x: number; y: number; needed: number; main: boolean }[];

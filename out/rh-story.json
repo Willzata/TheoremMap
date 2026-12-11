@@ -1,28 +1,77 @@
 {
- "title": "How `riemannHypothesis` is obtained, and what the code shown does not establish",
- "overview": "The theorem `riemannHypothesis` contains no mathematical argument of its own. It restates the project theorem `rhOfAll`, whose statement is exactly `RiemannHypothesis`. No intermediate results were supplied, so the code shown here does not determine whether the Riemann Hypothesis has actually been proved.",
+ "title": "How the Riemann Hypothesis statement is reached through a chain of conditional results on Dirichlet L-functions",
+ "overview": "The main theorem copies a project theorem whose statement is exactly the Riemann Hypothesis. The given results supply this route: an existence statement for Galois representations attached to automorphic representations, together with a local Langlands map, is fed into a chain that concludes no Dirichlet L-function vanishes when $\\operatorname{Re}(s) > \\tfrac12$. Specializing to the zeta function and applying the functional equation then gives the Riemann Hypothesis. Almost every link only wires earlier results together, so the mathematical weight sits in a few inputs whose own proofs are not shown here.",
  "steps": [
   {
    "names": [
-    "riemannHypothesis"
+    "UpperTheory.GalStar.Row0b"
    ],
-   "text": "The statement says: if $\\zeta(s) = 0$, $s$ is not one of the trivial zeros $-2, -4, -6, \\dots$ (written $s = -2(n+1)$), and $s \\neq 1$, then $\\operatorname{Re}(s) = \\tfrac{1}{2}$. The condition $s \\neq 1$ is there because $\\zeta$ has a pole at $1$ and the formal library assigns it some value there. Apart from that, this is the standard Riemann Hypothesis: every nontrivial zero lies on the critical line."
+   "text": "This definition names the key existence statement. For every CM field $E$, every regular algebraic, polarized cuspidal automorphic representation of $\\mathrm{GL}_a$ over $E$ is required to have an attached $a$-dimensional $\\ell$-adic Galois representation satisfying a list of properties $\\mathrm{PropsB}$. It takes a parameter that decides which local Langlands-type maps count for local compatibility, so how strong it is depends on that choice. In particular, if the parameter accepts no maps, the local-compatibility clause is vacuous."
+  },
+  {
+   "names": [
+    "UpperTheory.Zero.LLC.recTExists"
+   ],
+   "text": "This theorem supplies a local Langlands map. For every number field $E$ and every prime $w$, it gives a rule $rc$ sending irreducible smooth representations of $\\mathrm{GL}_n(E_w)$ to Weil–Deligne representations, together with a local Artin map, satisfying the project's list of laws $\\mathrm{LawsT}$. It is built by defining the rule on cuspidal representations and extending it over segments. Several of the laws are only required for representations the project calls 'good'."
+  },
+  {
+   "names": [
+    "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter"
+   ],
+   "text": "This theorem asserts $\\mathrm{Row0b}(\\mathrm{rec}_T)$, the existence statement with local compatibility measured by $\\mathrm{rec}_T$. Its proof is one line: a conditional theorem derives it from a lifting property $\\mathrm{TLiftK}$, and the project theorem $\\mathtt{tLiftK}$ supplies that property. According to its summary, $\\mathrm{TLiftK}$ is called an unproved hypothesis elsewhere, and how $\\mathtt{tLiftK}$ is proved is not shown."
+  },
+  {
+   "names": [
+    "UpperTheory.One.vwin_of_row"
+   ],
+   "text": "From $\\mathrm{Row0b}$ with the parameter $\\mathrm{IsRecT}$, this result derives $\\mathrm{VWin}$: every primitive Dirichlet character has the window property $\\mathrm{VWinAt}(\\chi, 401)$. It applies a lemma that needs three inputs. The hypothesis supplies two of them, and the third is the project theorem $\\mathtt{baseChangeN}$, whose proof is not shown."
+  },
+  {
+   "names": [
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+    "UpperTheory.EveryCharacter"
+   ],
+   "text": "$\\mathrm{EveryCharacter}$ is the target proposition. It says that for every Dirichlet character $\\chi$ and every $s$ with $\\operatorname{Re}(s) > \\tfrac12$, we have $L(\\chi, s) \\neq 0$, except at $s = 1$ for the trivial character. The literature theorem proves $\\mathrm{EveryCharacter}$ from a three-part bundle of 'open literature' statements together with $\\mathrm{VWin}$. Its summary says the only real assumptions are $\\mathrm{RecTExists}$, possibly $\\mathrm{Row}$, and $\\mathrm{VWin}$, with the remaining inputs coming from unconditional project theorems."
+  },
+  {
+   "names": [
+    "UpperTheory.FinalTheorems.everyCharacter_of_row"
+   ],
+   "text": "This theorem joins the previous pieces. Starting from $\\mathrm{Row0b}$ with $\\mathrm{IsRecT}$, it fills the literature bundle with that hypothesis in the first and third slots and with $\\mathtt{recTExists}$ in the second slot. It obtains $\\mathrm{VWin}$ from the hypothesis via $\\mathtt{vwin\\_of\\_row}$ and passes both to the literature theorem. The output is $\\mathrm{EveryCharacter}$, still conditional on $\\mathrm{Row0b}$."
+  },
+  {
+   "names": [
+    "UpperTheory.FinalTheorems.everyCharacter",
+    "allChi"
+   ],
+   "text": "Removing the hypothesis: $\\mathtt{everyCharacter}$ applies $\\mathtt{everyCharacter\\_of\\_row}$ to $\\mathtt{galoisLocalGlobalStrong\\_recParameter}$. This type-checks because $\\mathrm{rec}_T$ is definitionally the predicate $\\mathrm{IsRecT}$. The result is $\\mathrm{EveryCharacter}$ with no stated assumptions, and $\\mathtt{allChi}$ is the same theorem under a new name."
+  },
+  {
+   "names": [
+    "Formalism.VW.rh_of_right"
+   ],
+   "text": "Taking modulus $N = 1$ in $\\mathrm{EveryCharacter}$ makes $\\chi$ trivial and $L(\\chi, s) = \\zeta(s)$. So $\\zeta(s) \\neq 0$ whenever $\\operatorname{Re}(s) > \\tfrac12$ and $s \\neq 1$, which is exactly the hypothesis of this lemma. The lemma takes a non-trivial zero $s \\neq 1$ and splits into three cases. If $\\operatorname{Re}(s) > \\tfrac12$, the hypothesis applies directly. If $\\operatorname{Re}(s) < \\tfrac12$, the functional equation writes $\\zeta(s)$ as a product of nonzero factors that includes $\\zeta(1-s)$, which contradicts $\\zeta(s) = 0$. The remaining case is $\\operatorname{Re}(s) = \\tfrac12$."
   },
   {
    "names": [
     "riemannHypothesis"
    ],
-   "text": "The proof takes the existing project theorem `rhOfAll` and reuses it, since its statement is already `RiemannHypothesis`. This step only gives an existing result a new name. It adds no mathematical content, and the walkthrough has nothing further to explain."
-  },
-  {
-   "names": [
-    "riemannHypothesis"
-   ],
-   "text": "Lean accepting this file shows that `rhOfAll` exists and has the right type. It does not show that `rhOfAll` was proved from standard axioms. The Riemann Hypothesis is a famous open problem, so a formal proof of it should be treated with suspicion until checked. The likely explanations are a `sorry`, an added axiom, or a definition of `RiemannHypothesis` or of $\\zeta$ that differs from the standard one somewhere below `rhOfAll`. To find out, run `#print axioms riemannHypothesis`; any result beyond `propext`, `Classical.choice`, and `Quot.sound` points to an unproved assumption. Also check that `RiemannHypothesis` and `riemannZeta` are the definitions from Mathlib."
+   "text": "The main theorem copies the project theorem $\\mathtt{rhOfAll}$, whose statement is exactly the Riemann Hypothesis. The proof of $\\mathtt{rhOfAll}$ is not among the given results. The results above supply the route $\\mathtt{allChi} \\to$ specialization to $N = 1$ $\\to \\mathtt{rh\\_of\\_right}$. Lean's kernel accepts the theorem, using only the axioms Classical.choice, Quot.sound and propext."
   }
  ],
  "root": "riemannHypothesis",
- "key_steps": [],
+ "key_steps": [
+  "Formalism.VW.rh_of_right",
+  "UpperTheory.EveryCharacter",
+  "UpperTheory.GalStar.Row0b",
+  "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter",
+  "UpperTheory.One.vwin_of_row",
+  "UpperTheory.Zero.LLC.recTExists",
+  "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+  "UpperTheory.FinalTheorems.everyCharacter_of_row",
+  "UpperTheory.FinalTheorems.everyCharacter",
+  "allChi"
+ ],
  "check": {
   "unknown names cited": [],
   "key steps never cited": [],

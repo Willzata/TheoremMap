@@ -144,6 +144,12 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--steps", type=int, default=8)
     st.add_argument("--model", default=None)
     st.add_argument("--dry-run", action="store_true", help="only print the chosen key steps")
+    ln = sub.add_parser("lens", help="where a named concept (concepts.json) sits in a proof")
+    ln.add_argument("graph", type=Path)
+    ln.add_argument("concept", help="key in concepts.json, e.g. arakelov")
+    ln.add_argument("--root", default=None)
+    ln.add_argument("--sample", type=int, default=20)
+    ln.add_argument("--model", default=None)
     sub.add_parser("usage", help="subscription usage (5-hour and 7-day windows) for each account")
     args = p.parse_args(argv)
 
@@ -183,6 +189,8 @@ def main(argv: list[str] | None = None) -> int:
         run_cluster(args)
     elif args.cmd == "story":
         run_story(args)
+    elif args.cmd == "lens":
+        run_lens(args)
     elif args.cmd == "usage":
         run_usage(args)
     return 0
@@ -622,3 +630,16 @@ def run_cluster(args) -> None:
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for c in out["clusters"]:
         print(f"{c['size']:5}  {c['title']}: {c['summary']}")
+
+
+def run_lens(args) -> None:
+    from .gui import default_root
+    from .lens import lens
+
+    concepts = json.loads((Path(__file__).resolve().parent.parent / "concepts.json").read_text())
+    r = audit(load_graph(args.graph))
+    cards = json.loads(summaries_path(args.graph).read_text()) if summaries_path(args.graph).exists() else {}
+    out = lens(r, cards, concepts[args.concept], args.root or default_root(r), args.sample, args.model)
+    path = args.graph.parent / f"{args.graph.stem}-lens-{args.concept}.json"
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if k != "members"}, indent=1))

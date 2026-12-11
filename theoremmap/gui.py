@@ -160,6 +160,16 @@ def bundle(r: Report, graph_path: Path, project: Path | None = None,
     if cl:
         report["topic_flow"] = topic_flow(r, cl, root)
     report["findings"] = meta.get("findings", [])
+    # concept lenses (theoremmap lens): membership per node, summary per concept
+    report["lenses"] = []
+    for f in sorted(out_dir.glob(f"{stem}-lens-*.json")):
+        key = f.stem.split("-lens-", 1)[1]
+        L = json.loads(f.read_text())
+        ms = set(L["members"])
+        for node in nodes:
+            if node["id"] in ms:
+                node.setdefault("lenses", []).append(key)
+        report["lenses"].append({"key": key, **{k: v for k, v in L.items() if k != "members"}})
     if meta.get("export"):
         from .export import build as build_export
         report["export"] = build_export(out_dir, stem, meta["export"],

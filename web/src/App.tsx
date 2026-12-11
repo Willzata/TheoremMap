@@ -20,7 +20,7 @@ import { TeX } from "./tex";
 
 const COLOR = { red: "#d64545", amber: "#d99a1e", green: "#3f9b5a" };
 
-type Highlight = "none" | "flagged" | "compressed" | "drift" | "summarised";
+type Highlight = "none" | "flagged" | "compressed" | "drift" | "summarised" | `lens:${string}`;
 
 function matches(d: Decl, h: Highlight): boolean {
   switch (h) {
@@ -34,6 +34,8 @@ function matches(d: Decl, h: Highlight): boolean {
       return !!d.drift && d.drift.verdict !== "same";
     case "summarised":
       return !!d.summary;
+    default:
+      return !!d.lenses?.includes(h.slice(5));
   }
 }
 
@@ -361,6 +363,11 @@ export default function App() {
             <option value="compressed">compressed</option>
             <option value="drift">blueprint drift</option>
             <option value="summarised">summarised</option>
+            {bundle?.report?.lenses?.map((l) => (
+              <option key={l.key} value={`lens:${l.key}`}>
+                concept: {l.concept} ({l.count})
+              </option>
+            ))}
           </select>
         </label>
         <label>

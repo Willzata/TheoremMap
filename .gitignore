@@ -10,6 +10,7 @@ out/*
 !out/*-clusters.json
 !out/*-evals.json
 !out/*-evals-*.json
+!out/*-lens-*.json
 !out/*-drift.json
 !out/*-gold.json
 !out/counterfeit*.json
