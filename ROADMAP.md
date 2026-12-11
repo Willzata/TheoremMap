@@ -169,6 +169,11 @@ Candidates (to check for public Lean source and buildable versions):
 
 ### 3. Meta-analysis: what is different about proofs written by AI
 
+Full plan and page design: META.md. Concept lens built (`theoremmap lens`,
+concepts.json); first result on RH: "integers as a curve" carries 32% of
+what riemannHypothesis uses, nearest 6 steps away.
+
+
 Measured the same way on every project, AI against human, with intervals:
 - compressibility per proof (whole rewrite, step deletion, pruning)
 - duplication: the same statement proved more than once
