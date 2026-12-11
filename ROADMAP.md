@@ -144,9 +144,9 @@ In order. Strong PNT is finished: 28,407 → 17,041 lines, every change
 through the seven gates, project rebuilt, lean4checker passes in quick and
 from-scratch modes.
 
-1. ❌ RH, setup
-   - read lsernau/grh-lean (reported 112,827-line condensed RH) first
-   - build the RH project locally (Mathlib cache plus several days of
+1. 🔄 RH, setup (started 2026-12-11 11:54)
+   - 🔄 read lsernau/grh-lean (reported 112,827-line condensed RH)
+   - 🔄 build the RH project locally (Mathlib cache plus several days of
      building, with retries and sleep prevention)
    - re-extract RH from the build: exact statements and lines instead of
      the source-text index, and a real answer to "not used elsewhere is
