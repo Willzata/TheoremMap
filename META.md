@@ -19,13 +19,64 @@ judgement is labelled as a pointer, not a finding.
    the same theorem? (The question behind "does AI see something we do
    not": answered only with evidence of different routes, never asserted.)
 
-## Corpus
+## Prior work to read first
 
-See the "Corpus" section of ROADMAP.md (filled from the inventory). Each
-project records: who wrote it (AI system or people), size, Lean/Mathlib
-version, how it was verified, and whether a human proof of the same
-statements exists. Pairs (AI and human proof of the same theorem, e.g.
-IMO problems vs Compfiles) are the strongest comparisons.
+- **Lean Census** (arXiv 2611.28430, github.com/project-numina/lean-census):
+  "a distributional analysis of AI-generated Lean code" against Mathlib and
+  human corpora, with pinned AI and human corpora (`corpora.toml`). This
+  overlaps question 1 (style). Read it before building the style metrics:
+  reuse its corpora, do not repeat its measurements, and focus on what it
+  does not do (gated compression, plan drift, matched pairs, concepts,
+  summary reliability).
+- **Pruned or Rewritten?** (arXiv 2611.38669): compares the three versions
+  of the RH proof; only 0.18% of the rewrite's declarations match the
+  original. Our RH release-vs-rewrite comparison would repeat it; cite it.
+
+## Corpus (inventory of 2026-12-11; about 60 public candidates)
+
+Verification below is each repo's own claim or a `sorry` grep; nothing is
+built yet. Sizes are approximate.
+
+**Batch 1: matched pairs, small, fast (start here)**
+- IMO 2024: AlphaProof P1, P2, P6 (Lean 4.10; 138 / 88 / 207 lines) vs
+  compfiles human solutions (Joseph Myers; 197 / 219 / 280 lines)
+- IMO 2025: Seed-Prover (have it) and Harmonic Aristotle
+  (harmonic-ai/IMO2025, Lean 4.20; P1 1,433, P3 433, P4 1,461, P5 728) vs
+  compfiles human solutions (P1 1,381, P3 563, P4 687, P5 616). Three
+  writers of the same four problems.
+- Putnam 2025: Seed-Prover 1.5 (11/12), AxiomProver (12/12), Numina agent
+  (12/12): AI against AI, no human Lean solutions exist
+- Sphere packing in dimensions 8 and 24: Math Inc Gauss (180k lines,
+  complete) vs the human project it started from (15k lines, incomplete)
+
+**Batch 2: matched corpora (statistics, not single proofs)**
+- miniCTX-v2 (Seed-Prover): about 545 AI proofs of lemmas whose human proofs
+  exist upstream (FLT, Carleson, ConNF, HepLean, Mathlib): the best-matched
+  large set
+- plby/lean-proofs (Erdős problems): about 574 entries with a provenance
+  label per entry (328 formal AI-only, 232 AI+human, 13 human-only)
+- compfiles itself: about 236 files have an AI in their `Authors:` header,
+  so AI and human solutions sit in one repo at one Lean version
+
+**Batch 3: substantial AI developments (single projects)**
+- Math Inc: RH for hyperelliptic curves (4k), Kakeya over finite fields
+  (315), ZkLinalg (2k), FrontierMath hypergraphs (7.5k), Erdős 1196 (4k)
+- Tao, Sendov's conjecture (30k, "essentially all Lean written by Claude
+  Opus 5"); Tao, Heegner-Stark
+- DeepMind AlphaProof Nexus results (45k lines; Erdős, OEIS, Stacks)
+- Project Numina, Kakeya in dimension 3 (905 files)
+- Axiom: Mordell, Weil, Dedekind zeta zero-free region; Stacks Project
+  (in-repo split: `StacksCore` human-reviewed, `StacksFrontier` AI)
+
+**Too big for this machine, or caveated**
+- Anthropic FLT (about 1 GB of Lean; 5.5 h build at 96 jobs, about 153 GB
+  RAM), Axiom CFSG (43M lines, about 24 h build): sample or skip
+- DeepMind Formal Papers (about 18k papers): "megatheorems" are private
+  axioms; audit per paper
+- Conditional results (OpenAI PrimeGaps186, Axiom ERH totally real fields):
+  analyse only as conditional
+- Not public: AlphaProof beyond IMO 2024, Seed-Prover PutnamBench and 1.5
+  IMO proofs, Aristotle Putnam, Goedel/BFS proof sets
 
 ## Metrics (one table row per project)
 

@@ -159,6 +159,12 @@ analysis across all of them.
 
 ### 2. Corpus: as many AI-written proofs as possible, each with a human baseline
 
+Inventory done (2026-12-11): about 60 public candidates, in batches, in
+META.md. Read Lean Census (arXiv 2611.28430) first: it already compares AI
+and human Lean code statistically.
+
+Superseded candidate list:
+
 Candidates (to check for public Lean source and buildable versions):
 - AI: Seed-Prover (IMO 2025 ✅, Erdős ✅, imo_all, miniCTX-v2, PutnamBench),
   Delta-Prover, AlphaProof (IMO 2024), Aristotle (Harmonic, IMO 2025),
