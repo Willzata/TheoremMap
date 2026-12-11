@@ -1,6 +1,9 @@
 import { TeX } from "./tex";
 export { TeX };
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
+
+// Who wrote the proofs of the current project ("AI" or "people"), for labels.
+export const AuthorContext = createContext<string | undefined>(undefined);
 import type { Decl } from "./types";
 import { lineDiff, withProof } from "./diff";
 
@@ -63,6 +66,8 @@ export function ProofCompare({
 }
 
 export function ProofView({ d }: { d: Decl }) {
+  const author = useContext(AuthorContext);
+  const kind = author === "people" ? "Proof" : "AI Proof";
   const c = d.compressed;
   if (!d.source) return null;
   if (!c?.proof) return <pre className="proof">{d.source}</pre>;
@@ -70,8 +75,8 @@ export function ProofView({ d }: { d: Decl }) {
     <ProofCompare
       source={d.source}
       proof={c.proof}
-      before={`As written (${c.old_lines} lines)`}
-      after={`Compressed (${c.new_lines} lines)`}
+      before={`Original ${kind} (${c.old_lines} lines)`}
+      after={`Compressed ${kind} (${c.new_lines} lines)`}
       note={`${c.source === "duplicate" ? "reuses an identical lemma" : "AI rewrite"}; Lean checked it proves the same statement with no new assumptions`}
     />
   );

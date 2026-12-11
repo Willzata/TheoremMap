@@ -12,7 +12,7 @@ import {
   type NodeProps,
 } from "@xyflow/react";
 import type { Bundle, Decl } from "./types";
-import Details from "./Details";
+import Details, { AuthorContext } from "./Details";
 import Outline from "./Outline";
 import Checks from "./Checks";
 import { TeX } from "./tex";
@@ -283,6 +283,7 @@ export default function App() {
   }, [bundle]);
 
   return (
+    <AuthorContext.Provider value={bundle?.report?.written_by}>
     <div className="app">
       <header>
         <strong>TheoremMap</strong>
@@ -441,5 +442,6 @@ export default function App() {
       </main>
       )}
     </div>
+    </AuthorContext.Provider>
   );
 }
