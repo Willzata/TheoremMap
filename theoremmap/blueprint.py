@@ -60,7 +60,7 @@ def gold_judge(card: dict, human: str, model: str | None) -> dict:
     reply = llm.ask(f"AI explanation:\n{expl}\n\nHuman blueprint statement:\n{human}", GOLD, model=model)
     for b in reversed(re.findall(r"```json\s*\n(.*?)```", reply, re.S)):
         try:
-            j = json.loads(b)
+            j = llm.loads(b)
             return {"verdict": j.get("verdict"), "discrepancies": j.get("discrepancies", "")}
         except json.JSONDecodeError:
             continue

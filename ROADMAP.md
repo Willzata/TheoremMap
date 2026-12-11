@@ -127,10 +127,10 @@ Three layers on the Outline page
    expand), result cards on the right.
 
 Bugs and loose ends
-7. 🔄 Topic descriptions: LaTeX written without `$` (`u \mapsto ...`,
+7. ✅ Topic descriptions: LaTeX written without `$` (`u \mapsto ...`,
    `e^(J(z))`) still shows raw. Re-name topics with the new `$...$` prompt,
    and widen the renderer's detection of bare LaTeX in prose.
-8. 🔄 "Group of 10", "Group of 5": these groups are declarations without
+8. ✅ "Group of 10", "Group of 5": these groups are declarations without
    summaries (off the main chain, mostly deleted by the prune). Name them
    from their Lean names without AI, or merge groups under 10 into "Other".
 9. ❌ Map tab: confirm the topic/results levels and zoom work for a person.

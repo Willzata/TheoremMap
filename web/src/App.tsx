@@ -10,6 +10,7 @@ import {
   type Edge,
   type Node,
   type NodeProps,
+  MarkerType,
 } from "@xyflow/react";
 import type { Bundle, Decl } from "./types";
 import Details, { AuthorContext } from "./Details";
@@ -78,11 +79,17 @@ function DeclBox({ data, selected }: NodeProps<DeclNode>) {
   );
 }
 
-type TopicNode = Node<{ title: string; size: number; id: number; summary: string }, "topic">;
+type TopicNode = Node<{ title: string; size: number; id: number; summary: string; main?: boolean; needed?: number; dim?: boolean }, "topic">;
 
 function TopicBox({ data }: NodeProps<TopicNode>) {
   return (
-    <div className="topicbox" style={{ background: topicColour(data.id) }} title="click to see the results in this topic">
+    <div
+      className={"topicbox" + (data.main ? " main" : "") + (data.needed === 0 ? " unused" : "")}
+      style={{ background: topicColour(data.id), opacity: data.dim ? 0.25 : 1 }}
+      title="click to see the results in this topic"
+    >
+      {data.main && <div className="topic-flag">contains the main result</div>}
+      {data.needed === 0 && <div className="topic-flag">not used by the main result</div>}
       <Handle type="target" position={Position.Top} />
       <div className="topic-title"><TeX text={data.title} /></div>
       <div className="topic-size">{data.size} results · click to open</div>
@@ -170,41 +177,46 @@ export default function App() {
 
   const topicView = level === "topics" && !focus && !!bundle?.clusters?.length;
 
+  // Topic map: layered with the main result's topic on top; arrows point from
+  // a topic to the topic that uses it ("feeds into") and carry the bridge
+  // lemma's name. Hovering a topic keeps only its own arrows.
+  const [hoverTopic, setHoverTopic] = useState<number | null>(null);
+  const flow2 = bundle?.report?.topic_flow;
   const topicNodes: TopicNode[] = useMemo(() => {
-    if (!bundle?.clusters?.length) return [];
-    // Grid, deepest topics (closest to the main result) first.
-    const depth = (id: number) => {
-      const ms = bundle.nodes.filter((d) => d.cluster === id);
-      return ms.reduce((a, d) => a + d.depth, 0) / Math.max(1, ms.length);
-    };
-    const ts = bundle.clusters.filter((t) => t.title !== "Other").sort((a, b) => depth(b.id) - depth(a.id));
-    const cols = Math.max(1, Math.ceil(Math.sqrt(ts.length * 1.6)));
-    return ts.map((t, i) => ({
-      id: `topic-${t.id}`,
-      type: "topic" as const,
-      position: { x: (i % cols) * 340, y: Math.floor(i / cols) * 230 },
-      data: { title: t.title, size: t.size, id: t.id, summary: t.summary },
-    }));
-  }, [bundle]);
+    if (!bundle?.clusters?.length || !flow2) return [];
+    const byTopic = new Map(bundle.clusters.map((t) => [t.id, t]));
+    return flow2.nodes.map((n) => {
+      const t = byTopic.get(n.id)!;
+      return {
+        id: `topic-${t.id}`,
+        type: "topic" as const,
+        position: { x: n.x, y: n.y },
+        data: { title: t.title, size: t.size, id: t.id, summary: t.summary, main: n.main, needed: n.needed,
+                dim: hoverTopic != null && hoverTopic !== t.id &&
+                  !flow2.edges.some((e) => (e.from === hoverTopic && e.to === t.id) || (e.to === hoverTopic && e.from === t.id)) },
+      };
+    });
+  }, [bundle, flow2, hoverTopic]);
 
   const topicEdges: Edge[] = useMemo(() => {
-    if (!bundle?.clusters?.length) return [];
-    const w = new Map<string, number>();
-    for (const d of bundle.nodes)
-      for (const v of d.deps) {
-        const a = d.cluster, b = byId.get(v)?.cluster;
-        if (a == null || b == null || a === b) continue;
-        const k = `${a}->${b}`;
-        w.set(k, (w.get(k) ?? 0) + 1);
-      }
-    const named = new Set(bundle.clusters.filter((t) => t.title !== "Other").map((t) => t.id));
-    return [...w.entries()]
-      .filter(([k]) => k.split("->").every((x) => named.has(Number(x))))
-      .map(([k, n]) => {
-        const [a, b] = k.split("->");
-        return { id: `t${k}`, source: `topic-${a}`, target: `topic-${b}`, style: { strokeWidth: Math.min(8, 1 + Math.log2(n)), stroke: "#999" } };
+    if (!flow2) return [];
+    return flow2.edges
+      .filter((e) => hoverTopic == null || e.from === hoverTopic || e.to === hoverTopic)
+      .map((e) => {
+        const bridge = e.bridges[0];
+        const label = bridge ? `${bridge}${e.weight > 1 ? ` +${e.weight - 1}` : ""}` : `${e.weight}`;
+        return {
+          id: `t${e.from}->${e.to}`,
+          source: `topic-${e.to}`, // the topic that is used ...
+          target: `topic-${e.from}`, // ... feeds into the topic that uses it
+          label,
+          labelStyle: { fontSize: 10, fill: "#333" },
+          labelBgStyle: { fill: "#fff", fillOpacity: 0.85 },
+          markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: "#666" },
+          style: { strokeWidth: Math.min(7, 1 + 1.5 * Math.log2(e.weight)), stroke: "#666" },
+        };
       });
-  }, [bundle, byId]);
+  }, [flow2, hoverTopic]);
 
   const nodes: DeclNode[] = useMemo(
     () =>
@@ -405,6 +417,15 @@ export default function App() {
       {view === "map" && (
       <main>
         <div className="graph">
+          {topicView && flow2 && (
+            <div className="map-caption">
+              <strong>How the topics fit together.</strong> Each box is a group of results that mostly use each other.
+              Only {flow2.links_between_topics} of {flow2.links_total.toLocaleString()} links cross between topics, so
+              each arrow is a real bridge: it is labelled with the lemma that carries a result from one topic into the
+              next ("+N" = more lemmas). The topic containing the main result is at the top. Hover a topic to see only
+              its arrows; click it to open its results.
+            </div>
+          )}
           <ReactFlow
             nodes={topicView ? (topicNodes as unknown as DeclNode[]) : nodes}
             edges={topicView ? topicEdges : edges}
@@ -416,8 +437,15 @@ export default function App() {
               }
               else setSelected(n.id);
             }}
-            onNodeMouseEnter={(_, n) => (n.type as string) !== "topic" && setHovered(n.id)}
-            onNodeMouseLeave={() => setHovered(null)}
+            onNodeMouseEnter={(_, n) =>
+              (n.type as string) === "topic"
+                ? setHoverTopic((n as unknown as TopicNode).data.id)
+                : setHovered(n.id)
+            }
+            onNodeMouseLeave={() => {
+              setHovered(null);
+              setHoverTopic(null);
+            }}
             onPaneClick={() => !focus && setSelected(null)}
             nodesDraggable={false}
             nodesConnectable={false}

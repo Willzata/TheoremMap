@@ -13,7 +13,7 @@ import json
 import re
 
 from .audit import Report, line_count
-from .llm import ask
+from .llm import ask, loads
 
 SYSTEM = """You explain formal proofs to a reader who is learning the mathematics.
 You are given the main theorem and a few key intermediate results, each with a
@@ -87,7 +87,7 @@ def write_story(r: Report, root: str, cards: dict, k: int = 8, model: str | None
                           for n in steps))
     reply = ask(prompt, SYSTEM, model)
     blocks = re.findall(r"```json\s*\n(.*?)```", reply, re.S)
-    story = json.loads(blocks[-1]) if blocks else {}
+    story = loads(blocks[-1]) if blocks else {}
     allowed = set(steps) | {root}
     cited = {n for s in story.get("steps", []) for n in s.get("names", [])}
     story["root"] = root

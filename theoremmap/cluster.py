@@ -12,7 +12,7 @@ import re
 from collections import defaultdict
 
 from .audit import Report
-from .llm import ask
+from .llm import ask, loads
 
 SYSTEM = """You name a group of related results from one formal proof.
 You get short summaries of the group's most important members.
@@ -39,7 +39,7 @@ def clusters(r: Report, cards: dict, min_size: int = 5, model: str | None = None
         reply = ask("\n".join(lines), SYSTEM, model)
         blocks = re.findall(r"```json\s*\n(.*?)```", reply, re.S)
         try:
-            j = json.loads(blocks[-1])
+            j = loads(blocks[-1])
             return {"title": j.get("title", ""), "summary": j.get("summary", "")}
         except (IndexError, json.JSONDecodeError):
             return {"title": f"Group of {len(members)}", "summary": ""}

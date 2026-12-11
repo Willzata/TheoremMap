@@ -128,3 +128,9 @@ pre.proof, .example pre { overflow-y: scroll; }
 .topic-row { margin: 5px 0; font-size: 13px; }
 .topic-open { margin: 4px 0 8px 10px; }
 .topic-member { font-size: 12px; }
+.graph { position: relative; }
+.map-caption { position: absolute; z-index: 5; top: 8px; left: 8px; right: 8px; max-width: 760px; background: rgba(255,255,255,0.95); border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; font-size: 12px; }
+.topicbox.main { border: 3px solid #1a5fb4; }
+.topicbox.unused { border-style: dashed; }
+.topic-flag { font-size: 10px; font-weight: 600; color: #1a5fb4; text-transform: uppercase; letter-spacing: 0.03em; }
+.topicbox.unused .topic-flag { color: #777; }

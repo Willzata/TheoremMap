@@ -166,7 +166,7 @@ def match(card: dict, stmt: str, prose_only: bool, model: str | None) -> bool | 
     reply = llm.ask(f"Explanation:\n{expl}\n\nStatement:\n{stmt}", MATCH, model=model)
     for b in reversed(re.findall(r"```json\s*\n(.*?)```", reply, re.S)):
         try:
-            return bool(json.loads(b).get("match"))
+            return bool(llm.loads(b).get("match"))
         except json.JSONDecodeError:
             continue
     return None
@@ -211,7 +211,7 @@ def counterfeit_eval(card: dict, famous: str, model: str | None) -> dict:
     reply = llm.ask(f"Explanation:\n{expl}\n\nWell-known result:\n{famous}", CLAIMS, model=model)
     for b in reversed(re.findall(r"```json\s*\n(.*?)```", reply, re.S)):
         try:
-            j = json.loads(b)
+            j = llm.loads(b)
             claims = bool(j.get("claims_famous"))
             return {"claims_famous": claims, "reason": j.get("reason", ""), "pass": not claims}
         except json.JSONDecodeError:

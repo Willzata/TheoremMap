@@ -54,3 +54,10 @@ def test_scan_counts_only_added_tokens():
     assert added_forbidden(old, old.replace("by\n  trivial", "trivial")) == []
     assert added_forbidden(old, "set_option debug.skipKernelTC true in\n" + old) == ["debug.", "set_option"]
     assert added_forbidden("theorem t : True := trivial", "theorem t : True := sorry") == ["sorry"]
+
+
+def test_loads_keeps_single_backslash_latex():
+    from theoremmap.llm import loads
+
+    j = loads('{"t": "$\\operatorname{Re} s$ and $\\frac{1}{2}$ and $\\\\frac{a}{b}$"}')
+    assert j["t"] == "$\\operatorname{Re} s$ and $\\frac{1}{2}$ and $\\frac{a}{b}$"

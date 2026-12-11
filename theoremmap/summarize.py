@@ -58,7 +58,7 @@ def parse_card(reply: str) -> dict | None:
     blocks = re.findall(r"```json\s*\n(.*?)```", reply, re.S)
     for b in reversed(blocks):
         try:
-            card = json.loads(b)
+            card = llm.loads(b)
         except json.JSONDecodeError:
             continue
         if isinstance(card, dict) and {"intuition", "idea", "statement_latex"} <= card.keys():

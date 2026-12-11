@@ -162,3 +162,17 @@ def ask(prompt: str, system: str, model: str | None = None, timeout: int = 900) 
         db.commit()
         db.close()
     return text
+
+
+def loads(text: str):
+    """json.loads for model replies containing LaTeX.
+
+    Models often write `\\operatorname` or `\\frac` with a single backslash
+    inside JSON strings. The first is invalid JSON; the second is silently
+    read as a form feed plus "rac". Doubling every lone backslash before a
+    letter keeps the LaTeX intact (a JSON escape like \\n then reads as the
+    two characters, which is harmless here).
+    """
+    import re
+
+    return json.loads(re.sub(r"(?<!\\)\\(?=[A-Za-z])", r"\\\\", text))

@@ -51,7 +51,7 @@ def judge(lean: str, blueprint: str, model: str | None) -> dict:
     reply = llm.ask(f"Blueprint statement:\n{blueprint}\n\nLean declaration:\n```lean\n{lean}\n```", DRIFT, model=model)
     for b in reversed(re.findall(r"```json\s*\n(.*?)```", reply, re.S)):
         try:
-            j = json.loads(b)
+            j = llm.loads(b)
             v = j.get("verdict")
             return {"verdict": v if v in VERDICTS else None, "reason": j.get("reason", "")}
         except json.JSONDecodeError:
