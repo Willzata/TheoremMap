@@ -1,0 +1,6676 @@
+[
+ {
+  "key": "ErdosProblems.Erdos2",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3427,
+  "tokens": 36699,
+  "haves": 273,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos6",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 104,
+  "tokens": 992,
+  "haves": 16,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos8",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 106,
+  "tokens": 950,
+  "haves": 12,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos13",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 7567,
+  "tokens": 76180,
+  "haves": 1943,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos16",
+  "category": "AI + people",
+  "tools": [
+   "Antigravity",
+   "Gemini 3.1 Pro"
+  ],
+  "lines": 316,
+  "tokens": 3829,
+  "haves": 88,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos21",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 11822,
+  "tokens": 121044,
+  "haves": 1354,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos22",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 814,
+  "tokens": 8996,
+  "haves": 182,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos24",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 4031,
+  "tokens": 69741,
+  "haves": 143,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos26",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 647,
+  "tokens": 5773,
+  "haves": 48,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos27",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1922,
+  "tokens": 20222,
+  "haves": 270,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos29",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 65,
+  "tokens": 487,
+  "haves": 4,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos31",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1380,
+  "tokens": 13894,
+  "haves": 145,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos34",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 581,
+  "tokens": 5249,
+  "haves": 50,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos35",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1570,
+  "tokens": 17985,
+  "haves": 293,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos37",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 5853,
+  "tokens": 63577,
+  "haves": 836,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos38",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1995,
+  "tokens": 21302,
+  "haves": 159,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos42",
+  "category": "AI + people",
+  "tools": [
+   "Codex 5.5",
+   "GPT-5.5 Pro"
+  ],
+  "lines": 12860,
+  "tokens": 115036,
+  "haves": 1197,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos43",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 697,
+  "tokens": 7772,
+  "haves": 214,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos45",
+  "category": "people only",
+  "tools": [],
+  "lines": 79,
+  "tokens": 749,
+  "haves": 11,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos46",
+  "category": "people only",
+  "tools": [],
+  "lines": 93,
+  "tokens": 998,
+  "haves": 25,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos47",
+  "category": "people only",
+  "tools": [],
+  "lines": 525,
+  "tokens": 5193,
+  "haves": 124,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos48",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 473,
+  "tokens": 4110,
+  "haves": 50,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos49",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 251,
+  "tokens": 2337,
+  "haves": 42,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos53",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2660,
+  "tokens": 28385,
+  "haves": 285,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos54",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8,
+  "tokens": 30,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos55",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 15,
+  "tokens": 159,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos56",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2830,
+  "tokens": 20967,
+  "haves": 234,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos57",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 10175,
+  "tokens": 104386,
+  "haves": 1286,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos58",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 13,
+  "tokens": 113,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos59",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 10,
+  "tokens": 35,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos63",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 13,
+  "tokens": 63,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos71",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "GPT-5.5",
+   "Opus 4.7"
+  ],
+  "lines": 18,
+  "tokens": 157,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos72",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 132,
+  "tokens": 1192,
+  "haves": 14,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos79",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 20,
+  "tokens": 73,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos83",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 44,
+  "tokens": 298,
+  "haves": 10,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos88",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 106,
+  "tokens": 275,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos92",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 488,
+  "tokens": 4571,
+  "haves": 80,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos93",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Claude Opus 4.5/4.6",
+   "Gemini 3.0 Flash/Pro",
+   "Numina Lean Agent"
+  ],
+  "lines": 5532,
+  "tokens": 73580,
+  "haves": 1468,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos94",
+  "category": "AI + people",
+  "tools": [
+   "ChatGPT 5.2 Thinking",
+   "Codex"
+  ],
+  "lines": 818,
+  "tokens": 8672,
+  "haves": 204,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos95",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 837,
+  "tokens": 7240,
+  "haves": 104,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos105",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT Pro (Thinking)"
+  ],
+  "lines": 239,
+  "tokens": 2321,
+  "haves": 25,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos106",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 480,
+  "tokens": 4168,
+  "haves": 32,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos109",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8485,
+  "tokens": 85110,
+  "haves": 772,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos110",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 93,
+  "tokens": 691,
+  "haves": 8,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos113",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4487,
+  "tokens": 48776,
+  "haves": 591,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos115",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Claude Opus 4.6",
+   "Claude Sonnet 4.6",
+   "Gemini 3.0 Flash",
+   "Gemini 3.1 Pro",
+   "ulam.ai scaffold"
+  ],
+  "lines": 3777,
+  "tokens": 52090,
+  "haves": 1079,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos116",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 821,
+  "tokens": 10241,
+  "haves": 139,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos119",
+  "category": "AI + people",
+  "tools": [
+   "Codex"
+  ],
+  "lines": 1666,
+  "tokens": 17284,
+  "haves": 308,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos121",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 58,
+  "tokens": 450,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos123",
+  "category": "unknown",
+  "tools": [],
+  "lines": 3044,
+  "tokens": 34559,
+  "haves": 622,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos124b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 507,
+  "tokens": 5346,
+  "haves": 40,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos125",
+  "category": "AI + people",
+  "tools": [
+   "a DeepMind prover agent"
+  ],
+  "lines": 976,
+  "tokens": 11948,
+  "haves": 152,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos127",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 536,
+  "tokens": 5220,
+  "haves": 135,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos133",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 496,
+  "tokens": 4150,
+  "haves": 48,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos134",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2369,
+  "tokens": 25298,
+  "haves": 204,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos135",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4645,
+  "tokens": 47222,
+  "haves": 653,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos136",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 24,
+  "tokens": 141,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos139",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8,
+  "tokens": 53,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos140",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 33,
+  "tokens": 282,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos144",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 60,
+  "tokens": 426,
+  "haves": 7,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos146",
+  "category": "AI + people",
+  "tools": [
+   "Astra (internal OpenAI model)"
+  ],
+  "lines": 51,
+  "tokens": 452,
+  "haves": 11,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos147",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 766,
+  "tokens": 7438,
+  "haves": 148,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos150",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1111,
+  "tokens": 13737,
+  "haves": 120,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos152",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 585,
+  "tokens": 8676,
+  "haves": 98,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos154",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 842,
+  "tokens": 16994,
+  "haves": 130,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos163",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 9,
+  "tokens": 55,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos164",
+  "category": "AI + people",
+  "tools": [
+   "Codex"
+  ],
+  "lines": 11123,
+  "tokens": 126997,
+  "haves": 2254,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos166",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 32,
+  "tokens": 267,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos171",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 10,
+  "tokens": 81,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos175",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 538,
+  "tokens": 5809,
+  "haves": 68,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos178",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 753,
+  "tokens": 6292,
+  "haves": 48,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos179",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1217,
+  "tokens": 13686,
+  "haves": 275,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos180",
+  "category": "AI + people",
+  "tools": [
+   "Astra (internal OpenAI model)"
+  ],
+  "lines": 12,
+  "tokens": 75,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos182",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 41,
+  "tokens": 376,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos183",
+  "category": "AI + people",
+  "tools": [
+   "Astra (internal OpenAI model)"
+  ],
+  "lines": 11,
+  "tokens": 49,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos185",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 12,
+  "tokens": 54,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos186",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 76,
+  "tokens": 809,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos189",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 676,
+  "tokens": 7437,
+  "haves": 78,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos190",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 769,
+  "tokens": 7898,
+  "haves": 126,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos191",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1237,
+  "tokens": 14153,
+  "haves": 138,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos194",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 565,
+  "tokens": 5407,
+  "haves": 67,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos198",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 135,
+  "tokens": 1379,
+  "haves": 16,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos199",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 940,
+  "tokens": 14087,
+  "haves": 125,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos202",
+  "category": "AI + people",
+  "tools": [
+   "Claude"
+  ],
+  "lines": 18876,
+  "tokens": 182031,
+  "haves": 2815,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos204",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 801,
+  "tokens": 13408,
+  "haves": 122,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos205",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT"
+  ],
+  "lines": 674,
+  "tokens": 6344,
+  "haves": 85,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos206",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1729,
+  "tokens": 17930,
+  "haves": 124,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos209",
+  "category": "AI only",
+  "tools": [
+   "AxiomProver"
+  ],
+  "lines": 10,
+  "tokens": 59,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos210",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1305,
+  "tokens": 13124,
+  "haves": 213,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos211",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 840,
+  "tokens": 8799,
+  "haves": 200,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos214",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 5521,
+  "tokens": 58664,
+  "haves": 979,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos215",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 19,
+  "tokens": 94,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos219",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 22,
+  "tokens": 207,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos220",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 22,
+  "tokens": 158,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos221",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 493,
+  "tokens": 8573,
+  "haves": 77,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos223",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 49,
+  "tokens": 567,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos224",
+  "category": "AI + people",
+  "tools": [
+   "Codex",
+   "GPT-5.2 Thinking"
+  ],
+  "lines": 658,
+  "tokens": 7168,
+  "haves": 196,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos225",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1894,
+  "tokens": 18079,
+  "haves": 298,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos226",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1854,
+  "tokens": 25576,
+  "haves": 264,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos227",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2006,
+  "tokens": 20973,
+  "haves": 327,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos228",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 11,
+  "tokens": 98,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos229",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1352,
+  "tokens": 23672,
+  "haves": 229,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos230",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 13,
+  "tokens": 69,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos231",
+  "category": "AI only",
+  "tools": [
+   "AxiomProver"
+  ],
+  "lines": 11,
+  "tokens": 82,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos235",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3820,
+  "tokens": 34742,
+  "haves": 403,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos237",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 189,
+  "tokens": 2438,
+  "haves": 14,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos237b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Codex"
+  ],
+  "lines": 15,
+  "tokens": 144,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos239",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1413,
+  "tokens": 14014,
+  "haves": 176,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos245",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 14,
+  "tokens": 100,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos246",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 861,
+  "tokens": 17919,
+  "haves": 132,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos248",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 9,
+  "tokens": 50,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos250",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 66,
+  "tokens": 689,
+  "haves": 5,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos253",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 592,
+  "tokens": 6309,
+  "haves": 92,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos255",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 81,
+  "tokens": 816,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos258",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 312,
+  "tokens": 3410,
+  "haves": 23,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos258b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Codex"
+  ],
+  "lines": 312,
+  "tokens": 3414,
+  "haves": 23,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos259",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1525,
+  "tokens": 17427,
+  "haves": 154,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos260",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.5",
+   "GPT-5.6"
+  ],
+  "lines": 10,
+  "tokens": 100,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos262",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 385,
+  "tokens": 4540,
+  "haves": 60,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos264b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1572,
+  "tokens": 17028,
+  "haves": 147,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos266",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 256,
+  "tokens": 1990,
+  "haves": 22,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos267",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6"
+  ],
+  "lines": 10,
+  "tokens": 104,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos268",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1632,
+  "tokens": 16220,
+  "haves": 118,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos270",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 849,
+  "tokens": 8865,
+  "haves": 113,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos275",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 778,
+  "tokens": 6932,
+  "haves": 70,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos277",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1174,
+  "tokens": 13120,
+  "haves": 142,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos280",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 168,
+  "tokens": 1760,
+  "haves": 12,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos281",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Gemini 3.0 Flash"
+  ],
+  "lines": 929,
+  "tokens": 9017,
+  "haves": 132,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos283",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.5 Pro",
+   "Opus 4.7"
+  ],
+  "lines": 141,
+  "tokens": 1242,
+  "haves": 19,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos283b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 820,
+  "tokens": 9588,
+  "haves": 71,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos284",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 52,
+  "tokens": 392,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos285",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 30,
+  "tokens": 225,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos286",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 119,
+  "tokens": 913,
+  "haves": 10,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos290",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 729,
+  "tokens": 6438,
+  "haves": 101,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos291b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1992,
+  "tokens": 32190,
+  "haves": 367,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos292",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 79,
+  "tokens": 578,
+  "haves": 11,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos294",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 15,
+  "tokens": 108,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos296",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 230,
+  "tokens": 2090,
+  "haves": 13,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos297",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 27,
+  "tokens": 133,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos298",
+  "category": "people only",
+  "tools": [],
+  "lines": 18,
+  "tokens": 140,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos299",
+  "category": "people only",
+  "tools": [],
+  "lines": 118,
+  "tokens": 1127,
+  "haves": 21,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos300",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4152,
+  "tokens": 45027,
+  "haves": 833,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos303",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Seed-Prover"
+  ],
+  "lines": 731,
+  "tokens": 7759,
+  "haves": 29,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos305",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 155,
+  "tokens": 1331,
+  "haves": 14,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos308",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 371,
+  "tokens": 2810,
+  "haves": 34,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos309",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 289,
+  "tokens": 2892,
+  "haves": 34,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos310",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 267,
+  "tokens": 2462,
+  "haves": 51,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos314",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1600,
+  "tokens": 21861,
+  "haves": 198,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos315",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2118,
+  "tokens": 19638,
+  "haves": 175,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos316",
+  "category": "people only",
+  "tools": [],
+  "lines": 31,
+  "tokens": 462,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos318",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 782,
+  "tokens": 7538,
+  "haves": 162,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos320",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 147,
+  "tokens": 1157,
+  "haves": 36,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos321",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 16,
+  "tokens": 123,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos327",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6 Sol"
+  ],
+  "lines": 13,
+  "tokens": 162,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos328",
+  "category": "AI only",
+  "tools": [
+   "AxiomProver"
+  ],
+  "lines": 16,
+  "tokens": 159,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos330",
+  "category": "AI + people",
+  "tools": [
+   "Codex",
+   "GPT-5.5 Pro"
+  ],
+  "lines": 9,
+  "tokens": 47,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos331",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 471,
+  "tokens": 4260,
+  "haves": 39,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos333",
+  "category": "AI + people",
+  "tools": [
+   "Claude Opus 4.5"
+  ],
+  "lines": 1080,
+  "tokens": 13672,
+  "haves": 321,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos336",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6"
+  ],
+  "lines": 10,
+  "tokens": 72,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos337",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1586,
+  "tokens": 20056,
+  "haves": 261,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos339",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 455,
+  "tokens": 5301,
+  "haves": 67,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos341",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6 Sol"
+  ],
+  "lines": 19,
+  "tokens": 219,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos343",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 124,
+  "tokens": 1071,
+  "haves": 22,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos344",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8294,
+  "tokens": 81001,
+  "haves": 1387,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos346",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.5 (Codex)"
+  ],
+  "lines": 36,
+  "tokens": 426,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos347",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1714,
+  "tokens": 29034,
+  "haves": 310,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos350",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 380,
+  "tokens": 3458,
+  "haves": 50,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos351",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.5 Pro",
+   "Opus 4.7"
+  ],
+  "lines": 14,
+  "tokens": 94,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos353",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 30,
+  "tokens": 383,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos355",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 3280,
+  "tokens": 54978,
+  "haves": 478,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos356",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1048,
+  "tokens": 11533,
+  "haves": 237,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos358",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8363,
+  "tokens": 90437,
+  "haves": 1447,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos362",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2274,
+  "tokens": 25907,
+  "haves": 281,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos363",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 108,
+  "tokens": 1287,
+  "haves": 6,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos367b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 505,
+  "tokens": 4287,
+  "haves": 52,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos368b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 983,
+  "tokens": 8834,
+  "haves": 144,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos369",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1036,
+  "tokens": 13981,
+  "haves": 85,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos370",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 212,
+  "tokens": 1848,
+  "haves": 37,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos372",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 318,
+  "tokens": 2807,
+  "haves": 57,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos378",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2845,
+  "tokens": 26353,
+  "haves": 476,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos379",
+  "category": "AI + people",
+  "tools": [
+   "Seed-Prover 1.5"
+  ],
+  "lines": 842,
+  "tokens": 9683,
+  "haves": 320,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos384",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 33,
+  "tokens": 286,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos387",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 579,
+  "tokens": 3986,
+  "haves": 26,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos391",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4517,
+  "tokens": 44268,
+  "haves": 870,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos392",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2745,
+  "tokens": 34766,
+  "haves": 492,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos394",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6"
+  ],
+  "lines": 13,
+  "tokens": 102,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos395",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3736,
+  "tokens": 41697,
+  "haves": 524,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos397",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 76,
+  "tokens": 893,
+  "haves": 9,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos399",
+  "category": "AI + people",
+  "tools": [
+   "Codex"
+  ],
+  "lines": 8,
+  "tokens": 71,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos401",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1213,
+  "tokens": 22893,
+  "haves": 222,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos402",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 7218,
+  "tokens": 76820,
+  "haves": 1744,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos403",
+  "category": "AI only",
+  "tools": [
+   "AxiomProver"
+  ],
+  "lines": 19,
+  "tokens": 200,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos405",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3784,
+  "tokens": 37768,
+  "haves": 948,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos407",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 160,
+  "tokens": 1404,
+  "haves": 11,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos418",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1419,
+  "tokens": 13938,
+  "haves": 374,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos419",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 892,
+  "tokens": 7947,
+  "haves": 95,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos424",
+  "category": "AI + people",
+  "tools": [
+   "Codex"
+  ],
+  "lines": 5537,
+  "tokens": 50068,
+  "haves": 465,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos426",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 3871,
+  "tokens": 57551,
+  "haves": 453,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos427",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 44,
+  "tokens": 499,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos429",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 637,
+  "tokens": 7985,
+  "haves": 65,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos433",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Claude Sonnet 4.6",
+   "Gemini 3.0 Flash",
+   "Gemini 3.1 Pro",
+   "Project Numina",
+   "ulam.ai cli harness"
+  ],
+  "lines": 5175,
+  "tokens": 63860,
+  "haves": 1459,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos434",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 516,
+  "tokens": 5252,
+  "haves": 37,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos435",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1919,
+  "tokens": 27564,
+  "haves": 304,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos437",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 656,
+  "tokens": 6549,
+  "haves": 152,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos438",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 10,
+  "tokens": 55,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos439",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 26,
+  "tokens": 170,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos440",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 473,
+  "tokens": 4665,
+  "haves": 76,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos441",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 349,
+  "tokens": 2972,
+  "haves": 41,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos442",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 852,
+  "tokens": 8773,
+  "haves": 126,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos443",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1860,
+  "tokens": 38996,
+  "haves": 306,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos444",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 15,
+  "tokens": 80,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos446",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 26,
+  "tokens": 126,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos447",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2310,
+  "tokens": 38502,
+  "haves": 366,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos448",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 12,
+  "tokens": 55,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos449",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 298,
+  "tokens": 2663,
+  "haves": 47,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos453",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 631,
+  "tokens": 5521,
+  "haves": 83,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos457",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 644,
+  "tokens": 5600,
+  "haves": 67,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos459",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1369,
+  "tokens": 13184,
+  "haves": 131,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos464",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 34,
+  "tokens": 490,
+  "haves": 5,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos465",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 846,
+  "tokens": 9092,
+  "haves": 165,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos466",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 212,
+  "tokens": 2567,
+  "haves": 39,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos469",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6 Sol Ultra (OpenAI Codex)"
+  ],
+  "lines": 17095,
+  "tokens": 132830,
+  "haves": 1801,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos471",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 176,
+  "tokens": 1527,
+  "haves": 16,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos473",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 188,
+  "tokens": 1821,
+  "haves": 46,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos476",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 376,
+  "tokens": 5939,
+  "haves": 49,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos480",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 966,
+  "tokens": 11508,
+  "haves": 165,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos481",
+  "category": "AI + people",
+  "tools": [
+   "Claude Opus 4.5"
+  ],
+  "lines": 397,
+  "tokens": 5519,
+  "haves": 104,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos482",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 292,
+  "tokens": 3008,
+  "haves": 46,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos484",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 486,
+  "tokens": 3584,
+  "haves": 29,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos485",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 7,
+  "tokens": 21,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos485b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1800,
+  "tokens": 20260,
+  "haves": 165,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos486",
+  "category": "people only",
+  "tools": [],
+  "lines": 16,
+  "tokens": 172,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos487",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2594,
+  "tokens": 24316,
+  "haves": 257,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos489",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6"
+  ],
+  "lines": 26,
+  "tokens": 293,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos490",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Codex"
+  ],
+  "lines": 17,
+  "tokens": 153,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos492",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1812,
+  "tokens": 19345,
+  "haves": 334,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos493",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT",
+   "Seed-Prover 1.5"
+  ],
+  "lines": 31,
+  "tokens": 260,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos494",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 204,
+  "tokens": 1715,
+  "haves": 30,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos496",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 168,
+  "tokens": 1805,
+  "haves": 28,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos497",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2438,
+  "tokens": 27630,
+  "haves": 261,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos498",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Claude Opus",
+   "Gemini Flash",
+   "Gemini Pro"
+  ],
+  "lines": 1780,
+  "tokens": 19321,
+  "haves": 257,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos499",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 183,
+  "tokens": 2006,
+  "haves": 31,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos501",
+  "category": "AI + people",
+  "tools": [
+   "Claude Fable 5",
+   "Claude Opus 4.8"
+  ],
+  "lines": 44,
+  "tokens": 350,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos502",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 521,
+  "tokens": 4915,
+  "haves": 49,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos505",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1362,
+  "tokens": 14265,
+  "haves": 139,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos506",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 5226,
+  "tokens": 47467,
+  "haves": 868,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos511",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 818,
+  "tokens": 7768,
+  "haves": 181,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos512",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 85,
+  "tokens": 897,
+  "haves": 12,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos515",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 130,
+  "tokens": 1012,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos516",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4347,
+  "tokens": 51907,
+  "haves": 932,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos518",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 11,
+  "tokens": 50,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos519",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 3063,
+  "tokens": 47068,
+  "haves": 392,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos520",
+  "category": "AI + people",
+  "tools": [
+   "Claude Fable 5",
+   "GPT-5.6 Sol Pro"
+  ],
+  "lines": 20,
+  "tokens": 151,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos523",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 5840,
+  "tokens": 64032,
+  "haves": 887,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos525",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 75,
+  "tokens": 607,
+  "haves": 7,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos526",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 22,
+  "tokens": 147,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos527",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 18163,
+  "tokens": 190348,
+  "haves": 1591,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos532",
+  "category": "people only",
+  "tools": [],
+  "lines": 187,
+  "tokens": 1972,
+  "haves": 22,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos533",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2663,
+  "tokens": 29960,
+  "haves": 369,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos534",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 9,
+  "tokens": 58,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos537",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1521,
+  "tokens": 21132,
+  "haves": 188,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos538",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6"
+  ],
+  "lines": 13,
+  "tokens": 132,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos540",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 823,
+  "tokens": 7571,
+  "haves": 51,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos541",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT"
+  ],
+  "lines": 3360,
+  "tokens": 40282,
+  "haves": 586,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos542",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1982,
+  "tokens": 18950,
+  "haves": 320,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos543",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 23,
+  "tokens": 110,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos546",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 84,
+  "tokens": 619,
+  "haves": 6,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos549",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 272,
+  "tokens": 2034,
+  "haves": 27,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos550",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "OpenAI ChatGPT",
+   "OpenAI Codex (GPT-5 family)"
+  ],
+  "lines": 2,
+  "tokens": 6,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos553",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 187,
+  "tokens": 1659,
+  "haves": 27,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos559",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1060,
+  "tokens": 12258,
+  "haves": 92,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos565",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 17,
+  "tokens": 121,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos570",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1464,
+  "tokens": 12143,
+  "haves": 269,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos574",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 303,
+  "tokens": 3032,
+  "haves": 21,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos578",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 6505,
+  "tokens": 61471,
+  "haves": 780,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos581",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 15,
+  "tokens": 139,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos582",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2289,
+  "tokens": 23014,
+  "haves": 199,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos586",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 125,
+  "tokens": 1067,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos587",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 211,
+  "tokens": 723,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos590",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 7088,
+  "tokens": 74074,
+  "haves": 776,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos593",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "GPT-5.6 Pro"
+  ],
+  "lines": 11,
+  "tokens": 46,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos594",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 745,
+  "tokens": 7830,
+  "haves": 118,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos603",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 580,
+  "tokens": 6382,
+  "haves": 70,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos605",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 377,
+  "tokens": 4259,
+  "haves": 60,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos606",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2985,
+  "tokens": 28195,
+  "haves": 560,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos607",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 698,
+  "tokens": 7087,
+  "haves": 114,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos608",
+  "category": "AI + people",
+  "tools": [
+   "Claude Fable 5"
+  ],
+  "lines": 11,
+  "tokens": 73,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos613",
+  "category": "people only",
+  "tools": [],
+  "lines": 883,
+  "tokens": 7269,
+  "haves": 112,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos615",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 470,
+  "tokens": 5256,
+  "haves": 136,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos618",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 159,
+  "tokens": 1634,
+  "haves": 13,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos619",
+  "category": "AI + people",
+  "tools": [
+   "Claude Fable 5",
+   "Codex",
+   "GPT-5.5"
+  ],
+  "lines": 38,
+  "tokens": 398,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos621",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1250,
+  "tokens": 14366,
+  "haves": 118,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos622",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 18,
+  "tokens": 102,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos630",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 405,
+  "tokens": 3843,
+  "haves": 74,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos631",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1386,
+  "tokens": 11720,
+  "haves": 173,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos632",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 24,
+  "tokens": 233,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos636",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 585,
+  "tokens": 6002,
+  "haves": 40,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos637",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1028,
+  "tokens": 10160,
+  "haves": 171,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos639",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 368,
+  "tokens": 4551,
+  "haves": 43,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos641",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 110,
+  "tokens": 913,
+  "haves": 9,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos645",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 124,
+  "tokens": 1359,
+  "haves": 21,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos646",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 593,
+  "tokens": 8526,
+  "haves": 91,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos648",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1974,
+  "tokens": 18155,
+  "haves": 170,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos649",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT"
+  ],
+  "lines": 819,
+  "tokens": 8448,
+  "haves": 148,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos650",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1425,
+  "tokens": 18116,
+  "haves": 175,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos651",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 16,
+  "tokens": 59,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos652",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 86,
+  "tokens": 741,
+  "haves": 16,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos656",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 9684,
+  "tokens": 96069,
+  "haves": 864,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos658",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1270,
+  "tokens": 12247,
+  "haves": 86,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos659",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Codex"
+  ],
+  "lines": 218,
+  "tokens": 2061,
+  "haves": 22,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos659b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Codex"
+  ],
+  "lines": 130,
+  "tokens": 1297,
+  "haves": 23,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos664",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 188,
+  "tokens": 1796,
+  "haves": 26,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos666",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 911,
+  "tokens": 8913,
+  "haves": 124,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos671",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5 (Codex)",
+   "GPT-5.5"
+  ],
+  "lines": 25,
+  "tokens": 374,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos673",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 783,
+  "tokens": 7621,
+  "haves": 92,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos674",
+  "category": "people only",
+  "tools": [],
+  "lines": 65,
+  "tokens": 1197,
+  "haves": 13,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos678",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1987,
+  "tokens": 36934,
+  "haves": 329,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos682",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4766,
+  "tokens": 45879,
+  "haves": 735,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos690",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1886,
+  "tokens": 17721,
+  "haves": 107,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos692",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 47,
+  "tokens": 380,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos694",
+  "category": "AI + people",
+  "tools": [
+   "Claude Code 4.7",
+   "GPT-5.5 Pro"
+  ],
+  "lines": 251,
+  "tokens": 2420,
+  "haves": 83,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos697",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3336,
+  "tokens": 35647,
+  "haves": 745,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos698",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 551,
+  "tokens": 5409,
+  "haves": 35,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos702",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4512,
+  "tokens": 41848,
+  "haves": 869,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos703",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 288,
+  "tokens": 2955,
+  "haves": 51,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos705",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 7530,
+  "tokens": 76634,
+  "haves": 1017,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos707",
+  "category": "AI + people",
+  "tools": [
+   "ChatGPT"
+  ],
+  "lines": 4621,
+  "tokens": 47112,
+  "haves": 948,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos715",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 32820,
+  "tokens": 280162,
+  "haves": 5609,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos716",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 12,
+  "tokens": 94,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos717",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 500,
+  "tokens": 4278,
+  "haves": 67,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos718",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 51,
+  "tokens": 365,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos720",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 25,
+  "tokens": 179,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos722",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 11,
+  "tokens": 78,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos728",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1605,
+  "tokens": 21580,
+  "haves": 200,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos728p",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 5325,
+  "tokens": 97909,
+  "haves": 888,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos729",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 936,
+  "tokens": 18163,
+  "haves": 175,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos730",
+  "category": "AI + people",
+  "tools": [
+   "Claude Code",
+   "Codex"
+  ],
+  "lines": 18,
+  "tokens": 102,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos732",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 531,
+  "tokens": 4934,
+  "haves": 79,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos733",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 36,
+  "tokens": 270,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos735",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1,
+  "tokens": 2,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos737",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1095,
+  "tokens": 11661,
+  "haves": 158,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos741",
+  "category": "AI + people",
+  "tools": [
+   "a DeepMind prover agent"
+  ],
+  "lines": 2572,
+  "tokens": 30200,
+  "haves": 507,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos741b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2113,
+  "tokens": 22647,
+  "haves": 210,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos742",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3975,
+  "tokens": 39741,
+  "haves": 1048,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos744",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1794,
+  "tokens": 18307,
+  "haves": 167,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos746",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 23,
+  "tokens": 168,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos748",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1090,
+  "tokens": 11980,
+  "haves": 190,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos751",
+  "category": "AI + people",
+  "tools": [
+   "ChatGPT 5.2 Thinking",
+   "GPT-5.2 Codex"
+  ],
+  "lines": 3166,
+  "tokens": 28965,
+  "haves": 965,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos752",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 144,
+  "tokens": 1271,
+  "haves": 7,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos753",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 412,
+  "tokens": 4578,
+  "haves": 43,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos754",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1100,
+  "tokens": 11517,
+  "haves": 176,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos755",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1183,
+  "tokens": 12415,
+  "haves": 166,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos756",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 384,
+  "tokens": 6809,
+  "haves": 47,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos758",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2704,
+  "tokens": 25766,
+  "haves": 238,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos759",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2132,
+  "tokens": 20337,
+  "haves": 387,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos760",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1150,
+  "tokens": 11933,
+  "haves": 100,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos762",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT"
+  ],
+  "lines": 1247,
+  "tokens": 15181,
+  "haves": 251,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos763",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1333,
+  "tokens": 16365,
+  "haves": 209,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos764",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3519,
+  "tokens": 41718,
+  "haves": 574,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos765",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 32,
+  "tokens": 256,
+  "haves": 4,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos767",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1391,
+  "tokens": 12786,
+  "haves": 206,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos768",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1,
+  "tokens": 2,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos771",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4198,
+  "tokens": 44664,
+  "haves": 874,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos772",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 878,
+  "tokens": 8904,
+  "haves": 115,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos775",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2327,
+  "tokens": 23570,
+  "haves": 230,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos777",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1554,
+  "tokens": 19176,
+  "haves": 280,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos780",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 262,
+  "tokens": 2905,
+  "haves": 31,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos781",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2854,
+  "tokens": 31706,
+  "haves": 498,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos783",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 14,
+  "tokens": 36,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos784",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1590,
+  "tokens": 16822,
+  "haves": 363,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos785",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2194,
+  "tokens": 41627,
+  "haves": 358,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos788",
+  "category": "people only",
+  "tools": [],
+  "lines": 20,
+  "tokens": 266,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos793",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 14,
+  "tokens": 76,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos794",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT"
+  ],
+  "lines": 40,
+  "tokens": 385,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos795",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 5973,
+  "tokens": 53665,
+  "haves": 830,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos796",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6 Sol"
+  ],
+  "lines": 20,
+  "tokens": 160,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos797",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3568,
+  "tokens": 38768,
+  "haves": 490,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos798",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 760,
+  "tokens": 10254,
+  "haves": 59,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos799",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 60,
+  "tokens": 446,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos800",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1088,
+  "tokens": 11284,
+  "haves": 209,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos801",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1646,
+  "tokens": 15928,
+  "haves": 253,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos803",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 432,
+  "tokens": 4630,
+  "haves": 57,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos804",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3224,
+  "tokens": 32503,
+  "haves": 574,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos806",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 716,
+  "tokens": 8453,
+  "haves": 119,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos807",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 98,
+  "tokens": 692,
+  "haves": 5,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos808",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1531,
+  "tokens": 16277,
+  "haves": 222,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos814",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 63,
+  "tokens": 556,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos815",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1854,
+  "tokens": 16127,
+  "haves": 251,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos816",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 844,
+  "tokens": 8462,
+  "haves": 170,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos818",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 813,
+  "tokens": 6066,
+  "haves": 48,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos823",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 44,
+  "tokens": 388,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos825",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 5344,
+  "tokens": 54595,
+  "haves": 1106,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos832",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 787,
+  "tokens": 8393,
+  "haves": 117,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos833",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 570,
+  "tokens": 5890,
+  "haves": 103,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos834",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 637,
+  "tokens": 6863,
+  "haves": 62,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos842",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 12,
+  "tokens": 55,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos843",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2019,
+  "tokens": 18231,
+  "haves": 259,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos844",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 971,
+  "tokens": 9266,
+  "haves": 83,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos845",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2115,
+  "tokens": 30328,
+  "haves": 330,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos846",
+  "category": "AI + people",
+  "tools": [
+   "a DeepMind prover agent"
+  ],
+  "lines": 1133,
+  "tokens": 12383,
+  "haves": 211,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos847",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 69,
+  "tokens": 772,
+  "haves": 11,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos848",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3499,
+  "tokens": 42596,
+  "haves": 1033,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos851",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8,
+  "tokens": 47,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos858",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4391,
+  "tokens": 48018,
+  "haves": 1034,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos861",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 303,
+  "tokens": 2220,
+  "haves": 39,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos862",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1646,
+  "tokens": 17096,
+  "haves": 193,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos863",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1077,
+  "tokens": 11707,
+  "haves": 215,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos865",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 27,
+  "tokens": 287,
+  "haves": 4,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos866b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 3040,
+  "tokens": 54298,
+  "haves": 482,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos867",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 600,
+  "tokens": 9481,
+  "haves": 82,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos868",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 6074,
+  "tokens": 60522,
+  "haves": 752,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos869",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3102,
+  "tokens": 32749,
+  "haves": 441,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos871",
+  "category": "AI + people",
+  "tools": [
+   "Claude Opus 4.5",
+   "Gemini 3 Pro"
+  ],
+  "lines": 2225,
+  "tokens": 23096,
+  "haves": 273,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos874",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 51,
+  "tokens": 341,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos877",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 105,
+  "tokens": 827,
+  "haves": 5,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos880",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 677,
+  "tokens": 6821,
+  "haves": 146,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos882",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 476,
+  "tokens": 4509,
+  "haves": 109,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos884",
+  "category": "AI + people",
+  "tools": [
+   "Claude Fable 5"
+  ],
+  "lines": 27,
+  "tokens": 216,
+  "haves": 6,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos888",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 11,
+  "tokens": 88,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos894",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 249,
+  "tokens": 2823,
+  "haves": 51,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos895",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 216,
+  "tokens": 1387,
+  "haves": 7,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos896",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 15,
+  "tokens": 64,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos897",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 731,
+  "tokens": 11675,
+  "haves": 155,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos898",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Gemini 3.0 Flash"
+  ],
+  "lines": 615,
+  "tokens": 6195,
+  "haves": 91,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos899",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 711,
+  "tokens": 7917,
+  "haves": 127,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos900",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 840,
+  "tokens": 8690,
+  "haves": 200,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos903",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1459,
+  "tokens": 15609,
+  "haves": 310,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos904",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 632,
+  "tokens": 7074,
+  "haves": 51,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos905",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "GPT 5.4"
+  ],
+  "lines": 747,
+  "tokens": 6671,
+  "haves": 104,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos906",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6 Sol"
+  ],
+  "lines": 22,
+  "tokens": 248,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos907",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 801,
+  "tokens": 8434,
+  "haves": 88,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos908",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 6554,
+  "tokens": 58618,
+  "haves": 1010,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos909",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 212,
+  "tokens": 1778,
+  "haves": 27,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos914",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 3739,
+  "tokens": 41939,
+  "haves": 447,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos915",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 302,
+  "tokens": 3196,
+  "haves": 27,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos916",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 17,
+  "tokens": 121,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos920",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 40,
+  "tokens": 413,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos921",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 13,
+  "tokens": 145,
+  "haves": 2,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos922",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4859,
+  "tokens": 45576,
+  "haves": 807,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos923",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 466,
+  "tokens": 4895,
+  "haves": 41,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos924",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1027,
+  "tokens": 10426,
+  "haves": 62,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos925",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 622,
+  "tokens": 6938,
+  "haves": 119,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos926",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 535,
+  "tokens": 5657,
+  "haves": 55,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos927",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 17,
+  "tokens": 174,
+  "haves": 6,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos937",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 924,
+  "tokens": 9233,
+  "haves": 184,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos947",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 290,
+  "tokens": 2634,
+  "haves": 29,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos948",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 358,
+  "tokens": 4398,
+  "haves": 27,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos957",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 25,
+  "tokens": 123,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos958",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 169,
+  "tokens": 1574,
+  "haves": 19,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos960",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1286,
+  "tokens": 14890,
+  "haves": 175,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos964",
+  "category": "AI + people",
+  "tools": [
+   "Antigravity",
+   "Aristotle",
+   "Gemini"
+  ],
+  "lines": 1118,
+  "tokens": 18234,
+  "haves": 162,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos965",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 18,
+  "tokens": 150,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos966",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 317,
+  "tokens": 2777,
+  "haves": 26,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos967",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 484,
+  "tokens": 8751,
+  "haves": 67,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos974",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 650,
+  "tokens": 7597,
+  "haves": 91,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos977",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3851,
+  "tokens": 42549,
+  "haves": 713,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos980",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 32,
+  "tokens": 208,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos981",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 11,
+  "tokens": 71,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos984",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 10,
+  "tokens": 81,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos986",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 60,
+  "tokens": 540,
+  "haves": 4,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos987",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8899,
+  "tokens": 120918,
+  "haves": 1836,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos988",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1933,
+  "tokens": 20995,
+  "haves": 239,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos990",
+  "category": "AI + people",
+  "tools": [
+   "Codex"
+  ],
+  "lines": 2452,
+  "tokens": 22212,
+  "haves": 324,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos990b",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.4 Pro"
+  ],
+  "lines": 1764,
+  "tokens": 21188,
+  "haves": 295,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos991",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 110,
+  "tokens": 994,
+  "haves": 9,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos992",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 978,
+  "tokens": 9617,
+  "haves": 143,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos994",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 89,
+  "tokens": 826,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos997",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 161,
+  "tokens": 2198,
+  "haves": 18,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos998",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 196,
+  "tokens": 1836,
+  "haves": 19,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos999",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 893,
+  "tokens": 8776,
+  "haves": 116,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1000",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 866,
+  "tokens": 15874,
+  "haves": 153,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1001",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 7175,
+  "tokens": 73459,
+  "haves": 901,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1002",
+  "category": "people only",
+  "tools": [],
+  "lines": 36,
+  "tokens": 249,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1005",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 31,
+  "tokens": 321,
+  "haves": 3,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1006",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 31,
+  "tokens": 197,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1007",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1007,
+  "tokens": 15777,
+  "haves": 164,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1008",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 574,
+  "tokens": 5931,
+  "haves": 57,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1009",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2174,
+  "tokens": 21219,
+  "haves": 406,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1012",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3168,
+  "tokens": 28065,
+  "haves": 746,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1014",
+  "category": "AI + people",
+  "tools": [
+   "Codex"
+  ],
+  "lines": 2660,
+  "tokens": 29121,
+  "haves": 568,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1015",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1014,
+  "tokens": 9407,
+  "haves": 203,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1018",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1431,
+  "tokens": 13566,
+  "haves": 182,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1019",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1270,
+  "tokens": 11775,
+  "haves": 244,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1021",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2116,
+  "tokens": 20587,
+  "haves": 345,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1022",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 676,
+  "tokens": 6750,
+  "haves": 61,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1023",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 366,
+  "tokens": 2855,
+  "haves": 32,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1024",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 243,
+  "tokens": 1898,
+  "haves": 15,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1025",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 695,
+  "tokens": 6823,
+  "haves": 100,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1026",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 4033,
+  "tokens": 58258,
+  "haves": 685,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1027",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 149,
+  "tokens": 1647,
+  "haves": 9,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1028",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1309,
+  "tokens": 22099,
+  "haves": 197,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1031",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1638,
+  "tokens": 16764,
+  "haves": 310,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1034",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1351,
+  "tokens": 15707,
+  "haves": 161,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1036",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 3412,
+  "tokens": 32039,
+  "haves": 321,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1037",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1984,
+  "tokens": 26179,
+  "haves": 235,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1038",
+  "category": "AI only",
+  "tools": [
+   "GPT"
+  ],
+  "lines": 10,
+  "tokens": 67,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1042",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2169,
+  "tokens": 21813,
+  "haves": 262,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1043",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 266,
+  "tokens": 2422,
+  "haves": 32,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1044",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 2647,
+  "tokens": 43781,
+  "haves": 367,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1046",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 268,
+  "tokens": 2948,
+  "haves": 40,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1047",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 806,
+  "tokens": 6779,
+  "haves": 51,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1048",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 732,
+  "tokens": 7177,
+  "haves": 87,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1048b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 589,
+  "tokens": 5262,
+  "haves": 73,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1050",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1520,
+  "tokens": 15890,
+  "haves": 152,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1051",
+  "category": "people only",
+  "tools": [],
+  "lines": 781,
+  "tokens": 8645,
+  "haves": 91,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1056b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 207,
+  "tokens": 1757,
+  "haves": 23,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1058",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 17,
+  "tokens": 94,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1064",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 874,
+  "tokens": 8752,
+  "haves": 187,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1067",
+  "category": "AI + people",
+  "tools": [
+   "Aleph Prover",
+   "Aristotle"
+  ],
+  "lines": 2719,
+  "tokens": 21248,
+  "haves": 254,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1069",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 19,
+  "tokens": 170,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1071",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "ChatGPT"
+  ],
+  "lines": 6377,
+  "tokens": 95494,
+  "haves": 1225,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1076",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 606,
+  "tokens": 5999,
+  "haves": 84,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1077",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 257,
+  "tokens": 2563,
+  "haves": 41,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1078",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 791,
+  "tokens": 7838,
+  "haves": 122,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1079",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 352,
+  "tokens": 3286,
+  "haves": 35,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1080",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1043,
+  "tokens": 14329,
+  "haves": 109,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1081",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 16,
+  "tokens": 59,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1089",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 636,
+  "tokens": 6437,
+  "haves": 72,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1090",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "Gemini 3.0 Flash"
+  ],
+  "lines": 363,
+  "tokens": 6106,
+  "haves": 31,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1092",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 81,
+  "tokens": 813,
+  "haves": 15,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1095b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 432,
+  "tokens": 3531,
+  "haves": 45,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1096",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 44,
+  "tokens": 306,
+  "haves": 7,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1098",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 535,
+  "tokens": 5850,
+  "haves": 44,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1099",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 25,
+  "tokens": 192,
+  "haves": 4,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1100b",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1053,
+  "tokens": 19516,
+  "haves": 288,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1102",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 7326,
+  "tokens": 114697,
+  "haves": 966,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1105",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 108,
+  "tokens": 865,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1112",
+  "category": "AI + people",
+  "tools": [
+   "Claude Fable 5",
+   "Claude Opus 4.8"
+  ],
+  "lines": 39,
+  "tokens": 473,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1114",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1442,
+  "tokens": 17141,
+  "haves": 332,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1115",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 2881,
+  "tokens": 31650,
+  "haves": 569,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1116",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4595,
+  "tokens": 53847,
+  "haves": 798,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1118",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4525,
+  "tokens": 47102,
+  "haves": 796,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1119",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 169,
+  "tokens": 1618,
+  "haves": 34,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1121",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 362,
+  "tokens": 4297,
+  "haves": 27,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1124",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 156,
+  "tokens": 1451,
+  "haves": 9,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1125",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 1309,
+  "tokens": 16547,
+  "haves": 152,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1126",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 162,
+  "tokens": 1238,
+  "haves": 16,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1127",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4091,
+  "tokens": 38838,
+  "haves": 430,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1128",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 909,
+  "tokens": 9615,
+  "haves": 161,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1129",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 367,
+  "tokens": 3791,
+  "haves": 59,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1130",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 454,
+  "tokens": 4430,
+  "haves": 54,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1134",
+  "category": "AI only",
+  "tools": [
+   "AxiomProver"
+  ],
+  "lines": 46,
+  "tokens": 475,
+  "haves": 6,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1136",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 477,
+  "tokens": 4820,
+  "haves": 46,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1138",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 275,
+  "tokens": 3230,
+  "haves": 29,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1140",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 8,
+  "tokens": 29,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1141",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.4 Pro"
+  ],
+  "lines": 1164,
+  "tokens": 13247,
+  "haves": 280,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1141b",
+  "category": "AI + people",
+  "tools": [
+   "Codex"
+  ],
+  "lines": 657,
+  "tokens": 7922,
+  "haves": 165,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1147",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 445,
+  "tokens": 4463,
+  "haves": 89,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1148",
+  "category": "AI + people",
+  "tools": [
+   "Claude Opus 4.6",
+   "GPT-5.4 Pro",
+   "Gemini 3.1",
+   "UlamAI Prover"
+  ],
+  "lines": 173,
+  "tokens": 2415,
+  "haves": 52,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1149",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 98,
+  "tokens": 842,
+  "haves": 6,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1153",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 4339,
+  "tokens": 47046,
+  "haves": 869,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1161",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 17,
+  "tokens": 129,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1165",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 32,
+  "tokens": 170,
+  "haves": 1,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1177",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 25,
+  "tokens": 224,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1179",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 3189,
+  "tokens": 30875,
+  "haves": 359,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1180",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1129,
+  "tokens": 12801,
+  "haves": 194,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1185",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 785,
+  "tokens": 8783,
+  "haves": 157,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1187",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 164,
+  "tokens": 1571,
+  "haves": 16,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1187b",
+  "category": "AI + people",
+  "tools": [
+   "Codex",
+   "GPT-5.5 xhigh"
+  ],
+  "lines": 125,
+  "tokens": 896,
+  "haves": 9,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1188",
+  "category": "AI + people",
+  "tools": [
+   "GPT-5.6"
+  ],
+  "lines": 9,
+  "tokens": 47,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1190",
+  "category": "AI + people",
+  "tools": [
+   "Claude"
+  ],
+  "lines": 1331,
+  "tokens": 13856,
+  "haves": 264,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1193",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle"
+  ],
+  "lines": 12,
+  "tokens": 89,
+  "haves": 0,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1195",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1733,
+  "tokens": 18423,
+  "haves": 343,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1196",
+  "category": "AI + people",
+  "tools": [
+   "gauss-math-inc"
+  ],
+  "lines": 3241,
+  "tokens": 36209,
+  "haves": 533,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1197",
+  "category": "AI + people",
+  "tools": [
+   "Aristotle",
+   "GPT-5.4 Pro"
+  ],
+  "lines": 518,
+  "tokens": 5786,
+  "haves": 30,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1198",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1536,
+  "tokens": 17622,
+  "haves": 336,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1202",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 566,
+  "tokens": 6247,
+  "haves": 128,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1205",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 905,
+  "tokens": 10281,
+  "haves": 134,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1211",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 331,
+  "tokens": 2682,
+  "haves": 55,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1213",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 439,
+  "tokens": 5058,
+  "haves": 107,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1214",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 904,
+  "tokens": 9296,
+  "haves": 217,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1215",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 90,
+  "tokens": 761,
+  "haves": 8,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1216",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 1046,
+  "tokens": 12128,
+  "haves": 180,
+  "sorry": 0
+ },
+ {
+  "key": "ErdosProblems.Erdos1217",
+  "category": "AI only",
+  "tools": [
+   "Codex",
+   "GPT-5.6 Sol"
+  ],
+  "lines": 35,
+  "tokens": 270,
+  "haves": 1,
+  "sorry": 0
+ }
+]

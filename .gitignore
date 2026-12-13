@@ -18,6 +18,7 @@ out/*
 !out/human-*.json
 !out/aristotle-*.json
 !out/meta.json
+!out/erdos-corpus.json
 !out/*-drift.json
 !out/*-gold.json
 !out/counterfeit*.json
