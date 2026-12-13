@@ -75,6 +75,10 @@ def build(out: Path) -> dict:
                     "full: real accepted", "full: mutants rejected", "full: decoy rejected (control)", "mechanical_pass")}
                 row["evals"]["judge"] = "sonnet" if suffix else "opus"
                 break
+        rp = out / f"{stem}-reproved.json"
+        if rp.exists():
+            j = json.loads(rp.read_text())
+            row["reproved"] = {k: j[k] for k in ("theorems", "in_mathlib", "share")}
         d = out / f"{stem}-drift.json"
         if d.exists():
             row["drift"] = json.loads(d.read_text()).get("report", {}).get("verdicts")
@@ -83,3 +87,25 @@ def build(out: Path) -> dict:
     for f in sorted(out.glob("pairs-*.json")):
         pairs[f.stem.removeprefix("pairs-")] = json.loads(f.read_text())
     return {"projects": rows, "pairs": pairs}
+
+
+def reproved(project: Path, graph: Path, cache: Path) -> dict:
+    """Project theorems whose statement fingerprint equals a Mathlib
+    theorem's (exact match, so a lower bound on re-proving the library)."""
+    import subprocess
+
+    from .cli import extractor_for, lake
+    from .verify import lean_env
+
+    script = Path(__file__).resolve().parent.parent / "extractor" / "Hashes.lean"
+    if not cache.exists():
+        subprocess.run([lake(), "env", "lean", "--run", str(extractor_for(project, script)), "Mathlib", "Mathlib",
+                        str(cache)], cwd=project, env=lean_env(), check=True, capture_output=True)
+    mh: dict[str, list[str]] = {}
+    for line in cache.read_text().splitlines():
+        h, n = line.split("\t", 1)
+        mh.setdefault(h, []).append(n)
+    nodes = json.loads(graph.read_text())["nodes"]
+    thms = [n for n in nodes if n["kind"] == "theorem"]
+    hits = [{"name": n["name"], "mathlib": mh[n["type_hash"]][0]} for n in thms if n["type_hash"] in mh]
+    return {"theorems": len(thms), "in_mathlib": len(hits), "share": len(hits) / max(1, len(thms)), "examples": hits[:20]}

@@ -1,0 +1,87 @@
+{
+ "theorems": 1080,
+ "in_mathlib": 20,
+ "share": 0.018518518518518517,
+ "examples": [
+  {
+   "name": "abs_cpow_eq_rpow_re_of_pos",
+   "mathlib": "Complex.norm_cpow_eq_rpow_re_of_pos"
+  },
+  {
+   "name": "complex_abs_mul",
+   "mathlib": "Complex.norm_mul"
+  },
+  {
+   "name": "lem_vonMangoldt_nonneg",
+   "mathlib": "ArithmeticFunction.vonMangoldt_nonneg"
+  },
+  {
+   "name": "re_ofReal_mul_eq",
+   "mathlib": "Complex.re_ofReal_mul"
+  },
+  {
+   "name": "lem_absReabs",
+   "mathlib": "Complex.abs_re_le_norm"
+  },
+  {
+   "name": "log_pos_of_one_lt",
+   "mathlib": "Real.log_pos"
+  },
+  {
+   "name": "lem_coseven",
+   "mathlib": "Real.cos_neg"
+  },
+  {
+   "name": "lem_log_mono_inc",
+   "mathlib": "Real.log_le_log"
+  },
+  {
+   "name": "lem_triangleInequality_add",
+   "mathlib": "_private.Mathlib.Data.Complex.Norm.0.Complex.norm_add_le'"
+  },
+  {
+   "name": "lem_abs_pow",
+   "mathlib": "Complex.abs_pow"
+  },
+  {
+   "name": "lem_e01",
+   "mathlib": "Real.exp_zero"
+  },
+  {
+   "name": "lem_cos2t",
+   "mathlib": "Real.cos_two_mul"
+  },
+  {
+   "name": "lem_mod_neg",
+   "mathlib": "_private.Mathlib.Data.Complex.Norm.0.Complex.norm_neg'"
+  },
+  {
+   "name": "lem_Reecos",
+   "mathlib": "Complex.exp_ofReal_mul_I_re"
+  },
+  {
+   "name": "abs_im_le_norm",
+   "mathlib": "Complex.abs_im_le_norm"
+  },
+  {
+   "name": "re_neg_eq_neg_re",
+   "mathlib": "Complex.neg_re"
+  },
+  {
+   "name": "lem_realbw",
+   "mathlib": "Complex.re_ofReal_mul"
+  },
+  {
+   "name": "vonMangoldt_LSeriesSummable",
+   "mathlib": "ArithmeticFunction.LSeriesSummable_vonMangoldt"
+  },
+  {
+   "name": "lem_triangle_ineq",
+   "mathlib": "_private.Mathlib.Data.Complex.Norm.0.Complex.norm_add_le'"
+  },
+  {
+   "name": "lem_ReReal",
+   "mathlib": "Complex.ofReal_re"
+  }
+ ]
+}

@@ -150,6 +150,9 @@ def main(argv: list[str] | None = None) -> int:
     ln.add_argument("--root", default=None)
     ln.add_argument("--sample", type=int, default=20)
     ln.add_argument("--model", default=None)
+    rp = sub.add_parser("reproved", help="project theorems whose statement Mathlib already has")
+    rp.add_argument("project", type=Path)
+    rp.add_argument("graph", type=Path)
     sub.add_parser("meta", help="one table of every metric across projects (out/meta.json, web/public/meta.json)")
     sub.add_parser("usage", help="subscription usage (5-hour and 7-day windows) for each account")
     args = p.parse_args(argv)
@@ -192,6 +195,13 @@ def main(argv: list[str] | None = None) -> int:
         run_story(args)
     elif args.cmd == "lens":
         run_lens(args)
+    elif args.cmd == "reproved":
+        from .meta import reproved
+        toolchain = (args.project / "lean-toolchain").read_text().strip().split(":")[-1]
+        cache = args.graph.parent / f"mathlib-hashes-{toolchain}.tsv"
+        res = reproved(args.project.resolve(), args.graph, cache)
+        (args.graph.parent / f"{args.graph.stem}-reproved.json").write_text(json.dumps(res, indent=1))
+        print(f"{res['in_mathlib']} of {res['theorems']} theorems ({res['share']:.1%}) state something Mathlib already has")
     elif args.cmd == "meta":
         from .meta import build as build_meta
         out = Path(__file__).resolve().parent.parent / "out"
