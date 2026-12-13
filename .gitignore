@@ -14,6 +14,9 @@ out/*
 !out/*-newdefs*.json
 !out/rh-dominators.json
 !out/rhcore*.json
+!out/pairs-*.json
+!out/human-*.json
+!out/aristotle-*.json
 !out/*-drift.json
 !out/*-gold.json
 !out/counterfeit*.json

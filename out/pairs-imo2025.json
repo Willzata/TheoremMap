@@ -1,0 +1,166 @@
+[
+ {
+  "writer": "Seed-Prover",
+  "problem": "IMO 2025 P1",
+  "lines": 4210,
+  "tokens": 49652,
+  "haves": 1451,
+  "sorry": 0,
+  "declarations": 80,
+  "theorems": 80,
+  "duplicates": 31,
+  "depth": 11,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 18.1375
+ },
+ {
+  "writer": "Aristotle",
+  "problem": "IMO 2025 P1",
+  "lines": 1178,
+  "tokens": 19649,
+  "haves": 164,
+  "sorry": 0,
+  "declarations": 28,
+  "theorems": 25,
+  "duplicates": 1,
+  "depth": 7,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 6.56
+ },
+ {
+  "writer": "human (compfiles)",
+  "problem": "IMO 2025 P1",
+  "lines": 1097,
+  "tokens": 10253,
+  "haves": 92,
+  "sorry": 0,
+  "declarations": 171,
+  "theorems": 98,
+  "duplicates": 0,
+  "depth": 16,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 0.9387755102040817
+ },
+ {
+  "writer": "Seed-Prover",
+  "problem": "IMO 2025 P3",
+  "lines": 1886,
+  "tokens": 20736,
+  "haves": 758,
+  "sorry": 0,
+  "declarations": 52,
+  "theorems": 52,
+  "duplicates": 11,
+  "depth": 12,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 14.576923076923077
+ },
+ {
+  "writer": "Aristotle",
+  "problem": "IMO 2025 P3",
+  "lines": 304,
+  "tokens": 4459,
+  "haves": 66,
+  "sorry": 0,
+  "declarations": 14,
+  "theorems": 11,
+  "duplicates": 1,
+  "depth": 6,
+  "axioms": [
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 6.0
+ },
+ {
+  "writer": "Seed-Prover",
+  "problem": "IMO 2025 P4",
+  "lines": 3772,
+  "tokens": 41228,
+  "haves": 1638,
+  "sorry": 0,
+  "declarations": 88,
+  "theorems": 88,
+  "duplicates": 36,
+  "depth": 18,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 18.613636363636363
+ },
+ {
+  "writer": "Aristotle",
+  "problem": "IMO 2025 P4",
+  "lines": 1203,
+  "tokens": 18317,
+  "haves": 305,
+  "sorry": 0,
+  "declarations": 30,
+  "theorems": 26,
+  "duplicates": 2,
+  "depth": 11,
+  "axioms": [
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 11.73076923076923
+ },
+ {
+  "writer": "Seed-Prover",
+  "problem": "IMO 2025 P5",
+  "lines": 719,
+  "tokens": 11430,
+  "haves": 277,
+  "sorry": 0,
+  "declarations": 14,
+  "theorems": 14,
+  "duplicates": 4,
+  "depth": 2,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 19.785714285714285
+ },
+ {
+  "writer": "Aristotle",
+  "problem": "IMO 2025 P5",
+  "lines": 566,
+  "tokens": 8640,
+  "haves": 83,
+  "sorry": 0,
+  "declarations": 26,
+  "theorems": 15,
+  "duplicates": 0,
+  "depth": 7,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 5.533333333333333
+ }
+]

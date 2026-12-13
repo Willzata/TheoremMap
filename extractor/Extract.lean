@@ -259,7 +259,10 @@ unsafe def main (args : List String) : IO UInt32 := do
   let env ← importModules #[{ module := pfxName }] {} (loadExts := true)
   let modNames := env.header.moduleNames
   let mut targets : Array (Name × Name × ConstantInfo) := #[]
-  for (c, ci) in env.constants.map₁.toList do
+  -- `fold` over the constant map works across Lean versions (`map₁.toList`
+  -- is gone in 4.37).
+  let allConsts := env.constants.fold (fun acc c ci => acc.push (c, ci)) (#[] : Array (Name × ConstantInfo))
+  for (c, ci) in allConsts do
     if isAux env c then continue
     let some idx := env.getModuleIdxFor? c | continue
     let mod := modNames[idx.toNat]!
