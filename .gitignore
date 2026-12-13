@@ -20,6 +20,7 @@ out/*
 !out/meta.json
 !out/erdos-corpus.json
 !out/*-reproved.json
+!out/*-putnam2025.json
 !out/*-drift.json
 !out/*-gold.json
 !out/counterfeit*.json
