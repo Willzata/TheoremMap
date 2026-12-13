@@ -1,0 +1,660 @@
+{
+ "projects": [
+  {
+   "stem": "erdos1051",
+   "label": "Erdős #1051 (Seed-Prover)",
+   "written_by": "AI",
+   "declarations": 113,
+   "theorems": 113,
+   "duplicate_share": 0.1415929203539823,
+   "long_proof_share": 0.11504424778761062,
+   "compress": {
+    "n": 21,
+    "accepted": 20,
+    "median_cut": 0.6799999999999999,
+    "interval": [
+     0.5,
+     0.7625
+    ],
+    "median_length": 47
+   },
+   "evals": {
+    "mechanical_pass": "112/113",
+    "full: real accepted": "15/15",
+    "full: mutants rejected": "30/30",
+    "full: decoy rejected (control)": "15/15",
+    "judge": "opus"
+   }
+  },
+  {
+   "stem": "imo2025",
+   "label": "IMO 2025 (Seed-Prover)",
+   "written_by": "AI",
+   "declarations": 234,
+   "theorems": 234,
+   "duplicate_share": 0.3504273504273504,
+   "long_proof_share": 0.24358974358974358,
+   "compress": {
+    "n": 40,
+    "accepted": 40,
+    "median_cut": 0.8282828282828283,
+    "interval": [
+     0.7967391304347826,
+     0.850793897882939
+    ],
+    "median_length": 112.5
+   },
+   "project_lines": [
+    11028,
+    10674
+   ],
+   "deleted": 10,
+   "merged": 46
+  },
+  {
+   "stem": "aristotle-imo2025",
+   "label": "IMO 2025 (Aristotle)",
+   "written_by": "AI",
+   "declarations": 130,
+   "theorems": 102,
+   "duplicate_share": 0.0784313725490196,
+   "long_proof_share": 0.30392156862745096,
+   "compress": {
+    "n": 5,
+    "accepted": 2,
+    "median_cut": 0.0,
+    "interval": [
+     0.0,
+     0.09599999999999997
+    ],
+    "median_length": 126
+   }
+  },
+  {
+   "stem": "strongpnt",
+   "label": "Strong PNT (Gauss)",
+   "written_by": "AI",
+   "declarations": 1129,
+   "theorems": 1080,
+   "duplicate_share": 0.08333333333333333,
+   "long_proof_share": 0.10555555555555556,
+   "compress": {
+    "n": 40,
+    "accepted": 36,
+    "median_cut": 0.6500494804552202,
+    "interval": [
+     0.4563265306122449,
+     0.7016187310304958
+    ],
+    "median_length": 132.5
+   },
+   "project_lines": [
+    28407,
+    17041
+   ],
+   "deleted": 327,
+   "merged": 26,
+   "evals": {
+    "mechanical_pass": "802/834",
+    "full: real accepted": "58/58",
+    "full: mutants rejected": "105/113",
+    "full: decoy rejected (control)": "58/58",
+    "judge": "sonnet"
+   },
+   "drift": {
+    "same": 498,
+    "lean_stronger": 55,
+    "lean_weaker": 38,
+    "different": 24,
+    "unparsed": 1
+   }
+  },
+  {
+   "stem": "pntplus",
+   "label": "PrimeNumberTheoremAnd",
+   "written_by": "people",
+   "declarations": 2780,
+   "theorems": 2459,
+   "duplicate_share": 0.004066693777958519,
+   "long_proof_share": 0.0727938186254575,
+   "compress": {
+    "n": 40,
+    "accepted": 34,
+    "median_cut": 0.17635018107384665,
+    "interval": [
+     0.09961000537923614,
+     0.26325705357963425
+    ],
+    "median_length": 142.5
+   }
+  },
+  {
+   "stem": "human-imo2025p1",
+   "label": "IMO 2025 P1 (compfiles)",
+   "written_by": "people",
+   "declarations": 171,
+   "theorems": 98,
+   "duplicate_share": 0.0,
+   "long_proof_share": 0.030612244897959183,
+   "compress": {
+    "n": 2,
+    "accepted": 0,
+    "median_cut": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "median_length": 72.0
+   }
+  }
+ ],
+ "pairs": {
+  "imo2025": [
+   {
+    "writer": "Seed-Prover",
+    "problem": "IMO 2025 P1",
+    "lines": 4210,
+    "tokens": 49652,
+    "haves": 1451,
+    "sorry": 0,
+    "declarations": 80,
+    "theorems": 80,
+    "duplicates": 31,
+    "depth": 11,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 18.1375
+   },
+   {
+    "writer": "Aristotle",
+    "problem": "IMO 2025 P1",
+    "lines": 1178,
+    "tokens": 19649,
+    "haves": 164,
+    "sorry": 0,
+    "declarations": 28,
+    "theorems": 25,
+    "duplicates": 1,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 6.56
+   },
+   {
+    "writer": "human (compfiles)",
+    "problem": "IMO 2025 P1",
+    "lines": 1097,
+    "tokens": 10253,
+    "haves": 92,
+    "sorry": 0,
+    "declarations": 171,
+    "theorems": 98,
+    "duplicates": 0,
+    "depth": 16,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 0.9387755102040817
+   },
+   {
+    "writer": "Seed-Prover",
+    "problem": "IMO 2025 P3",
+    "lines": 1886,
+    "tokens": 20736,
+    "haves": 758,
+    "sorry": 0,
+    "declarations": 52,
+    "theorems": 52,
+    "duplicates": 11,
+    "depth": 12,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 14.576923076923077
+   },
+   {
+    "writer": "Aristotle",
+    "problem": "IMO 2025 P3",
+    "lines": 304,
+    "tokens": 4459,
+    "haves": 66,
+    "sorry": 0,
+    "declarations": 14,
+    "theorems": 11,
+    "duplicates": 1,
+    "depth": 6,
+    "axioms": [
+     "Classical.choice",
+     "Lean.ofReduceBool",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 6.0
+   },
+   {
+    "writer": "human (compfiles)",
+    "problem": "IMO 2025 P3",
+    "lines": 504,
+    "tokens": 3858,
+    "haves": 121,
+    "sorry": 0,
+    "declarations": 7,
+    "theorems": 4,
+    "duplicates": 0,
+    "depth": 2,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 30.25
+   },
+   {
+    "writer": "Seed-Prover",
+    "problem": "IMO 2025 P4",
+    "lines": 3772,
+    "tokens": 41228,
+    "haves": 1638,
+    "sorry": 0,
+    "declarations": 88,
+    "theorems": 88,
+    "duplicates": 36,
+    "depth": 18,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 18.613636363636363
+   },
+   {
+    "writer": "Aristotle",
+    "problem": "IMO 2025 P4",
+    "lines": 1203,
+    "tokens": 18317,
+    "haves": 305,
+    "sorry": 0,
+    "declarations": 30,
+    "theorems": 26,
+    "duplicates": 2,
+    "depth": 11,
+    "axioms": [
+     "Classical.choice",
+     "Lean.ofReduceBool",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 11.73076923076923
+   },
+   {
+    "writer": "human (compfiles)",
+    "problem": "IMO 2025 P4",
+    "lines": 593,
+    "tokens": 7378,
+    "haves": 136,
+    "sorry": 0,
+    "declarations": 73,
+    "theorems": 64,
+    "duplicates": 0,
+    "depth": 11,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 2.125
+   },
+   {
+    "writer": "Seed-Prover",
+    "problem": "IMO 2025 P5",
+    "lines": 719,
+    "tokens": 11430,
+    "haves": 277,
+    "sorry": 0,
+    "declarations": 14,
+    "theorems": 14,
+    "duplicates": 4,
+    "depth": 2,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 19.785714285714285
+   },
+   {
+    "writer": "Aristotle",
+    "problem": "IMO 2025 P5",
+    "lines": 566,
+    "tokens": 8640,
+    "haves": 83,
+    "sorry": 0,
+    "declarations": 26,
+    "theorems": 15,
+    "duplicates": 0,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 5.533333333333333
+   },
+   {
+    "writer": "human (compfiles)",
+    "problem": "IMO 2025 P5",
+    "lines": 459,
+    "tokens": 5726,
+    "haves": 73,
+    "sorry": 0,
+    "declarations": 37,
+    "theorems": 26,
+    "duplicates": 0,
+    "depth": 6,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 2.8076923076923075
+   }
+  ],
+  "putnam2025": [
+   {
+    "problem": "A1",
+    "writer": "Seed-Prover 1.5",
+    "lines": 631,
+    "tokens": 8517,
+    "haves": 191,
+    "sorry": 0
+   },
+   {
+    "problem": "A1",
+    "writer": "AxiomProver",
+    "lines": 556,
+    "tokens": 6605,
+    "haves": 165,
+    "sorry": 0
+   },
+   {
+    "problem": "A1",
+    "writer": "Numina agent",
+    "lines": 365,
+    "tokens": 5173,
+    "haves": 140,
+    "sorry": 0
+   },
+   {
+    "problem": "A2",
+    "writer": "Seed-Prover 1.5",
+    "lines": 469,
+    "tokens": 5557,
+    "haves": 202,
+    "sorry": 0
+   },
+   {
+    "problem": "A2",
+    "writer": "AxiomProver",
+    "lines": 458,
+    "tokens": 5057,
+    "haves": 155,
+    "sorry": 0
+   },
+   {
+    "problem": "A2",
+    "writer": "Numina agent",
+    "lines": 401,
+    "tokens": 5469,
+    "haves": 210,
+    "sorry": 0
+   },
+   {
+    "problem": "A3",
+    "writer": "Seed-Prover 1.5",
+    "lines": 927,
+    "tokens": 13777,
+    "haves": 260,
+    "sorry": 0
+   },
+   {
+    "problem": "A3",
+    "writer": "AxiomProver",
+    "lines": 1089,
+    "tokens": 10635,
+    "haves": 176,
+    "sorry": 0
+   },
+   {
+    "problem": "A3",
+    "writer": "Numina agent",
+    "lines": 422,
+    "tokens": 4786,
+    "haves": 105,
+    "sorry": 0
+   },
+   {
+    "problem": "A4",
+    "writer": "Seed-Prover 1.5",
+    "lines": 1095,
+    "tokens": 13893,
+    "haves": 356,
+    "sorry": 0
+   },
+   {
+    "problem": "A4",
+    "writer": "AxiomProver",
+    "lines": 825,
+    "tokens": 10183,
+    "haves": 188,
+    "sorry": 0
+   },
+   {
+    "problem": "A4",
+    "writer": "Numina agent",
+    "lines": 605,
+    "tokens": 8276,
+    "haves": 190,
+    "sorry": 0
+   },
+   {
+    "problem": "A5",
+    "writer": "Seed-Prover 1.5",
+    "missing": true
+   },
+   {
+    "problem": "A5",
+    "writer": "AxiomProver",
+    "lines": 1878,
+    "tokens": 20665,
+    "haves": 439,
+    "sorry": 0
+   },
+   {
+    "problem": "A5",
+    "writer": "Numina agent",
+    "lines": 3263,
+    "tokens": 35435,
+    "haves": 722,
+    "sorry": 0
+   },
+   {
+    "problem": "A6",
+    "writer": "Seed-Prover 1.5",
+    "lines": 881,
+    "tokens": 14525,
+    "haves": 261,
+    "sorry": 0
+   },
+   {
+    "problem": "A6",
+    "writer": "AxiomProver",
+    "lines": 468,
+    "tokens": 6635,
+    "haves": 151,
+    "sorry": 0
+   },
+   {
+    "problem": "A6",
+    "writer": "Numina agent",
+    "lines": 835,
+    "tokens": 10459,
+    "haves": 268,
+    "sorry": 0
+   },
+   {
+    "problem": "B1",
+    "writer": "Seed-Prover 1.5",
+    "lines": 849,
+    "tokens": 11301,
+    "haves": 304,
+    "sorry": 0
+   },
+   {
+    "problem": "B1",
+    "writer": "AxiomProver",
+    "lines": 1179,
+    "tokens": 14233,
+    "haves": 315,
+    "sorry": 0
+   },
+   {
+    "problem": "B1",
+    "writer": "Numina agent",
+    "lines": 328,
+    "tokens": 3901,
+    "haves": 110,
+    "sorry": 0
+   },
+   {
+    "problem": "B2",
+    "writer": "Seed-Prover 1.5",
+    "lines": 1613,
+    "tokens": 24930,
+    "haves": 555,
+    "sorry": 0
+   },
+   {
+    "problem": "B2",
+    "writer": "AxiomProver",
+    "lines": 346,
+    "tokens": 4894,
+    "haves": 85,
+    "sorry": 0
+   },
+   {
+    "problem": "B2",
+    "writer": "Numina agent",
+    "lines": 690,
+    "tokens": 8428,
+    "haves": 173,
+    "sorry": 0
+   },
+   {
+    "problem": "B3",
+    "writer": "Seed-Prover 1.5",
+    "lines": 584,
+    "tokens": 5505,
+    "haves": 210,
+    "sorry": 0
+   },
+   {
+    "problem": "B3",
+    "writer": "AxiomProver",
+    "lines": 302,
+    "tokens": 3356,
+    "haves": 107,
+    "sorry": 0
+   },
+   {
+    "problem": "B3",
+    "writer": "Numina agent",
+    "lines": 292,
+    "tokens": 3319,
+    "haves": 100,
+    "sorry": 0
+   },
+   {
+    "problem": "B4",
+    "writer": "Seed-Prover 1.5",
+    "lines": 628,
+    "tokens": 7817,
+    "haves": 165,
+    "sorry": 0
+   },
+   {
+    "problem": "B4",
+    "writer": "AxiomProver",
+    "lines": 993,
+    "tokens": 12048,
+    "haves": 224,
+    "sorry": 0
+   },
+   {
+    "problem": "B4",
+    "writer": "Numina agent",
+    "lines": 648,
+    "tokens": 7721,
+    "haves": 142,
+    "sorry": 0
+   },
+   {
+    "problem": "B5",
+    "writer": "Seed-Prover 1.5",
+    "lines": 2499,
+    "tokens": 32366,
+    "haves": 917,
+    "sorry": 0
+   },
+   {
+    "problem": "B5",
+    "writer": "AxiomProver",
+    "lines": 1310,
+    "tokens": 15000,
+    "haves": 375,
+    "sorry": 0
+   },
+   {
+    "problem": "B5",
+    "writer": "Numina agent",
+    "lines": 929,
+    "tokens": 10166,
+    "haves": 275,
+    "sorry": 0
+   },
+   {
+    "problem": "B6",
+    "writer": "Seed-Prover 1.5",
+    "lines": 2594,
+    "tokens": 35214,
+    "haves": 657,
+    "sorry": 0
+   },
+   {
+    "problem": "B6",
+    "writer": "AxiomProver",
+    "lines": 862,
+    "tokens": 12766,
+    "haves": 297,
+    "sorry": 0
+   },
+   {
+    "problem": "B6",
+    "writer": "Numina agent",
+    "lines": 1820,
+    "tokens": 28234,
+    "haves": 767,
+    "sorry": 0
+   }
+  ]
+ }
+}

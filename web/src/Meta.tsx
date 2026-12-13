@@ -1,0 +1,173 @@
+import { useEffect, useState } from "react";
+
+type Row = {
+  stem: string;
+  label: string;
+  written_by: string;
+  declarations: number;
+  theorems: number;
+  duplicate_share: number;
+  compress?: { n: number; accepted: number; median_cut: number; interval: [number, number]; median_length: number } | null;
+  project_lines?: [number, number];
+};
+type Pair = { problem: string; writer: string; tokens?: number; missing?: boolean };
+type MetaData = { projects: Row[]; pairs: Record<string, Pair[]> };
+
+const AI = "#d0681e";
+const HUMAN = "#1a5fb4";
+const colour = (w: string) => (w === "people" || w.startsWith("human") ? HUMAN : AI);
+
+// Dots with interval bars, one row per project.
+function DotPlot({ rows }: { rows: Row[] }) {
+  const rs = rows.filter((r) => r.compress && r.compress.n >= 10);
+  const W = 640, rowH = 34, left = 230, right = 30;
+  const x = (v: number) => left + v * (W - left - right);
+  return (
+    <svg width={W} height={rs.length * rowH + 40} className="chart">
+      {[0, 0.25, 0.5, 0.75, 1].map((t) => (
+        <g key={t}>
+          <line x1={x(t)} x2={x(t)} y1={10} y2={rs.length * rowH + 14} stroke="#eee" />
+          <text x={x(t)} y={rs.length * rowH + 30} fontSize={11} textAnchor="middle" fill="#666">
+            {Math.round(t * 100)}%
+          </text>
+        </g>
+      ))}
+      {rs.map((r, i) => {
+        const y = 24 + i * rowH, c = r.compress!;
+        return (
+          <g key={r.stem}>
+            <text x={left - 10} y={y + 4} fontSize={12} textAnchor="end">
+              {r.label}
+            </text>
+            <line x1={x(c.interval[0])} x2={x(c.interval[1])} y1={y} y2={y} stroke={colour(r.written_by)} strokeWidth={3} opacity={0.4} />
+            <circle cx={x(c.median_cut)} cy={y} r={6} fill={colour(r.written_by)} />
+            <text x={x(c.median_cut) + 10} y={y - 8} fontSize={11} fill="#333">
+              {Math.round(c.median_cut * 100)}%
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function PairTable({ rows, title }: { rows: Pair[]; title: string }) {
+  const problems = [...new Set(rows.map((r) => r.problem))];
+  const writers = [...new Set(rows.map((r) => r.writer))];
+  return (
+    <div className="pairtable">
+      <h3>{title}</h3>
+      <table className="tests">
+        <thead>
+          <tr>
+            <th>Problem</th>
+            {writers.map((w) => (
+              <th key={w} style={{ color: colour(w) }}>
+                {w}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {problems.map((p) => {
+            const cells = writers.map((w) => rows.find((r) => r.problem === p && r.writer === w));
+            const vals = cells.map((c) => (c && !c.missing ? c.tokens ?? Infinity : Infinity));
+            const best = Math.min(...vals);
+            return (
+              <tr key={p}>
+                <td>{p}</td>
+                {cells.map((c, i) => (
+                  <td key={i} className="num" style={{ fontWeight: vals[i] === best ? 700 : 400 }}>
+                    {!c || c.missing ? "–" : c.tokens?.toLocaleString()}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="def">Tokens of Lean code (comments and layout ignored). Bold: the shortest proof of that problem.</p>
+    </div>
+  );
+}
+
+export default function Meta() {
+  const [d, setD] = useState<MetaData | null>(null);
+  useEffect(() => {
+    fetch("/meta.json").then((r) => r.json()).then(setD);
+  }, []);
+  if (!d) return <div className="outline">Loading…</div>;
+  return (
+    <div className="outline wide meta">
+      <h2>Across proofs: what changes when AI writes the proof?</h2>
+      <p>
+        Every project on this site, measured the same way. <span style={{ color: AI }}>■ written by AI</span>{" "}
+        <span style={{ color: HUMAN }}>■ written by people</span>
+      </p>
+
+      <section className="panel">
+        <h3>How much of each proof can be cut</h3>
+        <p className="def">
+          The same AI rewriter, run on each project's 40 longest proofs; a rewrite counts only if Lean checks it proves
+          the same statement with no new assumptions. Dot: median share of lines cut per proof (failed rewrites count
+          as 0%). Bar: 95% interval.
+        </p>
+        <DotPlot rows={d.projects} />
+        <p>
+          AI-written proofs lose about two thirds of their length; the human-written project loses under a fifth.
+        </p>
+      </section>
+
+      <section className="panel">
+        <h3>The same problem, different writers</h3>
+        <p className="def">
+          Comparing whole libraries mixes up who wrote a proof with what it is about. These are the same problems,
+          proved by different AI systems and by people.
+        </p>
+        <div className="pairgrid">
+          {d.pairs["imo2025"] && (
+            <PairTable
+              rows={d.pairs["imo2025"].map((r) => ({ ...r, problem: r.problem.replace("IMO 2025 ", "") }))}
+              title="IMO 2025"
+            />
+          )}
+          {d.pairs["putnam2025"] && <PairTable rows={d.pairs["putnam2025"]} title="Putnam 2025 (no human Lean solutions exist)" />}
+        </div>
+        <p>
+          On IMO 2025 the human proof is the shortest of all four problems; among AI systems the gap between writers
+          on one problem can be six-fold.
+        </p>
+      </section>
+
+      <section className="panel">
+        <h3>Repeating itself</h3>
+        <p className="def">Share of theorems whose exact statement is proved more than once in the same project.</p>
+        <table className="tests">
+          <tbody>
+            {d.projects.map((r) => (
+              <tr key={r.stem}>
+                <td style={{ color: colour(r.written_by) }}>{r.label}</td>
+                <td className="num">{(100 * r.duplicate_share).toFixed(1)}%</td>
+                <td>
+                  <span className="hbar" style={{ width: `${Math.min(300, 800 * r.duplicate_share)}px`, background: colour(r.written_by) }} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="panel">
+        <h3>What this does not show</h3>
+        <ul className="def">
+          <li>One human-written project and a handful of matched problems: small samples.</li>
+          <li>Length is not readability, and a shorter proof is not always a better one.</li>
+          <li>
+            Human competition solutions were polished afterwards; AI ones were written fast. Whole-library style
+            statistics are covered by Lean Census (arXiv 2611.28430).
+          </li>
+        </ul>
+      </section>
+    </div>
+  );
+}

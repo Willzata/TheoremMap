@@ -17,6 +17,7 @@ out/*
 !out/pairs-*.json
 !out/human-*.json
 !out/aristotle-*.json
+!out/meta.json
 !out/*-drift.json
 !out/*-gold.json
 !out/counterfeit*.json

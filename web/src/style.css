@@ -142,3 +142,7 @@ pre.proof, .example pre { overflow-y: scroll; }
 .finding h3 { font-size: 14px; margin: 8px 0 4px; }
 .finding p { font-size: 13px; margin: 0 0 6px; }
 .proof-bar .copy { font-size: 11px; }
+.meta .panel { background: #fff; border: 1px solid #e3e3e3; border-radius: 8px; padding: 6px 18px 12px; margin: 14px 0; }
+.chart text { font-family: system-ui, sans-serif; }
+.pairgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+.hbar { display: inline-block; height: 10px; border-radius: 3px; }

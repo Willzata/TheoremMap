@@ -16,6 +16,7 @@ import type { Bundle, Decl } from "./types";
 import Details, { AuthorContext } from "./Details";
 import Outline from "./Outline";
 import Checks from "./Checks";
+import Meta from "./Meta";
 import { TeX } from "./tex";
 
 const COLOR = { red: "#d64545", amber: "#d99a1e", green: "#3f9b5a" };
@@ -127,7 +128,7 @@ export default function App() {
   const [focus, setFocus] = useState(false);
   const [highlight, setHighlight] = useState<Highlight>("none");
   const [query, setQuery] = useState("");
-  const [view, setView] = useState<"outline" | "map" | "checks">("outline");
+  const [view, setView] = useState<"outline" | "map" | "checks" | "meta">("outline");
   const [pending, setPending] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [colourBy, setColourBy] = useState<ColourBy>("status");
@@ -336,6 +337,9 @@ export default function App() {
           <button className={view === "checks" ? "on" : ""} onClick={() => setView("checks")}>
             How we check
           </button>
+          <button className={view === "meta" ? "on" : ""} onClick={() => setView("meta")}>
+            Across proofs
+          </button>
         </span>
         {view === "map" && (
           <>
@@ -402,6 +406,11 @@ export default function App() {
           </>
         )}
       </header>
+      {view === "meta" && (
+        <main className="outline-main">
+          <Meta />
+        </main>
+      )}
       {view === "checks" && (
         <main className="outline-main">
           <Checks bundle={bundle} />

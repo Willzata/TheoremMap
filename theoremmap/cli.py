@@ -150,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     ln.add_argument("--root", default=None)
     ln.add_argument("--sample", type=int, default=20)
     ln.add_argument("--model", default=None)
+    sub.add_parser("meta", help="one table of every metric across projects (out/meta.json, web/public/meta.json)")
     sub.add_parser("usage", help="subscription usage (5-hour and 7-day windows) for each account")
     args = p.parse_args(argv)
 
@@ -191,6 +192,16 @@ def main(argv: list[str] | None = None) -> int:
         run_story(args)
     elif args.cmd == "lens":
         run_lens(args)
+    elif args.cmd == "meta":
+        from .meta import build as build_meta
+        out = Path(__file__).resolve().parent.parent / "out"
+        m = build_meta(out)
+        for dest in (out / "meta.json", out.parent / "web" / "public" / "meta.json"):
+            dest.write_text(json.dumps(m, indent=1, ensure_ascii=False))
+        for r in m["projects"]:
+            c = r.get("compress") or {}
+            print(f"{r['label']:32} {r['written_by']:6} decls {r['declarations']:5} dup {r['duplicate_share']:5.1%}"
+                  + (f"  cut {c['median_cut']:.0%} [{c['interval'][0]:.0%}-{c['interval'][1]:.0%}] n={c['n']}" if c else ""))
     elif args.cmd == "usage":
         run_usage(args)
     return 0
