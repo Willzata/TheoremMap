@@ -1,0 +1,1854 @@
+--- a/PrimeNumberTheoremAnd.MediumPNT
++++ b/PrimeNumberTheoremAnd.MediumPNT
+@@ -406,43 +406,25 @@
+       ψ X‖ ≤
+     C * ε * X * Real.log X := by
+   norm_cast
+-
+   let F := Smooth1 SmoothingF ε
+-
+   let n₀ := ⌈X * (1 - c₁ * ε)⌉₊
+-
+   have n₀_pos : 0 < n₀ := by
+     simp only [Nat.ceil_pos, n₀]
+     subst C_eq
+     simp_all only [mem_Ioo, and_imp, ge_iff_le, implies_true, mul_pos_iff_of_pos_left, sub_pos]
+     exact (mul_le_of_le_one_right c₁_pos.le ε_lt_one.le).trans_lt c₁_lt
+-
+   have n₀_inside_le_X : X * (1 - c₁ * ε) ≤ X := by
+-    nth_rewrite 2 [← mul_one X]
+-    apply mul_le_mul_of_nonneg_left _ X_pos.le
+-    apply sub_le_self
+-    positivity
+-
+-  have n₀_le : n₀ ≤ X * ((1 - c₁ * ε)) + 1 := by
+-    simp only [n₀]
+-    exact le_of_lt (Nat.ceil_lt_add_one (by bound))
+-
+-  have n₀_gt : X * ((1 - c₁ * ε)) ≤ n₀ := by
+-    simp only [n₀]
+-    exact Nat.le_ceil (X * (1 - c₁ * ε))
+-
++    nlinarith [mul_pos c₁_pos ε_pos, X_pos]
++  have n₀_le : n₀ ≤ X * ((1 - c₁ * ε)) + 1 := (Nat.ceil_lt_add_one (by bound)).le
++  have n₀_gt : X * ((1 - c₁ * ε)) ≤ n₀ := Nat.le_ceil _
+   have sumΛ : Summable (fun (n : ℕ) ↦ Λ n * F (n / X)) := by
+     exact (summable_of_ne_finset_zero fun a s=>mul_eq_zero_of_right _
+     (hc₂ _ _ (⟨ε_pos, ε_lt_one⟩) ((le_div_iff₀ X_pos).2 (Nat.ceil_le.1 (not_lt.1
+     (s ∘ Finset.mem_range.2))))))
+-
+   have sumΛn₀ (n₀ : ℕ) : Summable (fun n ↦ Λ (n + n₀) * F ((n + n₀) / X)) := by
+     exact_mod_cast sumΛ.comp_injective fun Q => by omega
+-
+   rw[← Summable.sum_add_tsum_nat_add' (k := n₀) (mod_cast sumΛn₀ n₀)]
+-
+   let n₁ := ⌊X * (1 + c₂ * ε)⌋₊
+-
+   have n₁_pos : 0 < n₁ := by
+     dsimp only [n₁]
+     apply Nat.le_floor
+@@ -451,26 +433,13 @@
+     apply one_le_mul_of_one_le_of_one_le (by linarith)
+     apply le_add_of_nonneg_right
+     positivity
+-
+   have n₁_ge : X * (1 + c₂ * ε) - 1 ≤ n₁ := by
+     simp only [tsub_le_iff_right, n₁]
+     exact le_of_lt (Nat.lt_floor_add_one (X * (1 + c₂ * ε)))
+-
+-  have n₁_le : (n₁ : ℝ) ≤ X * (1 + c₂ * ε) := by
+-    simp only [n₁]
+-    exact Nat.floor_le (by bound)
+-
++  have n₁_le : (n₁ : ℝ) ≤ X * (1 + c₂ * ε) := Nat.floor_le (by bound)
+   have n₁_ge_n₀ : n₀ ≤ n₁ := by
+     exact_mod_cast le_imp_le_of_le_of_le n₀_le n₁_ge (by linarith)
+-
+-  have n₁_sub_n₀ : (n₁ : ℝ) - n₀ ≤ X * ε * (c₂ + c₁) := by
+-    calc
+-      (n₁ : ℝ) - n₀ ≤ X * (1 + c₂ * ε) - n₀ := by
+-                        exact sub_le_sub_right n₁_le ↑n₀
+-       _            ≤ X * (1 + c₂ * ε) - (X * (1 - c₁ * ε)) := by
+-          exact tsub_le_tsub_left n₀_gt (X * (1 + c₂ * ε))
+-       _            = X * ε * (c₂ + c₁) := by ring
+-
++  have n₁_sub_n₀ : (n₁ : ℝ) - n₀ ≤ X * ε * (c₂ + c₁) := by linarith
+   rw[show (∑' (n : ℕ), Λ (n + n₀ : ) * F ((n + n₀ : ) / X)) =
+       (∑ n ∈ Finset.range (n₁ - n₀), Λ (n + n₀) * F ((n + n₀) / X)) +
+       (∑' (n : ℕ), Λ (n + n₁ : ) * F ((n + n₁ : ) / X)) by
+@@ -486,7 +455,6 @@
+       · congr! 1
+         norm_cast
+         omega]
+-
+   rw [show(∑' (n : ℕ), Λ (n + n₁) * F (↑(n + n₁) / X)) = Λ (n₁) * F (↑n₁ / X) by
+     have : (∑' (n : ℕ), Λ (n + n₁) * F (↑(n + n₁) / X)) =
+         Λ (n₁) * F (↑n₁ / X) + (∑' (n : ℕ), Λ (n + 1 + n₁) * F (↑(n + 1 + n₁) / X)) := by
+@@ -507,14 +475,11 @@
+     rw [(by field_simp : ↑(n + 1 + n₁) / X * X = ↑(n + 1 + n₁)),
+       (by ring : (1 + c₂ * ε) * X = 1 + (X * (1 + c₂ * ε) - 1)), Nat.cast_add, Nat.cast_add]
+     bound]
+-
+   have X_le_floor_add_one : X ≤ ↑⌊X + 1⌋₊ := by
+     rw[Nat.floor_add_one (by linarith), Nat.cast_add, Nat.cast_one]
+     apply le_trans <| Nat.le_ceil X
+     exact_mod_cast Nat.ceil_le_floor_add_one X
+-
+   have floor_X_add_one_le_self : ↑⌊X + 1⌋₊ ≤ X + 1 := Nat.floor_le (by positivity)
+-
+   rw [show ψ X =
+       (∑ x ∈ Finset.range n₀, Λ x) +
+       ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), Λ (x + ↑n₀) by
+@@ -524,7 +489,6 @@
+       Nat.floor_add_one X_pos.le]
+     dsimp only [n₀]
+     exact Nat.ceil_le.mpr (by linarith)]
+-
+   rw [show ∑ n ∈ Finset.range n₀, Λ n * F (↑n / X) =
+       ∑ n ∈ Finset.range n₀, Λ n by
+     apply Finset.sum_congr rfl
+@@ -538,30 +502,22 @@
+   have vonBnd1 :
+     ∀ n ∈ Finset.range (n₁ - n₀), ‖Λ (n + n₀)‖ ≤ Real.log (X * (1 + c₂ * ε)) := by
+     intro n hn
+-    have n_add_n0_le_n1: (n : ℝ) + n₀ ≤ n₁ := by
+-      apply le_of_lt
+-      rw[Finset.mem_range] at hn
+-      rw[← add_lt_add_iff_right (-↑n₀), add_neg_cancel_right, add_comm, ← sub_eq_neg_add]
+-      exact_mod_cast hn
++    rw [Finset.mem_range] at hn
++    have n_add_n0_le_n1: (n : ℝ) + n₀ ≤ n₁ := by exact_mod_cast (by omega : n + n₀ ≤ n₁)
+     have inter1: ‖ Λ (n + n₀)‖ ≤ Real.log (↑n + ↑n₀) := by
+       rw[Real.norm_of_nonneg ArithmeticFunction.vonMangoldt_nonneg, ← Nat.cast_add]
+       apply ArithmeticFunction.vonMangoldt_le_log
+     have inter2: Real.log (↑n + ↑n₀) ≤ Real.log (↑n₁) := by
+       exact_mod_cast Real.log_le_log (by positivity) n_add_n0_le_n1
+-    have inter3: Real.log (↑n₁) ≤ Real.log (X * (1 + c₂ * ε)) := by
+-      exact Real.log_le_log (by bound) (by linarith)
++    have inter3: Real.log (↑n₁) ≤ Real.log (X * (1 + c₂ * ε)) :=
++      Real.log_le_log (by bound) (by linarith)
+     exact le_imp_le_of_le_of_le inter1 inter3 inter2
+-
+   have bnd1 :
+     ∑ n ∈ Finset.range (n₁ - n₀), ‖Λ (n + n₀)‖ * ‖F ((↑n + ↑n₀) / X)‖
+     ≤ (n₁ - n₀) * Real.log (X * (1 + c₂ * ε)) := by
+     have : (n₁ - n₀) * Real.log (X * (1 + c₂ * ε)) =
+         (∑ n ∈ Finset.range (n₁ - n₀), Real.log (X * (1 + c₂ * ε))) := by
+-      rw[← Nat.cast_sub]
+-      · nth_rewrite 1 [← Finset.card_range (n₁ - n₀)]
+-        rw[Finset.cast_card, Finset.sum_const, smul_one_mul]
+-        exact Eq.symm (Finset.sum_const (Real.log (X * (1 + c₂ * ε))))
+-      exact n₁_ge_n₀
++      rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_sub n₁_ge_n₀]
+     rw [this]
+     apply Finset.sum_le_sum
+     intro n hn
+@@ -575,52 +531,28 @@
+     dsimp only [F]
+     apply smooth1BddBelow
+     bound
+-
+   have bnd2 :
+     ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), ‖Λ (x + n₀)‖ ≤ (⌊X + 1⌋₊ - n₀) * Real.log (X + 1) := by
+     have : (⌊X + 1⌋₊ - n₀) * Real.log (X + 1) =
+         (∑ n ∈ Finset.range (⌊X + 1⌋₊ - n₀), Real.log (X + 1)) := by
+-      rw[← Nat.cast_sub]
+-      · nth_rewrite 1 [← Finset.card_range (⌊X + 1⌋₊ - n₀)]
+-        rw[Finset.cast_card, Finset.sum_const, smul_one_mul]
+-        exact Eq.symm (Finset.sum_const (Real.log (X + 1)))
+-      simp only [Nat.ceil_le, n₀]
+-      exact Preorder.le_trans (X * (1 - c₁ * ε)) X (↑⌊X + 1⌋₊) n₀_inside_le_X
+-        X_le_floor_add_one
++      rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul,
++        Nat.cast_sub (Nat.ceil_le.mpr (le_trans n₀_inside_le_X X_le_floor_add_one))]
+     rw[this]
+     apply Finset.sum_le_sum
+     intro n hn
+-    have n_add_n0_le_X_add_one: (n : ℝ) + n₀ ≤ X + 1 := by
+-      rw[Finset.mem_range] at hn
+-      rw [← add_le_add_iff_right (-↑n₀), add_assoc, ← sub_eq_add_neg, sub_self, add_zero,
+-        ← sub_eq_add_neg]
+-      have temp: (n : ℝ) < ⌊X + 1⌋₊ - n₀ := by
+-        rw [← Nat.cast_sub, Nat.cast_lt]
+-        · exact hn
+-        simp only [Nat.ceil_le, n₀]
+-        exact le_trans n₀_inside_le_X X_le_floor_add_one
+-      have : ↑⌊X + 1⌋₊ - ↑n₀ ≤ X + 1 - ↑n₀ := by
+-        apply sub_le_sub_right floor_X_add_one_le_self
+-      exact le_of_lt (lt_of_le_of_lt' this temp)
++    have n_add_n0_le_X_add_one : (n : ℝ) + n₀ ≤ X + 1 := by
++      rw [Finset.mem_range] at hn
++      have : n + n₀ ≤ ⌊X + 1⌋₊ := by omega
++      exact le_trans (mod_cast this) floor_X_add_one_le_self
+     have inter1: ‖ Λ (n + n₀)‖ ≤ Real.log (↑n + ↑n₀) := by
+       rw[Real.norm_of_nonneg ArithmeticFunction.vonMangoldt_nonneg, ← Nat.cast_add]
+       apply ArithmeticFunction.vonMangoldt_le_log
+     apply le_trans inter1
+     exact_mod_cast Real.log_le_log (by positivity) (n_add_n0_le_X_add_one)
+-
+   clear vonBnd1
+-
+-  have inter1 : Real.log (X * (1 + c₂ * ε)) ≤ Real.log (3 * X) := by
+-    apply Real.log_le_log (by positivity)
+-    have const_le_2: 1 + c₂ * ε ≤ 3 := by
+-      have : (3 : ℝ) = 1 + 2 := by ring
+-      rw[this]
+-      apply add_le_add_right
+-      rw[← mul_one 2]
+-      exact mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
+-    rw[mul_comm]
+-    exact mul_le_mul const_le_2 (by rfl) (by positivity) (by positivity)
+-
++  have inter1 : Real.log (X * (1 + c₂ * ε)) ≤ Real.log (3 * X) :=
++    Real.log_le_log (by positivity)
++      (by nlinarith [mul_le_mul c₂_lt.le ε_lt_one.le ε_pos.le (by norm_num : (0:ℝ) ≤ 2)])
+   calc
+     _ = ‖∑ n ∈ Finset.range (n₁ - n₀), Λ (n + n₀) * F ((↑n + ↑n₀) / X) -
+           ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), Λ (x + n₀) + Λ n₁ * F (↑n₁ / X)‖ := by
+@@ -1162,8 +1094,7 @@
+       I₈ SmoothingF ε T X σ₁ +
+       I₉ SmoothingF ε X T
+       + 𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) 1 * X := by
+-  unfold SmoothedChebyshev
+-  unfold VerticalIntegral'
++  unfold SmoothedChebyshev VerticalIntegral'
+   have X_eq_gt_one : 1 < 1 + (Real.log X)⁻¹ := by
+     nth_rewrite 1 [← add_zero 1]
+     bound
+@@ -1171,150 +1102,143 @@
+     rw[← one_add_one_eq_two]
+     gcongr
+     exact inv_lt_one_of_one_lt₀ <| logt_gt_one X_gt.le
+-  have X_eq_le_two : 1 + (Real.log X)⁻¹ ≤ 2 := X_eq_lt_two.le
+-  rw [verticalIntegral_split_three (a := -T) (b := T)]
+-  swap
+-  · exact SmoothedChebyshevPull1_aux_integrable ε_pos ε_lt_one X_gt X_eq_gt_one
+-      X_eq_le_two suppSmoothingF SmoothingFnonneg mass_one ContDiffSmoothingF
+-  · have temp : ↑(1 + (Real.log X)⁻¹) = (1 : ℂ) + ↑(Real.log X)⁻¹ := by simp
+-    unfold I₁
+-    simp only [smul_eq_mul, mul_add, temp, sub_eq_add_neg, add_assoc, add_left_cancel_iff]
+-    unfold I₉
+-    nth_rewrite 6 [add_comm]
+-    simp only [← add_assoc]
+-    rw [add_right_cancel_iff,
+-        ← add_right_inj (1 / (2 * ↑π * I) *
+-          -VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) (1 + (Real.log X)⁻¹) (-T) T),
+-        ← mul_add, ← sub_eq_neg_add, sub_self, mul_zero]
+-    unfold VIntegral I₂ I₃₇ I₈
+-    simp only [smul_eq_mul, temp, ← add_assoc, ← mul_neg, ← mul_add]
+-    let fTempRR : ℝ → ℝ → ℂ := fun x ↦ fun y ↦
+-      SmoothedChebyshevIntegrand SmoothingF ε X ((x : ℝ) + (y : ℝ) * I)
+-    let fTempC : ℂ → ℂ := fun z ↦ fTempRR z.re z.im
+-    have : ∫ (y : ℝ) in -T..T,
+-        SmoothedChebyshevIntegrand SmoothingF ε X (1 + ↑(Real.log X)⁻¹ + ↑y * I) =
+-        ∫ (y : ℝ) in -T..T, fTempRR (1 + (Real.log X)⁻¹) y := by
+-        unfold fTempRR
+-        simp only [temp]
+-    rw[this]
+-    have : ∫ (σ₀ : ℝ) in σ₁..1 + (Real.log X)⁻¹,
+-        SmoothedChebyshevIntegrand SmoothingF ε X (↑σ₀ - ↑T * I) =
+-        ∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x (-T) := by
+-        unfold fTempRR
+-        simp only [ofReal_neg, neg_mul, sub_eq_add_neg]
+-    rw[this]
+-    have : ∫ (t : ℝ) in -T..T,
+-        SmoothedChebyshevIntegrand SmoothingF ε X (↑σ₁ + ↑t * I) =
+-        ∫ (y : ℝ) in -T..T, fTempRR σ₁ y := rfl
+-    rw[this]
+-    have : ∫ (σ₀ : ℝ) in σ₁..1 + (Real.log X)⁻¹,
+-        SmoothedChebyshevIntegrand SmoothingF ε X (↑σ₀ + ↑T * I) =
+-        ∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x T := rfl
+-    rw[this]
+-    have : (((I * -∫ (y : ℝ) in -T..T, fTempRR (1 + (Real.log X)⁻¹) y) +
+-        -∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x (-T)) +
+-        I * ∫ (y : ℝ) in -T..T, fTempRR σ₁ y) +
+-        ∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x T =
+-        -(2 * ↑π * I) * RectangleIntegral' fTempC (σ₁ - T * I) (1 + ↑(Real.log X)⁻¹ + T * I) := by
+-        unfold RectangleIntegral' RectangleIntegral HIntegral VIntegral fTempC
+-        simp only [mul_neg, one_div, mul_inv_rev, inv_I, neg_mul, sub_im, ofReal_im, mul_im,
+-          ofReal_re, I_im, mul_one, I_re, mul_zero, add_zero, zero_sub, ofReal_neg, add_re,
+-          neg_re, mul_re, sub_self, neg_zero, add_im, neg_im, zero_add, sub_re, sub_zero,
+-          ofReal_inv, one_re, inv_re, normSq_ofReal, div_self_mul_self', one_im, inv_im,
+-          zero_div, ofReal_add, ofReal_one, smul_eq_mul, neg_neg]
+-        ring_nf
+-        simp only [I_sq, neg_mul, one_mul, ne_eq, ofReal_eq_zero, pi_ne_zero, not_false_eq_true,
+-          mul_inv_cancel_right₀, sub_neg_eq_add, I_pow_three]
+-        ring_nf
+-    rw[this]
+-    field_simp
+-    rw[mul_comm, eq_comm, neg_add_eq_zero]
+-
+-    have pInRectangleInterior :
+-        (Rectangle (σ₁ - ↑T * I) (1 + (Real.log X)⁻¹ + T * I) ∈ nhds 1) := by
+-      refine rectangle_mem_nhds_iff.mpr ?_
+-      refine mem_reProdIm.mpr ?_
+-      simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+-        sub_zero, ofReal_inv, add_re, one_re, inv_re, normSq_ofReal, div_self_mul_self', add_zero,
+-        sub_im, mul_im, zero_sub, add_im, one_im, inv_im, neg_zero, zero_div, zero_add]
+-      constructor
+-      · unfold uIoo
+-        rw [min_eq_left (by linarith), max_eq_right (by linarith)]
+-        exact mem_Ioo.mpr ⟨σ₁_lt_one, (by linarith)⟩
+-      · unfold uIoo
+-        rw [min_eq_left (by linarith), max_eq_right (by linarith)]
+-        exact mem_Ioo.mpr ⟨(by linarith), (by linarith)⟩
+-
+-    apply ResidueTheoremOnRectangleWithSimplePole'
+-    · simp; linarith
+-    · simp; linarith
+-    · simp only [one_div]
+-      exact pInRectangleInterior
++  rw [verticalIntegral_split_three (a := -T) (b := T)
++    (SmoothedChebyshevPull1_aux_integrable ε_pos ε_lt_one X_gt X_eq_gt_one
++      X_eq_lt_two.le suppSmoothingF SmoothingFnonneg mass_one ContDiffSmoothingF)]
++  have temp : ↑(1 + (Real.log X)⁻¹) = (1 : ℂ) + ↑(Real.log X)⁻¹ := by simp
++  unfold I₁
++  simp only [smul_eq_mul, mul_add, temp, sub_eq_add_neg, add_assoc, add_left_cancel_iff]
++  unfold I₉
++  nth_rewrite 6 [add_comm]
++  simp only [← add_assoc]
++  rw [add_right_cancel_iff,
++      ← add_right_inj (1 / (2 * ↑π * I) *
++        -VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) (1 + (Real.log X)⁻¹) (-T) T),
++      ← mul_add, ← sub_eq_neg_add, sub_self, mul_zero]
++  unfold VIntegral I₂ I₃₇ I₈
++  simp only [smul_eq_mul, temp, ← add_assoc, ← mul_neg, ← mul_add]
++  let fTempRR : ℝ → ℝ → ℂ := fun x ↦ fun y ↦
++    SmoothedChebyshevIntegrand SmoothingF ε X ((x : ℝ) + (y : ℝ) * I)
++  let fTempC : ℂ → ℂ := fun z ↦ fTempRR z.re z.im
++  have : ∫ (y : ℝ) in -T..T,
++      SmoothedChebyshevIntegrand SmoothingF ε X (1 + ↑(Real.log X)⁻¹ + ↑y * I) =
++      ∫ (y : ℝ) in -T..T, fTempRR (1 + (Real.log X)⁻¹) y := by unfold fTempRR; simp only [temp]
++  rw[this]
++  have : ∫ (σ₀ : ℝ) in σ₁..1 + (Real.log X)⁻¹,
++      SmoothedChebyshevIntegrand SmoothingF ε X (↑σ₀ - ↑T * I) =
++      ∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x (-T) := by
++    unfold fTempRR; simp only [ofReal_neg, neg_mul, sub_eq_add_neg]
++  rw[this]
++  have : ∫ (t : ℝ) in -T..T, SmoothedChebyshevIntegrand SmoothingF ε X (↑σ₁ + ↑t * I) =
++      ∫ (y : ℝ) in -T..T, fTempRR σ₁ y := rfl
++  rw[this]
++  have : ∫ (σ₀ : ℝ) in σ₁..1 + (Real.log X)⁻¹,
++      SmoothedChebyshevIntegrand SmoothingF ε X (↑σ₀ + ↑T * I) =
++      ∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x T := rfl
++  rw[this]
++  have : (((I * -∫ (y : ℝ) in -T..T, fTempRR (1 + (Real.log X)⁻¹) y) +
++      -∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x (-T)) +
++      I * ∫ (y : ℝ) in -T..T, fTempRR σ₁ y) +
++      ∫ (x : ℝ) in σ₁..1 + (Real.log X)⁻¹, fTempRR x T =
++      -(2 * ↑π * I) * RectangleIntegral' fTempC (σ₁ - T * I) (1 + ↑(Real.log X)⁻¹ + T * I) := by
++    unfold RectangleIntegral' RectangleIntegral HIntegral VIntegral fTempC
++    simp only [mul_neg, one_div, mul_inv_rev, inv_I, neg_mul, sub_im, ofReal_im, mul_im,
++      ofReal_re, I_im, mul_one, I_re, mul_zero, add_zero, zero_sub, ofReal_neg, add_re,
++      neg_re, mul_re, sub_self, neg_zero, add_im, neg_im, zero_add, sub_re, sub_zero,
++      ofReal_inv, one_re, inv_re, normSq_ofReal, div_self_mul_self', one_im, inv_im,
++      zero_div, ofReal_add, ofReal_one, smul_eq_mul, neg_neg]
++    ring_nf
++    simp only [I_sq, neg_mul, one_mul, ne_eq, ofReal_eq_zero, pi_ne_zero, not_false_eq_true,
++      mul_inv_cancel_right₀, sub_neg_eq_add, I_pow_three]
++    ring_nf
++  rw[this]
++  field_simp
++  rw[mul_comm, eq_comm, neg_add_eq_zero]
++
++  have pInRectangleInterior :
++      (Rectangle (σ₁ - ↑T * I) (1 + (Real.log X)⁻¹ + T * I) ∈ nhds 1) := by
++    refine rectangle_mem_nhds_iff.mpr ?_
++    refine mem_reProdIm.mpr ?_
++    simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
++      sub_zero, ofReal_inv, add_re, one_re, inv_re, normSq_ofReal, div_self_mul_self', add_zero,
++      sub_im, mul_im, zero_sub, add_im, one_im, inv_im, neg_zero, zero_div, zero_add]
++    constructor
++    · unfold uIoo
++      rw [min_eq_left (by linarith), max_eq_right (by linarith)]
++      exact mem_Ioo.mpr ⟨σ₁_lt_one, (by linarith)⟩
++    · unfold uIoo
++      rw [min_eq_left (by linarith), max_eq_right (by linarith)]
++      exact mem_Ioo.mpr ⟨(by linarith), (by linarith)⟩
++
++  apply ResidueTheoremOnRectangleWithSimplePole'
++  · simp; linarith
++  · simp; linarith
++  · simp only [one_div]
++    exact pInRectangleInterior
++  · apply DifferentiableOn.mul
+     · apply DifferentiableOn.mul
+-      · apply DifferentiableOn.mul
+-        · simp only [re_add_im]
+-          have : (fun z ↦ -ζ' z / ζ z) = -(ζ' / ζ) := by ext; simp; ring
+-          rw [this]
+-          apply DifferentiableOn.neg
+-          apply holoOn.mono
+-          apply Set.sdiff_subset_sdiff_left
+-          apply reProdIm_subset_iff'.mpr
+-          left
+-          simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+-            sub_zero, one_div, ofReal_inv, add_re, one_re, inv_re, normSq_ofReal,
+-            div_self_mul_self', add_zero, sub_im, mul_im, zero_sub, add_im, one_im, inv_im,
+-            neg_zero, zero_div, zero_add]
+-          constructor <;> apply uIcc_subset_Icc <;> constructor <;> linarith
+-        · intro s hs
+-          apply DifferentiableAt.differentiableWithinAt
+-          simp only [re_add_im]
+-          apply Smooth1MellinDifferentiable ContDiffSmoothingF suppSmoothingF ⟨ε_pos, ε_lt_one⟩
+-            SmoothingFnonneg mass_one
+-          have := mem_reProdIm.mp hs.1 |>.1
+-          simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+-            sub_zero, one_div, ofReal_inv, add_re, one_re, inv_re, normSq_ofReal,
+-            div_self_mul_self', add_zero] at this
+-          rw [uIcc_of_le (by linarith)] at this
+-          linarith [this.1]
++      · simp only [re_add_im]
++        have : (fun z ↦ -ζ' z / ζ z) = -(ζ' / ζ) := by ext; simp; ring
++        rw [this]
++        apply DifferentiableOn.neg
++        apply holoOn.mono
++        apply Set.sdiff_subset_sdiff_left
++        apply reProdIm_subset_iff'.mpr
++        left
++        simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
++          sub_zero, one_div, ofReal_inv, add_re, one_re, inv_re, normSq_ofReal,
++          div_self_mul_self', add_zero, sub_im, mul_im, zero_sub, add_im, one_im, inv_im,
++          neg_zero, zero_div, zero_add]
++        constructor <;> apply uIcc_subset_Icc <;> constructor <;> linarith
+       · intro s hs
+         apply DifferentiableAt.differentiableWithinAt
+         simp only [re_add_im]
+-        apply DifferentiableAt.const_cpow (by fun_prop)
++        apply Smooth1MellinDifferentiable ContDiffSmoothingF suppSmoothingF ⟨ε_pos, ε_lt_one⟩
++          SmoothingFnonneg mass_one
++        have := mem_reProdIm.mp hs.1 |>.1
++        simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
++          sub_zero, one_div, ofReal_inv, add_re, one_re, inv_re, normSq_ofReal,
++          div_self_mul_self', add_zero] at this
++        rw [uIcc_of_le (by linarith)] at this
++        linarith [this.1]
++    · intro s hs
++      apply DifferentiableAt.differentiableWithinAt
++      simp only [re_add_im]
++      apply DifferentiableAt.const_cpow (by fun_prop)
++      left
++      norm_cast
++      linarith
++  · let U : Set ℂ := Rectangle (σ₁ - ↑T * I) (1 + (Real.log X)⁻¹ + T * I)
++    let f : ℂ → ℂ := fun z ↦ -ζ' z / ζ z
++    let g : ℂ → ℂ := fun z ↦ 𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) z * ↑X ^ z
++    unfold fTempC fTempRR SmoothedChebyshevIntegrand
++    simp only [re_add_im]
++    have g_holc : HolomorphicOn g U := by
++      intro u uInU
++      apply DifferentiableAt.differentiableWithinAt
++      simp only [g]
++      apply DifferentiableAt.mul
++      · apply Smooth1MellinDifferentiable ContDiffSmoothingF suppSmoothingF ⟨ε_pos, ε_lt_one⟩
++          SmoothingFnonneg mass_one
++        simp only [ofReal_inv, U] at uInU
++        unfold Rectangle at uInU
++        rw[Complex.mem_reProdIm] at uInU
++        have := uInU.1
++        simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
++          sub_zero, add_re, one_re, inv_re, normSq_ofReal, div_self_mul_self', add_zero] at this
++        rw [uIcc_of_le (by linarith)] at this
++        linarith [this.1]
++      · unfold HPow.hPow instHPow
++        apply DifferentiableAt.const_cpow differentiableAt_fun_id
+         left
+         norm_cast
+         linarith
+-    · let U : Set ℂ := Rectangle (σ₁ - ↑T * I) (1 + (Real.log X)⁻¹ + T * I)
+-      let f : ℂ → ℂ := fun z ↦ -ζ' z / ζ z
+-      let g : ℂ → ℂ := fun z ↦ 𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) z * ↑X ^ z
+-      unfold fTempC fTempRR SmoothedChebyshevIntegrand
+-      simp only [re_add_im]
+-      have g_holc : HolomorphicOn g U := by
+-        intro u uInU
+-        apply DifferentiableAt.differentiableWithinAt
+-        simp only [g]
+-        apply DifferentiableAt.mul
+-        · apply Smooth1MellinDifferentiable ContDiffSmoothingF suppSmoothingF ⟨ε_pos, ε_lt_one⟩
+-            SmoothingFnonneg mass_one
+-          simp only [ofReal_inv, U] at uInU
+-          unfold Rectangle at uInU
+-          rw[Complex.mem_reProdIm] at uInU
+-          have := uInU.1
+-          simp only [sub_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+-            sub_zero, add_re, one_re, inv_re, normSq_ofReal, div_self_mul_self', add_zero] at this
+-          rw [uIcc_of_le (by linarith)] at this
+-          linarith [this.1]
+-        · unfold HPow.hPow instHPow
+-          apply DifferentiableAt.const_cpow differentiableAt_fun_id
+-          left
+-          norm_cast
+-          linarith
+-      have f_near_p : (f - fun (z : ℂ) => 1 * (z - 1)⁻¹) =O[nhdsWithin 1 {1}ᶜ] (1 : ℂ → ℂ) := by
+-        simp only [one_mul, f]
+-        exact riemannZetaLogDerivResidueBigO
+-      convert ResidueMult g_holc pInRectangleInterior f_near_p using 1
+-      ext
+-      simp [f, g]
+-      ring
++    have f_near_p : (f - fun (z : ℂ) => 1 * (z - 1)⁻¹) =O[nhdsWithin 1 {1}ᶜ] (1 : ℂ → ℂ) := by
++      simp only [one_mul, f]; exact riemannZetaLogDerivResidueBigO
++    convert ResidueMult g_holc pInRectangleInterior f_near_p using 1
++    ext
++    simp [f, g]
++    ring
+ 
+ lemma interval_membership (r : ℝ) (a b : ℝ) (h1 : r ∈ Set.Icc (min a b) (max a b)) (h2 : a < b) :
+     a ≤ r ∧ r ≤ b := by
+@@ -1414,69 +1338,19 @@
+   let z : ℂ := σ₂ - 3 * I
+   let w : ℂ := σ₁ + 3 * I
+   have σ₁_pos : 0 < σ₁ := by linarith
+-  -- Step (1)
+-  -- Show that the Rectangle is in a given subset of holomorphicity
+   have sub : z.Rectangle w ⊆ Icc σ₂ 2 ×ℂ Icc (-3) 3 \ {1} := by
+-    -- for every point x in the Rectangle
+     intro x hx
+-    constructor
+-    · -- x is in the locus of holomorphicity
+-      simp only [Rectangle, uIcc] at hx
+-      rw [Complex.mem_reProdIm] at hx ⊢
+-      obtain ⟨hx_re, hx_im⟩ := hx
+-      -- the real part of x is in the correct interval
+-      have hzw_re : z.re < w.re := by
+-        simpa [z, w] using σ₂_lt_σ₁
+-      have x_re_bounds : z.re ≤ x.re ∧ x.re ≤ w.re := by
+-        exact interval_membership x.re z.re w.re hx_re hzw_re
+-      have x_re_in_Icc : x.re ∈ Icc σ₂ 2 := by
+-        have ⟨h_left, h_right⟩ := x_re_bounds
+-        have h_left' : σ₂ ≤ x.re := by
+-          simpa [z] using h_left
+-        have h_right' : x.re ≤ 2 := by
+-          apply le_trans h_right
+-          have : w.re ≤ 2 := by
+-            simp [w]
+-            linarith
+-          exact this
+-        exact ⟨h_left', h_right'⟩
+-      -- the imaginary part of x is in the correct interval
+-      have hzw_im : z.im < w.im := by
+-        norm_num [z, w]
+-      have x_im_bounds : z.im ≤ x.im ∧ x.im ≤ w.im := by
+-        exact interval_membership x.im z.im w.im hx_im hzw_im
+-      have x_im_in_Icc : x.im ∈ Icc (-3) 3 := by
+-        have ⟨h_left, h_right⟩ := x_im_bounds
+-        have h_left' : -3 ≤ x.im := by
+-          simpa [z] using h_left
+-        have h_right' : x.im ≤ 3 := by
+-          simpa [w] using h_right
+-        exact ⟨h_left', h_right'⟩
+-      exact ⟨x_re_in_Icc, x_im_in_Icc⟩
+-    -- x is not in {1} by contradiction
+-    · simp only [mem_singleton_iff]
+-      -- x has real part less than 1
+-      have x_re_upper: x.re ≤ σ₁ := by
+-        simp only [Rectangle, uIcc] at hx
+-        rw [Complex.mem_reProdIm] at hx
+-        obtain ⟨hx_re, _⟩ := hx
+-        -- the real part of x is in the interval
+-        have hzw_re : z.re < w.re := by
+-          simpa [z, w] using σ₂_lt_σ₁
+-        have x_re_bounds : z.re ≤ x.re ∧ x.re ≤ w.re := by
+-          exact interval_membership x.re z.re w.re hx_re hzw_re
+-        have x_re_upper' : x.re ≤ w.re := x_re_bounds.2
+-        have hw_re : w.re = σ₁ := by simp [w]
+-        linarith
+-      -- by contracdiction
+-      have h_x_ne_one : x ≠ 1 := by
+-        intro h_eq
+-        have h_re : x.re = 1 := by rw [h_eq, Complex.one_re]
+-        have h1 : 1 ≤ σ₁ := by
+-          rw [← h_re]
+-          exact x_re_upper
+-        linarith
+-      exact h_x_ne_one
++    simp only [Rectangle, uIcc, Complex.mem_reProdIm] at hx
++    have hre := interval_membership x.re z.re w.re hx.1 (by simpa [z, w] using σ₂_lt_σ₁)
++    have him := interval_membership x.im z.im w.im hx.2 (by norm_num [z, w])
++    have h1 : σ₂ ≤ x.re := by simpa [z] using hre.1
++    have h2 : x.re ≤ σ₁ := by simpa [w] using hre.2
++    have h3 : -3 ≤ x.im := by simpa [z] using him.1
++    have h4 : x.im ≤ 3 := by simpa [w] using him.2
++    refine ⟨Complex.mem_reProdIm.mpr ⟨⟨h1, by linarith⟩, h3, h4⟩, ?_⟩
++    intro h
++    rw [mem_singleton_iff.mp h, one_re] at h2
++    linarith
+   have zero_over_box := HolomorphicOn.vanishesOnRectangle holoOn2 sub
+   have splitting : I₃₇ SmoothingF ε T X σ₁ =
+     I₃ SmoothingF ε T X σ₁ + I₅ SmoothingF ε X σ₁ + I₇ SmoothingF ε T X σ₁ := by
+@@ -1497,36 +1371,20 @@
+         apply ContinuousAt.comp
+         · refine continuousAt_const_cpow' ?_
+           intro h
+-          have : σ₁ = 0 := by
+-            have h_real : (↑σ₁ + ↑t * I).re = (0 : ℂ).re := by
+-              rw [h]
+-            simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one,
+-              sub_self, add_zero, zero_re] at h_real
+-            exact h_real
++          have := congrArg Complex.re h
++          simp at this
+           linarith
+-        · -- continuity -- failed
+-          apply ContinuousAt.add
+-          · exact continuousAt_const
+-          · apply ContinuousAt.mul
+-            · apply continuous_ofReal.continuousAt
+-            · exact continuousAt_const
++        · exact continuousAt_const.add (continuous_ofReal.continuousAt.mul continuousAt_const)
+     · refine ⟨by linarith, by linarith, by linarith⟩
+-  calc I₃₇ SmoothingF ε T X σ₁ =
+-        I₃₇ SmoothingF ε T X σ₁ - (1 / (2 * π * I)) * (0 : ℂ) := by simp
+-    _ = I₃₇ SmoothingF ε T X σ₁ - (1 / (2 * π * I)) *
+-        (RectangleIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z w) := by rw [← zero_over_box]
+-    _ = I₃₇ SmoothingF ε T X σ₁ - (1 / (2 * π * I)) *
+-        (HIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re w.re z.im
+-        - HIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re w.re w.im
+-        + VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) w.re z.im w.im
+-        - VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re z.im w.im) := by
+-      simp [RectangleIntegral]
++  calc I₃₇ SmoothingF ε T X σ₁ = I₃₇ SmoothingF ε T X σ₁ - (1 / (2 * π * I)) *
++        (RectangleIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z w) := by rw [zero_over_box]; simp
+     _ = I₃₇ SmoothingF ε T X σ₁ -
+         ((1 / (2 * π * I)) * HIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re w.re z.im
+         - (1 / (2 * π * I)) * HIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re w.re w.im
+         + (1 / (2 * π * I)) * VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) w.re z.im w.im
+         - (1 / (2 * π * I)) *
+-            VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re z.im w.im) := by ring
++            VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re z.im w.im) := by
++      unfold RectangleIntegral; ring
+     _ = I₃₇ SmoothingF ε T X σ₁ - (I₄ SmoothingF ε X σ₁ σ₂
+     - (1 / (2 * π * I)) * HIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) z.re w.re w.im
+     + (1 / (2 * π * I)) * VIntegral (SmoothedChebyshevIntegrand SmoothingF ε X) w.re z.im w.im
+@@ -1560,21 +1418,12 @@
+       simp only [I₅, one_div, mul_inv_rev, inv_I, neg_mul, VIntegral, sub_re, ofReal_re, mul_re,
+         re_ofNat, I_re, mul_zero, im_ofNat, I_im, mul_one, sub_self, sub_zero, sub_im, ofReal_im,
+         mul_im, add_zero, zero_sub, add_im, zero_add, smul_eq_mul, sub_neg_eq_add, z, w]
+-    --- starting from now, we split the integral `I₃₇` into `I₃ σ₂ + I₅ σ₁ + I₇ σ₁` using `verticalIntegral_split_three_finite`
+-    _ = I₃ SmoothingF ε T X σ₁
+-    + I₅ SmoothingF ε X σ₁
+-    + I₇ SmoothingF ε T X σ₁
+-    - (I₄ SmoothingF ε X σ₁ σ₂
+-    - I₆ SmoothingF ε X σ₁ σ₂
+-    + I₅ SmoothingF ε X σ₁
+-    - I₅ SmoothingF ε X σ₂) := by
+-      rw [splitting]
+     _ = I₃ SmoothingF ε T X σ₁
+     - I₄ SmoothingF ε X σ₁ σ₂
+     + I₅ SmoothingF ε X σ₂
+     + I₆ SmoothingF ε X σ₁ σ₂
+     + I₇ SmoothingF ε T X σ₁ := by
+-      ring
++      rw [splitting]; ring
+ 
+ blueprint_comment /--
+ We insert this information in $\psi_{\epsilon}$. We add and subtract the integral over the box
+@@ -1849,236 +1698,64 @@
+     (SmoothingFnonneg : ∀ x > 0, 0 ≤ SmoothingF x)
+     (mass_one : ∫ x in Ioi 0, SmoothingF x / x = 1) :
+     I1BoundGenProp SmoothingF := by
+-
+   obtain ⟨M, ⟨M_is_pos, M_bounds_mellin_hard⟩⟩ :=
+     MellinOfSmooth1b ContDiffSmoothingF suppSmoothingF
+-
+   have G0 : ∃K > 0, ∀(t σ : ℝ), 1 < σ → σ < 2 → ‖ζ' (σ + t * I) / ζ (σ + t * I)‖ ≤ K * (σ - 1)⁻¹ := by
+-    let ⟨K', ⟨K'_pos, K'_bounds_zeta⟩⟩ := triv_bound_zeta
+-    use (2 * (K' + 1))
+-    use (by positivity)
+-    intro t σ cond cond2
+-
+-    have T0 : 0 < K' + 1 := by positivity
+-    have T1 : 1 ≤ (σ - 1)⁻¹ := by
+-      have U : σ - 1 ≤ 1 := by linarith
+-      have U1 := (inv_le_inv₀ (by positivity) (by exact sub_pos.mpr cond)).mpr U
+-      simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, mul_inv_rev, ge_iff_le, Complex.norm_div,
+-        norm_neg, tsub_le_iff_right, inv_one]
+-
+-    have T : (K' + 1) * 1 ≤ (K' + 1) * (σ - 1)⁻¹ :=
+-      by
+-        exact (mul_le_mul_iff_right₀ T0).mpr T1
+-    have U := calc
+-      ‖ζ' (σ + t * I) / ζ (σ + t * I)‖ = ‖-ζ' (σ + t * I) / ζ (σ + t * I)‖ := by
+-        rw [← norm_neg _, mul_comm, neg_div' _ _]
+-      _ ≤ (σ - 1)⁻¹ + K' := K'_bounds_zeta σ t cond
+-      _ ≤ (σ - 1)⁻¹ + (K' + 1) := by aesop
+-      _ ≤ (K' + 1) * (σ - 1)⁻¹ + (K' + 1) := by aesop
+-      _ ≤ (K' + 1) * (σ - 1)⁻¹ + (K' + 1) * (σ - 1)⁻¹ := by linarith
+-      _ = 2 * (K' + 1) * (σ - 1)⁻¹ := by
+-        ring_nf
+-
+-    exact U
+-
++    obtain ⟨K', K'_pos, hK'⟩ := triv_bound_zeta
++    refine ⟨2 * (K' + 1), by positivity, fun t σ cond cond2 => ?_⟩
++    have T1 : 1 ≤ (σ - 1)⁻¹ := (one_le_inv₀ (by linarith)).mpr (by linarith)
++    have := hK' σ t cond
++    rw [neg_div, norm_neg] at this
++    nlinarith [mul_le_mul_of_nonneg_left T1 K'_pos]
+   obtain ⟨K, ⟨K_is_pos, K_bounds_zeta_at_any_t'⟩⟩ := G0
+-
+-  have C_final_pos : |π|⁻¹ * 2⁻¹ * (Real.exp 1 * K * M) > 0 := by
+-    positivity
+-
+   use (|π|⁻¹ * 2⁻¹ * (Real.exp 1 * K * M))
+-  use C_final_pos
+-
++  use (by positivity)
+   intro eps eps_pos eps_less_one X X_large T T_large
+-
+   let pts_re := 1 + (Real.log X)⁻¹
+   let pts := fun (t : ℝ) ↦ (pts_re + t * I)
+-
+   have pts_re_triv : ∀(t : ℝ), (pts t).re = pts_re := by
+     intro t
+-    unfold pts
+-    simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+-      add_zero]
+-
++    simp [pts]
++  have hlog : 1 < Real.log X := logt_gt_one X_large.le
+   have pts_re_ge_one : 1 < pts_re := by
+-    unfold pts_re
+-    simp only [lt_add_iff_pos_right, inv_pos]
+-    have U : 1 < X := by linarith
+-    exact Real.log_pos U
+-
++    show 1 < 1 + (Real.log X)⁻¹
++    have := inv_pos.2 (by linarith : 0 < Real.log X)
++    linarith
+   have pts_re_le_one : pts_re < 2 := by
+-    unfold pts_re
+-    have Z : Real.log 3 < Real.log X :=
+-      by
+-        refine log_lt_log ?_ X_large
+-        simp only [Nat.ofNat_pos]
+-
+-    have Z01 : 1 < Real.log 3 := logt_gt_one le_rfl
+-    have Zpos0 : 0 < Real.log 3 := by positivity
+-    have Zpos1 : 0 < Real.log X := by calc
+-      0 < Real.log 3 := Zpos0
+-      _ < Real.log X := Z
+-
+-    have Z1 : (Real.log X)⁻¹ < (Real.log 3)⁻¹ := (inv_lt_inv₀ Zpos1 Zpos0).mpr Z
+-
+-    have Z02 : (Real.log 3)⁻¹ < 1 := by
+-      have T01 := (inv_lt_inv₀ ?_ ?_).mpr Z01
+-      · simp only [inv_one] at T01
+-        exact T01
+-      · exact Zpos0
+-      simp only [zero_lt_one]
+-
+-    have Z2 : 1 + (Real.log X)⁻¹ < 1 + (Real.log 3)⁻¹ := by
+-      exact (add_lt_add_iff_left 1).mpr Z1
+-
+-    have Z3 : 1 + (Real.log 3)⁻¹ < 2 := by
+-      calc
+-        1 + (Real.log 3)⁻¹ < 1 + 1 := by linarith
+-        _ = 2 := by ring_nf
+-
+-    calc
+-      1 + (Real.log X)⁻¹ < 1 + (Real.log 3)⁻¹ := Z2
+-      _ < 2 := Z3
+-
++    show 1 + (Real.log X)⁻¹ < 2
++    linarith [inv_lt_one_of_one_lt₀ hlog]
+   have inve : (pts_re - 1)⁻¹ = Real.log X := by
+-    unfold pts_re
+-    simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, mul_inv_rev, gt_iff_lt,
+-      Complex.norm_div, add_sub_cancel_left, inv_inv]
+-
++    show (1 + (Real.log X)⁻¹ - 1)⁻¹ = _
++    simp
+   have K_bounds_zeta_at_any_t :
+       ∀(t : ℝ), ‖ζ' (pts t) / ζ (pts t)‖ ≤ K * Real.log X := by
+     intro t
+     rw [←inve]
+     exact K_bounds_zeta_at_any_t' t pts_re pts_re_ge_one pts_re_le_one
+-
+-  have pts_re_pos : pts_re > 0 := by
+-    unfold pts_re
+-    positivity
+-
+-  have triv_pts_lo_bound : ∀(t : ℝ), pts_re ≤ (pts t).re := by
++  have pts_re_pos : pts_re > 0 := by linarith
++  have triv_pts_lo_bound : ∀(t : ℝ), pts_re ≤ (pts t).re := fun t => (pts_re_triv t).ge
++  have triv_pts_up_bound : ∀(t : ℝ), (pts t).re ≤ 2 :=
++    fun t => (pts_re_triv t).le.trans pts_re_le_one.le
++  have X_pos_triv : 0 < X := by linarith
++  let f := fun (t : ℝ) ↦ SmoothedChebyshevIntegrand SmoothingF eps X (pts t)
++  have G : ∀(t : ℝ), ‖f t‖ ≤ (K * M) * Real.log X * (eps * ‖pts t‖^2)⁻¹ * X^pts_re := by
+     intro t
+-    unfold pts_re
+-    exact Eq.ge (pts_re_triv t)
+-
+-  have triv_pts_up_bound : ∀(t : ℝ), (pts t).re ≤ 2 := by
+-    intro t
+-    unfold pts
+-    refine EReal.coe_le_coe_iff.mp ?_
+-    · simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, mul_inv_rev, gt_iff_lt,
+-      Complex.norm_div, le_refl, implies_true, add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im,
+-      I_im, mul_one, sub_self, add_zero, EReal.coe_le_coe_iff]
+-      exact le_of_lt pts_re_le_one
+-
+-  have pts_re_ge_1 : pts_re > 1 := by
+-    unfold pts_re
+-    exact pts_re_ge_one
+-
+-  have X_pos_triv : 0 < X := by positivity
+-
+-  let f := fun (t : ℝ) ↦ SmoothedChebyshevIntegrand SmoothingF eps X (pts t)
+-
+-  /- Main pointwise bound -/
+-
+-  have G : ∀(t : ℝ), ‖f t‖ ≤ (K * M) * Real.log X * (eps * ‖pts t‖^2)⁻¹ * X^pts_re := by
+-
+-    intro t
+-
+-    let M_bounds_mellin_easy := fun (t : ℝ) ↦
+-      M_bounds_mellin_hard pts_re pts_re_pos (pts t) (triv_pts_lo_bound t) (triv_pts_up_bound t)
+-        eps eps_pos eps_less_one
+-
+-    let zeta_part := (fun (t : ℝ) ↦ -ζ' (pts t) / ζ (pts t))
+-    let mellin_part := (fun (t : ℝ) ↦ 𝓜 (fun x ↦ (Smooth1 SmoothingF eps x : ℂ)) (pts t))
+-    let X_part := (fun (t : ℝ) ↦ (↑X : ℂ) ^ (pts t))
+-
+-    let g := fun (t : ℝ) ↦ (zeta_part t) * (mellin_part t) * (X_part t)
+-
+-    have X_part_eq : ∀(t : ℝ), ‖X_part t‖ = X^pts_re := by
+-      intro t
+-      have U := Complex.norm_cpow_eq_rpow_re_of_pos (X_pos_triv) (pts t)
+-      rw [pts_re_triv t] at U
+-      exact U
+-
+-    have X_part_bound : ∀(t : ℝ), ‖X_part t‖ ≤ X^pts_re := by
+-      intro t
+-      rw [←X_part_eq]
+-
+-    have mellin_bound : ∀(t : ℝ), ‖mellin_part t‖ ≤ M * (eps * ‖pts t‖ ^ 2)⁻¹ := by
+-      intro t
+-      exact M_bounds_mellin_easy t
+-
+-    have X_part_and_mellin_bound :
+-        ∀(t : ℝ), ‖mellin_part t * X_part t‖ ≤ M * (eps * ‖pts t‖^2)⁻¹ * X^pts_re := by
+-      intro t
+-      exact norm_mul_le_of_le (mellin_bound t) (X_part_bound t)
+-
+-    have T2 : ∀(t : ℝ), ‖zeta_part t‖ = ‖ζ' (pts t) / ζ (pts t)‖ := by
+-      intro t
+-      unfold zeta_part
+-      simp only [Complex.norm_div, norm_neg]
+-
+-    have zeta_bound : ∀(t : ℝ), ‖zeta_part t‖ ≤ K * Real.log X := by
+-      intro t
+-      unfold zeta_part
+-      rw [T2]
+-      exact K_bounds_zeta_at_any_t t
+-
+-    have g_bound : ∀(t : ℝ), ‖zeta_part t * (mellin_part t * X_part t)‖ ≤
+-        (K * Real.log X) * (M * (eps * ‖pts t‖^2)⁻¹ * X^pts_re) := by
+-      intro t
+-      exact norm_mul_le_of_le (zeta_bound t) (X_part_and_mellin_bound t)
+-
+-    have T1 : f = g := rfl
+-
+-    have final_bound_pointwise :
+-        ‖f t‖ ≤ K * Real.log X * (M * (eps * ‖pts t‖^2)⁻¹ * X^pts_re) := by
+-      rw [T1]
+-      unfold g
+-      rw [mul_assoc]
+-      exact g_bound t
+-
+-    have trivialize :
+-        K * Real.log X * (M * (eps * ‖pts t‖^2)⁻¹ * X^pts_re) =
+-          (K * M) * Real.log X * (eps * ‖pts t‖^2)⁻¹ * X^pts_re := by ring_nf
+-
+-    rw [trivialize] at final_bound_pointwise
+-    exact final_bound_pointwise
+-
+-  have σ₀_gt : 1 < pts_re := pts_re_ge_1
+-  have σ₀_le_2 : pts_re ≤ 2 := by
+-    unfold pts_re
+-    -- LOL!
+-    exact
+-      Preorder.le_trans (1 + (Real.log X)⁻¹) (pts (SmoothingF (SmoothingF M))).re 2
+-        (triv_pts_lo_bound (SmoothingF (SmoothingF M)))
+-        (triv_pts_up_bound (SmoothingF (SmoothingF M)))
+-
+-  have f_integrable := SmoothedChebyshevPull1_aux_integrable eps_pos eps_less_one X_large σ₀_gt
+-    σ₀_le_2 suppSmoothingF SmoothingFnonneg mass_one ContDiffSmoothingF
+-
++    have hX : ‖(X : ℂ) ^ (pts t)‖ = X ^ pts_re := by
++      rw [Complex.norm_cpow_eq_rpow_re_of_pos X_pos_triv, pts_re_triv]
++    have hz : ‖-ζ' (pts t) / ζ (pts t)‖ ≤ K * Real.log X := by
++      rw [neg_div, norm_neg]; exact K_bounds_zeta_at_any_t t
++    have hm := M_bounds_mellin_hard pts_re pts_re_pos (pts t) (triv_pts_lo_bound t)
++      (triv_pts_up_bound t) eps eps_pos eps_less_one
++    have := norm_mul_le_of_le (norm_mul_le_of_le hz hm) hX.le
++    calc ‖f t‖ ≤ _ := this
++      _ = _ := by ring
++  have f_integrable := SmoothedChebyshevPull1_aux_integrable eps_pos eps_less_one X_large
++    pts_re_ge_one pts_re_le_one.le suppSmoothingF SmoothingFnonneg mass_one ContDiffSmoothingF
+   have S : X^pts_re = rexp 1 * X := by
+     unfold pts_re
+-
+-    calc
+-      X ^ (1 + (Real.log X)⁻¹) = X * X ^ ((Real.log X)⁻¹) := by
+-        refine rpow_one_add' ?_ ?_
+-        · positivity
+-        · exact Ne.symm (ne_of_lt pts_re_pos)
+-      _ = X * rexp 1 := by
+-        refine (mul_right_inj' ?_).mpr ?_
+-        · exact Ne.symm (ne_of_lt X_pos_triv)
+-        · refine rpow_inv_log X_pos_triv ?_
+-          · by_contra h
+-            simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, mul_inv_rev, gt_iff_lt,
+-              Complex.norm_div, Nat.not_ofNat_lt_one]
+-      _ = rexp 1 * X := by ring_nf
+-
+-  have pts_re_neq_zero : pts_re ≠ 0 := by
+-    by_contra h
+-    rw [h] at pts_re_ge_1
+-    simp only [gt_iff_lt] at pts_re_ge_1
+-    norm_cast at pts_re_ge_1
+-
++    rw [rpow_one_add' X_pos_triv.le pts_re_pos.ne',
++      rpow_inv_log X_pos_triv (by linarith : (1:ℝ) < X).ne', mul_comm]
++  have pts_re_neq_zero : pts_re ≠ 0 := pts_re_pos.ne'
+   have Z :=
+     by
+       calc
+@@ -2086,54 +1763,20 @@
+         _ ≤ ∫ (t : ℝ) in Iic (-T), (K * M) * Real.log X * (eps * ‖pts t‖ ^ 2)⁻¹ * X ^ pts_re := by
+             refine integral_mono ?_ ?_ (fun t ↦ G t)
+             · refine Integrable.norm ?_
+-              · unfold f
+-                exact MeasureTheory.Integrable.restrict f_integrable
+-            · have equ : ∀(t : ℝ), (K * M) * Real.log X * (eps * ‖pts t‖ ^ 2)⁻¹ * X ^ pts_re = (K * M) * Real.log X * eps⁻¹ * X ^ pts_re * (‖pts t‖^2)⁻¹ := by
+-                   intro t; ring_nf
+-              have fun_equ : (fun (t : ℝ) ↦ ((K * M) * Real.log X * (eps * ‖pts t‖ ^ 2)⁻¹ * X ^ pts_re)) = (fun (t : ℝ) ↦ ((K * M) * Real.log X * eps⁻¹ * X ^ pts_re * (‖pts t‖^2)⁻¹)) := by
+-                   funext t
+-                   exact equ t
+-
+-              rw [fun_equ]
+-              have simple_int : MeasureTheory.Integrable (fun (t : ℝ) ↦ (‖pts t‖^2)⁻¹)
+-                := by
+-                   unfold pts
+-                   exact poisson_kernel_integrable pts_re (pts_re_neq_zero)
+-
+-              have U := MeasureTheory.Integrable.const_mul simple_int
+-                ((K * M) * Real.log X * eps⁻¹ * X ^ pts_re)
+-              refine MeasureTheory.Integrable.restrict ?_
+-              exact U
++              exact f_integrable.restrict
++            · rw [show (fun t : ℝ ↦ K * M * Real.log X * (eps * ‖pts t‖ ^ 2)⁻¹ * X ^ pts_re) =
++                  fun t ↦ K * M * Real.log X * eps⁻¹ * X ^ pts_re * (‖pts t‖^2)⁻¹ by funext t; ring]
++              exact ((poisson_kernel_integrable pts_re pts_re_neq_zero).const_mul _).restrict
+         _ = (K * M) * Real.log X * X ^ pts_re * eps⁻¹ *
+               ∫ (t : ℝ) in Iic (-T), (‖pts t‖ ^ 2)⁻¹ := by
+-              have simpli_fun :
+-                  (fun (t : ℝ) ↦ (K * M) * Real.log X * (eps * ‖pts t‖ ^ 2)⁻¹ * X ^ pts_re) =
+-                    (fun (t : ℝ) ↦ ((K * M) * Real.log X * X ^ pts_re * eps⁻¹ * (‖pts t‖^2)⁻¹)) :=
+-                by funext t; ring_nf
+-              rw [simpli_fun]
+-              exact MeasureTheory.integral_const_mul ((K * M) * Real.log X * X ^ pts_re * eps⁻¹)
+-                (fun (t : ℝ) ↦ (‖pts t‖^2)⁻¹)
++              rw [← integral_const_mul]; congr 1; ext t; ring
+         _ ≤ (K * M) * Real.log X * X ^ pts_re * eps⁻¹ * T⁻¹ := by
+               have U := integral_evaluation (pts_re) T (T_large)
+-              unfold pts
+-              simp only [ge_iff_le]
+-              have U2 : 0 ≤ (K * M) * Real.log X * X ^ pts_re * eps⁻¹ := by
+-                simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, mul_inv_rev, gt_iff_lt,
+-                  Complex.norm_div, le_refl, implies_true, inv_pos, mul_nonneg_iff_of_pos_right]
+-                refine Left.mul_nonneg ?_ ?_
+-                · refine Left.mul_nonneg ?_ ?_
+-                  · exact Left.mul_nonneg (by positivity) (by positivity)
+-                  · refine log_nonneg ?_
+-                    · linarith
+-                · refine Left.mul_nonneg ?_ ?_
+-                  · exact exp_nonneg 1
+-                  · exact le_of_lt X_pos_triv
++              have U2 : 0 ≤ (K * M) * Real.log X * X ^ pts_re * eps⁻¹ :=
++                mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (by linarith)) (by positivity))
++                  (by positivity)
+               exact mul_le_mul_of_nonneg_left U U2
+-        _ = (Real.exp 1 * K * M) * Real.log X * X * eps⁻¹ * T⁻¹ := by
+-          rw [S]
+-          ring_nf
+-        _ = (Real.exp 1 * K * M) * X * Real.log X / (eps * T) := by ring_nf
+-
++        _ = (Real.exp 1 * K * M) * X * Real.log X / (eps * T) := by rw [S]; ring
+   unfold I₁
+   unfold f at Z
+   unfold pts at Z
+@@ -2249,9 +1892,7 @@
+     {n₁ n₂ : ℝ} (n₁_pos : 0 < n₁) (n₂_pos : 0 < n₂) {A C₂ : ℝ} (has_bound : LogDerivZetaHasBound n₁ n₂ A C₂) (C₂pos : 0 < C₂) (A_in : A ∈ Ioc 0 (1 / 2)) :
+     I2BoundGenProp n₁ SmoothingF A := by
+   have ⟨C₁, C₁pos, Mbd⟩ := MellinOfSmooth1b ContDiffSmoothingF suppSmoothingF
+-  have := (IBound_aux1 3 (by norm_num) n₂_pos)
+-  obtain ⟨C₃, ⟨C₃_gt, hC₃⟩⟩ := this
+-
++  obtain ⟨C₃, C₃_gt, hC₃⟩ := IBound_aux1 3 (by norm_num) n₂_pos
+   let C' : ℝ := C₁ * C₂ * C₃ * rexp 1
+   have : C' > 0 := by positivity
+   use ‖1/(2*π*I)‖ * (2 * C'), by
+@@ -2266,32 +1907,16 @@
+   rw[norm_mul, mul_assoc (c := X), ← mul_div]
+   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+   have interval_length_nonneg : σ₁ ≤ 1 + (Real.log X)⁻¹ := by
+-    dsimp[σ₁]
+-    rw[sub_le_iff_le_add]
+-    nth_rw 1 [← add_zero 1]
+-    rw[add_assoc]
+-    apply add_le_add_right
+-    refine Left.add_nonneg ?_ ?_
+-    · rw[inv_nonneg, log_nonneg_iff Xpos]
+-      exact le_trans (by norm_num) (le_of_lt X_gt)
+-    · refine div_nonneg ?_ ?_
+-      · exact A_in.1.le
+-      apply Real.rpow_nonneg
+-      rw[log_nonneg_iff Tpos]
+-      exact le_trans (by norm_num) (le_of_lt T_gt)
++    have := inv_nonneg.mpr (Real.log_nonneg (by linarith : (1:ℝ) ≤ X))
++    have := div_nonneg A_in.1.le (Real.rpow_nonneg (Real.log_nonneg (by linarith : (1:ℝ) ≤ T)) n₁)
++    dsimp [σ₁]
++    linarith
+   have σ₁pos : 0 < σ₁ := by
+-    rw[sub_pos]
+-    calc
+-      A / Real.log T ^ n₁ ≤ 1 / 2 / Real.log T ^ n₁ := by
+-        refine div_le_div_of_nonneg_right (A_in.2) ?_
+-        apply Real.rpow_nonneg
+-        rw[log_nonneg_iff Tpos]
+-        exact le_trans (by norm_num) (le_of_lt T_gt)
+-      _ ≤ 1 / 2 / 1 := by
+-        refine div_le_div_of_nonneg_left (by norm_num) (by norm_num) (Real.one_le_rpow ?_ n₁_pos.le)
+-        rw[Real.le_log_iff_exp_le Tpos]
+-        linarith [Real.exp_one_lt_d9]
+-      _ < 1 := by norm_num
++    have h1 : 1 ≤ Real.log T ^ n₁ := Real.one_le_rpow
++      (by rw[Real.le_log_iff_exp_le Tpos]; linarith [Real.exp_one_lt_d9]) n₁_pos.le
++    dsimp [σ₁]
++    rw [sub_pos, div_lt_one (by linarith)]
++    linarith [A_in.2]
+   suffices ∀ σ ∈ Ioc σ₁ (1 + (Real.log X)⁻¹),
+       ‖SmoothedChebyshevIntegrand SmoothingF ε X (↑σ - ↑T * I)‖ ≤ C' * X / (ε * T) by
+     calc
+@@ -2305,9 +1930,7 @@
+       _ ≤ C' * X / (ε * T) * 2 := by
+         apply mul_le_mul_of_nonneg_left
+         · rw[abs_of_nonneg (sub_nonneg.mpr interval_length_nonneg)]
+-          calc
+-            1 + (Real.log X)⁻¹ - σ₁ ≤ 1 + (Real.log X)⁻¹ := by linarith
+-            _ ≤ 2 := (one_add_inv_log X_gt.le).le
++          linarith [one_add_inv_log X_gt.le]
+         positivity
+       _ = 2 * C' * X / (ε * T) := by ring
+   intro σ hσ
+@@ -2323,7 +1946,6 @@
+             tsub_le_iff_right] at hσ ⊢; replace hσ := hσ.1; linarith)
+       _ ≤ C₂ * Real.log T ^ n₂ := by simp
+       _ ≤ C₂ * (C₃ * T) := by gcongr; exact hC₃ T (by linarith)
+-
+   calc
+     ‖-ζ' (σ - T * I) / ζ (σ - T * I) * 𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ))
+         (σ - T * I) * X ^ (σ - T * I)‖ =
+@@ -2568,10 +2190,7 @@
+     I3BoundGenProp n₁ SmoothingF A := by
+   obtain ⟨CM, CMpos, CMhyp⟩ := MellinOfSmooth1b ContDiffSmoothingF suppSmoothingF
+   obtain ⟨Cint, Cintpos, Cinthyp⟩ := log_pow_over_xsq_integral_bounded n₂ n₂_pos
+-  use Cint * CM * Cζ
+-  have : Cint * CM > 0 := mul_pos Cintpos CMpos
+-  have : Cint * CM * Cζ > 0 := mul_pos this Cζpos
+-  use this
++  use Cint * CM * Cζ, mul_pos (mul_pos Cintpos CMpos) Cζpos
+   intro X Xgt3 ε εgt0 εlt1 T Tgt3 σ₁
+   unfold I₃
+   unfold SmoothedChebyshevIntegrand
+@@ -2581,11 +2200,8 @@
+ 
+   have t_bounds : ∀ t ∈ Ioo (-T) (-3), 3 < |t| ∧ |t| < T := by
+     intro t ht
+-    have : |t| = -t := by
+-      refine abs_of_neg ?_
+-      exact ht.2.trans (by norm_num)
+-    rw [← Set.neg_mem_Ioo_iff, mem_Ioo] at ht
+-    rwa [this]
++    rw [abs_of_neg (by linarith [ht.2])]
++    exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
+ 
+   have logt2gt1_bounds :
+       ∀ t, t ∈ Set.Icc (-T) (-3) → Real.log |t| ^ n₂ > 1 := by
+@@ -2608,9 +2224,8 @@
+       apply Real.rpow_lt_rpow h3 h1 n₁_pos
+ 
+   have AoverlogT1in0half: A / Real.log T ^ n₁ ∈ Ioo 0 (1/2) := by
+-    have logT1gt1 : 1 < Real.log T ^ n₁ := by
+-      have logt_gt_one : 1 < Real.log T := logt_gt_one Tgt3.le
+-      exact Real.one_lt_rpow logt_gt_one n₁_pos
++    have logT1gt1 : 1 < Real.log T ^ n₁ :=
++      Real.one_lt_rpow (logt_gt_one Tgt3.le) n₁_pos
+     have logT9pos := zero_lt_one.trans logT1gt1
+     constructor
+     · exact div_pos hA.1 logT9pos
+@@ -2764,38 +2379,20 @@
+ 
+     have bound : ∫ t in (-T)..(-3), Real.log |t| ^ n₂ / ‖↑σ₁ + ↑t * I‖ ^ 2 ≤ Cint := by
+       simp_rw [Complex.sq_norm, normSq_add_mul_I]
+-
+       have : ∫ t in (-T)..(-3), Real.log |t| ^ n₂ / (σ₁ ^ 2 + t ^ 2)
+-            ≤ ∫ t in (-T)..(-3), Real.log |t| ^ n₂ /  t ^ 2 := by
+-        refine intervalIntegral.integral_mono_on_of_le_Ioo Tgt3'.le ?_ ?_ ?_
+-        · have cont : ContinuousOn (fun t ↦ Real.log |t| ^ n₂ / (σ₁ ^ 2 + t ^ 2)) (Set.uIcc (-T) (-3)) := by
+-            refine ContinuousOn.div cont1 ?_ ?_
+-            · refine ContinuousOn.add ?_ ?_
+-              · exact continuousOn_const
+-              · refine ContinuousOn.pow ?_ 2
+-                exact continuousOn_id' _
+-            · intro t ht
+-              have h1 : 0 < t ^ 2 := pow_two_pos_of_ne_zero (ne_zero_of_mem_uIcc t ht)
+-              have h2 : 0 < σ₁ ^ 2 := sq_pos_of_pos σ₁pos
+-              exact (add_pos_of_pos_of_nonneg h2 h1.le).ne'
+-          apply cont.intervalIntegrable
+-        · have cont : ContinuousOn (fun t ↦ Real.log |t| ^ n₂ / t ^ 2) (Set.uIcc (-T) (-3)) := by
+-            refine ContinuousOn.div cont1 ?_ ?_
+-            · refine ContinuousOn.pow ?_ 2
+-              exact continuousOn_id' _
+-            · intro t ht
+-              exact pow_ne_zero 2 (ne_zero_of_mem_uIcc t ht)
+-          apply cont.intervalIntegrable
+-        · intro x hx
+-          exact quotient_bound x hx
++            ≤ ∫ t in (-T)..(-3), Real.log |t| ^ n₂ /  t ^ 2 :=
++        intervalIntegral.integral_mono_on_of_le_Ioo Tgt3'.le
++          (ContinuousOn.intervalIntegrable (cont1.div (by fun_prop)
++            fun t _ => (add_pos_of_pos_of_nonneg (sq_pos_of_pos σ₁pos) (sq_nonneg t)).ne'))
++          (ContinuousOn.intervalIntegrable (cont1.div (by fun_prop)
++            fun t ht => pow_ne_zero 2 (ne_zero_of_mem_uIcc t ht)))
++          quotient_bound
+       apply le_trans this
+       rw [← intervalIntegral.integral_comp_neg]
+       simp only [abs_neg, log_abs, even_two, Even.neg_pow]
+       rw [intervalIntegral.integral_of_le Tgt3.le, MeasureTheory.integral_Ioc_eq_integral_Ioo]
+       exact (Cinthyp T Tgt3).le
+-    rw [mul_comm,
+-      ← mul_div_assoc, mul_one]
+-
++    rw [mul_comm, ← mul_div_assoc, mul_one]
+     exact (div_le_div_iff_of_pos_right εgt0).mpr bound
+ 
+   have factor_out_constants :
+@@ -2907,64 +2504,54 @@
+   let C' : ℝ := sSup S
+   have bddAboveS : BddAbove S := by
+     refine IsCompact.bddAbove ?_
+-    unfold S
+-    refine IsCompact.image_of_continuousOn ?_ ?_
+-    · exact isCompact_Icc
+-    · refine ContinuousOn.norm ?_
+-      have : (fun (t : ℝ) ↦ -ζ' (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I)) =
+-        (fun (t : ℝ) ↦ -(ζ' (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I))) := by
+-        apply funext
+-        intro x
+-        apply neg_div
+-      rw[this]
+-      refine ContinuousOn.neg ?_
+-      have : (fun (t : ℝ) ↦ ζ' (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I)) =
+-        ((ζ' / ζ) ∘ (fun (t : ℝ) ↦ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I))) := rfl
+-      rw[this]
+-      apply h_logDeriv_holo.continuousOn.comp' (by fun_prop)
+-      unfold MapsTo
+-      intro x xInIcc
+-      simp only [neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le, Set.mem_sdiff, mem_singleton_iff]
+-      have : ¬↑σ₂ + ↑x * (1 - ↑σ₂) - 3 * I = 1 := by
+-        by_contra h
+-        rw[Complex.ext_iff, sub_re, add_re, sub_im, add_im] at h
+-        repeat rw[mul_im] at h
+-        repeat rw[mul_re] at h
+-        rw[sub_im, sub_re, reOne, imOne, reThree, imThree, I_im, I_re] at h
+-        repeat rw[ofReal_re] at h
+-        repeat rw[ofReal_im] at h
+-        ring_nf at h
+-        obtain ⟨_, ripGoal⟩ := h
+-        linarith
+-      refine ⟨?_, this⟩
+-      rw [mem_reProdIm]
+-      simp only [sub_re, add_re, ofReal_re, mul_re, one_re, ofReal_im, sub_im, one_im, sub_self,
+-        mul_zero, sub_zero, re_ofNat, I_re, im_ofNat, I_im, mul_one, add_im, mul_im, zero_mul,
+-        add_zero, zero_sub, mem_Icc, le_refl, neg_le_self_iff, Nat.ofNat_nonneg, and_self, and_true]
+-      rw [Set.uIcc_of_le]
+-      · rw [mem_Icc]
+-        constructor
+-        · simp only [le_add_iff_nonneg_right]
+-          apply mul_nonneg
+-          · exact xInIcc.1
+-          · linarith [hσ₂.2]
+-        · have : σ₂ + x * (1 - σ₂) = σ₂ * (1 - x) + x := by ring
+-          rw [this]
+-          clear this
+-          have : (2 : ℝ) = 1 * 1 + 1 := by norm_num
+-          rw [this]
+-          clear this
+-          gcongr
+-          · linarith [xInIcc.2]
+-          · exact hσ₂.2.le
+-          · linarith [xInIcc.1]
+-          · exact xInIcc.2
+-      · linarith [hσ₂.2]
++    refine isCompact_Icc.image_of_continuousOn ?_
++    refine ContinuousOn.norm ?_
++    have : (fun (t : ℝ) ↦ -ζ' (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I)) =
++      (fun (t : ℝ) ↦ -(ζ' (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I))) :=
++      funext fun _ => neg_div _ _
++    rw[this]
++    refine ContinuousOn.neg ?_
++    have : (fun (t : ℝ) ↦ ζ' (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I)) =
++      ((ζ' / ζ) ∘ (fun (t : ℝ) ↦ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I))) := rfl
++    rw[this]
++    apply h_logDeriv_holo.continuousOn.comp' (by fun_prop)
++    intro x xInIcc
++    simp only [neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le, Set.mem_sdiff, mem_singleton_iff]
++    have : ¬↑σ₂ + ↑x * (1 - ↑σ₂) - 3 * I = 1 := by
++      by_contra h
++      rw[Complex.ext_iff, sub_re, add_re, sub_im, add_im] at h
++      repeat rw[mul_im] at h
++      repeat rw[mul_re] at h
++      rw[sub_im, sub_re, reOne, imOne, reThree, imThree, I_im, I_re] at h
++      repeat rw[ofReal_re] at h
++      repeat rw[ofReal_im] at h
++      ring_nf at h
++      obtain ⟨_, ripGoal⟩ := h
++      linarith
++    refine ⟨?_, this⟩
++    rw [mem_reProdIm]
++    simp only [sub_re, add_re, ofReal_re, mul_re, one_re, ofReal_im, sub_im, one_im, sub_self,
++      mul_zero, sub_zero, re_ofNat, I_re, im_ofNat, I_im, mul_one, add_im, mul_im, zero_mul,
++      add_zero, zero_sub, mem_Icc, le_refl, neg_le_self_iff, Nat.ofNat_nonneg, and_self, and_true]
++    rw [Set.uIcc_of_le]
++    · rw [mem_Icc]
++      constructor
++      · simp only [le_add_iff_nonneg_right]
++        exact mul_nonneg xInIcc.1 (by linarith [hσ₂.2])
++      · have : σ₂ + x * (1 - σ₂) = σ₂ * (1 - x) + x := by ring
++        rw [this]
++        have : (2 : ℝ) = 1 * 1 + 1 := by norm_num
++        rw [this]
++        gcongr
++        · linarith [xInIcc.2]
++        · exact hσ₂.2.le
++        · linarith [xInIcc.1]
++        · exact xInIcc.2
++    · linarith [hσ₂.2]
+ 
+   have CPrimeNonneg : 0 ≤ C' := by
+     apply Real.sSup_nonneg
+-    intro x x_in_S
+-    obtain ⟨t, ht, rfl⟩ := x_in_S
++    rintro _ ⟨t, -, rfl⟩
+     exact NNReal.coe_nonneg _
+ 
+   obtain ⟨D, Dpos, MellinSmooth1bBound⟩ := MellinOfSmooth1b ContDiffSmoothingF suppSmoothingF
+@@ -2974,18 +2561,7 @@
+     refine (IsCompact.lt_sInf_iff_of_continuous ?_ ?_ ?_ 0).mpr ?_
+     · exact isCompact_Icc
+     · exact Nonempty.of_subtype
+-    · have : (fun (t : ℝ) ↦ ‖↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I‖₊ ^ 2) =
+-        (fun (t : ℝ) ↦ ‖↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I‖₊ * ‖↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I‖₊) := by
+-        apply funext
+-        intro x
+-        rw[pow_two]
+-      rw[this]
+-      have : ContinuousOn (fun (t : ℝ) ↦ ‖↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I‖₊) (Icc 0 1) := by
+-        refine ContinuousOn.nnNorm ?_
+-        refine ContinuousOn.sub ?_ (by exact continuousOn_const)
+-        refine ContinuousOn.add (by exact continuousOn_const) ?_
+-        exact ContinuousOn.mul (by exact Complex.continuous_ofReal.continuousOn) (by exact continuousOn_const)
+-      exact ContinuousOn.mul (by exact this) (by exact this)
++    · fun_prop
+     · intro x xLoc
+       apply pow_pos
+       have temp : |(↑σ₂ + ↑x * (1 - ↑σ₂) - 3 * I).im| ≤
+@@ -3003,22 +2579,16 @@
+         norm_num
+   have CNonneg : 0 ≤ C := by
+     unfold C
+-    apply mul_nonneg
+-    · exact mul_nonneg (by exact CPrimeNonneg) (by exact Dpos.le)
+-    · rw[inv_nonneg]
+-      norm_cast
+-      convert sInfPos.le using 5
+-      norm_cast
++    apply mul_nonneg (mul_nonneg CPrimeNonneg Dpos.le)
++    rw[inv_nonneg]
++    norm_cast
++    convert sInfPos.le using 5
++    norm_cast
+   use CNonneg
+ 
+   let Tlb : ℝ := max 4 (max (rexp (A ^ (n : ℝ)⁻¹)) (rexp ((A / (1 - σ₂)) ^ (n : ℝ)⁻¹)))
+   use Tlb
+-
+-  have : 3 < Tlb := by
+-    unfold Tlb
+-    rw[lt_max_iff]
+-    refine Or.inl ?_
+-    norm_num
++  have : 3 < Tlb := lt_max_of_lt_left (by norm_num)
+   use this
+ 
+   intro X X_gt_three ε ε_pos ε_lt_one T T_gt_Tlb σ₁
+@@ -3026,12 +2596,8 @@
+     have logTlb_pos : 0 < Real.log Tlb := by
+       rw[← Real.log_one]
+       exact log_lt_log (by norm_num) (by linarith)
+-    have logTlb_nonneg : 0 ≤ Real.log Tlb := le_of_lt (by exact logTlb_pos)
+-    have expr_nonneg : 0 ≤ A / (1 - σ₂) := by
+-      apply div_nonneg
+-      · linarith [hA.1]
+-      · rw[sub_nonneg]
+-        exact le_of_lt hσ₂.2
++    have logTlb_nonneg : 0 ≤ Real.log Tlb := logTlb_pos.le
++    have expr_nonneg : 0 ≤ A / (1 - σ₂) := div_nonneg (by linarith [hA.1]) (by linarith [hσ₂.2])
+     have temp : σ₂ ≤ 1 - A / Real.log Tlb ^ n := by
+       have : rexp ((A / (1 - σ₂)) ^ (n : ℝ)⁻¹) ≤ Tlb := by
+         unfold Tlb
+@@ -3039,34 +2605,27 @@
+         rw[max_left_comm]
+         apply le_max_of_le_left (by rfl)
+       rw[← Real.le_log_iff_exp_le] at this
+-      · have h1 : 0 ≤ (A / (1 - σ₂)) ^ (n : ℝ)⁻¹ := by apply Real.rpow_nonneg (by exact expr_nonneg)
++      · have h1 : 0 ≤ (A / (1 - σ₂)) ^ (n : ℝ)⁻¹ := Real.rpow_nonneg expr_nonneg _
+         rw[← Real.rpow_le_rpow_iff h1 logTlb_nonneg n_pos] at this
+-        have h: ((A / (1 - σ₂)) ^ (n : ℝ)⁻¹) ^ (n : ℝ) = A / (1 - σ₂) := by
+-          apply rpow_inv_rpow (by exact expr_nonneg)
+-          exact Ne.symm (Std.ne_of_lt n_pos)
++        have h: ((A / (1 - σ₂)) ^ (n : ℝ)⁻¹) ^ (n : ℝ) = A / (1 - σ₂) :=
++          rpow_inv_rpow expr_nonneg n_pos.ne'
+         rw[h, div_le_iff₀, mul_comm, ← div_le_iff₀] at this
+         · linarith
+-        · exact rpow_pos_of_pos (by exact logTlb_pos) _
+-        · rw[sub_pos]
+-          exact hσ₂.2
++        · exact rpow_pos_of_pos logTlb_pos _
++        · linarith [hσ₂.2]
+       · positivity
+     have : 1 - A / Real.log Tlb ^ n ≤ 1 - A / Real.log T ^ n := by
+       apply sub_le_sub (by rfl)
+-      apply div_le_div₀
+-      · exact le_of_lt (by exact hA.1)
+-      · rfl
+-      · apply Real.rpow_pos_of_pos
+-        apply Real.log_pos
+-        linarith
++      apply div_le_div₀ hA.1.le le_rfl
++      · exact Real.rpow_pos_of_pos (Real.log_pos (by linarith)) _
+       · exact Real.rpow_le_rpow logTlb_nonneg (log_le_log (by linarith) T_gt_Tlb.le) n_pos.le
+     exact le_trans temp this
+-  have minσ₂σ₁ : min σ₂ σ₁ = σ₂ := min_eq_left (by exact σ₂_le_σ₁)
+-  have maxσ₂σ₁ : max σ₂ σ₁ = σ₁ := max_eq_right (by exact σ₂_le_σ₁)
++  have maxσ₂σ₁ : max σ₂ σ₁ = σ₁ := max_eq_right σ₂_le_σ₁
+   have σ₁_lt_one : σ₁ < 1 := by
+     rw[← sub_zero 1]
+     unfold σ₁
+     apply sub_lt_sub_left
+-    apply div_pos (by exact hA.1)
++    apply div_pos hA.1
+     apply Real.rpow_pos_of_pos
+     rw[← Real.log_one]
+     exact log_lt_log (by norm_num) (by linarith)
+@@ -3078,40 +2637,18 @@
+   · rw[norm_div, norm_one]
+     repeat rw[norm_mul]
+     rw[Complex.norm_two, Complex.norm_real, Real.norm_of_nonneg pi_nonneg, Complex.norm_I, mul_one]
+-    have : 1 / (2 * π) < 1 / 6 := by
+-      rw[_root_.one_div_lt_one_div]
+-      · refine (div_lt_iff₀' ?_).mp ?_
+-        · norm_num
+-        ring_nf
+-        refine gt_iff_lt.mpr ?_
+-        exact Real.pi_gt_three
+-      · positivity
+-      · norm_num
+-    exact le_of_lt (lt_trans this (by norm_num))
++    rw [div_le_one (by positivity)]
++    linarith [pi_gt_three]
+   · let f : ℝ → ℂ := fun σ ↦ (-ζ' (↑σ - 3 * I) / ζ (↑σ - 3 * I) * 𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) (↑σ - 3 * I) * ↑X ^ (↑σ - 3 * I))
+     have temp : ‖∫ (σ : ℝ) in σ₂..σ₁, -ζ' (↑σ - 3 * I) / ζ (↑σ - 3 * I) * 𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) (↑σ - 3 * I) * ↑X ^ (↑σ - 3 * I)‖ ≤
+       C * X * X ^ (-A / Real.log T ^ n) / ε * |σ₁ - σ₂| := by
+       have : ∀ x ∈ Set.uIoc σ₂ σ₁, ‖f x‖ ≤ C * X * X ^ (-A / Real.log T ^ n) / ε := by
+         intro x xInIoc
++        rw [uIoc_of_le σ₂_le_σ₁] at xInIoc
+         let t : ℝ := (x - σ₂) / (1 - σ₂)
+-        have tInIcc : t ∈ Icc 0 1 := by
+-          unfold t
+-          constructor
+-          · apply div_nonneg
+-            · rw[sub_nonneg]
+-              unfold uIoc at xInIoc
+-              rw[minσ₂σ₁] at xInIoc
+-              exact le_of_lt (by exact xInIoc.1)
+-            · rw[sub_nonneg]
+-              apply le_of_lt (by exact hσ₂.2)
+-          · rw[div_le_one]
+-            · refine sub_le_sub ?_ (by rfl)
+-              unfold uIoc at xInIoc
+-              rw[maxσ₂σ₁] at xInIoc
+-              apply le_trans xInIoc.2
+-              exact le_of_lt (by exact σ₁_lt_one)
+-            · rw[sub_pos]
+-              exact hσ₂.2
++        have tInIcc : t ∈ Icc 0 1 :=
++          ⟨div_nonneg (by linarith [xInIoc.1]) (by linarith [hσ₂.2]),
++            (div_le_one (by linarith [hσ₂.2])).mpr (by linarith [xInIoc.2, σ₁_lt_one])⟩
+         have tExpr : (↑σ₂ + t * (1 - ↑σ₂) - 3 * I) = (↑x - 3 * I) := by
+           unfold t
+           simp only [ofReal_div, ofReal_sub, ofReal_one, sub_left_inj]
+@@ -3120,7 +2657,7 @@
+           · refine sub_ne_zero_of_ne ?_
+             apply Ne.symm
+             rw[Complex.ofReal_ne_one]
+-            exact ne_of_lt (by exact hσ₂.2)
++            exact ne_of_lt hσ₂.2
+         unfold f
+         simp only [Complex.norm_mul]
+         have : C * X * X ^ (-A / Real.log T ^ n) / ε =
+@@ -3141,7 +2678,7 @@
+               · exact tInIcc
+               · rw[tExpr]
+                 rfl
+-            exact le_csSup (by exact bddAboveS) (by exact this)
++            exact le_csSup bddAboveS this
+           have : ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑x - 3 * I)‖ ≤
+             D * ((sInf ((fun (t : ℝ) ↦ ‖↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I‖₊ ^ 2) '' Icc 0 1)) * ε)⁻¹ := by
+             nth_rewrite 3 [mul_comm]
+@@ -3149,27 +2686,15 @@
+             have : 𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑x - 3 * I) =
+               𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) s := rfl
+             rw[this]
+-            have temp : σ₂ ≤ s.re := by
++            have sre : s.re = x := by
+               unfold s
+               rw[sub_re, mul_re, I_re, I_im, reThree, imThree, ofReal_re]
+-              ring_nf
+-              apply le_of_lt
+-              unfold uIoc at xInIoc
+-              rw[minσ₂σ₁] at xInIoc
+-              exact xInIoc.1
+-            have : s.re ≤ 2 := by
+-              unfold s
+-              rw[sub_re, mul_re, I_re, I_im, reThree, imThree, ofReal_re]
+-              ring_nf
+-              have : x < 1 := by
+-                unfold uIoc at xInIoc
+-                rw[maxσ₂σ₁] at xInIoc
+-                exact lt_of_le_of_lt xInIoc.2 σ₁_lt_one
+-              linarith
+-            have temp : ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) s‖ ≤ D * (ε * ‖s‖ ^ 2)⁻¹ := by
+-              exact MellinSmooth1bBound σ₂ hσ₂.1 s temp this ε ε_pos ε_lt_one
++              ring
++            have temp : ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) s‖ ≤ D * (ε * ‖s‖ ^ 2)⁻¹ :=
++              MellinSmooth1bBound σ₂ hσ₂.1 s (by rw [sre]; exact xInIoc.1.le)
++                (by rw [sre]; linarith [xInIoc.2]) ε ε_pos ε_lt_one
+             have : D * (ε * ‖s‖ ^ 2)⁻¹ ≤ D * (ε * ↑(sInf ((fun (t : ℝ) ↦ ‖↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I‖₊ ^ 2) '' Icc 0 1)))⁻¹ := by
+-              refine mul_le_mul (by rfl) ?_ ?_ (by exact le_of_lt (by exact Dpos))
++              refine mul_le_mul (by rfl) ?_ ?_ Dpos.le
+               · rw[inv_le_inv₀]
+                 · apply mul_le_mul (by rfl)
+                   · rw[NNReal.coe_sInf]
+@@ -3184,29 +2709,17 @@
+                         use t
+                         exact ⟨tInIcc, by rw[tExpr]⟩
+                       · rfl
+-                  · exact le_of_lt (by exact sInfPos)
+-                  · exact le_of_lt (by exact ε_pos)
+-                · apply mul_pos (ε_pos)
+-                  refine sq_pos_of_pos ?_
+-                  refine norm_pos_iff.mpr ?_
+-                  refine ne_zero_of_re_pos ?_
+-                  unfold s
+-                  rw[sub_re, mul_re, I_re, I_im, reThree, imThree, ofReal_re]
+-                  ring_nf
+-                  unfold uIoc at xInIoc
+-                  rw[minσ₂σ₁] at xInIoc
++                  · exact sInfPos.le
++                  · exact ε_pos.le
++                · apply mul_pos ε_pos
++                  refine sq_pos_of_pos (norm_pos_iff.mpr (ne_zero_of_re_pos ?_))
++                  rw [sre]
+                   exact lt_trans hσ₂.1 xInIoc.1
+-                · exact mul_pos (ε_pos) (sInfPos)
+-              · rw[inv_nonneg]
+-                apply mul_nonneg (by exact le_of_lt (by exact ε_pos))
+-                exact sq_nonneg ‖s‖
++                · exact mul_pos ε_pos sInfPos
++              · positivity
+             exact le_trans temp this
+           rw[mul_assoc]
+-          apply mul_le_mul (by exact temp) (by exact this)
+-          · have this : 0 ≤ |(𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑x - 3 * I)).re| := by
+-              apply abs_nonneg
+-            exact le_trans this (by refine Complex.abs_re_le_norm ?_)
+-          · exact CPrimeNonneg
++          exact mul_le_mul temp this (norm_nonneg _) CPrimeNonneg
+         have : ‖(X : ℂ) ^ (↑x - 3 * I)‖ ≤
+           X * X ^ (-A / Real.log T ^ n) := by
+           nth_rewrite 2 [← Real.rpow_one X]
+@@ -3220,36 +2733,21 @@
+                   simp only [inv_one, mul_one]
+                   refine rpow_le_rpow_of_exponent_le ?_ ?_
+                   · linarith
+-                  · unfold uIoc at xInIoc
+-                    rw[maxσ₂σ₁] at xInIoc
+-                    unfold σ₁ at xInIoc
+-                    ring_nf at xInIoc
+-                    exact xInIoc.2
++                  · have h2 := xInIoc.2
++                    unfold σ₁ at h2
++                    rw [div_eq_mul_inv] at h2
++                    linarith
+                 · positivity
+               · positivity
+             · refine ne_zero_of_re_pos ?_
+               rw[ofReal_re]
+               positivity
+           · positivity
+-        apply mul_le_mul
+-        · exact temp
+-        · exact this
+-        · rw[Complex.norm_cpow_eq_rpow_re_of_pos]
+-          · rw[sub_re, mul_re, ofReal_re, I_re, I_im, reThree, imThree]
+-            ring_nf
+-            apply Real.rpow_nonneg
+-            positivity
+-          · positivity
+-        · exact div_nonneg CNonneg (le_of_lt ε_pos)
++        exact mul_le_mul temp this (norm_nonneg _) (div_nonneg CNonneg ε_pos.le)
+       exact intervalIntegral.norm_integral_le_of_norm_le_const this
+     have : C * X * X ^ (-A / Real.log T ^ n) / ε * |σ₁ - σ₂| ≤
+       C * X * X ^ (-A / Real.log T ^ n) / ε := by
+-      have : |σ₁ - σ₂| ≤ 1 := by
+-        rw[abs_of_nonneg]
+-        · rw[← sub_zero 1]
+-          exact sub_le_sub σ₁_lt_one.le hσ₂.1.le
+-        · rw[sub_nonneg]
+-          exact σ₂_le_σ₁
++      have : |σ₁ - σ₂| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith [hσ₂.1]⟩
+       bound
+     exact le_trans temp this
+   · simp only [norm_nonneg]
+@@ -3325,142 +2823,61 @@
+     {σ₂ : ℝ} (h_logDeriv_holo : LogDerivZetaIsHoloSmall σ₂) (hσ₂ : σ₂ ∈ Ioo 0 1) :
+     I5BoundGenProp SmoothingF σ₂ := by
+   unfold LogDerivZetaIsHoloSmall HolomorphicOn at h_logDeriv_holo
+-  let zeta'_zeta_on_line := fun (t : ℝ) ↦ ζ' (σ₂ + t * I) / ζ (σ₂ + t * I)
+-
+   have subst : {σ₂} ×ℂ uIcc (-3) 3 ⊆ (uIcc σ₂ 2 ×ℂ uIcc (-3) 3) \ {1} := by
+-    simp! only [neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le]
+-    simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, neg_le_self_iff,
+-      Nat.ofNat_nonneg, uIcc_of_le]
+     intro z hyp_z
+-    simp only [mem_reProdIm, mem_singleton_iff, mem_Icc] at hyp_z
+-    simp only [Set.mem_sdiff, mem_reProdIm, mem_Icc, mem_singleton_iff]
+-    constructor
+-    · constructor
+-      · rw [hyp_z.1]
+-        apply left_mem_uIcc
+-      · exact hyp_z.2
+-    · push Not
+-      by_contra h
+-      rw [h] at hyp_z
+-      simp only [one_re, one_im, Left.neg_nonpos_iff, Nat.ofNat_nonneg, and_self, and_true] at hyp_z
+-      linarith [hσ₂.2]
+-
+-  have zeta'_zeta_cont := (h_logDeriv_holo.mono subst).continuousOn
+-
+-  have is_compact' : IsCompact ({σ₂} ×ℂ uIcc (-3) 3) := by
+-    refine IsCompact.reProdIm ?_ ?_
+-    · exact isCompact_singleton
+-    · exact isCompact_uIcc
+-
+-  let ⟨zeta_bound, zeta_prop⟩ :=
+-    IsCompact.exists_bound_of_continuousOn (is_compact') zeta'_zeta_cont
+-
++    simp only [mem_reProdIm, mem_singleton_iff] at hyp_z
++    simp only [Set.mem_sdiff, mem_reProdIm, mem_singleton_iff]
++    refine ⟨⟨by rw [hyp_z.1]; apply left_mem_uIcc, hyp_z.2⟩, fun h => ?_⟩
++    rw [h] at hyp_z
++    simp only [one_re] at hyp_z
++    linarith [hσ₂.2]
++  let ⟨zeta_bound, zeta_prop⟩ := IsCompact.exists_bound_of_continuousOn
++    (isCompact_singleton.reProdIm isCompact_uIcc) (h_logDeriv_holo.mono subst).continuousOn
+   let ⟨M, ⟨M_is_pos, M_bounds_mellin_hard⟩⟩ :=
+     MellinOfSmooth1b ContDiffSmoothingF suppSmoothingF
+-
+-  clear is_compact' zeta'_zeta_cont subst zeta'_zeta_on_line h_logDeriv_holo
+-
+   unfold I5BoundGenProp I₅ SmoothedChebyshevIntegrand
+-
+   let mellin_prop : ∀ (t ε : ℝ),
+   0 < ε → ε < 1 → ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ ≤ M * (ε * ‖↑σ₂ + ↑t * I‖ ^ 2)⁻¹  :=
+-    fun (t : ℝ) ↦ (M_bounds_mellin_hard σ₂ (by linarith[hσ₂.1]) (σ₂ + t * I) (by simp only [add_re,
+-      ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self, add_zero, le_refl]) (by simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self, add_zero]; linarith[hσ₂.2]))
+-
++    fun (t : ℝ) ↦ (M_bounds_mellin_hard σ₂ (by linarith[hσ₂.1]) (σ₂ + t * I) (by simp) (by simp; linarith[hσ₂.2]))
+   simp only [mul_inv_rev] at mellin_prop
+-
+   let Const := 1 + (σ₂^2)⁻¹ * (abs zeta_bound) * M
+-
+   let C := |π|⁻¹ * 2⁻¹ * 6 * Const
+   use C
+   have C_pos : 0 < C := by positivity
+   use C_pos
+-
+-  clear C_pos
+-
+   intros X X_gt ε ε_pos ε_lt_one
+-
+-  have mellin_bound := fun (t : ℝ) ↦ mellin_prop t ε ε_pos ε_lt_one
+-
+-  have U: 0 < σ₂^2 := by
+-    exact sq_pos_of_pos (by linarith[hσ₂.1])
+-
+-  have easy_bound : ∀(t : ℝ), (‖↑σ₂ + ↑t * I‖^2)⁻¹ ≤ (σ₂^2)⁻¹ :=
+-    by
+-      intro t
+-      rw [inv_le_inv₀]
+-      · rw [Complex.sq_norm, Complex.normSq_apply]
+-        simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+-          add_zero, add_im, mul_im, zero_add]
+-        ring_nf
+-        simp only [le_add_iff_nonneg_right]
+-        exact zpow_two_nonneg t
+-      · rw [Complex.sq_norm, Complex.normSq_apply]
+-        simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
+-          add_zero, add_im, mul_im, zero_add]
+-        ring_nf
+-        positivity
+-      positivity
+-
++  have U : 0 < σ₂^2 := sq_pos_of_pos (by linarith[hσ₂.1])
++  have easy_bound : ∀ (t : ℝ), (‖↑σ₂ + ↑t * I‖^2)⁻¹ ≤ (σ₂^2)⁻¹ := fun t =>
++    inv_anti₀ U (by rw [Complex.sq_norm, Complex.normSq_apply]; simp; nlinarith [sq_nonneg t])
+   have T1 : ∀(t : ℝ), t ∈ uIoc (-3) (3 : ℝ) → ‖-ζ' (↑σ₂ + ↑t * I) / ζ (↑σ₂ + ↑t * I) * 𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) (↑σ₂ + ↑t * I) *
+           (↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖ ≤ Const * ε⁻¹ * X ^ σ₂ := by
+     intro t hyp_t
+-    have Z := by
+-      calc
+-        ‖(-ζ' (↑σ₂ + ↑t * I) / ζ (↑σ₂ + ↑t * I)) * (𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)) *
+-        (↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖ = ‖-ζ' (↑σ₂ + ↑t * I) / ζ (↑σ₂ + ↑t * I)‖ * ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖  := by simp only [Complex.norm_mul,
+-          Complex.norm_div, norm_neg]
+-        _ ≤ ‖ζ' (↑σ₂ + ↑t * I) / ζ (↑σ₂ + ↑t * I)‖ * ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖ := by simp only [Complex.norm_div,
+-          norm_neg, le_refl]
+-        _ ≤ zeta_bound *  ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖  :=
+-          by
+-            have U := zeta_prop (↑σ₂ + t * I) (by
+-                simp only [neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le]
+-                simp only [mem_reProdIm, add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im,
+-                  mul_one, sub_self, add_zero, mem_singleton_iff, add_im, mul_im, zero_add, mem_Icc]
+-                constructor
+-                · trivial
+-                · refine mem_Icc.mp ?_
+-                  · refine mem_Icc_of_Ioc ?_
+-                    · have T : (-3 : ℝ) ≤ 3 := by simp only [neg_le_self_iff, Nat.ofNat_nonneg]
+-                      rw [←Set.uIoc_of_le T]
+-                      exact hyp_t)
+-            simp only [Complex.norm_div] at U
+-            simp only [Complex.norm_div, ge_iff_le]
+-            linear_combination U * ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖
+-        _ ≤ abs zeta_bound * ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖  := by
+-          have U : zeta_bound ≤ abs zeta_bound := by simp only [le_abs_self]
+-          linear_combination (U * ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖  )
+-        _ ≤ abs zeta_bound * M * ((‖↑σ₂ + ↑t * I‖ ^ 2)⁻¹ * ε⁻¹) * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖  := by
+-          have U := mellin_bound t
+-          linear_combination (abs zeta_bound) * U * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖
+-        _ ≤ abs zeta_bound * M * (σ₂^2)⁻¹ * ε⁻¹ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖  := by
+-          linear_combination (abs zeta_bound * M * easy_bound t * ε⁻¹ * ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖)
+-        _ = abs zeta_bound * M * (σ₂^2)⁻¹ * ε⁻¹ * X ^ (σ₂) := by
+-          rw [Complex.norm_cpow_eq_rpow_re_of_pos]
+-          · simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one,
+-              sub_self, add_zero]
+-          positivity
+-        _ ≤ Const * ε⁻¹ * X ^ σ₂ := by
+-          unfold Const
+-          ring_nf
+-          simp only [inv_pow, le_add_iff_nonneg_right, inv_pos, mul_nonneg_iff_of_pos_left, ε_pos]
+-          positivity
+-
+-    exact Z
+-
+-  -- Now want to apply the triangle inequality
+-  -- and bound everything trivially
++    have hmem : (↑σ₂ + ↑t * I) ∈ ({σ₂} ×ℂ uIcc (-3) 3) :=
++      mem_reProdIm.mpr ⟨by simp, by simpa using uIoc_subset_uIcc hyp_t⟩
++    have h1 : ‖ζ' (↑σ₂ + ↑t * I)‖ / ‖ζ (↑σ₂ + ↑t * I)‖ ≤ |zeta_bound| := by
++      have := zeta_prop _ hmem
++      simp only [norm_div] at this
++      linarith [le_abs_self zeta_bound]
++    have h2 : ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (↑σ₂ + ↑t * I)‖ ≤ M * (σ₂^2)⁻¹ * ε⁻¹ := by
++      refine (mellin_prop t ε ε_pos ε_lt_one).trans ?_
++      rw [← mul_assoc]
++      exact mul_le_mul_of_nonneg_right
++        (mul_le_mul_of_nonneg_left (easy_bound t) M_is_pos.le) (by positivity)
++    have hx : ‖(↑X : ℂ) ^ (↑σ₂ + ↑t * I)‖ = X ^ σ₂ := by
++      rw [Complex.norm_cpow_eq_rpow_re_of_pos (by positivity)]
++      simp
++    simp only [norm_mul, norm_div, norm_neg, hx]
++    calc _ ≤ |zeta_bound| * (M * (σ₂^2)⁻¹ * ε⁻¹) * X ^ σ₂ := by gcongr
++      _ ≤ Const * ε⁻¹ * X ^ σ₂ := by
++        have : 0 ≤ ε⁻¹ * X ^ σ₂ := by positivity
++        unfold Const
++        nlinarith
+   simp only [one_div, mul_inv_rev, inv_I, neg_mul, norm_neg, Complex.norm_mul, norm_I, norm_inv,
+     norm_real, norm_eq_abs, Complex.norm_ofNat, one_mul, ge_iff_le]
+-  have Z :=
+-    intervalIntegral.norm_integral_le_of_norm_le_const T1
+-  simp only [ge_iff_le]
+-
++  have Z := intervalIntegral.norm_integral_le_of_norm_le_const T1
+   have S : |π|⁻¹ * 2⁻¹ * (Const * ε⁻¹ * X ^ σ₂ * |3 + 3|) = C * X ^ σ₂ / ε := by
+     unfold C
+     ring_nf
+-
+   simp only [sub_neg_eq_add] at Z
+   simp only [← S, ge_iff_le]
+   linear_combination (|π|⁻¹ * 2⁻¹ * Z)
+@@ -3608,7 +3025,7 @@
+   (ψ - id) =O[atTop]
+     fun (x : ℝ) ↦ x * Real.exp (-c * (Real.log x) ^ ((1 : ℝ) / (1 + n₁))) := by
+   have ⟨ν, ContDiffν, ν_nonneg', ν_supp, ν_massOne'⟩ := SmoothExistence
+-  have ContDiff1ν : ContDiff ℝ 1 ν := by exact ContDiffν.of_le (by simp)
++  have ContDiff1ν : ContDiff ℝ 1 ν := ContDiffν.of_le (by simp)
+   have ν_nonneg : ∀ x > 0, 0 ≤ ν x := fun x _ ↦ ν_nonneg' x
+   have ν_massOne : ∫ x in Ioi 0, ν x / x = 1 := by rwa [← integral_Ici_eq_integral_Ioi]
+   obtain ⟨A, C_bnd, C_bnd_pos, A_in_Ioc, zeta_bnd, holo1⟩ := LogDerivZetaBoundedAndHolo
+@@ -3632,34 +3049,21 @@
+   let C''' := c₃ + c₄ + c₆ + c₇
+ 
+   let c : ℝ := A ^ ((1 : ℝ) / (1 + n₁)) / 4
+-  have cpos : 0 < c := by
+-    simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, gt_iff_lt, mem_Ioo, and_imp,
+-      mem_Ioc, Nat.ofNat_pos, neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le,
+-      div_pos_iff_of_pos_right, c]
+-    obtain ⟨left, right⟩ := A_in_Ioc
+-    positivity
++  have cpos : 0 < c := div_pos (Real.rpow_pos_of_pos A_in_Ioc.1 _) (by norm_num)
+   refine ⟨c, cpos, ?_⟩
+   rw [Asymptotics.isBigO_iff]
+   let C : ℝ := C' + C'' + C''' + c₅
+   refine ⟨C, ?_⟩
+ 
+   let c_εx : ℝ := A ^ ((1 : ℝ) / (1 + n₁)) / 2
+-  have c_εx_pos : 0 < c_εx := by
+-    simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, gt_iff_lt, mem_Ioo, and_imp,
+-      mem_Ioc, Nat.ofNat_pos, neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le,
+-      div_pos_iff_of_pos_right, c, c_εx]
++  have c_εx_pos : 0 < c_εx := div_pos (Real.rpow_pos_of_pos A_in_Ioc.1 _) two_pos
+   let c_Tx : ℝ := A ^ ((1 : ℝ) / (1 + n₁))
+-  have c_Tx_pos : 0 < c_Tx := by
+-    simp_all only [one_div, support_subset_iff, ne_eq, mem_Icc, gt_iff_lt, mem_Ioo, and_imp,
+-      mem_Ioc, Nat.ofNat_pos, neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le,
+-      div_pos_iff_of_pos_right, c, c_εx, c_Tx]
++  have c_Tx_pos : 0 < c_Tx := Real.rpow_pos_of_pos A_in_Ioc.1 _
+ 
+   let εx := (fun x ↦ Real.exp (-c_εx * (Real.log x) ^ ((1 : ℝ) / (1 + n₁))))
+   let Tx := (fun x ↦ Real.exp (c_Tx * (Real.log x) ^ ((1 : ℝ) / (1 + n₁))))
+ 
+-  have one_div_succ_n₁_pos : 0 < (1 : ℝ) / (1 + n₁) := by
+-    simp only [one_div, inv_pos]
+-    linarith
++  have one_div_succ_n₁_pos : 0 < (1 : ℝ) / (1 + n₁) := div_pos one_pos (by linarith)
+ 
+   have one_div_succ_n₁_lt_one : (1 : ℝ) / (1 + n₁) < 1 := by
+     rw [one_div, inv_lt_one₀ (one_div_pos.mp one_div_succ_n₁_pos)]
+@@ -3681,21 +3085,15 @@
+     apply Tendsto.const_mul_atTop c_εx_pos
+     exact (tendsto_rpow_atTop one_div_succ_n₁_pos).comp tendsto_log_atTop
+ 
+-  have eventually_εx_lt_one : ∀ᶠ (x : ℝ) in atTop, εx x < 1 := by
+-    apply (tendsto_order.mp ex_to_zero).2
+-    norm_num
+-
+-  have eventually_2_lt : ∀ᶠ (x : ℝ) in atTop, 2 < x * εx x := by
+-    have := x_ε_to_inf c_εx one_div_succ_n₁_lt_one
+-    exact this.eventually_gt_atTop 2
+-
+-  have eventually_T_gt_3 : ∀ᶠ (x : ℝ) in atTop, 3 < Tx x := by
+-    exact Tx_to_inf.eventually_gt_atTop 3
+-
+-  have eventually_T_gt_Tlb₄ : ∀ᶠ (x : ℝ) in atTop, Tlb₄ < Tx x := by
+-    exact Tx_to_inf.eventually_gt_atTop _
+-  have eventually_T_gt_Tlb₆ : ∀ᶠ (x : ℝ) in atTop, Tlb₆ < Tx x := by
+-    exact Tx_to_inf.eventually_gt_atTop _
++  have eventually_εx_lt_one : ∀ᶠ (x : ℝ) in atTop, εx x < 1 :=
++    (tendsto_order.mp ex_to_zero).2 1 one_pos
++
++  have eventually_2_lt : ∀ᶠ (x : ℝ) in atTop, 2 < x * εx x :=
++    (x_ε_to_inf c_εx one_div_succ_n₁_lt_one).eventually_gt_atTop 2
++
++  have eventually_T_gt_3 : ∀ᶠ (x : ℝ) in atTop, 3 < Tx x := Tx_to_inf.eventually_gt_atTop 3
++  have eventually_T_gt_Tlb₄ : ∀ᶠ (x : ℝ) in atTop, Tlb₄ < Tx x := Tx_to_inf.eventually_gt_atTop _
++  have eventually_T_gt_Tlb₆ : ∀ᶠ (x : ℝ) in atTop, Tlb₆ < Tx x := Tx_to_inf.eventually_gt_atTop _
+ 
+   have eventually_σ₂_lt_σ₁ : ∀ᶠ (x : ℝ) in atTop, σ₂ < 1 - A / (Real.log (Tx x)) ^ n₁ := by
+     apply (tendsto_order.mp ?_).1
+@@ -3707,12 +3105,11 @@
+     · simp only [comp_apply, div_eq_mul_inv]
+     · simp
+ 
+-  have eventually_ε_lt_ε_main : ∀ᶠ (x : ℝ) in atTop, εx x < ε_main := by
+-    apply (tendsto_order.mp ex_to_zero).2
+-    assumption
+-
+-  have event_logX_ge : ∀ᶠ (x : ℝ) in atTop, 1 ≤ Real.log x := by
+-    apply Real.tendsto_log_atTop.eventually_ge_atTop
++  have eventually_ε_lt_ε_main : ∀ᶠ (x : ℝ) in atTop, εx x < ε_main :=
++    (tendsto_order.mp ex_to_zero).2 _ ε_main_pos
++
++  have event_logX_ge : ∀ᶠ (x : ℝ) in atTop, 1 ≤ Real.log x :=
++    Real.tendsto_log_atTop.eventually_ge_atTop 1
+ 
+   have event_1_aux_1 {const1 const2 : ℝ} (const1pos : 0 < const1) (const2pos : 0 < const2) :
+     ∀ᶠ (x : ℝ) in atTop,
+@@ -3873,9 +3270,8 @@
+     exact Real.tendsto_log_atTop
+ 
+   have event_4_aux3 {pow2 : ℝ} (pow2_neg : pow2 < 0) {c : ℝ} (cpos : 0 < c) (c' : ℝ) :
+-      ∀ᶠ (x : ℝ) in atTop, c' * (Real.log x) ^ pow2 < c := by
+-    apply (event_4_aux4 pow2_neg cpos c').eventually_lt_const
+-    exact cpos
++      ∀ᶠ (x : ℝ) in atTop, c' * (Real.log x) ^ pow2 < c :=
++    (event_4_aux4 pow2_neg cpos c').eventually_lt_const cpos
+ 
+   have event_4_aux2 {c1 : ℝ} (c1pos : 0 < c1) (c2 : ℝ) {pow1 : ℝ} (pow1_lt : pow1 < 1) :
+       ∀ᶠ (x : ℝ) in atTop, 0 ≤ Real.log x * (c1 - c2 * (Real.log x) ^ (pow1 - 1)) := by
+@@ -3956,9 +3352,6 @@
+       eventually_σ₂_lt_σ₁, eventually_ε_lt_ε_main, event_logX_ge, event_1, event_2,
+       event_3, event_4] with X X_gt_3 ε_lt_one ε_X T_gt_3 T_gt_Tlb₄ T_gt_Tlb₆
+       σ₂_lt_σ₁ ε_lt_ε_main logX_ge event_1 event_2 event_3 event_4
+-
+-  clear eventually_εx_lt_one eventually_2_lt eventually_T_gt_3 eventually_T_gt_Tlb₄
+-    eventually_T_gt_Tlb₆ eventually_σ₂_lt_σ₁ eventually_ε_lt_ε_main event_logX_ge
+ 
+   let ε : ℝ := εx X
+   have ε_pos : 0 < ε := by positivity
+@@ -4031,8 +3424,6 @@
+   specialize hc₄ X X_gt_3 ε_pos ε_lt_one T_gt_Tlb₄
+   specialize hc₆ X X_gt_3 ε_pos ε_lt_one T_gt_Tlb₆
+ 
+-  clear ν_nonneg ν_massOne ContDiff1ν ν_supp holo2
+-
+   have C'bnd : c_close * ε * X * Real.log X + C_main * ε * X ≤ C' * ε * X * Real.log X := by
+     have : C_main * ε * X * 1 ≤ C_main * ε * X * Real.log X := by
+       gcongr
+@@ -4061,9 +3452,7 @@
+                     + c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε
+                     + c₆ * X * X ^ (-A / Real.log T ^ n₁) / ε
+                     + c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε
+-                  ≤ C''' * X * X ^ (-A / Real.log T ^ n₁) / ε := by
+-    apply le_of_eq
+-    ring
++                  ≤ C''' * X * X ^ (-A / Real.log T ^ n₁) / ε := le_of_eq (by ring)
+ 
+   calc
+     _         = ‖(ψ X - ψ_ε_of_X) + (ψ_ε_of_X - X)‖ := by ring_nf; norm_cast

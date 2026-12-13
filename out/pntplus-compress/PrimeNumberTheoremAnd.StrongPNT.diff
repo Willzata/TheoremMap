@@ -1,0 +1,321 @@
+--- a/PrimeNumberTheoremAnd.StrongPNT
++++ b/PrimeNumberTheoremAnd.StrongPNT
+@@ -1086,33 +1086,27 @@
+     DifferentiableAt ℂ (fun w => (w - (ρ : ℂ)) ^ analyticOrderNatAt f ρ) z := fun ρ _ =>
+       (differentiableAt_id.sub (differentiableAt_const _)).pow _
+   have hpos : 0 < R ^ 2 / R' - R' := by
+-    rw [sub_pos, lt_div_iff₀ R'_pos, ← sq]
+-    apply pow_lt_pow_left₀ R'_lt_R R'_pos.le two_ne_zero
++    rw [sub_pos, lt_div_iff₀ R'_pos]
++    nlinarith
+   have LfBound := JBlaschkeDerivBound one_lt_B r'_pos r'_lt_r r_pos r_lt_R R_lt_one hfAnalytic
+     hf0_eq_one finiteZeros fz_bound hz.1
+   have zerosBound : ↑(∑ ρ ∈ (finiteSetOfZeros_mono r_lt_one finiteZeros).toFinset,
+     analyticOrderNatAt f ρ) ≤ 1 / Real.log (R / R') * Real.log B := by
+     apply (ZerosBound r_pos r_lt_one r_lt_R R_lt_one hfAnalytic
+       hf0_eq_one finiteZeros fz_bound).trans
+-    refine mul_le_mul_of_nonneg_right (one_div_le_one_div_of_le ?_ ?_)
++    exact mul_le_mul_of_nonneg_right (one_div_le_one_div_of_le
++      (Real.log_pos ((one_lt_div R'_pos).2 R'_lt_R))
++      (Real.log_le_log (div_pos R_pos R'_pos) (div_le_div_of_nonneg_left R_pos.le r_pos r_lt_R'.le)))
+       (Real.log_nonneg (le_of_lt one_lt_B))
+-    · rw [← Real.log_one, Real.log_lt_log_iff zero_lt_one (div_pos R_pos R'_pos), one_lt_div R'_pos]
+-      exact R'_lt_R
+-    · rw [Real.log_le_log_iff (div_pos R_pos R'_pos) (div_pos R_pos r_pos)]
+-      exact div_le_div_of_nonneg_left (le_of_lt R_pos) r_pos (le_of_lt r_lt_R')
+   suffices h1 : ‖deriv f z / f z - ∑ ρ ∈ (finiteSetOfZeros_mono r_lt_one finiteZeros).toFinset,
+     ↑(analyticOrderNatAt f ρ) / (z - ρ)‖ ≤
+       ‖deriv (JBlaschke r'_pos r'_lt_r r_pos r_lt_R R_lt_one hfAnalytic hf0_eq_one finiteZeros) z‖
+     + 1 / (R ^ 2 / R' - R') * ↑(∑ ρ ∈ (finiteSetOfZeros_mono r_lt_one finiteZeros).toFinset,
+       analyticOrderNatAt f ρ) by
+-    calc ‖deriv f z / f z - ∑ ρ ∈ (finiteSetOfZeros_mono r_lt_one finiteZeros).toFinset,
+-      ↑(analyticOrderNatAt f ρ) / (z - ρ)‖
+-      ≤ ‖deriv (JBlaschke r'_pos r'_lt_r r_pos r_lt_R R_lt_one hfAnalytic hf0_eq_one finiteZeros) z‖
+-        + 1 / (R ^ 2 / R' - R') * ↑(∑ ρ ∈ (finiteSetOfZeros_mono r_lt_one finiteZeros).toFinset,
+-          analyticOrderNatAt f ρ) := h1
+-    _ ≤ 16 * Real.log B * r ^ 2 / (r - r') ^ 3
+-        + 1 / (R ^ 2 / R' - R') * (1 / Real.log (R / R') * Real.log B) := by
+-      linarith [mul_le_mul_of_nonneg_left zerosBound (div_nonneg zero_le_one (le_of_lt hpos))]
++    refine h1.trans ?_
++    have := mul_le_mul_of_nonneg_left zerosBound (div_nonneg zero_le_one (le_of_lt hpos))
++    calc _ ≤ 16 * Real.log B * r ^ 2 / (r - r') ^ 3
++        + 1 / (R ^ 2 / R' - R') * (1 / Real.log (R / R') * Real.log B) := by linarith
+     _ = (16 * r ^ 2 / (r - r') ^ 3 + 1 / ((R ^ 2 / R' - R') * Real.log (R / R'))) * Real.log B := by
+       field_simp
+   suffices h2 : deriv f z / f z - ∑ ρ ∈ (finiteSetOfZeros_mono r_lt_one finiteZeros).toFinset,
+@@ -1993,8 +1987,8 @@
+     simp only [ZeroWindow, Finite.mem_toFinset, mem_ofPred_eq] at hρ'
+     exact riemannZeta_ne_zero_of_one_le_re (by linarith [hd.1]) hρ'.1
+   by_cases hρZt : ρ ∈ finiteZeros.toFinset
+-  · have obvious : C * log |t| ≤ (7 + C) * log |t| := mul_le_mul (by linarith) (by rfl)
+-      (Real.log_nonneg (by linarith)) (by linarith)
++  · have obvious : C * log |t| ≤ (7 + C) * log |t| := by
++      nlinarith [Real.log_nonneg (by linarith : (1:ℝ) ≤ |t|)]
+     have SumBound := le_trans SumBound obvious
+     rw [← Finset.insert_erase hρZt, ← Finset.singleton_union, ← Finset.sdiff_singleton_eq_erase,
+       Finset.sum_union (by simp), Finset.sum_singleton] at SumBound
+@@ -2009,9 +2003,7 @@
+       refine div_le_div_of_nonneg_right ?_ (by linarith [hd.1])
+       simp only [one_le_cast, Nat.one_le_iff_ne_zero, analyticOrderNatAt, ne_eq, ENat.toNat_eq_zero,
+         analyticOrderAt_eq_zero, analyticOrderAt_eq_top, not_or, not_not]
+-      refine ⟨⟨DifferentiableOn.analyticAt (s := {z : ℂ | z ≠ 1})
+-        (fun z hz => (differentiableAt_riemannZeta hz).differentiableWithinAt)
+-        ((isOpen_ne).mem_nhds ρ_ne_one), hρzero⟩,
++      refine ⟨⟨analyticOnNhdZeta ρ ρ_ne_one, hρzero⟩,
+         (fun h => riemannZeta_ne_zero_of_one_le_re (s := 2) (by norm_num)
+         (AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero analyticOnNhdZeta (z₀ := ρ)
+         ((isConnected_compl_singleton_of_one_lt_rank ?_ 1).isPreconnected) ?_ ?_ ?_))⟩
+@@ -2020,18 +2012,14 @@
+       · simp only [EventuallyEq, Pi.zero_apply, h]
+       · simp only [ne_eq, mem_ofPred_eq, OfNat.ofNat_ne_one, not_false_eq_true]
+     · simp only [← add_sub_assoc, neg_le_sub_iff_le_add, le_add_iff_nonneg_left]
+-      refine Finset.sum_nonneg (fun ρ' hρ' => hTermNonneg ?_)
+-      simp only [Finset.mem_sdiff] at hρ'
+-      exact hρ'.1
++      exact Finset.sum_nonneg (fun ρ' hρ' => hTermNonneg (Finset.mem_sdiff.mp hρ').1)
+   · have logBound : -(ζ' (1 + ↑δ + I * ↑t) / ζ (1 + ↑δ + I * ↑t)).re ≤ C * Real.log |t| := by
+       refine le_trans ?_ SumBound
+       rw [sub_eq_add_neg, add_re, neg_re, re_sum, le_add_iff_nonneg_left]
+       exact Finset.sum_nonneg (fun ρ' hρ' => hTermNonneg hρ')
+     have invBound : 1 / (1 + δ - ρ.re) ≤ 7 * Real.log |t| := by
+       suffices h1 : 1 / (1 + δ - ρ.re) ≤ 4 by
+-        have explicitEstimate : 4 ≤ 7 * Real.log 2 := by linarith [Real.log_two_gt_d9]
+-        exact le_trans h1 (le_trans explicitEstimate ((mul_le_mul_iff_of_pos_left ofNat_pos').mpr
+-          (Real.log_le_log ofNat_pos' ht)))
++        exact h1.trans (by linarith [Real.log_two_gt_d9, Real.log_le_log (by norm_num : (0:ℝ) < 2) ht])
+       simp only [ZeroWindow, Finite.mem_toFinset, mem_ofPred_eq, hρzero, true_and, not_le] at hρZt
+       rw [← Complex.re_add_im ρ, hρim] at hρZt
+       ring_nf at hρZt
+@@ -2244,10 +2232,8 @@
+   set E : ℝ := (14 * D)⁻¹ with E_def
+   have Dge1 : 1 ≤ D := by linarith
+   refine ⟨E, ⟨?_, ?_⟩, fun ρ hρzero σ ρre t ρim ht => ?_⟩
+-  · rw [E_def, mul_inv_rev, mul_pos_iff_of_pos_right (inv_pos.mpr ofNat_pos'), inv_pos]
+-    linarith
+-  · rw [E_def, one_div, inv_lt_inv₀ (by linarith) (by linarith)]
+-    linarith
++  · rw [E_def]; exact inv_pos.mpr (by linarith)
++  · rw [E_def, one_div, inv_lt_inv₀ (by linarith) (by linarith)]; linarith
+   · set δ : ℝ := 1 / (2 * D * Real.log |t|) with δ_def
+     have δrange : δ ∈ Ioo 0 1 := by
+       simp only [mem_Ioo, δ_def, one_div_pos]
+@@ -2276,19 +2262,11 @@
+             ring_nf
+           · simp only [← cpow_neg, neg_add_rev]
+             rw [cpow_add _ _ ((cast_ne_zero (R := ℂ)).mpr heq0), mul_comm]
+-      · refine Summable.add (Summable.mul_left _ (vonMangoldtLSeriesSummable ?_))
+-          (Summable.mul_left _ (vonMangoldtLSeriesSummable ?_))
+-        · simp only [add_re, one_re, ofReal_re, lt_add_iff_pos_right, δrange.1]
+-        · simp only [add_re, one_re, ofReal_re, mul_re, I_re, zero_mul, I_im, ofReal_im, mul_zero,
+-            sub_self, add_zero, lt_add_iff_pos_right, δrange.1]
+-      · refine vonMangoldtLSeriesSummable ?_
+-        simp only [add_re, one_re, ofReal_re, mul_re, re_ofNat, I_re, mul_zero, im_ofNat, I_im,
+-          mul_one, sub_self, zero_mul, mul_im, add_zero, ofReal_im, lt_add_iff_pos_right, δrange.1]
+-      · refine Summable.mul_left _ (vonMangoldtLSeriesSummable ?_)
+-        simp only [add_re, one_re, ofReal_re, lt_add_iff_pos_right, δrange.1]
+-      · refine Summable.mul_left _ (vonMangoldtLSeriesSummable ?_)
+-        simp only [add_re, one_re, ofReal_re, mul_re, I_re, zero_mul, I_im, ofReal_im, mul_zero,
+-          sub_self, add_zero, lt_add_iff_pos_right, δrange.1]
++      · exact (Summable.mul_left _ (vonMangoldtLSeriesSummable (by simp [δrange.1]))).add
++          (Summable.mul_left _ (vonMangoldtLSeriesSummable (by simp [δrange.1])))
++      · exact vonMangoldtLSeriesSummable (by simp [δrange.1])
++      · exact Summable.mul_left _ (vonMangoldtLSeriesSummable (by simp [δrange.1]))
++      · exact Summable.mul_left _ (vonMangoldtLSeriesSummable (by simp [δrange.1]))
+     have hugeEqRe :
+         3 * -(ζ' (1 + δ) / ζ (1 + δ)).re +
+         4 * -(ζ' (1 + δ + I * t) / ζ (1 + δ + I * t)).re +
+@@ -2314,15 +2292,13 @@
+         · refine (ArithmeticFunction.LSeriesSummable_vonMangoldt
+             (s := 1 + δ) (by simp [δrange.1])).congr (fun n => ?_)
+           by_cases heq0 : n = 0
+-          · simp only [heq0, LSeries.term_zero, ArithmeticFunction.map_zero, ofReal_zero,
+-              CharP.cast_eq_zero, zero_mul]
++          · simp [heq0]
+           · simp only [ne_eq, heq0, not_false_eq_true, LSeries.term_of_ne_zero]
+             rw [div_eq_mul_inv, ← Complex.cpow_neg, neg_add']
+         · refine (ArithmeticFunction.LSeriesSummable_vonMangoldt
+             (s := 1 + δ + I * t) (by simp [δrange.1])).congr (fun n => ?_)
+           by_cases heq0 : n = 0
+-          · simp only [heq0, LSeries.term_zero, ArithmeticFunction.map_zero, ofReal_zero,
+-              CharP.cast_eq_zero, zero_mul]
++          · simp [heq0]
+           · simp only [ne_eq, heq0, not_false_eq_true, LSeries.term_of_ne_zero]
+             rw [div_eq_mul_inv, ← Complex.cpow_neg, neg_add,
+               Complex.cpow_add _  _ ((cast_ne_zero (R := ℂ)).mpr heq0)]
+@@ -2330,20 +2306,14 @@
+         · refine (ArithmeticFunction.LSeriesSummable_vonMangoldt
+             (s := 1 + δ + 2 * I * t) (by simp [δrange.1])).congr (fun n => ?_)
+           by_cases heq0 : n = 0
+-          · simp only [heq0, LSeries.term_zero, ArithmeticFunction.map_zero, ofReal_zero,
+-              CharP.cast_eq_zero, zero_mul]
++          · simp [heq0]
+           · simp only [ne_eq, heq0, not_false_eq_true, LSeries.term_of_ne_zero]
+             rw [div_eq_mul_inv, ← Complex.cpow_neg, neg_add,
+               Complex.cpow_add _  _ ((cast_ne_zero (R := ℂ)).mpr heq0)]
+             ring_nf
+-    have ZeroWindowOneFinite : (ZeroWindow t).Finite := ZeroWindowFinite ht
+-    have ZeroWindowTwoFinite : (ZeroWindow (2 * t)).Finite := by
+-      apply ZeroWindowFinite
+-      simp only [abs_mul, abs_ofNat, ge_iff_le, ofNat_pos, le_mul_iff_one_le_right]
+-      linarith
+     have ShiftZero := ShiftZero δ δrange
+-    have ShiftOne := ShiftOne δ δrange t ht ZeroWindowOneFinite ρ hρzero ρim
+-    have ShiftTwo := ShiftTwo δ δrange t ht ZeroWindowTwoFinite
++    have ShiftOne := ShiftOne δ δrange t ht (ZeroWindowFinite ht) ρ hρzero ρim
++    have ShiftTwo := ShiftTwo δ δrange t ht (ZeroWindowFinite (by rw [abs_mul, abs_two]; linarith))
+     suffices h1 : 4 / (1 + δ - σ) ≤ 3 / δ + D * Real.log |t| by
+       simp only [δ_def, div_eq_mul_inv, mul_inv_rev, one_mul, inv_inv] at h1
+       rw [mul_inv_le_iff₀] at h1
+@@ -2629,22 +2599,18 @@
+     · refine mul_lt_mul (by linarith) ?_ ?_ (ofNat_nonneg' _)
+       · have ζNormLe := norm_zeta_strict_mono_ofReal (a := 3) (b := (3 / 2))
+         simp only [half_lt_self_iff, ofNat_pos, ofReal_ofNat, ofReal_div, forall_const] at ζNormLe
+-        refine le_of_lt (ζNormLe (by linarith))
+-      · simp only [norm_pos_iff, ne_eq]
+-        exact riemannZeta_ne_zero_of_one_lt_re (by norm_num)
+-    · simp only [ofNat_pos, mul_pos_iff_of_pos_left, norm_pos_iff, ne_eq]
+-      exact riemannZeta_ne_zero_of_one_lt_re (by norm_num)
++        exact le_of_lt (ζNormLe (by linarith))
++      · exact norm_pos_iff.mpr (riemannZeta_ne_zero_of_one_lt_re (by norm_num))
++    · exact mul_pos (by norm_num) (norm_pos_iff.mpr (riemannZeta_ne_zero_of_one_lt_re (by norm_num)))
+   set D : ℝ := (1 + Real.log d / Real.log 3) / Real.log (10 / 9) with hD
+   have Dpos : D > 0 := by
+     rw [hD, add_div]
+-    refine add_pos ?_ (_root_.div_pos (_root_.div_pos (Real.log_pos d_gt_one) (Real.log_pos one_lt_ofNat))
+-        (Real.log_pos ?_))
++    refine add_pos ?_ (_root_.div_pos (_root_.div_pos (Real.log_pos d_gt_one) (Real.log_pos one_lt_ofNat)) (Real.log_pos ?_))
+     · rw [one_div_pos]
+       exact Real.log_pos (by norm_num)
+     · rw [one_lt_div ofNat_pos']
+       linarith
+-  refine ⟨E / 3, rfl, ⟨6 * D / E + C,
+-    add_pos (mul_pos (mul_pos ofNat_pos' Dpos) (inv_pos.mpr EinIoo.1)) Cpos, ?_⟩⟩
++  refine ⟨E / 3, rfl, ⟨6 * D / E + C, add_pos (mul_pos (mul_pos ofNat_pos' Dpos) (inv_pos.mpr EinIoo.1)) Cpos, ?_⟩⟩
+   intro t ht σ hσ
+   set r : ℝ := 3 / 4 with rwr
+   set R : ℝ := 5 / 6 with rwR
+@@ -2659,44 +2625,33 @@
+   have fAnalytic : AnalyticOnNhd ℂ f (Metric.closedBall (0 : ℂ) 1) := by
+     intro z hz; simp only [Metric.mem_closedBall, dist_zero_right] at hz
+     simp only [hf, hg]
+-    refine AnalyticAt.div_const (AnalyticAt.comp (DifferentiableOn.analyticAt (s := {z : ℂ | z ≠ 1})
+-      (fun z' hz' => (differentiableAt_riemannZeta hz').differentiableWithinAt)
+-      ((isOpen_ne).mem_nhds ?_)) (AnalyticAt.add (AnalyticAt.add analyticAt_id analyticAt_const)
+-      analyticAt_const))
++    refine AnalyticAt.div_const (AnalyticAt.comp (DifferentiableOn.analyticAt (s := {z : ℂ | z ≠ 1}) (fun z' hz' => (differentiableAt_riemannZeta hz').differentiableWithinAt) ((isOpen_ne).mem_nhds ?_)) (AnalyticAt.add (AnalyticAt.add analyticAt_id analyticAt_const) analyticAt_const))
+     simp only [ne_eq, Pi.add_apply, id_eq, mem_ofPred_eq]
+     by_contra h; rw [Complex.ext_iff] at h
+-    obtain ⟨_, hIm⟩ := h; simp only [add_im, div_ofNat_im, im_ofNat, zero_div, add_zero, mul_im,
+-      I_re, ofReal_im, mul_zero, I_im, ofReal_re, one_mul, zero_add, one_im] at hIm
++    obtain ⟨_, hIm⟩ := h; simp only [add_im, div_ofNat_im, im_ofNat, zero_div, add_zero, mul_im, I_re, ofReal_im, mul_zero, I_im, ofReal_re, one_mul, zero_add, one_im] at hIm
+     rw [add_eq_zero_iff_eq_neg] at hIm
+     have h := Complex.abs_im_le_norm z; rw [hIm, abs_neg] at h
+     linarith
+-  have zetaThreeHalfNonzero : ¬ζ (3 / 2 + I * ↑t) = 0 := by
+-    exact riemannZeta_ne_zero_of_one_lt_re (by norm_num)
++  have zetaThreeHalfNonzero : ¬ζ (3 / 2 + I * ↑t) = 0 := riemannZeta_ne_zero_of_one_lt_re (by norm_num)
+   have f0_1 : f 0 = 1 := by
+     simp only [hg, hf, zero_add, div_self_eq_one₀, ne_eq, zetaThreeHalfNonzero, not_false_eq_true]
+   have finiteSetOf0s : (SetOfZeros 1 f).Finite := by
+-    have gFiniteSetOf0s := ZetaShiftFiniteZeros (t := t) (by linarith) hg
+-    simp only [SetOfZeros, hf, div_eq_zero_iff, zetaThreeHalfNonzero, or_false] at gFiniteSetOf0s ⊢
+-    exact gFiniteSetOf0s
++    simpa only [SetOfZeros, hf, div_eq_zero_iff, zetaThreeHalfNonzero, or_false] using ZetaShiftFiniteZeros (t := t) (by linarith) hg
+   have rFinite0s:= finiteSetOfZeros_mono r_lt_one finiteSetOf0s
+   have finite0s := ZeroWindowFinite (t := t) (by linarith)
+   have fz_bound : ∀ z : ℂ, ‖z‖ ≤ R → ‖f z‖ ≤ B := by
+     intro z hz
+     simp only [hf, hg, Complex.norm_div, hB, hd, Complex.norm_mul, Complex.norm_ofNat]
+-    rw [mul_comm 3 _, div_mul_eq_div_mul_one_div, mul_comm _ |t|, mul_comm _ (1 / 3), ← mul_div,
+-      ← mul_assoc, ← mul_assoc]
++    rw [mul_comm 3 _, div_mul_eq_div_mul_one_div, mul_comm _ |t|, mul_comm _ (1 / 3), ← mul_div, ← mul_assoc, ← mul_assoc]
+     refine mul_le_mul (le_trans (GlobalBound (s := z) (t := t) (by linarith) (by linarith)) (by linarith)) ?_ (inv_nonneg.mpr (Complex.norm_nonneg _)) (by linarith)
+-    rw [← inv_le_inv₀ (_root_.div_pos (norm_pos_iff.mpr (riemannZeta_ne_zero_of_one_lt_re (by norm_num)))
+-      (norm_pos_iff.mpr (riemannZeta_ne_zero_of_one_lt_re (by norm_num)))) (inv_pos.mpr (norm_pos_iff.mpr zetaThreeHalfNonzero)), inv_div, inv_inv]
++    rw [← inv_le_inv₀ (_root_.div_pos (norm_pos_iff.mpr (riemannZeta_ne_zero_of_one_lt_re (by norm_num))) (norm_pos_iff.mpr (riemannZeta_ne_zero_of_one_lt_re (by norm_num)))) (inv_pos.mpr (norm_pos_iff.mpr zetaThreeHalfNonzero)), inv_div, inv_inv]
+     have zetaLowerBound := ZetaFixedLowerBound t
+     simp only [nnNorm_div, ge_iff_le] at zetaLowerBound
+     exact_mod_cast zetaLowerBound
+   have ZerosBound := ZerosBound r_pos r_lt_one r_lt_R R_lt_one fAnalytic f0_1 finiteSetOf0s fz_bound
+-  rw [hB, one_div_mul_eq_div, cast_sum, R_over_r,
+-    Real.log_mul (by linarith) (by linarith), add_div] at ZerosBound
++  rw [hB, one_div_mul_eq_div, cast_sum, R_over_r, Real.log_mul (by linarith) (by linarith), add_div] at ZerosBound
+   have ZerosBound : ∑ ρ ∈ finite0s.toFinset, ↑(analyticOrderNatAt ζ ρ) ≤ Real.log |t| * D := by
+-    rw [mul_comm, Finset.sum_nbij' (t := rFinite0s.toFinset) (g := fun ρ ↦ ↑(analyticOrderNatAt f ρ))
+-      (fun ρ => ρ - (3 / 2 + I * t)) (fun ρ => ρ + (3 / 2 + I * t))]
++    rw [mul_comm, Finset.sum_nbij' (t := rFinite0s.toFinset) (g := fun ρ ↦ ↑(analyticOrderNatAt f ρ)) (fun ρ => ρ - (3 / 2 + I * t)) (fun ρ => ρ + (3 / 2 + I * t))]
+     · apply le_trans ZerosBound
+       rw [hd, div_mul_eq_mul_div, add_mul, one_mul, add_div, add_comm, add_le_add_iff_left]
+       gcongr
+@@ -2707,8 +2662,7 @@
+       intro z hzZero hzBound
+       simp only [_root_.mul_eq_zero, inv_eq_zero, zetaThreeHalfNonzero, or_false]
+       exact ⟨hzBound, hzZero⟩
+-    · simp only [SetOfZeros, Finite.mem_toFinset, mem_ofPred_eq, ZeroWindow, add_sub_cancel_right,
+-        and_imp, rwr, hf, hg]
++    · simp only [SetOfZeros, Finite.mem_toFinset, mem_ofPred_eq, ZeroWindow, add_sub_cancel_right, and_imp, rwr, hf, hg]
+       ring_nf
+       intro z hzBound hzZero
+       simp only [_root_.mul_eq_zero, inv_eq_zero, zetaThreeHalfNonzero, or_false] at hzZero
+@@ -2719,36 +2673,26 @@
+       intro z hzZero hzBound
+       rw [analyticOrderNatAt_fun_div_const zetaThreeHalfNonzero]
+       · simp only [add_assoc, analyticOrderNatAt_fun_comp_add_right, sub_add_cancel]
+-      · apply AnalyticAt.comp (DifferentiableOn.analyticAt (s := {z : ℂ | z ≠ 1})
+-          (fun z' hz' => (differentiableAt_riemannZeta hz').differentiableWithinAt)
+-          ((isOpen_ne).mem_nhds ?_))
+-          (AnalyticAt.add (AnalyticAt.add analyticAt_id analyticAt_const) analyticAt_const)
++      · apply AnalyticAt.comp (DifferentiableOn.analyticAt (s := {z : ℂ | z ≠ 1}) (fun z' hz' => (differentiableAt_riemannZeta hz').differentiableWithinAt) ((isOpen_ne).mem_nhds ?_)) (AnalyticAt.add (AnalyticAt.add analyticAt_id analyticAt_const) analyticAt_const)
+         simp only [ne_eq, Pi.add_apply, id_eq, mem_ofPred_eq]; ring_nf
+         by_contra z1
+         simp [z1] at hzBound; ring_nf at hzBound
+-        have h := Complex.abs_im_le_norm (-1 / 2 - I * t); simp only [sub_im, div_ofNat_im, neg_im,
+-          one_im, neg_zero, zero_div, mul_im, I_re, ofReal_im, mul_zero, I_im, ofReal_re, one_mul,
+-          zero_add, zero_sub, abs_neg] at h
++        have h := Complex.abs_im_le_norm (-1 / 2 - I * t); simp only [sub_im, div_ofNat_im, neg_im, one_im, neg_zero, zero_div, mul_im, I_re, ofReal_im, mul_zero, I_im, ofReal_re, one_mul, zero_add, zero_sub, abs_neg] at h
+         linarith
+   set z : ℂ := σ + t * I with hz
+   have zIm : t = z.im := by
+-    simp only [hz, add_im, ofReal_im, mul_im, ofReal_re, I_im, mul_one, I_re, mul_zero, add_zero,
+-      zero_add]
++    simp only [hz, add_im, ofReal_im, mul_im, ofReal_re, I_im, mul_one, I_re, mul_zero, add_zero, zero_add]
+   have zRe : z.re ∈ Icc (1 - DeltaT t / 3) (3 / 2) := by
+-    simp only [hz, DeltaT, div_right_comm, add_re, ofReal_re, mul_re, I_re, zero_mul, I_im,
+-      ofReal_im, mul_zero, sub_self, add_zero, hσ]
++    simp only [hz, DeltaT, div_right_comm, add_re, ofReal_re, mul_re, I_re, zero_mul, I_im, ofReal_im, mul_zero, sub_self, add_zero, hσ]
+   have one_le_logt : 1 ≤ Real.log |t| := by
+     rw [← Real.log_exp 1]
+-    apply Real.log_le_log (Real.exp_pos _)
+-    linarith [Real.exp_one_lt_three]
++    exact Real.log_le_log (Real.exp_pos _) (by linarith [Real.exp_one_lt_three])
+   calc ‖ζ' z / ζ z‖ ≤ _ := norm_le_norm_sub_add _ (∑ ρ ∈ finite0s.toFinset, analyticOrderNatAt ζ ρ / (z - ρ))
+     _ ≤ ‖∑ ρ ∈ finite0s.toFinset, ↑(analyticOrderNatAt ζ ρ) / (z - ρ)‖ + C * Real.log |t| := by
+       linarith [SumBoundII t (by linarith) z zIm zRe finite0s]
+     _ ≤ ∑ ρ ∈ finite0s.toFinset, ↑(analyticOrderNatAt ζ ρ) / ‖z - ρ‖ + C * Real.log |t| := by
+       rw [add_le_add_iff_right]
+-      apply norm_sum_le_of_le
+-      intro ρ hρ
+-      simp only [Complex.norm_div, RCLike.norm_natCast, Std.le_refl]
++      exact norm_sum_le_of_le _ fun ρ hρ => by simp only [Complex.norm_div, RCLike.norm_natCast, Std.le_refl]
+     _ ≤ (6 / DeltaT t) * ∑ ρ ∈ finite0s.toFinset, ↑(analyticOrderNatAt ζ ρ) + C * Real.log |t| := by
+       rw [add_le_add_iff_right, Finset.mul_sum]
+       apply Finset.sum_le_sum
+@@ -2756,16 +2700,14 @@
+       rw [mul_comm, mul_div, ← div_div_eq_mul_div]
+       refine div_le_div_of_nonneg_left (cast_nonneg' _) ?_ (GapSize t ht z zRe ρ hρ)
+       simp only [DeltaT, ofNat_pos, div_pos_iff_of_pos_right]
+-      refine _root_.div_pos EinIoo.1 (Real.log_pos ?_)
+-      linarith
++      exact _root_.div_pos EinIoo.1 (Real.log_pos (by linarith))
+     _ ≤ 6 * D / E * Real.log |t| ^ 2 + C * Real.log |t| := by
+       simp only [DeltaT, add_le_add_iff_right, ← div_mul, mul_comm]
+       field_simp
+       exact div_le_div_of_nonneg_right ZerosBound EinIoo.1.le
+     _ ≤ _ := by
+       simp only [add_mul, add_le_add_iff_left]
+-      refine mul_le_mul_of_nonneg_left ?_ Cpos.le
+-      nlinarith [one_le_logt]
++      exact mul_le_mul_of_nonneg_left (by nlinarith [one_le_logt]) Cpos.le
+ 
+ 
+ 

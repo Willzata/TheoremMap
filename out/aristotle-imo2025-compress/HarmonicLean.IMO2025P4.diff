@@ -1,0 +1,139 @@
+--- a/HarmonicLean.IMO2025P4
++++ b/HarmonicLean.IMO2025P4
+@@ -190,8 +190,7 @@
+ /-
+ Every term $a_n$ in the sequence must be an even integer.
+ -/
+-lemma lem_all_terms_even (a : ℕ → ℕ) : IsSequence a → ∀ n, Even (a n) := by
+-  exact?
++lemma lem_all_terms_even (a : ℕ → ℕ) : IsSequence a → ∀ n, Even (a n) := lem_no_odd_terms a
+ 
+ /-
+ For any term $a_n$ in the sequence, its second smallest divisor is $c_2(a_n)=2$.
+@@ -228,7 +227,6 @@
+ -/
+ lemma lem_structure_of_fixed_points (N : ℕ) : 0 < N → (Nat.divisors N).card ≥ 4 → ((c_k 2 N = 2 ∧ c_k 3 N = 3 ∧ c_k 4 N = 6) ↔ (6 ∣ N ∧ ¬ (4 ∣ N) ∧ ¬ (5 ∣ N))) := by
+   bound;
+-  -- Since $N$ is divisible by 6, it must be divisible by both 2 and 3. Therefore, the smallest divisors after 1 are 2 and 3.
+   have h_div_2_3 : 2 ∣ N ∧ 3 ∣ N := by
+     unfold c_k at *;
+     rcases n : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) N.divisors ) with ( _ | ⟨ x, _ | ⟨ y, _ | ⟨ z, _ | k ⟩ ⟩ ⟩ ) <;> aesop;
+@@ -238,8 +236,7 @@
+   · unfold c_k at *;
+     rcases n : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) N.divisors ) with _ | ⟨ x, _ | ⟨ y, _ | ⟨ z, _ | ⟨ w, _ | k ⟩ ⟩ ⟩ ⟩ <;> aesop;
+     · have := congr_arg List.toFinset n; norm_num [ Finset.ext_iff ] at this;
+-      have := this 1; have := this.symm; aesop;
+-      cases this_1 6 ; aesop;
++      have := this 1; have := this.symm; aesop; cases this_1 6 ; aesop;
+     · have := Finset.sort_sorted ( · ≤ · ) N.divisors; aesop;
+       have := n ▸ Finset.mem_sort ( α := ℕ ) ( · ≤ · ) |>.2 ( Nat.mem_divisors.2 ⟨ a_2, by linarith ⟩ ) ; aesop;
+       linarith [ left_7 4 h_2 ];
+@@ -250,35 +247,22 @@
+       · specialize this 0 ; aesop;
+       · exact absurd ( this 5 ) ( by norm_num [ a_2, a.ne' ] );
+       · have := this 1; aesop;
+-    · -- Since 5 is a divisor of N and the list is sorted, 5 must appear between 3 and 6 in the list.
+-      have h_five_in_list : 5 ∈ Finset.sort (fun x1 x2 => x1 ≤ x2) N.divisors := by
+-        exact Finset.mem_sort ( α := ℕ ) ( · ≤ · ) |>.2 ( Nat.mem_divisors.mpr ⟨ a_2, by linarith ⟩ );
+-      have := Finset.sort_sorted ( · ≤ · ) N.divisors; aesop;
+-      linarith [ left_7 5 h_2 ];
+-  · -- Since $N$ is divisible by 6, it is even, so 2 is a divisor. The smallest divisor is 1, so the next one must be 2.
+-    have h_divisors : 1 ∈ Nat.divisors N ∧ 2 ∈ Nat.divisors N ∧ ∀ d ∈ Nat.divisors N, 1 < d → d ≥ 2 := by
+-      exact ⟨ Nat.mem_divisors.mpr ⟨ one_dvd _, by linarith ⟩, Nat.mem_divisors.mpr ⟨ dvd_trans ( by decide ) left, by linarith ⟩, fun d hd hd' => hd' ⟩;
+-    -- Since the divisors are sorted in ascending order and 2 is the smallest divisor greater than 1, the second element in the sorted list of divisors must be 2.
++    · have h_five_in_list : 5 ∈ Finset.sort (fun x1 x2 => x1 ≤ x2) N.divisors := Finset.mem_sort ( α := ℕ ) ( · ≤ · ) |>.2 ( Nat.mem_divisors.mpr ⟨ a_2, by linarith ⟩ );
++      have := Finset.sort_sorted ( · ≤ · ) N.divisors; aesop; linarith [ left_7 5 h_2 ];
++  · have h_divisors : 1 ∈ Nat.divisors N ∧ 2 ∈ Nat.divisors N ∧ ∀ d ∈ Nat.divisors N, 1 < d → d ≥ 2 :=
++      ⟨ Nat.mem_divisors.mpr ⟨ one_dvd _, by linarith ⟩, Nat.mem_divisors.mpr ⟨ dvd_trans ( by decide ) left, by linarith ⟩, fun d hd hd' => hd' ⟩;
+     have h_sorted : (Nat.divisors N).sort (· ≤ ·) = 1 :: 2 :: (Nat.divisors N \ {1, 2}).sort (· ≤ ·) := by
+       rw [ ← Finset.sort_insert ];
+       · rw [ ← Finset.sort_insert ];
+-        · congr;
+-          ext d; by_cases hd1 : d = 1 <;> by_cases hd2 : d = 2 <;> aesop;
+-        · aesop;
+-          exact Nat.pos_of_dvd_of_pos left_2 a;
++        · congr; ext d; by_cases hd1 : d = 1 <;> by_cases hd2 : d = 2 <;> aesop;
++        · aesop; exact Nat.pos_of_dvd_of_pos left_2 a;
+         · norm_num +zetaDelta at *;
+       · exact fun d hd => h_divisors.2.2 d ( by aesop ) ( lt_of_le_of_ne ( Nat.pos_of_mem_divisors ( by aesop ) ) ( Ne.symm ( by aesop ) ) );
+       · aesop;
+-    -- Since the list is sorted in ascending order, the second element is indeed 2.
+-    have h_second : ((Nat.divisors N).sort (· ≤ ·))[1]! = 2 := by
+-      aesop;
+-    exact h_second;
+-  · -- Since $N$ is divisible by 6, its divisors include 1, 2, 3, and 6. The next smallest divisor after 3 is 6, so the third smallest divisor is 3.
+-    have h_divisors : (Nat.divisors N).sort (· ≤ ·) = [1, 2, 3] ++ (Nat.divisors N \ {1, 2, 3}).sort (· ≤ ·) := by
+-      -- Since $N$ is divisible by 6, its divisors include 1, 2, 3, and 6. The next smallest divisor after 3 is 6, so the third smallest divisor is 3. Therefore, the sorted list of divisors of $N$ is [1, 2, 3] followed by the sorted list of divisors of $N$ excluding 1, 2, and 3.
++    exact (by aesop : ((Nat.divisors N).sort (· ≤ ·))[1]! = 2);
++  · have h_divisors : (Nat.divisors N).sort (· ≤ ·) = [1, 2, 3] ++ (Nat.divisors N \ {1, 2, 3}).sort (· ≤ ·) := by
+       have h_divisors : (Nat.divisors N).sort (· ≤ ·) = (insert 1 (insert 2 (insert 3 ((Nat.divisors N) \ {1, 2, 3})))).sort (· ≤ ·) := by
+-        congr;
+-        ext x; by_cases hx1 : x = 1 <;> by_cases hx2 : x = 2 <;> by_cases hx3 : x = 3 <;> aesop;
++        congr; ext x; by_cases hx1 : x = 1 <;> by_cases hx2 : x = 2 <;> by_cases hx3 : x = 3 <;> aesop;
+         · exact dvd_trans ( by norm_num ) left;
+         · exact dvd_trans ( by norm_num ) left;
+       rw [ h_divisors, Finset.sort_insert, Finset.sort_insert, Finset.sort_insert ];
+@@ -286,13 +270,10 @@
+       · contrapose! left_3; interval_cases b <;> simp_all ( config := { decide := Bool.true } ) ;
+       · exact Nat.lt_of_le_of_ne ( Nat.pos_of_dvd_of_pos left_2 a ) ( Ne.symm left_3 );
+       · exact Nat.pos_of_dvd_of_pos left_2 a;
+-    -- Since the list of divisors is sorted in ascending order, the third element is the third smallest divisor.
+     unfold c_k; aesop;
+-  · -- Since $N$ is divisible by 6, the divisors of $N$ include 1, 2, 3, and 6. We need to show that these are the four smallest divisors.
+-    have h_divisors : (Nat.divisors N).sort (· ≤ ·) = [1] ++ [2] ++ [3] ++ [6] ++ (Nat.divisors N \ {1, 2, 3, 6} : Finset ℕ).sort (· ≤ ·) := by
++  · have h_divisors : (Nat.divisors N).sort (· ≤ ·) = [1] ++ [2] ++ [3] ++ [6] ++ (Nat.divisors N \ {1, 2, 3, 6} : Finset ℕ).sort (· ≤ ·) := by
+       have h_divisors : (Nat.divisors N).sort (· ≤ ·) = (insert 1 (insert 2 (insert 3 (insert 6 ((Nat.divisors N) \ {1, 2, 3, 6}))))).sort (· ≤ ·) := by
+-        congr;
+-        ext x; by_cases hx1 : x = 1 <;> by_cases hx2 : x = 2 <;> by_cases hx3 : x = 3 <;> by_cases hx6 : x = 6 <;> aesop;
++        congr; ext x; by_cases hx1 : x = 1 <;> by_cases hx2 : x = 2 <;> by_cases hx3 : x = 3 <;> by_cases hx6 : x = 6 <;> aesop;
+         · exact dvd_trans ( by norm_num ) left;
+         · exact dvd_trans ( by norm_num ) left;
+       rw [ h_divisors, Finset.sort_insert, Finset.sort_insert, Finset.sort_insert, Finset.sort_insert ];
+@@ -300,10 +281,8 @@
+       · intro b hb _ hb1 hb2 hb3 hb6; contrapose! hb1; interval_cases b <;> simp_all ( config := { decide := Bool.true } ) ;
+       · intro a ha _ ha1 ha2 ha3 ha6; contrapose! ha1; interval_cases a <;> simp_all ( config := { decide := Bool.true } ) ;
+       · exact fun a ha _ ha1 ha2 ha3 ha6 => Nat.lt_of_le_of_ne ( Nat.pos_of_dvd_of_pos ha ‹_› ) ( Ne.symm ha1 );
+-      · bound;
+-        exact Nat.pos_of_dvd_of_pos a_3 a;
+-    unfold c_k;
+-    aesop
++      · bound; exact Nat.pos_of_dvd_of_pos a_3 a;
++    unfold c_k; aesop
+ 
+ /-
+ For any term $a_n$ in the sequence, the ratio is $R(a_n) = \frac{1}{2} + \frac{1}{c_3(a_n)} + \frac{1}{c_4(a_n)}$.
+@@ -312,7 +291,6 @@
+   unfold R c_k;
+   unfold S;
+   rcases N <;> aesop;
+-  -- Let's simplify the expression for the ratio $R$.
+   have h_divisors : (Nat.divisors (Nat.succ n)).sort (· ≤ ·) = 1 :: 2 :: ((Nat.divisors (Nat.succ n)).erase 1 |>.erase 2).sort (· ≤ ·) := by
+     have h_divisors : (Nat.divisors (Nat.succ n)).sort (· ≤ ·) = (insert 1 (insert 2 ((Nat.divisors (Nat.succ n)).erase 1 |>.erase 2))).sort (· ≤ ·) := by
+       congr;
+@@ -325,7 +303,6 @@
+       exact fun a ha₁ ha₂ ha₃ => Nat.pos_of_dvd_of_pos ha₃ ( Nat.succ_pos _ );
+     · aesop;
+   have h_divisors_rev : (Nat.divisors (Nat.succ n)).sort (· ≥ ·) = (List.map (fun d => Nat.succ n / d) ((Nat.divisors (Nat.succ n)).sort (· ≤ ·))) := by
+-    have h_divisors_rev : (Nat.divisors (Nat.succ n)).sort (· ≥ ·) = (List.map (fun d => Nat.succ n / d) ((Nat.divisors (Nat.succ n)).sort (· ≤ ·))) := by
+       have h_divisors_rev_aux : ∀ {l : List ℕ}, (∀ d ∈ l, d ∣ Nat.succ n) → List.Sorted (· ≤ ·) l → List.Sorted (· ≥ ·) (List.map (fun d => Nat.succ n / d) l) := by
+         intros l hl_div hl_sorted; induction hl_sorted <;> aesop;
+         exact Nat.div_le_div_left ( a_3 _ a_6 ) ( Nat.pos_of_dvd_of_pos left ( Nat.succ_pos _ ) )
+@@ -347,8 +324,6 @@
+         simp +zetaDelta at *;
+         exact ⟨ ⟨ Nat.div_le_self _ _, fun a x hx₁ hx₂ hx₃ hx₄ => hx₄ ▸ Nat.div_le_self _ _ ⟩, fun b x hx₁ hx₂ hx₃ hx₄ => hx₄ ▸ Nat.div_le_div_left ( show x ≥ 2 from Nat.lt_of_le_of_ne ( Nat.pos_of_dvd_of_pos hx₃ ( Nat.succ_pos _ ) ) ( Ne.symm hx₂ ) ) ( by decide ), h_divisors_rev_aux_1 ( fun x hx => Nat.dvd_of_mem_divisors <| Finset.mem_of_mem_erase <| Finset.mem_of_mem_erase <| Finset.mem_sort ( α := ℕ ) ( · ≤ · ) |>.1 hx ) <| Finset.sort_sorted ( · ≤ · ) _ ⟩;
+       exact List.eq_of_perm_of_sorted h_divisors_rev_aux.symm ( Finset.sort_sorted ( fun x1 x2 => x2 ≤ x1 ) _ ) h_sorted;
+-    exact h_divisors_rev;
+-  -- Let's substitute the sorted list of divisors into the expression for $R$.
+   have h_divisors_erase : (Nat.properDivisors (Nat.succ n)).sort (· ≥ ·) = (List.map (fun d => Nat.succ n / d) ((Nat.divisors (Nat.succ n)).sort (· ≤ ·))).tail := by
+     rw [ ← h_divisors_rev ];
+     rw [ ← Nat.cons_self_properDivisors ] <;> aesop;
+@@ -360,8 +335,7 @@
+   · rw [ inv_eq_one_div, div_eq_div_iff ] <;> norm_cast <;> linarith [ Nat.div_mul_cancel ( even_iff_two_dvd.mp a ) ];
+   · replace h_divisors := congr_arg List.length h_divisors ; aesop;
+     rw [ ← Nat.cons_self_properDivisors ] at h_divisors <;> aesop;
+-  · -- Let's simplify the expression for the ratio $R$ in the case where there are at least three proper divisors.
+-    field_simp;
++  · field_simp;
+     rw [ Nat.cast_div, Nat.cast_div, Nat.cast_div ] <;> norm_num <;> ring;
+     · replace k := congr_arg List.toFinset k; rw [ Finset.ext_iff ] at k; specialize k b; aesop;
+       rwa [ add_comm ];

@@ -1,0 +1,74 @@
+--- a/HarmonicLean.IMO2025P3
++++ b/HarmonicLean.IMO2025P3
+@@ -88,58 +88,36 @@
+   rw [ Nat.dvd_prime_pow ] at h_div <;> aesop
+ 
+ lemma construction_bonza : isBonza f_construction := by
+-  -- By definition of $f_construction$, we know that for any $a$, $f(a)$ is either $1$, $4$, or $16$.
+   have h_cases : ∀ a : ℕ+, f_construction a = 1 ∨ f_construction a = 4 ∨ f_construction a = 16 := by
+-    aesop;
+-    unfold f_construction;
+-    split_ifs <;> simp ( config := { decide := Bool.true } );
+-  -- Now consider the three cases for $f(a)$ and show that $f(a) \mid b^a - f(b)^{f(a)}$ for all $a$ and $b$.
++    aesop; unfold f_construction; split_ifs <;> simp ( config := { decide := Bool.true } );
+   intros a b
+   rcases h_cases a with ha | ha | ha;
+-  · -- Since $f_construction a = 1$, the congruence $b^a \equiv f_construction b \pmod{1}$ holds trivially because any integer is congruent to any other integer modulo 1.
+-    simp [ha, Nat.ModEq];
+-    rw [ Nat.mod_one, Nat.mod_one ];
++  · simp [ha, Nat.ModEq]; rw [ Nat.mod_one, Nat.mod_one ];
+   · rcases h_cases b with ( hb | hb | hb ) <;> simp_all ( config := { decide := Bool.true } );
+     · unfold f_construction at * ; aesop;
+       · rw [ Nat.odd_iff ] at hb; omega;
+-      · -- Since $b$ is odd, we can write $b = 2k + 1$ for some integer $k$.
+-        obtain ⟨k, hk⟩ : ∃ k : ℕ, b = 2 * k + 1 := hb;
+-        norm_num [ Nat.ModEq, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, hk ];
+-        rw [ ← Nat.mod_add_div a 4, h_2 ] ; norm_num [ Nat.pow_add, Nat.pow_mul, Nat.mul_mod, Nat.pow_mod ] ; have := Nat.mod_lt k zero_lt_four ; interval_cases k % 4 <;> norm_num;
++      · obtain ⟨k, hk⟩ : ∃ k : ℕ, b = 2 * k + 1 := hb; norm_num [ Nat.ModEq, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, hk ]; rw [ ← Nat.mod_add_div a 4, h_2 ] ; norm_num [ Nat.pow_add, Nat.pow_mul, Nat.mul_mod, Nat.pow_mod ] ; have := Nat.mod_lt k zero_lt_four ; interval_cases k % 4 <;> norm_num;
+     · rcases Nat.even_or_odd' ( b : ℕ ) with ⟨ c, d | d ⟩ <;> norm_num [ Nat.ModEq, Nat.pow_mod, Nat.mul_mod, d ];
+       · rcases a with ( _ | _ | a ) <;> norm_num [ Nat.pow_succ', ← mul_assoc, Nat.mul_mod ] at *;
+         · contradiction;
+         · cases ha;
+         · have := Nat.mod_lt c zero_lt_four; interval_cases c % 4 <;> norm_num [ Nat.pow_mod ] ;
+       · unfold f_construction at hb; aesop;
+-    · -- Since $f(b) = 16$, we know that $b$ is divisible by $4$. Therefore, $b^{a}$ is divisible by $4^2 = 16$, making $b^{a} \equiv 0 \pmod{4}$.
+-      have hb_div : 4 ∣ (b : ℕ) := by
+-        unfold f_construction at hb; aesop;
+-        exact Nat.dvd_of_mod_eq_zero ( by rw [ Nat.even_iff ] at h; omega );
++    · have hb_div : 4 ∣ (b : ℕ) := by
++        unfold f_construction at hb; aesop; exact Nat.dvd_of_mod_eq_zero ( by rw [ Nat.even_iff ] at h; omega );
+       norm_num [ Nat.ModEq, Nat.pow_mod, Nat.mod_eq_zero_of_dvd hb_div ];
+-  · -- Since $a$ is a multiple of 4, we can write $a = 4k$ for some $k \in \mathbb{N}$.
+-    obtain ⟨k, rfl⟩ : ∃ k : ℕ+, a = 4 * k := by
+-      -- Since $a$ is even and $f_construction a = 16$, it follows that $a$ must be a multiple of 4.
++  · obtain ⟨k, rfl⟩ : ∃ k : ℕ+, a = 4 * k := by
+       have ha_mod : (a : ℕ) % 4 = 0 := by
+-        unfold f_construction at ha ; aesop;
+-        rw [ Nat.even_iff ] at h; omega;
++        unfold f_construction at ha ; aesop; rw [ Nat.even_iff ] at h; omega;
+       exact PNat.dvd_iff.mpr ( Nat.dvd_of_mod_eq_zero ha_mod );
+     cases h_cases b <;> aesop;
+-    · -- Since $b$ is odd, we can write $b = 2m + 1$ for some $m \in \mathbb{N}$.
+-      obtain ⟨m, hm⟩ : ∃ m : ℕ, b = 2 * m + 1 := by
++    · obtain ⟨m, hm⟩ : ∃ m : ℕ, b = 2 * m + 1 := by
+         unfold f_construction at h; aesop;
+-      norm_num [ Nat.ModEq, Nat.pow_mul, Nat.pow_mod, hm ];
+-      norm_num [ Nat.add_mod, Nat.mul_mod, Nat.pow_mod ] ; have := Nat.mod_lt m ( by decide : 0 < 16 ) ; interval_cases m % 16 <;> norm_num;
+-    · unfold f_construction at * ; aesop;
+-      norm_num [ Nat.ModEq, Nat.pow_mul, Nat.pow_mod, h_2 ];
+-      rw [ ← Nat.mod_mod_of_dvd _ ( by decide : 4 ∣ 16 ) ] at h_2; have := Nat.mod_lt ( b : ℕ ) ( by decide : 0 < 16 ) ; interval_cases ( b : ℕ ) % 16 <;> norm_num at h_2 ⊢;
+-    · -- Since $b$ is a multiple of 4, we can write $b = 4m$ for some $m \in \mathbb{N}$.
+-      obtain ⟨m, rfl⟩ : ∃ m : ℕ+, b = 4 * m := by
+-        unfold f_construction at h_2;
+-        aesop;
+-        exact PNat.dvd_iff.mpr ( show 4 ∣ ( b : ℕ ) from Nat.dvd_of_mod_eq_zero ( by obtain ⟨ m, hm ⟩ := h; omega ) );
+-      norm_num [ Nat.ModEq, Nat.pow_mul, Nat.mul_mod, Nat.pow_mod ];
+-      have := Nat.mod_lt ( m : ℕ ) ( by decide : 0 < 16 ) ; interval_cases ( m : ℕ ) % 16 <;> norm_num [ Nat.pow_mod ] ;
++      norm_num [ Nat.ModEq, Nat.pow_mul, Nat.pow_mod, hm ]; norm_num [ Nat.add_mod, Nat.mul_mod, Nat.pow_mod ] ; have := Nat.mod_lt m ( by decide : 0 < 16 ) ; interval_cases m % 16 <;> norm_num;
++    · unfold f_construction at * ; aesop; norm_num [ Nat.ModEq, Nat.pow_mul, Nat.pow_mod, h_2 ]; rw [ ← Nat.mod_mod_of_dvd _ ( by decide : 4 ∣ 16 ) ] at h_2; have := Nat.mod_lt ( b : ℕ ) ( by decide : 0 < 16 ) ; interval_cases ( b : ℕ ) % 16 <;> norm_num at h_2 ⊢;
++    · obtain ⟨m, rfl⟩ : ∃ m : ℕ+, b = 4 * m := by
++        unfold f_construction at h_2; aesop; exact PNat.dvd_iff.mpr ( show 4 ∣ ( b : ℕ ) from Nat.dvd_of_mod_eq_zero ( by obtain ⟨ m, hm ⟩ := h; omega ) );
++      norm_num [ Nat.ModEq, Nat.pow_mul, Nat.mul_mod, Nat.pow_mod ]; have := Nat.mod_lt ( m : ℕ ) ( by decide : 0 < 16 ) ; interval_cases ( m : ℕ ) % 16 <;> norm_num [ Nat.pow_mod ] ;
+ 
+ /-
+ If $f$ is a bonza function for which $S=\{2\}$, then for any odd integer $n>1$, $f(n)=1$.

@@ -1,0 +1,83 @@
+{
+ "theorems": 2459,
+ "in_mathlib": 19,
+ "share": 0.0077267181781211875,
+ "examples": [
+  {
+   "name": "LogTables.log_2_gt_d9",
+   "mathlib": "Real.log_two_gt_d9"
+  },
+  {
+   "name": "LogTables.exp_neg_one_lt",
+   "mathlib": "Real.exp_neg_one_lt_d9"
+  },
+  {
+   "name": "chebyshev_asymptotic",
+   "mathlib": "Chebyshev.isEquivalent_theta_id"
+  },
+  {
+   "name": "pi_alt'",
+   "mathlib": "Nat.isEquivalent_primeCounting"
+  },
+  {
+   "name": "LogTables.log_2_lt_d9",
+   "mathlib": "Real.log_two_lt_d9"
+  },
+  {
+   "name": "Mertens.sum_log_le",
+   "mathlib": "Real.sum_log_le'"
+  },
+  {
+   "name": "Real.one_eq_o_log_log",
+   "mathlib": "Real.one_isLittleO_log_log"
+  },
+  {
+   "name": "nnnorm_eq_of_mem_circle",
+   "mathlib": "Circle.nnnorm_coe"
+  },
+  {
+   "name": "Aux.conv_lambda_sq_larger_sum",
+   "mathlib": "_private.Mathlib.NumberTheory.SelbergSieve.0.BoundingSieve.sum_divisors_lambda_sq_larger_sum"
+  },
+  {
+   "name": "riemannZeta_differentiableOn_compl_one",
+   "mathlib": "differentiableOn_riemannZeta"
+  },
+  {
+   "name": "LogTables.log_4",
+   "mathlib": "Real.log_four_eq"
+  },
+  {
+   "name": "SelbergSieve.nu_lt_self_of_dvd_prodPrimes",
+   "mathlib": "BoundingSieve.nu_lt_one_of_dvd_prodPrimes"
+  },
+  {
+   "name": "rectangle_in_convex",
+   "mathlib": "Complex.Convex.rectangle_subset"
+  },
+  {
+   "name": "limiting_cor_aux",
+   "mathlib": "_private.Mathlib.NumberTheory.LSeries.WienerIkehara.0.WienerIkehara.tendsto_integral_mul_cpow_mul_I"
+  },
+  {
+   "name": "Complex.norm_le_norm_two_mul_sub_of_re_le",
+   "mathlib": "_private.Mathlib.Analysis.Complex.BorelCaratheodory.0.Complex.norm_le_norm_two_mul_sub"
+  },
+  {
+   "name": "Sieve.primorial_squarefree",
+   "mathlib": "squarefree_primorial"
+  },
+  {
+   "name": "LogTables.log_10'",
+   "mathlib": "Real.log_ten_eq"
+  },
+  {
+   "name": "riemannZeta_analyticOn_compl_one",
+   "mathlib": "analyticOn_riemannZeta"
+  },
+  {
+   "name": "Mertens.log_zeta_eq_sum",
+   "mathlib": "log_riemannZeta_eq"
+  }
+ ]
+}

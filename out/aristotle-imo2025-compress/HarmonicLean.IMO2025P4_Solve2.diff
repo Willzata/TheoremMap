@@ -1,0 +1,120 @@
+--- a/HarmonicLean.IMO2025P4_Solve2
++++ b/HarmonicLean.IMO2025P4_Solve2
+@@ -197,66 +197,60 @@
+ -/
+ lemma lem_s_N_bound_yes_3_no_2 (N : ℕ) (hpos : 0 < N) (h_card : 3 ≤ N.properDivisors.card)
+   (h3 : 3 ∣ N) (h2 : ¬ (2 ∣ N)) : s N < N := by
+-    -- Use the provided lemma lem_s_N_smallest_divisors to relate s(N) to the smallest divisors of N.
+-    have h_smallest : let d₁ := ((N.divisors.erase 1).sort (· ≤ ·))[0]!
+-      let d₂ := ((N.divisors.erase 1).sort (· ≤ ·))[1]!
+-      let d₃ := ((N.divisors.erase 1).sort (· ≤ ·))[2]!
+-      s N = N / d₁ + N / d₂ + N / d₃ := by
+-        exact?;
+-    -- Since $N$ is divisible by 3 but not by 2, the smallest three divisors of $N$ greater than 1 are at least 3, 5, and 7.
+-    have hd₁ : ((N.divisors.erase 1).sort (· ≤ ·))[0]! ≥ 3 := by
+-      have h_min_divisor1 : ∀ d ∈ N.divisors.erase 1, 3 ≤ d := by
+-        aesop;
+-        contrapose! left; interval_cases d <;> simp_all ( config := { decide := Bool.true } ) [ Nat.dvd_iff_mod_eq_zero ] ;
+-      rcases n : Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( Nat.divisors N |> Finset.erase <| 1 ) with ( _ | ⟨ d₁, _ | ⟨ d₂, _ | ⟨ d₃, _ | k ⟩ ⟩ ⟩ ) <;> aesop;
+-      · replace n := congr_arg List.length n; aesop;
+-        rw [ Finset.erase_eq_iff_eq_insert ] at n <;> aesop;
+-        rw [ Finset.eq_singleton_iff_unique_mem ] at n ; aesop;
+-      · replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n d₁; aesop;
+-      · replace n := congr_arg List.length n; aesop;
++  have h_smallest : let d₁ := ((N.divisors.erase 1).sort (· ≤ ·))[0]!
++    let d₂ := ((N.divisors.erase 1).sort (· ≤ ·))[1]!
++    let d₃ := ((N.divisors.erase 1).sort (· ≤ ·))[2]!
++    s N = N / d₁ + N / d₂ + N / d₃ := lem_s_N_smallest_divisors N h_card
++  have hd₁ : ((N.divisors.erase 1).sort (· ≤ ·))[0]! ≥ 3 := by
++    have h_min_divisor1 : ∀ d ∈ N.divisors.erase 1, 3 ≤ d := by
++      aesop;
++      contrapose! left; interval_cases d <;> simp_all ( config := { decide := Bool.true } ) [ Nat.dvd_iff_mod_eq_zero ] ;
++    rcases n : Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( Nat.divisors N |> Finset.erase <| 1 ) with ( _ | ⟨ d₁, _ | ⟨ d₂, _ | ⟨ d₃, _ | k ⟩ ⟩ ⟩ ) <;> aesop;
++    · replace n := congr_arg List.length n; aesop;
++      rw [ Finset.erase_eq_iff_eq_insert ] at n <;> aesop;
++      rw [ Finset.eq_singleton_iff_unique_mem ] at n ; aesop;
++    · replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n d₁; aesop;
++    · replace n := congr_arg List.length n; aesop;
++      rw [ ← Nat.cons_self_properDivisors ] at * <;> aesop;
++      rcases N with ( _ | _ | N ) <;> simp_all +arith +decide;
++    · replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n d₁; aesop;
++    · replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n d₁; aesop;
++  have hd₂ : ((N.divisors.erase 1).sort (· ≤ ·))[1]! ≥ 5 := by
++    rcases n : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) ) with _ | ⟨ a, _ | ⟨ b, l ⟩ ⟩ ; aesop;
++    · replace n := congr_arg List.length n; aesop;
++      rw [ Finset.card_erase_of_mem ] at n <;> aesop;
++      rw [ ← Nat.cons_self_properDivisors ] at n <;> aesop;
++    · have := Finset.sort_sorted ( · ≤ · ) ( N.divisors.erase 1 ) ; aesop;
++      have hb_ne_a : b ≠ a := by
++        intro h; have := List.nodup_cons.mp ( n.symm ▸ Finset.sort_nodup _ _ ) ; aesop;
++      have hb_odd : b % 2 = 1 := by
++        replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n b; aesop;
++        exact Nat.mod_two_ne_zero.mp fun con => by have := Nat.mod_eq_zero_of_dvd ( dvd_trans ( Nat.dvd_of_mod_eq_zero con ) left_3 ) ; aesop;
++      contrapose! hb_ne_a; interval_cases b <;> interval_cases a ; trivial;
++      · contradiction;
++      · trivial
++  have hd₃ : ((N.divisors.erase 1).sort (· ≤ ·))[2]! ≥ 7 := by
++    have hd₃ : ((N.divisors.erase 1).sort (· ≤ ·))[2]! > ((N.divisors.erase 1).sort (· ≤ ·))[1]! := by
++      rcases n : Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) with ( _ | ⟨ a, _ | ⟨ b, _ | ⟨ c, _ | n ⟩ ⟩ ⟩ ) <;> aesop;
++      · replace n := congr_arg List.length n ; simp_all +arith +decide;
+         rw [ ← Nat.cons_self_properDivisors ] at * <;> aesop;
+         rcases N with ( _ | _ | N ) <;> simp_all +arith +decide;
+-      · replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n d₁; aesop;
+-      · replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n d₁; aesop;
+-    have hd₂ : ((N.divisors.erase 1).sort (· ≤ ·))[1]! ≥ 5 := by
+-      rcases n : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) ) with _ | ⟨ a, _ | ⟨ b, l ⟩ ⟩ ; aesop;
+-      · replace n := congr_arg List.length n; aesop;
+-        rw [ Finset.card_erase_of_mem ] at n <;> aesop;
+-        rw [ ← Nat.cons_self_properDivisors ] at n <;> aesop;
+       · have := Finset.sort_sorted ( · ≤ · ) ( N.divisors.erase 1 ) ; aesop;
+-        have hb_ne_a : b ≠ a := by
+-          intro h; have := List.nodup_cons.mp ( n.symm ▸ Finset.sort_nodup _ _ ) ; aesop;
+-        have hb_odd : b % 2 = 1 := by
+-          replace n := congr_arg List.toFinset n; rw [ Finset.ext_iff ] at n; specialize n b; aesop;
+-          exact Nat.mod_two_ne_zero.mp fun con => by have := Nat.mod_eq_zero_of_dvd ( dvd_trans ( Nat.dvd_of_mod_eq_zero con ) left_3 ) ; aesop;
+-        contrapose! hb_ne_a; interval_cases b <;> interval_cases a ; trivial;
+-        · contradiction;
+-        · trivial
+-    have hd₃ : ((N.divisors.erase 1).sort (· ≤ ·))[2]! ≥ 7 := by
+-      have hd₃ : ((N.divisors.erase 1).sort (· ≤ ·))[2]! > ((N.divisors.erase 1).sort (· ≤ ·))[1]! := by
+-        rcases n : Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) with ( _ | ⟨ a, _ | ⟨ b, _ | ⟨ c, _ | n ⟩ ⟩ ⟩ ) <;> aesop;
+-        · replace n := congr_arg List.length n ; simp_all +arith +decide;
+-          rw [ ← Nat.cons_self_properDivisors ] at * <;> aesop;
+-          rcases N with ( _ | _ | N ) <;> simp_all +arith +decide;
+-        · have := Finset.sort_sorted ( · ≤ · ) ( N.divisors.erase 1 ) ; aesop;
+-          have := n ▸ Finset.sort_nodup ( · ≤ · ) ( N.divisors.erase 1 ) ; aesop;
+-          exact lt_of_le_of_ne right right_2;
+-        · have := Finset.sort_sorted ( · ≤ · ) ( N.divisors.erase 1 ) ; aesop;
+-          have := Finset.sort_nodup ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) ; aesop;
+-          exact lt_of_le_of_ne left_1 left_8;
+-      by_contra hd₃_lt_7;
+-      interval_cases _ : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) )[2]!;
+-      all_goals interval_cases _ : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) )[1]!;
+-      -- Since $6$ is a divisor of $N$, it must be that $2 \mid N$, contradicting $h2$.
+-      have h_contra : 6 ∣ N := by
+-        rcases x : Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) with _ | ⟨ a, _ | ⟨ b, _ | ⟨ c, _ | k ⟩ ⟩ ⟩ <;> aesop;
+-        · replace x := congr_arg List.toFinset x; rw [ Finset.ext_iff ] at x; specialize x 6; aesop;
+-        · replace x := congr_arg List.toFinset x; rw [ Finset.ext_iff ] at x; specialize x 6; aesop;
+-      exact h2 ( dvd_trans ( by decide ) h_contra );
+-    -- Substitute the bounds for the smallest divisors into the expression for $s(N)$.
+-    have h_bound : s N ≤ N / 3 + N / 5 + N / 7 := by
+-      exact h_smallest ▸ add_le_add_three ( Nat.div_le_div_left hd₁ ( by decide ) ) ( Nat.div_le_div_left hd₂ ( by decide ) ) ( Nat.div_le_div_left hd₃ ( by decide ) );
+-    grind
++        have := n ▸ Finset.sort_nodup ( · ≤ · ) ( N.divisors.erase 1 ) ; aesop;
++        exact lt_of_le_of_ne right right_2;
++      · have := Finset.sort_sorted ( · ≤ · ) ( N.divisors.erase 1 ) ; aesop;
++        have := Finset.sort_nodup ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) ; aesop;
++        exact lt_of_le_of_ne left_1 left_8;
++    by_contra hd₃_lt_7;
++    interval_cases _ : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) )[2]!;
++    all_goals interval_cases _ : ( Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) )[1]!;
++    have h_contra : 6 ∣ N := by
++      rcases x : Finset.sort ( fun x1 x2 => x1 ≤ x2 ) ( N.divisors.erase 1 ) with _ | ⟨ a, _ | ⟨ b, _ | ⟨ c, _ | k ⟩ ⟩ ⟩ <;> aesop;
++      · replace x := congr_arg List.toFinset x; rw [ Finset.ext_iff ] at x; specialize x 6; aesop;
++      · replace x := congr_arg List.toFinset x; rw [ Finset.ext_iff ] at x; specialize x 6; aesop;
++    exact h2 ( dvd_trans ( by decide ) h_contra );
++  have h_bound : s N ≤ N / 3 + N / 5 + N / 7 := h_smallest ▸ add_le_add_three ( Nat.div_le_div_left hd₁ ( by decide ) ) ( Nat.div_le_div_left hd₂ ( by decide ) ) ( Nat.div_le_div_left hd₃ ( by decide ) )
++  grind
+ 
+ /-
+ If an integer $N$ is not divisible by 6, then $s(N) < N$.

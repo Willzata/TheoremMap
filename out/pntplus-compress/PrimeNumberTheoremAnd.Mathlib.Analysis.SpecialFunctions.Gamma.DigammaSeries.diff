@@ -1,0 +1,284 @@
+--- a/PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
++++ b/PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
+@@ -359,60 +359,44 @@
+   have hs_open : IsOpen s :=
+     (isOpen_lt continuous_const continuous_re).inter (isOpen_lt continuous_norm continuous_const)
+   have haz : a < z₀.re := by
+-    rw [ha_def]
+-    exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+-  have hz₀R : ‖z₀‖ < R := by rw [hR_def]; linarith
++    rw [ha_def]; exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
++  have hz₀R : ‖z₀‖ < R := by linarith
+   have hz₀s : z₀ ∈ s := ⟨haz, hz₀R⟩
+-  have hmem : ∀ w ∈ s, a ≤ w.re ∧ ‖w‖ ≤ R := fun w hw => ⟨le_of_lt hw.1, le_of_lt hw.2⟩
+   have hre_pos : ∀ w ∈ s, 0 < w.re := fun w hw => lt_trans ha hw.1
+-  -- the Weierstrass majorant
+   have hu : Summable (fun m : ℕ => (R + 1) / (a * ((m : ℝ) + 1) ^ 2)) := by
+     refine (summable_one_div_natCast_add_one_sq.mul_left ((R + 1) / a)).congr fun m => ?_
+     rw [mul_one_div, div_div]
+-  -- uniform convergence of the partial sums of the packet series
+   have hM : TendstoUniformlyOn
+       (fun (N : ℕ) (w : ℂ) => ∑ m ∈ Finset.range N, (((m : ℂ) + 1)⁻¹ - (w + m)⁻¹))
+       (fun (w : ℂ) => ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (w + m)⁻¹)) atTop s :=
+     tendstoUniformlyOn_tsum_nat hu fun m w hw =>
+-      norm_inv_add_one_sub_inv_le ha ha1 (hmem w hw).1 (hmem w hw).2 m
++      norm_inv_add_one_sub_inv_le ha ha1 hw.1.le hw.2.le m
+   have hM1 : TendstoUniformlyOn
+       (fun (n : ℕ) (w : ℂ) => ∑ m ∈ Finset.range (n + 1), (((m : ℂ) + 1)⁻¹ - (w + m)⁻¹))
+-      (fun (w : ℂ) => ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (w + m)⁻¹)) atTop s := by
+-    intro u hu'
+-    exact (tendsto_add_atTop_nat 1).eventually (hM u hu')
+-  -- the constant part tends to `-γ`
++      (fun (w : ℂ) => ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (w + m)⁻¹)) atTop s :=
++    fun u hu' => (tendsto_add_atTop_nat 1).eventually (hM u hu')
+   have hcR : Tendsto (fun n : ℕ => Real.log n - (harmonic n : ℝ) - ((n : ℝ) + 1)⁻¹) atTop
+       (𝓝 (-Real.eulerMascheroniConstant)) := by
+     have h1 : Tendsto (fun n : ℕ => Real.log n - (harmonic n : ℝ)) atTop
+         (𝓝 (-Real.eulerMascheroniConstant)) :=
+       Real.tendsto_harmonic_sub_log.neg.congr fun n => by ring
+-    have h2 : Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹) atTop (𝓝 0) := by
+-      apply Filter.Tendsto.inv_tendsto_atTop
+-      exact tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
++    have h2 : Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹) atTop (𝓝 0) :=
++      (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).inv_tendsto_atTop
+     simpa using h1.sub h2
+   have hcC : Tendsto (fun n : ℕ => ((Real.log n - (harmonic n : ℝ) - ((n : ℝ) + 1)⁻¹ : ℝ) : ℂ))
+       atTop (𝓝 (-(Real.eulerMascheroniConstant : ℂ))) := by
+-    have h := (continuous_ofReal.tendsto (-Real.eulerMascheroniConstant)).comp hcR
+-    have hval : ((-Real.eulerMascheroniConstant : ℝ) : ℂ) = -(Real.eulerMascheroniConstant : ℂ) := by
+-      push_cast
+-      ring
+-    rw [← hval]
+-    exact h
+-  have hcU := hcC.tendstoUniformlyOn_const s
+-  -- assemble: the derivative sequence converges uniformly on `s`
++    rw [← ofReal_neg]
++    exact (continuous_ofReal.tendsto _).comp hcR
+   have hF' : TendstoUniformlyOn
+       (fun (n : ℕ) (w : ℂ) => (Real.log n : ℂ) - ∑ m ∈ Finset.range (n + 1), (w + m)⁻¹)
+       (fun (w : ℂ) => -(Real.eulerMascheroniConstant : ℂ)
+         + ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (w + m)⁻¹)) atTop s := by
+-    have hadd := hcU.add hM1
+-    refine hadd.congr ?_
+-    filter_upwards with n
+-    intro w hw
++    refine ((hcC.tendstoUniformlyOn_const s).add hM1).congr ?_
++    filter_upwards with n w hw
+     simp only [Pi.add_apply]
+     rw [Finset.sum_sub_distrib, sum_inv_natCast_add_one (n + 1)]
+     push_cast [harmonic_succ]
+     ring
+-  -- the derivatives of `logGammaSeq`
+   have hderiv : ∀ n : ℕ, ∀ x : ℂ, x ∈ s →
+       HasDerivAt (fun w => logGammaSeq w n)
+         ((Real.log n : ℂ) - ∑ m ∈ Finset.range (n + 1), (x + m)⁻¹) x := by
+@@ -425,58 +409,42 @@
+       apply HasDerivAt.fun_sum
+         (A := fun (m : ℕ) (w : ℂ) => log (w + m)) (A' := fun m : ℕ => (x + m)⁻¹)
+       intro m _
+-      have hmem : x + (m : ℂ) ∈ slitPlane := by
+-        rw [mem_slitPlane_iff]
+-        left
+-        rw [add_re, natCast_re]
+-        have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+-        linarith
+-      have hinner : HasDerivAt (fun w : ℂ => w + (m : ℂ)) 1 x := (hasDerivAt_id x).add_const _
+-      simpa using! (hasDerivAt_log hmem).comp x hinner
++      have hmem : x + (m : ℂ) ∈ slitPlane := mem_slitPlane_iff.2 (Or.inl (by
++        rw [add_re, natCast_re]; linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]))
++      simpa using! (hasDerivAt_log hmem).comp x ((hasDerivAt_id x).add_const (m : ℂ))
+     simpa only [logGammaSeq] using! h1.sub h2
+-  -- pointwise convergence to the limit function
+   have hptw : ∀ x : ℂ, x ∈ s →
+       Tendsto (fun n => logGammaSeq x n) atTop (𝓝 (limUnder atTop (logGammaSeq x))) :=
+     fun x hx => (cauchySeq_logGammaSeq (hre_pos x hx)).tendsto_limUnder
+-  -- differentiate the limit
+   have hkey : HasDerivAt (fun w => limUnder atTop (logGammaSeq w))
+       (-(Real.eulerMascheroniConstant : ℂ)
+         + ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (z₀ + m)⁻¹)) z₀ :=
+     hasDerivAt_of_tendstoUniformlyOn hs_open hF'
+       (Filter.Eventually.of_forall fun n x hx => hderiv n x hx) hptw hz₀s
+-  -- identify the exponential of the limit with `Gamma`
+   have hEq : ∀ w ∈ s, exp (limUnder atTop (logGammaSeq w)) = Gamma w := by
+     intro w hw
+-    have h2 := (continuous_exp.tendsto _).comp (hptw w hw)
+-    have h3 : Tendsto (fun n => GammaSeq w n) atTop
+-        (𝓝 (exp (limUnder atTop (logGammaSeq w)))) := by
+-      apply h2.congr'
+-      filter_upwards [eventually_ne_atTop 0] with n hn
+-      exact exp_logGammaSeq (hre_pos w hw) hn
+-    exact tendsto_nhds_unique h3 (GammaSeq_tendsto_Gamma w)
++    refine tendsto_nhds_unique ?_ (GammaSeq_tendsto_Gamma w)
++    apply ((continuous_exp.tendsto _).comp (hptw w hw)).congr'
++    filter_upwards [eventually_ne_atTop 0] with n hn
++    exact exp_logGammaSeq (hre_pos w hw) hn
+   have hGd : HasDerivAt Gamma (Gamma z₀ * (-(Real.eulerMascheroniConstant : ℂ)
+       + ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (z₀ + m)⁻¹))) z₀ := by
+     have hexp := hkey.cexp
+     rw [hEq z₀ hz₀s] at hexp
+     exact hexp.congr_of_eventuallyEq
+       (Filter.eventuallyEq_of_mem (hs_open.mem_nhds hz₀s) fun w hw => (hEq w hw).symm)
+-  have hne : ∀ m : ℕ, z₀ ≠ -(m : ℂ) := by
+-    intro m h
+-    rw [h] at hz₀
+-    simp only [neg_re, natCast_re] at hz₀
+-    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+-    linarith
++  have hne : ∀ m : ℕ, z₀ ≠ -(m : ℂ) := fun m h => by
++    simp only [h, neg_re, natCast_re] at hz₀
++    linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+   have hdig : digamma z₀ = -(Real.eulerMascheroniConstant : ℂ)
+       + ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (z₀ + m)⁻¹) := by
+     rw [digamma_def, logDeriv_apply, hGd.deriv, mul_div_cancel_left₀ _ (Gamma_ne_zero hne)]
+   have hsm : Summable (fun m : ℕ => ((m : ℂ) + 1)⁻¹ - (z₀ + m)⁻¹) :=
+     Summable.of_norm_bounded hu fun m =>
+       norm_inv_add_one_sub_inv_le ha ha1 haz.le hz₀R.le m
+-  have ht : ∑' m : ℕ, (((m : ℂ) + 1)⁻¹ - (z₀ + m)⁻¹)
+-      = digamma z₀ + Real.eulerMascheroniConstant := by
+-    rw [hdig]
+-    ring
+-  exact ht ▸ hsm.hasSum
++  convert hsm.hasSum using 1
++  rw [hdig]
++  ring
+ 
+ /-! ## The main statements -/
+ 
+@@ -743,44 +711,29 @@
+     intro n h
+     rw [h] at hre
+     simp only [neg_re, natCast_re] at hre
+-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+-    linarith
++    linarith [(n.cast_nonneg : (0:ℝ) ≤ n)]
+   have hsum : HasSum (fun n : ℕ => ((n : ℂ) + 1)⁻¹ - (z + n)⁻¹)
+       (digamma z + Real.eulerMascheroniConstant) := by
+-    have h := hasSum_digamma hpoles
+-    have e : (fun n : ℕ => 1 / ((n : ℂ) + 1) - 1 / ((n : ℂ) + z))
+-        = fun m : ℕ => ((m : ℂ) + 1)⁻¹ - (z + m)⁻¹ := by
+-      funext m
+-      rw [one_div, one_div, add_comm (m : ℂ) z]
+-    rwa [e] at h
+-  -- the splitting index
++    convert hasSum_digamma hpoles using 1
++    funext m
++    rw [one_div, one_div, add_comm (m : ℂ) z]
+   set N : ℕ := ⌈|z.im|⌉₊ + 1 with hN_def
+   have him0 : (0 : ℝ) ≤ |z.im| := abs_nonneg _
+   have hN1 : 1 ≤ N := Nat.le_add_left 1 _
+   have hN1R : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN1
+   have hNpos : (0 : ℝ) < (N : ℝ) := by linarith
+   have hNim : |z.im| ≤ (N : ℝ) := by
+-    rw [hN_def]
+-    push_cast
+-    have := Nat.le_ceil |z.im|
+-    linarith
++    rw [hN_def]; push_cast; linarith [Nat.le_ceil |z.im|]
+   have hNle : (N : ℝ) ≤ |z.im| + 2 := by
+-    rw [hN_def]
+-    push_cast
+-    have := Nat.ceil_lt_add_one him0
+-    linarith
++    rw [hN_def]; push_cast; linarith [Nat.ceil_lt_add_one him0]
+   set L : ℝ := Real.log (|z.im| + 2) with hL_def
+-  have hL2 : Real.log 2 ≤ L := by
+-    rw [hL_def]
+-    exact Real.log_le_log (by norm_num) (by linarith)
+-  -- summability of the norm series and its majorant
++  have hL2 : Real.log 2 ≤ L := Real.log_le_log (by norm_num) (by linarith)
+   have hmaj : Summable (fun m : ℕ => (‖z‖ + 1) / (c * ((m : ℝ) + 1) ^ 2)) := by
+     refine (summable_one_div_natCast_add_one_sq.mul_left ((‖z‖ + 1) / c)).congr fun m => ?_
+     rw [mul_one_div, div_div]
+   have hnormsum : Summable (fun n : ℕ => ‖((n : ℂ) + 1)⁻¹ - (z + n)⁻¹‖) :=
+     Summable.of_nonneg_of_le (fun n => norm_nonneg _)
+       (fun n => norm_inv_add_one_sub_inv_le hc hc1 hzc (le_refl ‖z‖) n) hmaj
+-  -- head estimate: the first `N` terms contribute at most a multiple of `log`
+   have hhead : ∑ n ∈ Finset.range N, ‖((n : ℂ) + 1)⁻¹ - (z + n)⁻¹‖
+       ≤ 2 / c + 2 / c * L := by
+     calc ∑ n ∈ Finset.range N, ‖((n : ℂ) + 1)⁻¹ - (z + n)⁻¹‖
+@@ -792,34 +745,22 @@
+       _ = 2 / c * ((harmonic N : ℚ) : ℝ) := by rw [sum_inv_natCast_add_one_real]
+       _ ≤ 2 / c * (1 + Real.log N) :=
+           mul_le_mul_of_nonneg_left (harmonic_le_one_add_log N) (by positivity)
+-      _ ≤ 2 / c * (1 + L) := by
+-          have h3 : Real.log N ≤ L := by
+-            rw [hL_def]
+-            exact Real.log_le_log hNpos hNle
+-          exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
++      _ ≤ 2 / c * (1 + L) :=
++          mul_le_mul_of_nonneg_left (by linarith [Real.log_le_log hNpos hNle]) (by positivity)
+       _ = 2 / c + 2 / c * L := by ring
+-  -- tail estimate: past `N` the series contributes a bounded amount
+   have hshift_norm : Summable (fun i : ℕ => ‖(((i + N : ℕ) : ℂ) + 1)⁻¹ - (z + (i + N : ℕ))⁻¹‖) :=
+     (summable_nat_add_iff N).mpr hnormsum
+-  have hshift_maj : Summable (fun i : ℕ => (‖z‖ + 1) / (c * (((i + N : ℕ) : ℝ) + 1) ^ 2)) :=
+-    (summable_nat_add_iff N).mpr hmaj
+   have htail : ‖∑' i : ℕ, ((((i + N : ℕ) : ℂ) + 1)⁻¹ - (z + (i + N : ℕ))⁻¹)‖
+       ≤ (b + 2) / c := by
+     have hz_norm : ‖z‖ ≤ b + |z.im| := by
+-      have h1 : ‖z‖ ≤ |z.re| + |z.im| := norm_le_abs_re_add_abs_im z
+-      have h2 : |z.re| = z.re := abs_of_pos hre
+-      linarith
+-    have hN_key : ‖z‖ + 1 ≤ (b + 2) * (N : ℝ) := by
+-      have h1 : b * 1 ≤ b * (N : ℝ) := mul_le_mul_of_nonneg_left hN1R hb0.le
+-      have h2 : (b + 2) * (N : ℝ) = b * N + 2 * N := by ring
+-      rw [h2]
+-      linarith
++      linarith [norm_le_abs_re_add_abs_im z, abs_of_pos hre]
+     calc ‖∑' i : ℕ, ((((i + N : ℕ) : ℂ) + 1)⁻¹ - (z + (i + N : ℕ))⁻¹)‖
+         ≤ ∑' i : ℕ, ‖(((i + N : ℕ) : ℂ) + 1)⁻¹ - (z + (i + N : ℕ))⁻¹‖ :=
+           norm_tsum_le_tsum_norm hshift_norm
+       _ ≤ ∑' i : ℕ, (‖z‖ + 1) / (c * (((i + N : ℕ) : ℝ) + 1) ^ 2) :=
+           hshift_norm.tsum_le_tsum
+-            (fun i => norm_inv_add_one_sub_inv_le hc hc1 hzc (le_refl ‖z‖) (i + N)) hshift_maj
++            (fun i => norm_inv_add_one_sub_inv_le hc hc1 hzc (le_refl ‖z‖) (i + N))
++            ((summable_nat_add_iff N).mpr hmaj)
+       _ = (‖z‖ + 1) / c * ∑' i : ℕ, 1 / (((i + N : ℕ) : ℝ) + 1) ^ 2 := by
+           rw [← tsum_mul_left]
+           exact tsum_congr fun i => by rw [mul_one_div, div_div]
+@@ -828,11 +769,9 @@
+             (by positivity)
+       _ = ((‖z‖ + 1) * (N : ℝ)⁻¹) / c := by ring
+       _ ≤ (b + 2) / c := by
+-          have h2 : (‖z‖ + 1) * (N : ℝ)⁻¹ ≤ b + 2 := by
+-            rw [← div_eq_mul_inv, div_le_iff₀ hNpos]
+-            linarith
+           gcongr
+-  -- split the series and assemble
++          rw [← div_eq_mul_inv, div_le_iff₀ hNpos]
++          nlinarith [mul_le_mul_of_nonneg_left hN1R hb0.le]
+   have hsplit : (∑ n ∈ Finset.range N, (((n : ℂ) + 1)⁻¹ - (z + n)⁻¹))
+       + ∑' i : ℕ, ((((i + N : ℕ) : ℂ) + 1)⁻¹ - (z + (i + N : ℕ))⁻¹)
+       = ∑' n : ℕ, (((n : ℂ) + 1)⁻¹ - (z + n)⁻¹) :=
+@@ -840,25 +779,19 @@
+   have h5 : ‖∑' n : ℕ, (((n : ℂ) + 1)⁻¹ - (z + n)⁻¹)‖
+       ≤ (2 / c + 2 / c * L) + (b + 2) / c := by
+     rw [← hsplit]
+-    refine le_trans (norm_add_le _ _) ?_
+-    exact _root_.add_le_add (le_trans (norm_sum_le _ _) hhead) htail
++    exact (norm_add_le _ _).trans (_root_.add_le_add ((norm_sum_le _ _).trans hhead) htail)
+   have hdig_eq : digamma z = (∑' n : ℕ, (((n : ℂ) + 1)⁻¹ - (z + n)⁻¹))
+       - (Real.eulerMascheroniConstant : ℂ) := by
+-    rw [hsum.tsum_eq]
+-    ring
++    rw [hsum.tsum_eq]; ring
+   have h7 : ‖digamma z‖
+       ≤ |Real.eulerMascheroniConstant| + ((2 / c + 2 / c * L) + (b + 2) / c) := by
+     rw [hdig_eq]
+-    refine le_trans (norm_sub_le _ _) ?_
+-    have h8 : ‖((Real.eulerMascheroniConstant : ℝ) : ℂ)‖ = |Real.eulerMascheroniConstant| := by
+-      rw [norm_real, Real.norm_eq_abs]
+-    rw [h8]
++    refine (norm_sub_le _ _).trans ?_
++    rw [norm_real, Real.norm_eq_abs]
+     linarith [h5]
+-  -- absorb the constants into the logarithm
+   have habs : D ≤ D / Real.log 2 * L := by
+-    calc D = D / Real.log 2 * Real.log 2 := by field_simp
+-      _ ≤ D / Real.log 2 * L :=
+-          mul_le_mul_of_nonneg_left hL2 (div_nonneg hD0 hlog2.le)
++    rw [div_mul_eq_mul_div, le_div_iff₀ hlog2]
++    exact mul_le_mul_of_nonneg_left hL2 hD0
+   have hb_abs : (b + 2) / c ≤ (|b| + 2) / c := by
+     gcongr
+     exact le_abs_self b

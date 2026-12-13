@@ -24,6 +24,11 @@
     "full: mutants rejected": "30/30",
     "full: decoy rejected (control)": "15/15",
     "judge": "opus"
+   },
+   "reproved": {
+    "theorems": 113,
+    "in_mathlib": 0,
+    "share": 0.0
    }
   },
   {
@@ -49,7 +54,12 @@
     10674
    ],
    "deleted": 10,
-   "merged": 46
+   "merged": 46,
+   "reproved": {
+    "theorems": 234,
+    "in_mathlib": 0,
+    "share": 0.0
+   }
   },
   {
    "stem": "aristotle-imo2025",
@@ -60,14 +70,19 @@
    "duplicate_share": 0.0784313725490196,
    "long_proof_share": 0.30392156862745096,
    "compress": {
-    "n": 5,
-    "accepted": 2,
-    "median_cut": 0.0,
+    "n": 32,
+    "accepted": 18,
+    "median_cut": 0.03341687552213868,
     "interval": [
      0.0,
-     0.09599999999999997
+     0.0714285714285714
     ],
-    "median_length": 126
+    "median_length": 67.5
+   },
+   "reproved": {
+    "theorems": 102,
+    "in_mathlib": 0,
+    "share": 0.0
    }
   },
   {
@@ -101,6 +116,11 @@
     "full: decoy rejected (control)": "58/58",
     "judge": "sonnet"
    },
+   "reproved": {
+    "theorems": 1080,
+    "in_mathlib": 20,
+    "share": 0.018518518518518517
+   },
    "drift": {
     "same": 498,
     "lean_stronger": 55,
@@ -126,6 +146,11 @@
      0.26325705357963425
     ],
     "median_length": 142.5
+   },
+   "reproved": {
+    "theorems": 2459,
+    "in_mathlib": 19,
+    "share": 0.0077267181781211875
    }
   },
   {
@@ -137,14 +162,19 @@
    "duplicate_share": 0.0,
    "long_proof_share": 0.030612244897959183,
    "compress": {
-    "n": 2,
+    "n": 3,
     "accepted": 0,
     "median_cut": 0.0,
     "interval": [
      0.0,
      0.0
     ],
-    "median_length": 72.0
+    "median_length": 59
+   },
+   "reproved": {
+    "theorems": 98,
+    "in_mathlib": 0,
+    "share": 0.0
    }
   }
  ],

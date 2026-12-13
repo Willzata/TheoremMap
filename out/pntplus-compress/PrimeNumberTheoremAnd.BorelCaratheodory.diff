@@ -1,0 +1,75 @@
+--- a/PrimeNumberTheoremAnd.BorelCaratheodory
++++ b/PrimeNumberTheoremAnd.BorelCaratheodory
+@@ -263,11 +263,8 @@
+     ‖f z‖ ≤ (2 * M * r) / (R - r) := by
+   have zInSFunc :
+       ∀ r ≤ R, ∀ z ∈ Metric.sphere (0 : ℂ) r,
+-      z ∈ Metric.closedBall (0 : ℂ) R := by
+-    intro r hyp_r z hyp_z
+-    exact Set.mem_of_mem_of_subset hyp_z <|
+-      (Metric.sphere_subset_closedBall).trans
+-        (Metric.closedBall_subset_closedBall hyp_r)
++      z ∈ Metric.closedBall (0 : ℂ) R := fun r hr z hz =>
++    Metric.closedBall_subset_closedBall hr (Metric.sphere_subset_closedBall hz)
+   have fPosAll :
+       ∀ z ∈ Metric.closedBall 0 R, 2 * M - f z ≠ 0 := by
+     intro z zInS
+@@ -287,7 +284,7 @@
+     rw [mem_sphere_iff_norm, sub_zero] at hyp_z
+     calc ‖schwartzQuotient f M z‖
+       _ = (‖f z‖ / ‖z‖) / ‖2 * M - f z‖ := by
+-        simp only [Complex.norm_div, divRemovable_zero_of_ne_zero f zNe0]
++        simp only [schwartzQuotient, Complex.norm_div, divRemovable_zero_of_ne_zero f zNe0]
+       _ ≤ (‖f z‖ / ‖z‖) / ‖f z‖ := by
+         by_cases h : ‖f z‖ = 0
+         · simp only [h, zero_div, div_zero, le_refl]
+@@ -320,36 +317,16 @@
+       simp only [r_pos, mul_pos_iff_of_pos_left, norm_pos_iff, ne_eq, fPosAll z zInS,
+         not_false_eq_true]
+     rw [zOnR, div_div, div_le_iff₀' U] at this
+-    have U0 :
+-        ‖f z‖ ≤ 2 * M * r / R + (r / R) * ‖f z‖ := by
+-      calc ‖f z‖
+-        _ ≤ r * ‖2 * M - f z‖ * R⁻¹ := this
+-        _ ≤ r * (‖(2 : ℂ) * M‖ + ‖f z‖) * R⁻¹ := by
+-          grw [norm_sub_le]
+-        _ = r * (2 * M + ‖f z‖) * R⁻¹ := by
+-          simp [Mpos.le]
+-        _ = 2 * M * r / R + (r / R) * ‖f z‖ := by
+-          ring_nf
+-    rw [← tsub_le_iff_right, ← one_sub_mul, ← le_div_iff₀'] at U0
+-    · have hR : (R : ℝ) ≠ 0 := Rpos.ne'
+-      have hRr : R - r ≠ 0 := sub_ne_zero.mpr (ne_of_lt hyp_r).symm
+-      have heq : 2 * M * r / (R - r) = 2 * M * r / R / (1 - r / R) := by
+-        rw [one_sub_div hR]; field_simp
+-      rw [heq]
+-      exact U0
+-    · rwa [sub_pos, div_lt_one₀ Rpos]
+-  have maxBoundForF
+-      (r) (hyp_r : r < R) (pos_r : 0 < r)
+-      (z) (hz : z ∈ Metric.closedBall 0 r) :
+-      ‖f z‖ ≤ 2 * M * r / (R - r) :=
+-    AnalyticOn.norm_le_of_norm_le_on_sphere hyp_r.le analytic (boundForF r hyp_r pos_r) hz
+-  have U : 0 ≤ r := by
+-    rw [mem_closedBall_iff_norm, sub_zero] at hyp_z
+-    exact (norm_nonneg z).trans hyp_z
+-  cases U.eq_or_lt' with
+-  | inl pos_r =>
+-    obtain rfl : z = 0 := by
+-      rwa [pos_r, Metric.closedBall_zero, Set.mem_singleton_iff] at hyp_z
+-    rwa [pos_r, mul_zero, sub_zero, zero_div, norm_le_zero_iff]
+-  | inr pos_r =>
+-    exact maxBoundForF r hyp_r pos_r z hyp_z
++    have h1 := mul_le_mul_of_nonneg_right this Rpos.le
++    rw [mul_assoc, inv_mul_cancel₀ Rpos.ne', mul_one] at h1
++    have h2 : ‖2 * (M : ℂ) - f z‖ ≤ 2 * M + ‖f z‖ := by
++      simpa [abs_of_pos Mpos] using norm_sub_le ((2 : ℂ) * M) (f z)
++    rw [le_div_iff₀ (sub_pos.2 hyp_r)]
++    nlinarith [mul_le_mul_of_nonneg_left h2 r_pos.le]
++  have U : 0 ≤ r := (norm_nonneg z).trans (by simpa using hyp_z)
++  rcases U.eq_or_lt with rfl | pos_r
++  · simp at hyp_z
++    subst hyp_z
++    simp [zeroAtZero]
++  · exact AnalyticOn.norm_le_of_norm_le_on_sphere hyp_r.le analytic
++      (boundForF r hyp_r pos_r) hyp_z

@@ -1,0 +1,375 @@
+--- a/PrimeNumberTheoremAnd.ZetaBounds
++++ b/PrimeNumberTheoremAnd.ZetaBounds
+@@ -2844,14 +2844,9 @@
+     c / (Real.log |t|) ^ (7 : ℝ) ≤ ‖ζ (σ + t * I)‖ := by
+   obtain ⟨C₁, C₁pos, hC₁⟩ := ZetaLowerBound3
+   obtain ⟨A', hA', C₂, C₂pos, hC₂⟩ := Zeta_diff_Bnd
+-
+-  -- Pick the right constants.
+-  -- Don't really like this because I can only do that after first finishing the proof.
+-  -- Is there a way to delay picking those
+   let A := min A' ((C₁ / (4 * C₂)) ^ 4)
+   have hA : A ∈ Ioc 0 (1 / 2) :=
+     ⟨lt_min hA'.1 (by positivity), (min_le_left A' _).trans hA'.2⟩
+-
+   let C := C₁ * A ^ ((3:ℝ) /4) - 2 * C₂ * A
+   have hc_pos : 0 < C := by
+     have:= A.rpow_le_rpow hA.1.le (min_le_right _ _) (inv_pos.mpr four_pos).le
+@@ -2859,20 +2854,14 @@
+       le_div_iff₀ (mul_pos four_pos C₂pos)] at this
+     norm_num [mul_assoc, C, mul_left_comm, C₂pos, hA.1,
+       (mul_le_mul_of_nonneg_right this (A.rpow_nonneg hA.1.le _)).trans_lt', ←A.rpow_add]
+-
+   refine ⟨A, hA, C, hc_pos, fun σ t L ⟨σ_low_bound, σ_le_one⟩=>?_⟩
+-
+-  -- From here I followed the proof found in the blueprint
+   let σ' := 1 + A / Real.log |t| ^  (9 : ℝ)
+-
+   have triangular :  ‖ζ (σ + t * I)‖ ≥  ‖ζ (σ' + t * I)‖ -  ‖ζ (σ + t * I) - ζ (σ' + t * I)‖ := by
+     apply sub_le_iff_le_add.mpr.comp (sub_sub_self @_ (@_ : ℂ)▸norm_sub_le _ _).trans
+       (by rw [add_comm])
+-
+   have one_leLogT : 1 ≤ Real.log |t| := (logt_gt_one L.le).le
+   have one_half_le_log_pow : 1 / 2 ≤ Real.log |t| ^ 9 :=
+     one_half_lt_one.le.trans <| one_le_pow₀ one_leLogT
+-
+   have σ'_ge : 1 ≤ σ' := by
+     simp_all only [gt_iff_lt, mem_Ioc, Real.log_abs, one_div, and_imp, tsub_le_iff_right,
+       lt_inf_iff, div_pos_iff_of_pos_left, Nat.ofNat_pos, mul_pos_iff_of_pos_left, pow_pos,
+@@ -2881,20 +2870,15 @@
+     apply div_nonneg
+     · apply le_min
+       · linarith
+-      · have : (C₁ / (4 * C₂)) ^ 4 = ((C₁ / (4 * C₂)) ^ 2) ^ 2 := by ring
+-        rw [this]
+-        apply sq_nonneg
++      · positivity
+     · positivity
+-
+   have right_sub :  -‖ζ (σ + t * I) -  ζ (σ' + t * I)‖ ≥ - C₂ * Real.log |t| ^ 2 * (σ' - σ) := by
+     change - C₂ * Real.log |t| ^ 2 * (σ' - σ) ≤ -‖ζ (σ + t * I) -  ζ (σ' + t * I)‖
+     have := hC₂ σ σ' t L ?_ ?_ ?_
+     · convert! neg_le_neg this using 1
+       · ring
+       · congr! 1
+-        have : ζ (↑σ + ↑t * I) - ζ (↑σ' + ↑t * I) =
+-            - (ζ (↑σ' + ↑t * I) - ζ (↑σ + ↑t * I)) := by ring
+-        rw [this, norm_neg]
++        exact norm_sub_rev _ _
+     · have : 1 - A' / Real.log |t| ≤ (1 : ℝ) - A / (Real.log |t|) ^ (9 : ℝ) := by
+         gcongr
+         · exact hA'.1.le
+@@ -2909,40 +2893,17 @@
+           ofReal_div, ge_iff_le, le_add_iff_nonneg_right, add_le_add_iff_left, le_inf_iff,
+           σ', A, C]
+         have : 1 ≤ Real.log t ^ (9 : ℝ) := Real.one_le_rpow one_leLogT (Nat.ofNat_nonneg' 9)
+-        refine ⟨?_, ?_⟩
+-        · rw [← min_div_div_right]
+-          · rw [min_le_iff]
+-            left
+-            bound
+-          · exact le_trans (zero_le_one) this
+-        · rw [← min_div_div_right]
+-          · rw [min_le_iff]
+-            right
+-            bound
+-          · exact le_trans (zero_le_one) this
++        refine ⟨?_, ?_⟩ <;> rw [← min_div_div_right (zero_le_one.trans this), min_le_iff]
++        · left; bound
++        · right; bound
+       · bound [hA.2]
+     · linarith
+-
+   have right' : -‖ζ (σ + t * I) -  ζ (σ' + t * I)‖   ≥ - C₂ * 2 * A / Real.log |t| ^ 7 := by
+     have := (abs t).log_pos (by bound)
+     refine right_sub.trans' ((div_le_iff₀ (pow_pos this 7)).2 @?_|>.trans
+       (mul_le_mul_of_nonpos_left (sub_le_sub_left σ_low_bound (1+_) )
+         (by ·linear_combination C₂*this*(.log |t|))))
+     exact (mod_cast (by linear_combination (2 *_* A) *div_self ↑(pow_pos this 09).ne'))
+-
+-  have left_sub : ‖ζ (σ' + t * I)‖ ≥ C₁ * (σ' - 1) ^ ((3:ℝ) /4) / Real.log |t| ^ 4 := by
+-    use (hC₁ ⟨lt_add_of_pos_right (1) (by bound[hA.1]),
+-      add_le_of_le_sub_left ((div_le_iff₀ (by bound)).2 (hA.2.trans (?_)))⟩ t L).trans' ?_
+-    · norm_num only [one_mul, Real.rpow_ofNat, one_half_le_log_pow]
+-    · simp_all only [gt_iff_lt, mem_Ioc, lt_inf_iff, div_pos_iff_of_pos_left, Nat.ofNat_pos,
+-        mul_pos_iff_of_pos_left, pow_pos, and_self, inf_le_iff, true_or, sub_pos, mem_Ico,
+-        ofReal_add, ofReal_one, ofReal_div, ge_iff_le, le_add_iff_nonneg_right, neg_mul,
+-        neg_le_neg_iff, add_sub_cancel_left, σ', A, C]
+-      gcongr
+-      have :  Real.log |t| ^ ((1 : ℝ) / 4) ≤ Real.log |t| ^ (4 : ℝ) :=
+-        Real.rpow_le_rpow_of_exponent_le one_leLogT (by norm_num)
+-      exact_mod_cast this
+-
+   have left' : ‖ζ (σ' + t * I)‖ ≥ C₁ * A ^ ((3:ℝ) /4) / Real.log |t| ^ 7 := by
+     contrapose! hC₁
+     use σ', ⟨lt_add_of_pos_right 1<|by bound[hA'.1],
+@@ -2955,7 +2916,6 @@
+       · apply Real.rpow_nonneg (by linarith)
+   have ineq : ‖ζ (σ + t * I)‖ ≥ (C₁ * A ^ ((3:ℝ) /4) - C₂ * 2 * A) / Real.log |t| ^ 7 := by
+     linear_combination left'+triangular+right'
+-
+   rw [mul_comm C₂] at ineq
+   exact_mod_cast ineq
+ 
+@@ -3169,43 +3129,11 @@
+         sub_self, add_zero, le_refl]
+ 
+   by_cases ht₀ : t₀ = 0
+-  · have ZetaBlowsUp : ∀ᶠ s in 𝓝[≠](1 : ℂ), ‖ζ s‖ ≥ 1 := by
+-      simp_all only [ge_iff_le, one_div, tsub_le_iff_right, Function.comp_def, ofReal_zero,
+-        mul_zero, add_zero, norm_eq_sqrt_real_inner, Complex.inner, mul_re, conj_re, conj_im,
+-        mul_neg, sub_neg_eq_add, Real.one_le_sqrt, eventually_nhdsWithin_iff, mem_compl_iff,
+-        mem_singleton_iff]
+-      contrapose! h
+-      simp_all only [ne_eq]
+-      delta abs at*
+-      exfalso
+-      simp_rw [Metric.nhds_basis_ball.frequently_iff]at*
+-      choose! I A B using h
+-      choose a s using exists_seq_strictAnti_tendsto (0: ℝ)
+-      apply ((isCompact_closedBall _ _).isSeqCompact
+-        fun and=>(A _ (s.2.1 and)).le.trans (s.2.2.bddAbove_range.some_mem ⟨and, rfl⟩)).elim
+-      simp only [Metric.mem_ball, dist_eq_norm_sub] at A
+-      refine fun and ⟨a, H, S, M⟩=> ?_
+-      refine absurd (tendsto_nhds_unique M (tendsto_sub_nhds_zero_iff.1
+-        (( squeeze_zero_norm fun and=>le_of_lt (A _ (s.2.1 _) ) )
+-          (s.2.2.comp S.tendsto_atTop)))) fun and=>?_
+-      norm_num[*,Function.comp_def] at M
+-      have:=@riemannZeta_residue_one
+-      use one_ne_zero (tendsto_nhds_unique (this.comp (tendsto_nhdsWithin_iff.2
+-        ⟨ M,.of_forall (by norm_num[*])⟩)) ( squeeze_zero_norm ?_
+-          ((M.sub_const 1).norm.trans (by rw [sub_self,norm_zero]))))
+-      use fun and =>.trans (norm_mul_le_of_le ↑(le_rfl) (Complex.norm_def _▸Real.sqrt_le_one.mpr
+-        (B ↑_ (s.2.1 ↑_)).right.le)) (by rw [mul_one])
+-
+-    have ZetaNonZ : ∀ᶠ s in 𝓝[≠](1 : ℂ), ζ s ≠ 0 := by
+-      filter_upwards [ZetaBlowsUp]
+-      intro s hs hfalse
+-      rw [hfalse] at hs
+-      simp only [norm_zero, ge_iff_le] at hs
+-      linarith
+-
+-    rw [ht₀] at ToOneT0
++  · rw [ht₀] at ToOneT0
+     simp only [ofReal_zero, mul_zero, add_zero] at ToOneT0
+-    rcases (ToOneT0.eventually ZetaNonZ).exists with ⟨n, hn⟩
++    have ZetaNonZ : ∀ᶠ s in 𝓝[≠](1 : ℂ), ζ s ≠ 0 :=
++      (riemannZeta_residue_one.eventually_ne one_ne_zero).mono fun _ => right_ne_zero_of_mul
++    obtain ⟨n, hn⟩ := (ToOneT0.eventually ZetaNonZ).exists
+     exact hn (this n)
+ 
+   · have zetaIsZero : ζ (1 + Complex.I * t₀) = 0 := by
+@@ -3430,185 +3358,34 @@
+ 
+ theorem triv_bound_zeta :  ∃C ≥ 0, ∀(σ₀ t : ℝ), 1 < σ₀ →
+     ‖- ζ' (σ₀ + t * I) / ζ (σ₀ + t * I)‖ ≤ (σ₀ - 1)⁻¹ + C := by
+-  let ⟨U, ⟨U_in_nhds, zeta_residue_on_U⟩⟩ := riemannZetaLogDerivResidue
+-  let ⟨open_in_U, ⟨open_in_U_subs_U, open_in_U_is_open, one_in_open_U⟩⟩ :=
+-    mem_nhds_iff.mp U_in_nhds
+-  let ⟨ε₀, ⟨ε_pos, metric_ball_around_1_is_in_U'⟩⟩ :=
+-    EMetric.isOpen_iff.mp open_in_U_is_open (1 : ℂ) one_in_open_U
+-
+-  let ε := if ε₀ = ⊤ then ENNReal.ofReal 1 else ε₀
+-  have O1 : ε ≠ ⊤ := by
+-    unfold ε
+-    by_cases h : ε₀ = ⊤ <;> simp [*]
+-
+-  have metric_ball_around_1_is_in_U :
+-    Metric.eball (1 : ℂ) ε ⊆ U := by
+-      unfold ε
+-      by_cases h : ε₀ = ⊤
+-      · simp only [↓reduceIte, ENNReal.ofReal_one, h]
+-        have T : Metric.eball (1 : ℂ) 1 ⊆ Metric.eball 1 ε₀ := by
+-          simp [*]
+-        exact subset_trans (subset_trans T metric_ball_around_1_is_in_U') open_in_U_subs_U
+-
+-      · simp only [h, ↓reduceIte]
+-        exact subset_trans metric_ball_around_1_is_in_U' open_in_U_subs_U
+-
+-  have O2 : ε ≠ 0 := by
+-    unfold ε
+-    by_cases h : ε₀ = ⊤
+-    · simp [*]
+-    · simp only [↓reduceIte, ne_eq, h]
+-      exact pos_iff_ne_zero.mp ε_pos
+-
+-  let metric_ball_around_1 := Metric.eball (1 : ℂ) ε
+-  let ε_div_two := ε / 2
+-  let boundary := ENNReal.toReal (1 + ε_div_two)
+-
+-  let ⟨bound, ⟨bound_pos, bound_prop⟩⟩ :=
+-      BddAbove.exists_ge zeta_residue_on_U 0
+-
+-  have boundary_geq_one : 1 < boundary := by
+-      unfold boundary
+-      have Z : (1 : ENNReal).toReal = 1 := by rfl
+-      rw [←Z]
+-      have U : ε_div_two ≠ ⊤ := by
+-        refine ENNReal.div_ne_top O1 ?_
+-        simp
+-      simp only [ENNReal.toReal_one, ne_eq, ENNReal.one_ne_top, not_false_eq_true,
+-        ENNReal.toReal_add _ U, lt_add_iff_pos_right, gt_iff_lt]
+-      refine ENNReal.toReal_pos ?_ ?_
+-      · unfold ε_div_two
+-        simp [*]
+-      · exact U
+-
+-  let const : ℝ := bound
+-  let final_const : ℝ := (boundary - 1)⁻¹ + const
+-  have final_const_pos : final_const ≥ 0 := by bound
+-  have const_le_final_const : const ≤ final_const := by bound
+-
+-  /- final const is actually the constant that we will use -/
+-
+-  refine ⟨final_const, final_const_pos, fun σ₀ t σ₀_gt ↦ ?_⟩
+-  have U4 : ENNReal.ofReal 1 ≠ ⊤ := by exact ENNReal.ofReal_ne_top
+-  have Z0 : ε_div_two.toReal < ε.toReal := by
+-    exact ENNReal.toReal_strict_mono O1 <| ENNReal.half_lt_self O2 O1
+-
+-  -- Pick a neighborhood, if in neighborhood then we are good
+-  -- If outside of the neighborhood then use that ζ' / ζ is monotonic
+-  -- and take the bound to be the edge but this will require some more work
+-
+-  by_cases! h : σ₀ ≤ boundary
+-  · have σ₀_in_ball : (↑σ₀ : ℂ) ∈ metric_ball_around_1 := by
+-      unfold metric_ball_around_1
+-      unfold Metric.eball
+-      simp only [mem_ofPred_eq]
+-      rw [edist_dist, dist_eq_norm]
+-      norm_cast
+-      have U : 0 ≤ σ₀ - 1 := by linarith
+-      simp only [Real.norm_of_nonneg U, gt_iff_lt]
+-      simp only [ENNReal.ofReal_lt_iff_lt_toReal U O1]
+-      calc
+-        _ ≤ boundary - 1 := by linarith
+-        _ = ENNReal.toReal (1 + ε_div_two) - 1 := rfl
+-        _ = ENNReal.toReal (1 + ε_div_two) - ENNReal.toReal (ENNReal.ofReal 1) := by simp
+-        _ ≤ ENNReal.toReal (1 + ε_div_two - ENNReal.ofReal 1) := ENNReal.le_toReal_sub U4
+-        _ = ENNReal.toReal (ε_div_two) := by
+-          simp only [ENNReal.ofReal_one, ENNReal.addLECancellable_iff_ne_top, ne_eq,
+-            ENNReal.one_ne_top, not_false_eq_true, AddLECancellable.add_tsub_cancel_left]
+-        _ < ε.toReal := Z0
+-
+-    have σ₀_in_U : (↑σ₀ : ℂ) ∈ (U \ {1}) := by
+-      refine Set.mem_sdiff_singleton.mpr ?_
+-      constructor
+-      · exact metric_ball_around_1_is_in_U σ₀_in_ball
+-      · by_contra a
+-        have U : σ₀ = 1 := by exact ofReal_eq_one.mp a
+-        rw [U] at σ₀_gt
+-        linarith
+-
+-    have bdd := Set.forall_mem_image.mp bound_prop (σ₀_in_U)
+-    simp only [Function.comp_apply, Pi.sub_apply, Pi.neg_apply, Pi.div_apply] at bdd
+-
+-    calc
+-      _ ≤ ‖ζ' σ₀ / ζ σ₀‖ := by
+-        exact dlog_riemannZeta_bdd_on_vertical_lines_generalized σ₀ σ₀ t (σ₀_gt) (by simp)
+-      _ = ‖- ζ' σ₀ / ζ σ₀‖ := by simp only [Complex.norm_div, norm_neg]
+-      _ = ‖(- ζ' σ₀ / ζ σ₀ - (σ₀ - 1)⁻¹) + (σ₀ - 1)⁻¹‖ := by
+-        simp only [Complex.norm_div, norm_neg, ofReal_inv, ofReal_sub, ofReal_one, sub_add_cancel]
+-      _ ≤ ‖(- ζ' σ₀ / ζ σ₀ - (σ₀ - 1)⁻¹)‖ + ‖(σ₀ - 1)⁻¹‖ := by
+-        have Z := norm_add_le (- ζ' σ₀ / ζ σ₀ - (σ₀ - 1)⁻¹) ((σ₀ - 1)⁻¹)
+-        norm_cast at Z
+-      _ ≤ const + ‖(σ₀ - 1)⁻¹‖ := by
+-        have U := add_le_add_left bdd ‖(σ₀ - 1)⁻¹‖
+-        ring_nf at U
+-        ring_nf
+-        norm_cast at U
+-        norm_cast
+-      _ ≤ const + (σ₀ - 1)⁻¹ := by
+-        simp [norm_inv]
+-        have pos : 0 ≤ σ₀ - 1 := by
+-          linarith
+-        simp [abs_of_nonneg pos]
+-      _ = (σ₀ - 1)⁻¹ + const := by
+-        rw [add_comm]
+-      _ ≤ (σ₀ - 1)⁻¹ + final_const := by
+-        simp [const_le_final_const]
+-
+-  · have boundary_in_ball : (↑boundary : ℂ) ∈ metric_ball_around_1 := by
+-      unfold metric_ball_around_1
+-      unfold Metric.eball
+-      simp only [mem_ofPred_eq]
+-      rw [edist_dist, dist_eq_norm]
+-      norm_cast
+-      have U : 0 ≤ boundary - 1 := by linarith
+-      simp only [Real.norm_of_nonneg U, gt_iff_lt]
+-      simp only [ENNReal.ofReal_lt_iff_lt_toReal U O1]
+-      calc
+-        _ = ENNReal.toReal (1 + ε_div_two) - 1 := rfl
+-        _ = ENNReal.toReal (1 + ε_div_two) - ENNReal.toReal (ENNReal.ofReal 1) := by simp
+-        _ ≤ ENNReal.toReal (1 + ε_div_two - ENNReal.ofReal 1) := ENNReal.le_toReal_sub U4
+-        _ = ENNReal.toReal (ε_div_two) := by
+-          simp only [ENNReal.ofReal_one, ENNReal.addLECancellable_iff_ne_top, ne_eq,
+-            ENNReal.one_ne_top, not_false_eq_true, AddLECancellable.add_tsub_cancel_left]
+-        _ < ε.toReal := Z0
+-
+-    have boundary_in_U : (↑boundary : ℂ) ∈ U \ {1} := by
+-      refine Set.mem_sdiff_singleton.mpr ?_
+-      constructor
+-      · exact metric_ball_around_1_is_in_U boundary_in_ball
+-      · by_contra a
+-        norm_cast at a
+-        norm_cast at boundary_geq_one
+-        simp [←a] at boundary_geq_one
+-
+-    have bdd := Set.forall_mem_image.mp bound_prop (boundary_in_U)
+-
+-    calc
+-      _ ≤ ‖ζ' boundary / ζ boundary‖ := by
+-        exact dlog_riemannZeta_bdd_on_vertical_lines_generalized boundary σ₀ t
+-          (boundary_geq_one) (by linarith)
+-      _ = ‖- ζ' boundary / ζ boundary‖ := by simp only [Complex.norm_div, norm_neg]
+-      _ = ‖(- ζ' boundary / ζ boundary - (boundary - 1)⁻¹) + (boundary - 1)⁻¹‖ := by
+-        simp only [Complex.norm_div, norm_neg, ofReal_inv, ofReal_sub, ofReal_one, sub_add_cancel]
+-      _ ≤ ‖(- ζ' boundary / ζ boundary - (boundary - 1)⁻¹)‖ + ‖(boundary - 1)⁻¹‖ := by
+-        have Z := norm_add_le (- ζ' boundary / ζ boundary - (boundary - 1)⁻¹) ((boundary - 1)⁻¹)
+-        norm_cast at Z
+-      _ ≤ const + ‖(boundary - 1)⁻¹‖ := by
+-        have U9 := add_le_add_left bdd ‖(boundary - 1)⁻¹‖
+-        ring_nf at U9
+-        ring_nf
+-        norm_cast at U9
+-        norm_cast
+-        simpa [*] using! U9
+-      _ ≤ const + (boundary - 1)⁻¹ := by
+-        simp [norm_inv]
+-        have pos : 0 ≤ boundary - 1 := by
+-          linarith
+-        simp [abs_of_nonneg pos]
+-      _ = (boundary - 1)⁻¹ + const := by
+-        rw [add_comm]
+-      _ = final_const := by rfl
+-      _ ≤ _ := by bound
++  obtain ⟨U, hU1, hB0⟩ := riemannZetaLogDerivResidue
++  obtain ⟨ε, εpos, hball⟩ := Metric.mem_nhds_iff.mp hU1
++  obtain ⟨B, B0, hB⟩ := hB0.exists_ge 0
++  have key : ∀ x : ℝ, 1 < x → x < 1 + ε → ‖ζ' x / ζ x‖ ≤ B + (x - 1)⁻¹ := by
++    intro x hx1 hx2
++    have hmem : (x : ℂ) ∈ U \ {1} := ⟨hball (by
++      rw [Metric.mem_ball, Complex.dist_eq, ← ofReal_one, ← ofReal_sub, Complex.norm_real,
++        Real.norm_eq_abs, abs_lt]
++      constructor <;> linarith), fun h => hx1.ne' (ofReal_eq_one.mp h)⟩
++    have hb := hB _ (Set.mem_image_of_mem _ hmem)
++    calc ‖ζ' x / ζ x‖ = ‖(-(ζ' x / ζ x) - ((x : ℂ) - 1)⁻¹) + ((x : ℂ) - 1)⁻¹‖ := by
++          rw [sub_add_cancel, norm_neg]
++      _ ≤ _ := norm_add_le _ _
++      _ ≤ B + (x - 1)⁻¹ := add_le_add hb (le_of_eq (by
++          rw [norm_inv, ← ofReal_one, ← ofReal_sub, Complex.norm_real,
++            Real.norm_of_nonneg (by linarith)]))
++  have hε : 0 ≤ (ε / 2)⁻¹ := by positivity
++  refine ⟨(ε / 2)⁻¹ + B, by positivity, fun σ₀ t hσ => ?_⟩
++  rcases le_or_gt σ₀ (1 + ε / 2) with h | h
++  · calc _ ≤ _ := dlog_riemannZeta_bdd_on_vertical_lines_generalized σ₀ σ₀ t hσ le_rfl
++      _ ≤ B + (σ₀ - 1)⁻¹ := key σ₀ hσ (by linarith)
++      _ ≤ _ := by linarith
++  · calc _ ≤ _ := dlog_riemannZeta_bdd_on_vertical_lines_generalized (1 + ε / 2) σ₀ t
++          (by linarith) h.le
++      _ ≤ B + (1 + ε / 2 - 1)⁻¹ := key _ (by linarith) (by linarith)
++      _ ≤ _ := by
++        have : 0 < (σ₀ - 1)⁻¹ := inv_pos.2 (by linarith)
++        rw [add_sub_cancel_left]; linarith
+ 
+ def LogDerivZetaBndUnifGenProp (n₁ n₂ : ℝ) : Prop := ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2))
+   (C : ℝ) (_ : 0 < C), ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|)

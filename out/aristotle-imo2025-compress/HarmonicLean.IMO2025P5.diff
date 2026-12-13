@@ -1,0 +1,182 @@
+--- a/HarmonicLean.IMO2025P5
++++ b/HarmonicLean.IMO2025P5
+@@ -228,11 +228,9 @@
+ -/
+ lemma lemBazzaWinsSmallLambda (lam : ℝ) (hlam : 0 < lam ∧ lam < 1 / Real.sqrt 2) :
+   ∃ bazza, BazzaStrategy.Wins lam bazza := by
+-  -- By Lemma~\ref{lem:alice_cannot_win_small_lambda}, if $\lambda \le 1/\sqrt{2}$, Alice cannot have a winning strategy. Therefore, Bazza's reference strategy must be a winning strategy.
+   have h_bazza_wins : ∀ alice : AliceStrategy, ∃ n, IsLeast {m | ¬ValidMove lam (play alice bazzaReferenceStrategy) m} n ∧ Even n := by
+     bound;
+     by_contra h_contra;
+-    -- If Alice cannot win, then for all $n$, the game continues.
+     have h_game_continues : ∀ n, ValidMove lam (play alice bazzaReferenceStrategy) n := by
+       intro n;
+       induction' n using Nat.strong_induction_on with n ih;
+@@ -240,8 +238,7 @@
+       · unfold ValidMove;
+         contrapose! h_contra;
+         use 2 * k;
+-        unfold ValidMove;
+-        unfold IsLeast;
++        unfold ValidMove IsLeast;
+         aesop;
+         intro m hm;
+         contrapose! hm;
+@@ -285,16 +282,10 @@
+           rw [ show ( 2 * k + 1 ) / 2 = k by omega ];
+           congr!;
+           exact?;
+-    -- By Lemma~\ref{lem:s_lower_bound}, $S_{2k-2} \ge (k-1)\sqrt{2}$ for all $k \ge 1$.
+-    have h_s_lower_bound : ∀ k : ℕ, 1 ≤ k → s (play alice bazzaReferenceStrategy) (2 * (k - 1)) ≥ ((k - 1) : ℝ) * Real.sqrt 2 := by
+-      intro k hk;
+-      convert lemSLowerBound lam alice k hk _;
+-      exact fun m hm => h_game_continues m;
+-    -- Choose $k$ such that $(k-1)\sqrt{2} > \lambda(2k-1)$.
+     obtain ⟨k, hk⟩ : ∃ k : ℕ, 1 ≤ k ∧ ((k - 1) : ℝ) * Real.sqrt 2 > lam * ((2 * k - 1) : ℝ) := by
+       rw [ lt_div_iff₀ ] at * <;> norm_num;
+       exact ⟨ ⌊ ( 1 - lam * Real.sqrt 2 ) ⁻¹ * 2⌋₊ + 2, by linarith, by push_cast; nlinarith [ Nat.lt_floor_add_one ( ( 1 - lam * Real.sqrt 2 ) ⁻¹ * 2 ), Real.sqrt_nonneg 2, Real.sq_sqrt zero_le_two, mul_inv_cancel₀ ( by nlinarith [ Real.sqrt_nonneg 2, Real.sq_sqrt zero_le_two ] : ( 1 - lam * Real.sqrt 2 ) ≠ 0 ) ] ⟩;
+-    specialize h_s_lower_bound k hk.1;
++    have h_s_lower_bound := lemSLowerBound lam alice k hk.1 (fun m _ => h_game_continues m)
+     specialize h_game_continues ( 2 * ( k - 1 ) ) ; unfold ValidMove at h_game_continues ; aesop;
+     erw [ Finset.sum_Ico_eq_sub _ _ ] at h_game_continues <;> norm_num at *;
+     unfold s at h_s_lower_bound;
+@@ -534,21 +525,16 @@
+ -/
+ lemma lemAliceWinsLargeLambda (lam : ℝ) (hlam : lam > 1 / Real.sqrt 2) :
+   ∃ alice, AliceStrategy.Wins lam alice := by
+-  -- obtain such a K using lemExistenceOfKForAlice
+-  obtain ⟨K, hK⟩ : ∃ K : ℕ, 1 ≤ K ∧ lam > f K := by
+-    exact?;
++  obtain ⟨K, hK⟩ := lemExistenceOfKForAlice lam hlam
+   use aliceReferenceStrategy lam K;
+   intro bazza;
+   by_contra h_contra;
+-  -- If Alice never wins, then Bazza must win by turn $2K-1$.
+   have h_bazza_wins : ∀ m < 2 * K - 2, ValidMove lam (play (aliceReferenceStrategy lam K) bazza) m := by
+     intro m hm;
+     induction' m using Nat.strong_induction_on with m ih;
+     by_cases h_even : Even m;
+     · unfold ValidMove;
+-      -- Since $m$ is even, we can write $m = 2k$ for some $k$.
+       obtain ⟨k, rfl⟩ : ∃ k, m = 2 * k := even_iff_two_dvd.mp h_even;
+-      -- By definition of play, we can write out the sum.
+       have h_sum : ∑ i in Finset.Iic (2 * k), (play (aliceReferenceStrategy lam K) bazza i : ℝ) = ∑ i in Finset.range k, (play (aliceReferenceStrategy lam K) bazza (2 * i + 1) : ℝ) := by
+         erw [ Finset.sum_Ico_eq_sub _ _ ] <;> norm_num [ Finset.sum_range_succ, Nat.mul_succ ];
+         rw [ show ( Finset.range ( 2 * k ) : Finset ℕ ) = Finset.image ( fun i => 2 * i ) ( Finset.range k ) ∪ Finset.image ( fun i => 2 * i + 1 ) ( Finset.range k ) from ?_, Finset.sum_union ] <;> norm_num;
+@@ -562,7 +548,6 @@
+         · ext ; aesop;
+           · rcases Nat.even_or_odd' a with ⟨ b, rfl | rfl ⟩ <;> [ left; right ] <;> exact ⟨ b, by linarith, rfl ⟩;
+           · linarith;
+-      -- By definition of play, we can write out the sum of squares.
+       have h_sum_squares : ∑ i in Finset.range k, (play (aliceReferenceStrategy lam K) bazza (2 * i + 1) : ℝ) ^ 2 ≤ 2 * k := by
+         have := ih ( 2 * k - 1 ) ; rcases k with ( _ | k ) <;> simp_all ( config := { decide := Bool.true } ) [ Nat.mul_succ, parity_simps ];
+         have := ih ( 2 * k + 1 ) ( by linarith ) ( by omega ) ; unfold ValidMove at this; aesop;
+@@ -589,17 +574,13 @@
+       · refine' lt_of_le_of_lt ( this bazza h_bazza_wins ) _;
+         unfold f at hK;
+         rw [ div_lt_iff₀ ] at hK <;> norm_num at * <;> nlinarith;
+-    exact?;
++    exact (lemAliceWinConditionFinalForm lam hlam K hK bazza h_bazza_wins).mpr h_alice_wins
+   refine' h_contra ⟨ 2 * K - 1, _, _ ⟩;
+-  · -- Since $ValidMove$ holds for all $m < 2K-2$, the next $m$ where $ValidMove$ fails must be $2K-1$.
+-    have h_least : ∀ m, m < 2 * K - 1 → ValidMove lam (play (aliceReferenceStrategy lam K) bazza) m := by
+-      -- Since $m < 2K-1$, we have either $m < 2K-2$ or $m = 2K-2$. In both cases, $ValidMove$ holds by $h_bazza_wins$.
++  · have h_least : ∀ m, m < 2 * K - 1 → ValidMove lam (play (aliceReferenceStrategy lam K) bazza) m := by
+       intros m hm
+-      by_cases hm' : m < 2 * K - 2;
+-      · exact h_bazza_wins m hm';
+-      · convert lemAliceMoveValid lam hlam K hK bazza _;
+-        · omega;
+-        · exact h_bazza_wins;
++      by_cases hm' : m < 2 * K - 2
++      · exact h_bazza_wins m hm'
++      · convert lemAliceMoveValid lam hlam K hK bazza h_bazza_wins; omega
+     refine' ⟨ _, fun m hm => _ ⟩ <;> aesop;
+     · unfold ValidMove at a;
+       rcases K with ( _ | K ) <;> simp_all ( config := { decide := Bool.true } ) [ Nat.mul_succ, parity_simps ];
+@@ -619,16 +600,10 @@
+   · apply Set.ext;
+     bound;
+     · cases a ; aesop;
+-      -- By definition of Alice's winning strategy, if Alice has a winning strategy, then x must be greater than 1/sqrt(2).
+       have h_x_gt : x > 1 / Real.sqrt 2 := by
+-        have := h bazzaReferenceStrategy;
+-        -- By definition of Alice's winning strategy, if Alice has a winning strategy, then there exists some $n$ where the move is invalid and $n$ is odd.
+-        obtain ⟨n, hn₁, hn₂⟩ := this;
+-        -- By definition of ValidMove, if the move is invalid, then for odd n, the sum of squares exceeds n+1.
++        obtain ⟨n, hn₁, hn₂⟩ := h bazzaReferenceStrategy;
+         have h_sum_squares : ∑ i in Finset.range n, (play w bazzaReferenceStrategy i : ℝ) ^ 2 > n + 1 := by
+-          have := hn₁.1;
+-          unfold ValidMove at this;
+-          aesop;
++          have := hn₁.1; unfold ValidMove at this; aesop;
+           · exact absurd h_1 ( by simpa using hn₂ );
+           · contrapose! this;
+             erw [ Finset.sum_Ico_succ_top ] <;> norm_num;
+@@ -644,17 +619,13 @@
+                   rw [ show ( 2 * ( n / 2 ) + 1 ) / 2 = n / 2 by omega ] ; linarith;
+                 · linarith;
+               · convert this using 1;
+-                unfold bazzaReferenceStrategy;
+-                norm_num;
++                unfold bazzaReferenceStrategy; norm_num;
+             · unfold play;
+               norm_num [ Nat.odd_iff.mp hn₂ ];
+               congr!;
+               exact?;
+-        -- Since $n$ is odd, we can write $n = 2k + 1$ for some $k$.
+         obtain ⟨k, rfl⟩ : ∃ k, n = 2 * k + 1 := hn₂;
+-        -- By definition of play, we can write out the sum of squares for the first 2k+1 turns.
+         have h_play_sum_squares : ∑ i in Finset.range (2 * k + 1), (play w bazzaReferenceStrategy i : ℝ) ^ 2 ≤ 2 * k + (play w bazzaReferenceStrategy (2 * k) : ℝ) ^ 2 := by
+-          -- By definition of ValidMove, the sum of squares up to 2k is ≤ 2k.
+           have h_sum_squares_2k : ∑ i in Finset.range (2 * k), (play w bazzaReferenceStrategy i : ℝ) ^ 2 ≤ 2 * k := by
+             have := hn₁.2;
+             have := @this ( 2 * k ) ; unfold ValidMove at this ; aesop;
+@@ -674,21 +645,15 @@
+           have := @lemSLowerBound x w ( k + 1 ) ( by linarith ) ?_;
+           · aesop;
+           · intro m hm;
+-            have := hn₁.2;
+-            exact Classical.not_not.1 fun hnm => not_lt_of_ge ( this hnm ) ( by omega );
++            exact Classical.not_not.1 fun hnm => not_lt_of_ge ( hn₁.2 hnm ) ( by omega );
+         simp +zetaDelta at *;
+-        -- By combining the terms, we can factor out $\sqrt{2}$ and simplify the expression.
+         have h_simplified : Real.sqrt 2 < x * (2 * k + 1) - k * Real.sqrt 2 := by
+           nlinarith [ Real.sqrt_nonneg 2, Real.sq_sqrt zero_le_two, show ( play w bazzaReferenceStrategy ( 2 * k ) : ℝ ) ≥ 0 by positivity ];
+         rw [ inv_eq_one_div, div_lt_iff₀ ] <;> nlinarith [ Real.sqrt_nonneg 2, Real.sq_sqrt zero_le_two ];
+       simpa using h_x_gt;
+     · exact ⟨ lt_trans ( by positivity ) a, lemAliceWinsLargeLambda x a ⟩;
+-  · -- To prove the equality, we show mutual inclusion.
+-    apply Set.ext
+-    intro lam;
+-    constructor;
+-    · -- If there exists a bazza strategy that wins, then by the problem's statement, lam must be less than 1/sqrt(2).
+-      intro h
++  · apply Set.ext; intro lam; constructor;
++    · intro h
+       obtain ⟨bazza, hbazza⟩ := h.right
+       have hlam : 0 < lam ∧ lam < 1 / Real.sqrt 2 := by
+         specialize hbazza ( fun n x => 0 );
+@@ -696,20 +661,15 @@
+         unfold ValidMove at *;
+         have := left_1.1 ; aesop;
+         contrapose! this;
+-        -- Since $w$ is even, we can write $w = 2k$ for some $k$.
+         obtain ⟨k, rfl⟩ : ∃ k, w = 2 * k := even_iff_two_dvd.mp right;
+-        -- By definition of play, we can write out the sum.
+         have h_sum : ∑ i in Finset.Iic (2 * k), (play (fun n x => 0) bazza i : ℝ) = ∑ i in Finset.range k, (play (fun n x => 0) bazza (2 * i + 1) : ℝ) := by
+           erw [ Finset.sum_Ico_eq_sub _ _ ] <;> norm_num [ Finset.sum_range_succ, Nat.mul_succ ];
+           rw [ show ( Finset.range ( 2 * k ) : Finset ℕ ) = Finset.image ( fun i => 2 * i ) ( Finset.range k ) ∪ Finset.image ( fun i => 2 * i + 1 ) ( Finset.range k ) from ?_, Finset.sum_union ] <;> norm_num;
+-          · unfold play;
+-            norm_num;
+-          · norm_num [ Finset.disjoint_right ];
+-            intros; omega;
++          · unfold play; norm_num;
++          · norm_num [ Finset.disjoint_right ]; intros; omega;
+           · ext ; aesop;
+             · rcases Nat.even_or_odd' a with ⟨ b, rfl | rfl ⟩ <;> [ left; right ] <;> exact ⟨ b, by linarith, rfl ⟩;
+             · linarith;
+-        -- By definition of play, we can write out the sum of squares.
+         have h_sum_squares : ∑ i in Finset.range k, (play (fun n x => 0) bazza (2 * i + 1) : ℝ) ^ 2 ≤ 2 * k := by
+           have := left_1.2;
+           have := @this ( 2 * k - 1 ) ; rcases k with ( _ | k ) <;> simp_all ( config := { decide := Bool.true } ) [ Nat.mul_succ, parity_simps ];

@@ -1,0 +1,12 @@
+{
+  "targets": 3,
+  "accepted": 0,
+  "lines_before": 0,
+  "lines_after": 0,
+  "per_decl": {},
+  "rejected": [
+    "Imo2025P1.coverGridNoEdgeConfig.cover_no_edge_3_lines",
+    "Imo2025P1.coverGridNoEdgeConfig.cover_no_edge_4_impossible",
+    "Imo2025P1.grid_shift"
+  ]
+}

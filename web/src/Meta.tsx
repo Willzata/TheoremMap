@@ -114,7 +114,9 @@ export default function Meta() {
         </p>
         <DotPlot rows={d.projects} />
         <p>
-          AI-written proofs lose about two thirds of their length; the human-written project loses under a fifth.
+          It depends on the system, not just on whether AI wrote it: Seed-Prover's and Gauss's proofs lose two thirds
+          or more of their length, while Aristotle's, on the same IMO problems as Seed-Prover's, lose little more than
+          the human-written project's.
         </p>
       </section>
 

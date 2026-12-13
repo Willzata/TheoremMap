@@ -1,0 +1,142 @@
+{
+  "targets": 32,
+  "accepted": 18,
+  "lines_before": 1236,
+  "lines_after": 1053,
+  "per_decl": {
+    "IMO2025P1.lem_kn_impossible_n_ge_5_point_coverage": [
+      126,
+      122,
+      "llm"
+    ],
+    "IMO2025P1.lem_kn_permutation_setup": [
+      125,
+      113,
+      "llm"
+    ],
+    "IMO2025P5.main_theorem": [
+      100,
+      89,
+      "llm"
+    ],
+    "IMO2025P1.lem_reduction": [
+      85,
+      69,
+      "llm"
+    ],
+    "IMO2025P1.lem_boundary_lines_implication": [
+      82,
+      72,
+      "llm"
+    ],
+    "IMO2025P4.lem_structure_of_fixed_points": [
+      73,
+      58,
+      "llm"
+    ],
+    "IMO2025P1.lem_kn_setup": [
+      64,
+      60,
+      "llm"
+    ],
+    "IMO2025P1.lem_kn_impossible_n_ge_5": [
+      72,
+      67,
+      "llm"
+    ],
+    "IMO2025P5.lemAliceWinsLargeLambda": [
+      69,
+      65,
+      "llm"
+    ],
+    "IMO2025P5.lemBazzaWinsSmallLambda": [
+      70,
+      65,
+      "llm"
+    ],
+    "IMO2025P1.lem_k2_impossible_n3": [
+      61,
+      35,
+      "llm"
+    ],
+    "IMO2025P1.lem_kn_point_22": [
+      54,
+      53,
+      "llm"
+    ],
+    "IMO2025P4Solve2.lem_s_N_bound_yes_3_no_2": [
+      57,
+      55,
+      "llm"
+    ],
+    "IMO2025P4.lem_ratio_for_even": [
+      60,
+      57,
+      "llm"
+    ],
+    "IMO2025P3.construction_bonza": [
+      50,
+      31,
+      "llm"
+    ],
+    "IMO2025P1.lem_k_ge_4_impossible": [
+      46,
+      14,
+      "llm"
+    ],
+    "IMO2025P4.lem_all_terms_even": [
+      2,
+      1,
+      "llm"
+    ],
+    "IMO2025P1.lem_kn_impossible_n4_setup": [
+      40,
+      27,
+      "llm"
+    ]
+  },
+  "rejected": [
+    "IMO2025P3.upper_bound_four",
+    "IMO2025P4.lem_a1_structure",
+    "IMO2025P4.lem_fixed_point_divisors",
+    "IMO2025P4.lem_fixed_point_form",
+    "IMO2025P4.lem_no_v3_zero_terms",
+    "IMO2025P4.lem_transition_to_v3_positive_is_odd",
+    "IMO2025P4.lem_v3_transition_c3_c4_are_odd",
+    "IMO2025P4.lem_v3_transition_condition",
+    "IMO2025P4.lem_verification_of_form",
+    "IMO2025P4Solve2.lem_necessary_conditions_summary",
+    "IMO2025P4Solve2.lem_preservation_of_not_div_6_no_3_even",
+    "IMO2025P4Solve2.lem_sufficiency_stabilization",
+    "IMO2025P5.lemAliceWinConditionFinalForm",
+    "IMO2025P5.lemBazzaObjectiveUpperBound"
+  ],
+  "final_check": {
+    "HarmonicLean.IMO2025P1": {
+      "accepted": true,
+      "failed": []
+    },
+    "HarmonicLean.IMO2025P5": {
+      "accepted": true,
+      "failed": []
+    },
+    "HarmonicLean.IMO2025P4": {
+      "accepted": false,
+      "failed": [
+        "replay_ok"
+      ]
+    },
+    "HarmonicLean.IMO2025P4_Solve2": {
+      "accepted": false,
+      "failed": [
+        "replay_ok"
+      ]
+    },
+    "HarmonicLean.IMO2025P3": {
+      "accepted": false,
+      "failed": [
+        "replay_ok"
+      ]
+    }
+  }
+}

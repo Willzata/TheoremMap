@@ -1,0 +1,252 @@
+{
+  "targets": 40,
+  "accepted": 34,
+  "lines_before": 5965,
+  "lines_after": 4174,
+  "per_decl": {
+    "I1Bound": [
+      247,
+      95,
+      "llm"
+    ],
+    "GenStrengthPNT": [
+      480,
+      455,
+      "llm"
+    ],
+    "I4GenBound": [
+      351,
+      253,
+      "llm"
+    ],
+    "pi_asymp''": [
+      325,
+      304,
+      "llm"
+    ],
+    "SmoothedChebyshevClose_aux": [
+      261,
+      219,
+      "llm"
+    ],
+    "I3GenBound": [
+      220,
+      197,
+      "llm"
+    ],
+    "Complex.Hadamard.zero_free_polynomial_growth_is_exp_poly": [
+      345,
+      236,
+      "llm"
+    ],
+    "Complex.zeta_minus_pole_entire_growth": [
+      226,
+      104,
+      "llm"
+    ],
+    "Complex.completedRiemannZeta\u2080_order_one": [
+      225,
+      81,
+      "llm"
+    ],
+    "FinalBound": [
+      178,
+      172,
+      "llm"
+    ],
+    "norm_intervalIntegral_exp_neg_mul_sinc_tail_le": [
+      214,
+      111,
+      "llm"
+    ],
+    "LogDerivZetaUniformLogSquaredBoundStrip": [
+      146,
+      118,
+      "llm"
+    ],
+    "SmoothedChebyshevPull2": [
+      155,
+      90,
+      "llm"
+    ],
+    "ZeroInequality": [
+      139,
+      121,
+      "llm"
+    ],
+    "tendsto_by_squeeze": [
+      169,
+      153,
+      "llm"
+    ],
+    "SmoothedChebyshevPull1": [
+      152,
+      144,
+      "llm"
+    ],
+    "I2GenBound": [
+      134,
+      115,
+      "llm"
+    ],
+    "triv_bound_zeta": [
+      158,
+      29,
+      "llm"
+    ],
+    "Complex.Gamma.stirling_bound_re_ge_zero": [
+      156,
+      37,
+      "llm"
+    ],
+    "pn_pn_plus_one": [
+      159,
+      34,
+      "llm"
+    ],
+    "I5Bound": [
+      118,
+      60,
+      "llm"
+    ],
+    "Complex.exists_norm_digamma_le_log": [
+      134,
+      105,
+      "llm"
+    ],
+    "Sieve.prod_factors_sum_pow_compMult": [
+      135,
+      117,
+      "llm"
+    ],
+    "ShiftOneBound": [
+      72,
+      66,
+      "llm"
+    ],
+    "Complex.isPathConnected_halfSpace_re_gt_diff_singleton": [
+      139,
+      41,
+      "llm"
+    ],
+    "W21_approximation": [
+      123,
+      114,
+      "llm"
+    ],
+    "ZetaLowerBnd": [
+      101,
+      77,
+      "llm"
+    ],
+    "borelCaratheodory_closedBall": [
+      93,
+      70,
+      "llm"
+    ],
+    "Mertens.log_zeta_eq_sum": [
+      101,
+      88,
+      "llm"
+    ],
+    "Complex.hasSum_digamma_of_re_pos": [
+      119,
+      95,
+      "llm"
+    ],
+    "MellinOfSmooth1a": [
+      63,
+      58,
+      "llm"
+    ],
+    "ZetaNoZerosInBox": [
+      90,
+      60,
+      "llm"
+    ],
+    "Complex.Hadamard.divisorComplementCanonicalProduct_ne_zero_at": [
+      116,
+      59,
+      "llm"
+    ],
+    "lambda_eq_sum_sq_dvd_mu": [
+      121,
+      96,
+      "llm"
+    ]
+  },
+  "rejected": [
+    "Complex.Hadamard.cartan_sum_majorant_le",
+    "Complex.Hadamard.norm_inv_hadamardDenominator_le_exp_on_cartan_circle",
+    "LogDerivZetaFinalBound",
+    "crude_upper_bound",
+    "limiting_fourier_variant",
+    "limiting_fourier_variant_lim1"
+  ],
+  "final_check": {
+    "PrimeNumberTheoremAnd.MediumPNT": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Consequences": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ExpPoly": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.ZetaFiniteOrder": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.StrongPNT": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.LaplaceInversion": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.ZetaBounds": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.StripBounds": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Mathlib.NumberTheory.Sieve.SelbergBounds": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Convex": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Sobolev": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.BorelCaratheodory": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.IEANTN.Mertens": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.MellinCalculus": {
+      "accepted": true,
+      "failed": []
+    },
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientConvergence": {
+      "accepted": true,
+      "failed": []
+    }
+  }
+}

@@ -1,0 +1,4521 @@
+{
+ "summaries": 5000,
+ "mechanical_pass": "4427/5000",
+ "mechanical_failures": {
+  "UpperTheory.One.Join.cm_abelian_inputs_from_literature": {
+   "bad_identifiers": [
+    "UpperTheory.V.Z.Win.RowT"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.arith_hilbert_samuel_of_literature": {
+   "bad_identifiers": [
+    "GlobalTheory.Published.Principalisation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.vol_nef_of_literature": {
+   "bad_identifiers": [
+    "ArithHilbertSamuel"
+   ]
+  },
+  "Reformulated.AlgebraicInfinityType.InfinityType.IsAlgebraic": {
+   "bad_identifiers": [
+    "sub_int"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Out.nonzeroLocus": {
+   "bad_ingredients": [
+    "supremum",
+    "of",
+    "opens"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Semi.LB.isLB_pull": {
+   "bad_identifiers": [
+    "abbrev"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.GR.ZarhinStatement": {
+   "bad_identifiers": [
+    "KTriv"
+   ]
+  },
+  "GlobalTheory.CechPic.cls_pull": {
+   "bad_identifiers": [
+    "LB.pull"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.zarhin_statement": {
+   "bad_identifiers": [
+    "GlobalTheory.Published.DualAbelianScheme"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.SAB.G": {
+   "bad_identifiers": [
+    "rt",
+    "rt0"
+   ]
+  },
+  "GlobalTheory.Published.KawamataViehweg": {
+   "bad_identifiers": [
+    "N.IsLB",
+    "IsLB"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum": {
+   "bad_ingredients": [
+    "IsCMField.complexConj"
+   ]
+  },
+  "GlobalTheory.HermLB.shift": {
+   "bad_identifiers": [
+    "Weight"
+   ]
+  },
+  "GlobalTheory.Published.ArBirational": {
+   "bad_identifiers": [
+    "HermLB.pull",
+    "IsArithHeight"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum.mult": {
+   "bad_identifiers": [
+    "dom"
+   ]
+  },
+  "GlobalTheory.CompHt.dimFlag": {
+   "bad_identifiers": [
+    "rank"
+   ]
+  },
+  "GlobalTheory.AllWt.Weight": {
+   "bad_identifiers": [
+    "rank"
+   ]
+  },
+  "Formalism.L2.Pj.FlagVar": {
+   "bad_identifiers": [
+    "Dw.p"
+   ]
+  },
+  "Formalism.L2.Pj.Ix": {
+   "bad_identifiers": [
+    "none"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.IsSmoothHerm": {
+   "bad_identifiers": [
+    "pos"
+   ]
+  },
+  "GlobalTheory.LogKS.interior": {
+   "bad_identifiers": [
+    "jQ"
+   ]
+  },
+  "GlobalTheory.T.nonempty_integralFlagModel_of_smooth_coefficientField": {
+   "bad_identifiers": [
+    "FieldFlag",
+    "FlagCover"
+   ]
+  },
+  "GlobalTheory.Toroidal.genι": {
+   "bad_identifiers": [
+    "ab_gen"
+   ]
+  },
+  "GlobalTheory.Toroidal.genBd": {
+   "bad_ingredients": [
+    "isOpenEmbedding"
+   ]
+  },
+  "GlobalTheory.CompHS.TorFlagEx.pushInvertible_of_hasTheta": {
+   "bad_identifiers": [
+    "Y.m0"
+   ]
+  },
+  "GlobalTheory.CompHS.commonLL": {
+   "bad_identifiers": [
+    "tr"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.IsSmallH": {
+   "bad_identifiers": [
+    "A.smul"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.ArithKleiman.Statement": {
+   "bad_identifiers": [
+    "IsIntersectionFamily"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.ptY": {
+   "bad_ingredients": [
+    "field",
+    "of"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.LL": {
+   "bad_identifiers": [
+    "Frames.LL",
+    "Frames.LL"
+   ]
+  },
+  "PositivityTheory.HtPt.Ah.quot": {
+   "bad_identifiers": [
+    "Hypotheses₂"
+   ]
+  },
+  "MassDataIdxSteps.charZero_adicCompletion": {
+   "bad_ingredients": [
+    "via"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.SW.siegelWeilUnitaryConvergent": {
+   "bad_identifiers": [
+    "SiegelWeilAt",
+    "sorry"
+   ]
+  },
+  "PositivityTheory.MbHsUse.HSUse": {
+   "bad_identifiers": [
+    "ArithmeticHilbertSamuelUpperBound"
+   ]
+  },
+  "PositivityTheory.Pf1.HilbertSamuelMoriwaki.HSUse": {
+   "bad_identifiers": [
+    "ArithmeticHilbertSamuelUpperBound"
+   ]
+  },
+  "PositivityTheory.Pf1.HilbertSamuelMoriwaki.moriwakiBig_of_classicalTheorems": {
+   "bad_identifiers": [
+    "ArithKleiman.Statement",
+    "ArithmeticVolumeNef.Statement",
+    "G7.Statement"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.heckeLEntireAndNonzeroAtOne": {
+   "bad_identifiers": [
+    "IsHeckeL",
+    "IsContAtOne",
+    "IsHeckeL",
+    "IsContAtOne"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.heckeLPartialContinuation": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.chow_form_exists_of_literature": {
+   "bad_identifiers": [
+    "IsChowForm"
+   ]
+  },
+  "GlobalTheory.Published.UnusedSlot72": {
+   "bad_identifiers": [
+    "trivial"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.siegel_eisenstein_simple_pole": {
+   "bad_identifiers": [
+    "True",
+    "True",
+    "True"
+   ]
+  },
+  "PositivityTheory.Prw.weberRayFieldSt_holds": {
+   "bad_identifiers": [
+    "weberSet"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.stoneVonNeumann": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.schurOrthogonalitySquareIntegrable": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.stone_von_neumann_of_literature": {
+   "bad_identifiers": [
+    "_of_literature"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.rayClassFieldSt": {
+   "bad_identifiers": [
+    "GlobalTheory.NT.RayField",
+    "sorry"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.ray_class_field_st_of_literature": {
+   "bad_identifiers": [
+    "GlobalTheory.NT.RayField"
+   ]
+  },
+  "GlobalTheory.SmGL.IrrRep.cl": {
+   "bad_identifiers": [
+    "IrrRep.setoid"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.quadraticClassFieldTheory": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.vol_ge_of_literature": {
+   "bad_identifiers": [
+    "ArithHilbertSamuel",
+    "ArCalc",
+    "NefNumerics"
+   ]
+  },
+  "GlobalTheory.Published.ZelevinskyPolynomialRing": {
+   "bad_identifiers": [
+    "Segment.d"
+   ]
+  },
+  "GlobalTheory.LocGL.clTwist": {
+   "bad_identifiers": [
+    "IrrRep.cl"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.l2_extension_log_canonical_of_literature": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.LocGL.IrrGL.nu": {
+   "bad_identifiers": [
+    "IrrGL.tw"
+   ]
+  },
+  "GlobalTheory.Published.HeckeLAdicCharacterAbove": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.harishChandraModules": {
+   "bad_identifiers": [
+    "KFiniteAnalyticUJ",
+    "HarishChandraModulesOn",
+    "KFiniteAnalyticUJ"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.hermitianHassePrinciple": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.hermitianLocalGlobal": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.geometricLemmaFiltration_holds": {
+   "bad_identifiers": [
+    "JacquetOfInducedFiltration",
+    "JacquetOfInducedFiltration"
+   ]
+  },
+  "GlobalTheory.Published.GKGlobalisation": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.GeoLink.geometricLemma": {
+   "bad_identifiers": [
+    "T."
+   ]
+  },
+  "PositivityTheory.Stage1.PM.gLHoweDuality": {
+   "bad_identifiers": [
+    "DualAlong",
+    "DualAlong",
+    "unitaryIncl"
+   ]
+  },
+  "GlobalTheory.gkGlobalisation_holds": {
+   "bad_identifiers": [
+    "gKSubmodule",
+    "unitaryGroupPQ"
+   ]
+  },
+  "PositivityTheory.RgFd.B.formalDegreeCompactDual": {
+   "bad_identifiers": [
+    "cd"
+   ]
+  },
+  "CompanionTheory.RgDs.B.discreteSeriesCoverExists": {
+   "bad_identifiers": [
+    "IsParam",
+    "HasParam"
+   ]
+  },
+  "CompanionTheory.RgDs.B.discreteSeriesExists": {
+   "bad_identifiers": [
+    "DiscreteSeriesUpqExists",
+    "DiscreteSeriesUpqExists"
+   ]
+  },
+  "PositivityTheory.Prw.discreteSeriesHermitianUnique_holds": {
+   "bad_identifiers": [
+    "IsDS",
+    "Published"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.discrete_series_exists_of_literature": {
+   "bad_identifiers": [
+    "DiscreteSeriesUpqExists"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.discrete_series_cover_exists_of_literature": {
+   "bad_identifiers": [
+    "IsParam",
+    "HasParam"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.discrete_series_hermitian_unique_of_literature": {
+   "bad_identifiers": [
+    "IsDS"
+   ]
+  },
+  "CompanionTheory.RgExh.discreteSeriesCover": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.cuspidalMirabolic_holds": {
+   "bad_identifiers": [
+    "CuspidalExists",
+    "CuspidalRestrictsToInduced",
+    "sorry"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.cuspidal_mirabolic_of_literature": {
+   "bad_identifiers": [
+    "CuspidalExists",
+    "CuspidalRestrictsToInduced"
+   ]
+  },
+  "CompanionTheory.RgExh.discreteSeriesClassification": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.LocGL.IrrGL.equivOf": {
+   "bad_identifiers": [
+    "IrrRep"
+   ]
+  },
+  "GlobalTheory.PDivGroup.Tate": {
+   "bad_identifiers": [
+    "mulP"
+   ]
+  },
+  "GlobalTheory.PDivGroup.muTate": {
+   "bad_identifiers": [
+    "muT",
+    "mulP"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.borelCasselman": {
+   "bad_identifiers": [
+    "sorry",
+    "iwahoriProj"
+   ]
+  },
+  "DiscreteGroups.sglob.LConv.localConverseGL": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "PositivityTheory.RgUd.All.bernsteinUnitaryProductIrreducible": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.NonEndoscopicHypothesesAlt.fe": {
+   "bad_identifiers": [
+    "h.loc",
+    "h.aut",
+    "h.coh",
+    "h.join",
+    "h.fe"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.depth_zero_induction_of_literature": {
+   "bad_identifiers": [
+    "GeometricLemma",
+    "BernsteinZelevinskyFiniteness",
+    "ZelevinskyPolynomialRing"
+   ]
+  },
+  "GlobalTheory.LocM.InvFun.toFun": {
+   "bad_ingredients": [
+    "LinearMap"
+   ]
+  },
+  "GlobalTheory.TorRef.IsTwInv": {
+   "bad_identifiers": [
+    "inv",
+    "inv"
+   ]
+  },
+  "GlobalTheory.Mem.Cols.toCols0": {
+   "bad_identifiers": [
+    "Pre"
+   ]
+  },
+  "GlobalTheory.Mem.Base.places": {
+   "bad_identifiers": [
+    "B.places"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.standard_cosocle_gl_of_literature": {
+   "bad_identifiers": [
+    "SegmentRepresentation"
+   ]
+  },
+  "PositivityTheory.Exh.langlandsExhaustionGL_of_seg": {
+   "bad_identifiers": [
+    "IsL"
+   ]
+  },
+  "PositivityTheory.Exh.langlandsExhaustionGL_holds": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.langlands_exhaustion_gl_of_literature": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Chars.Good": {
+   "bad_identifiers": [
+    "Chars.T"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.langlands_multisegments_of_literature": {
+   "bad_identifiers": [
+    "SegmentRepresentation"
+   ]
+  },
+  "PositivityTheory.Exh.langlandsMultisegments_holds": {
+   "bad_identifiers": [
+    "SegmentRepresentation",
+    "SegmentRepresentation",
+    "SegmentRepresentation"
+   ]
+  },
+  "UpperTheory.TP.W.GoodK": {
+   "bad_identifiers": [
+    "mα",
+    "mβ",
+    "v₁"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.EffCartierData.lb": {
+   "bad_identifiers": [
+    "D.assoc"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.nLink": {
+   "bad_identifiers": [
+    "artin",
+    "tate",
+    "euler",
+    "fin"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.greenRegularCharacters": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.Published.ToroidalForFanKS.exists_model": {
+   "bad_ingredients": [
+    "as",
+    "as"
+   ]
+  },
+  "GlobalTheory.toroidalChartsForFan_of_toroidalForFanKS": {
+   "bad_ingredients": [
+    "used",
+    "as"
+   ]
+  },
+  "GlobalTheory.ContraPair.DualIsConjBy": {
+   "bad_identifiers": [
+    "CuspSub.twist"
+   ]
+  },
+  "GlobalTheory.Published.GrothendieckDeformation": {
+   "bad_identifiers": [
+    "Canonical",
+    "LiftObj",
+    "LiftHom"
+   ]
+  },
+  "GlobalTheory.CovTop.PublishedHodgeBundleTheorems": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.CovTop.HypothesesX.ks": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "GlobalTheory.CovHt.HypothesesH.sieg": {
+   "bad_identifiers": [
+    "h.sieg",
+    "h.fan",
+    "h.charts",
+    "h.deg"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.grothendieck_deformation_of_literature": {
+   "bad_identifiers": [
+    "AbelianDeRham",
+    "AbelianLifting"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.grothendieck_messing_of_literature": {
+   "bad_identifiers": [
+    "GrothendieckDeformation"
+   ]
+  },
+  "GlobalTheory.CuspRep.CuspSub.setoid": {
+   "bad_identifiers": [
+    "op"
+   ]
+  },
+  "GlobalTheory.CuspRep.CG.mk": {
+   "bad_identifiers": [
+    "CuspSub.setoid"
+   ]
+  },
+  "GlobalTheory.CuspRep.CG.HasInfChar": {
+   "bad_identifiers": [
+    "CuspSub.HasInfChar"
+   ]
+  },
+  "UpperTheory.BaseChangeIdentities.baseChangeN": {
+   "bad_identifiers": [
+    "CandFin",
+    "CandFin",
+    "CandFin"
+   ]
+  },
+  "GlobalTheory.CovTop.PublishedHodgeBundleTheorems.q7": {
+   "bad_identifiers": [
+    "h.q6"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.base_change_isobaric": {
+   "bad_identifiers": [
+    "BaseChangeIsobaricN"
+   ]
+  },
+  "GlobalTheory.CovTop.HypothesesX.lie": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "ChowFormHeightComparison₂.chow_form_height_bound": {
+   "bad_identifiers": [
+    "ArCalc"
+   ]
+  },
+  "GlobalTheory.CompHt.imageHeight": {
+   "bad_ingredients": [
+    "via"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Hypotheses₂.ResolutionCharZero": {
+   "bad_identifiers": [
+    "Rsp",
+    "Rsp"
+   ]
+  },
+  "PositivityTheory.Rg.Cz.clozelCohomological": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "PositivityTheory.HtPt.Ah.ais": {
+   "bad_identifiers": [
+    "ResKStatement",
+    "ResKStatement"
+   ]
+  },
+  "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": {
+   "bad_identifiers": [
+    "GBoundary",
+    "sorry",
+    "GBoundary"
+   ]
+  },
+  "GlobalTheory.Cartier.CartierDiv": {
+   "bad_identifiers": [
+    "variable",
+    "abbrev"
+   ]
+  },
+  "GlobalTheory.Published.FubiniStudyChowHeight": {
+   "bad_identifiers": [
+    "IsArithHeight",
+    "IsArithHeight"
+   ]
+  },
+  "GlobalTheory.Published.chowFormIntExists_iff": {
+   "bad_ingredients": [
+    "used",
+    "as"
+   ]
+  },
+  "FubiniStudyChowHeightFormula₂.fubiniStudy_chowHeight_formula": {
+   "bad_identifiers": [
+    "ArCalc"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.cycle_heights_of_literature": {
+   "bad_identifiers": [
+    "PoincareLelong",
+    "ResKStatement"
+   ]
+  },
+  "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": {
+   "bad_identifiers": [
+    "TopRes",
+    "TopRes",
+    "FunctorialResolutionCharZero",
+    "TopRes",
+    "EmbeddedResolution.strongResolutionOfSingularitiesCharZero"
+   ]
+  },
+  "ChowFormHeightComparison₂.chow_form_height_comparison": {
+   "bad_identifiers": [
+    "ChowFormHeight",
+    "ChowFormHeight"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.base_change_definite_unitary_group_of_literature": {
+   "bad_identifiers": [
+    "BaseChangeIsobaricTransfer",
+    "DefiniteN",
+    "BaseChangeIsobaricTransfer",
+    "BaseChangeIsobaricN"
+   ]
+  },
+  "PositivityTheory.Prw.flathFactorisation_of": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.flath_factorisation_of_literature": {
+   "bad_identifiers": [
+    "FlathTensorProduct",
+    "UnitaryIrreducibleAdmissible"
+   ]
+  },
+  "UpperTheory.TP.tools_holds_k": {
+   "bad_identifiers": [
+    "boxSec_of_k"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.isLB_Llam": {
+   "bad_identifiers": [
+    "X.F.LL"
+   ]
+  },
+  "GlobalTheory.FlagMod.unitaryWeightExponentVector_signatureWeightMuZero": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "Formalism.L2.Pj.CAt": {
+   "bad_identifiers": [
+    "abbrev"
+   ]
+  },
+  "GlobalTheory.ThK.Dbl.EisBL": {
+   "bad_identifiers": [
+    "Base.IsGood"
+   ]
+  },
+  "GlobalTheory.Published.WeilRepresentationExists": {
+   "bad_identifiers": [
+    "Base.IsGood",
+    "Model.IsGood",
+    "Model.IsWeil"
+   ]
+  },
+  "PositivityTheory.SiegelWeilFormula.Fin.siegelWeilStd": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.Lit.weilRepresentationExists_pair": {
+   "bad_identifiers": [
+    "om",
+    "M.IsWeil",
+    "ThKW.S",
+    "M.IsWeil"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.weil_representation_exists_of_literature": {
+   "bad_identifiers": [
+    "M.IsWeil"
+   ]
+  },
+  "GlobalTheory.DegVal.BirOn": {
+   "bad_identifiers": [
+    "ratioField"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Model.I": {
+   "bad_identifiers": [
+    "thetaSum"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.LocalMatching": {
+   "bad_identifiers": [
+    "IsRealMaps",
+    "IsFinMaps",
+    "IsRealMaps",
+    "IsFinMaps"
+   ]
+  },
+  "GlobalTheory.Published.HoweDualityReal": {
+   "bad_identifiers": [
+    "Model.IsWeil",
+    "Model.Pol"
+   ]
+  },
+  "Formalism.L2.DIV.FamIn3.fam3": {
+   "bad_identifiers": [
+    "heckeRI",
+    "heckeLI"
+   ]
+  },
+  "GlobalTheory.FunPr.ThetaLocalInputs.howeDualityReal": {
+   "bad_identifiers": [
+    "h.howeDualityReal"
+   ]
+  },
+  "Formalism.L2.Col.fintype_GLs": {
+   "bad_identifiers": [
+    "Finite"
+   ]
+  },
+  "Formalism.L2.Col.Fields.E": {
+   "bad_ingredients": [
+    "RingHom"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.howe_duality_real_of_literature": {
+   "bad_identifiers": [
+    "ThetaSubInf"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.theta_integrals_agree_and_local_matching_of_literature": {
+   "bad_identifiers": [
+    "EisBL",
+    "SiegelWeilStd"
+   ]
+  },
+  "GlobalTheory.GLq.thetaOf": {
+   "bad_identifiers": [
+    "Classical.choose"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th": {
+   "bad_identifiers": [
+    "L.teich"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th_inj": {
+   "bad_identifiers": [
+    "L.teich"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th_apply": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "GlobalTheory.GreenBridge.rootOf": {
+   "bad_identifiers": [
+    "roots"
+   ]
+  },
+  "GlobalTheory.GreenBridge.rootOf_spec": {
+   "bad_ingredients": [
+    "via"
+   ]
+  },
+  "GlobalTheory.CovTop.HypothesesX.green": {
+   "bad_identifiers": [
+    "h.ks",
+    "h.lie",
+    "h.green",
+    "h.sep",
+    "h.fsch"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.green_series_st_of_literature": {
+   "bad_identifiers": [
+    "GG",
+    "IsSeries"
+   ]
+  },
+  "GlobalTheory.Published.cheb_holds": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "GlobalTheory.Laid.locfin_holds": {
+   "bad_identifiers": [
+    "LocalFinitenessAt",
+    "Hypotheses₂",
+    "Hypotheses₂"
+   ]
+  },
+  "UpperTheory.Gal.Int.Geo.geoOne_holds": {
+   "bad_identifiers": [
+    "LocalSmoothExtension.HolomorphicLefschetzFormula",
+    "HolomorphicLefschetzFormula",
+    "HolomorphicLefschetzFormula"
+   ]
+  },
+  "GlobalTheory.LocalDualityAll.localTateDuality": {
+   "bad_identifiers": [
+    "LocalTateDualityAt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.local_tate_duality_of_literature": {
+   "bad_identifiers": [
+    "LocalTateDualityAt"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.weilSub": {
+   "bad_identifiers": [
+    "ActsAs.mul",
+    "ActsAs.inv"
+   ]
+  },
+  "GlobalTheory.Laid.loceuler_holds": {
+   "bad_identifiers": [
+    "LocalEulerCharAt",
+    "Hypotheses₂",
+    "LocalEulerCharAt"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.literature_cohomology": {
+   "bad_identifiers": [
+    "K"
+   ]
+  },
+  "GlobalTheory.globalArtinReciprocity_holds": {
+   "bad_identifiers": [
+    "axiom"
+   ]
+  },
+  "Formalism.BasicNotions.Ranks.r": {
+   "bad_identifiers": [
+    "two_le_m"
+   ]
+  },
+  "UpperTheory.Zero.LLC.ArtEx": {
+   "bad_identifiers": [
+    "glob"
+   ]
+  },
+  "GlobalTheory.Mem.R3.Gc": {
+   "bad_identifiers": [
+    "Primes"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WDRep.sp": {
+   "bad_identifiers": [
+    "qPow"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.ColW.Lt": {
+   "bad_identifiers": [
+    "I.C"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.ColW.st": {
+   "bad_identifiers": [
+    "Fr.at",
+    "val"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpSp": {
+   "bad_identifiers": [
+    "WD.mk"
+   ]
+  },
+  "UpperTheory.Zero.LLC.ExtDepth": {
+   "bad_identifiers": [
+    "depth"
+   ]
+  },
+  "UpperTheory.One.vwin_of_row": {
+   "bad_identifiers": [
+    "RowT",
+    "RowT"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.Parameters": {
+   "bad_identifiers": [
+    "IsRecT"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.pair_u_of_literature": {
+   "bad_identifiers": [
+    "Row",
+    "IsGalUAlt",
+    "UpperTheory.One.M.Row",
+    "Row",
+    "RecTExists",
+    "Row"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.literature_local": {
+   "bad_identifiers": [
+    "UpperTheory.One.M.Row",
+    "RecTExists",
+    "localLanglandsExists",
+    "moy_prasad_jacquet_iso",
+    "tempered_product_of_square_integrable",
+    "ess_square_integrable_segments",
+    "square_integrable_segment",
+    "generic_unlinked_gl"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.local_langlands_gl_recT_exists_of_literature": {
+   "bad_identifiers": [
+    "localLanglandsExists"
+   ]
+  },
+  "UpperTheory.Zero.LLC.wDBasic": {
+   "bad_identifiers": [
+    "_mk"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.weylBranching": {
+   "bad_identifiers": [
+    "BranchesAlong",
+    "BranchesAlong",
+    "BranchesAlong"
+   ]
+  },
+  "GlobalTheory.Pst.Induces": {
+   "bad_identifiers": [
+    "Gw"
+   ]
+  },
+  "UpperTheory.Zero.LLC.expo": {
+   "bad_identifiers": [
+    "IsLocalArtin.absPow_comp"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.bhatt_scholze_crystalline_lattices_of_literature": {
+   "bad_identifiers": [
+    "BhattScholzeIntegral"
+   ]
+  },
+  "GlobalTheory.deRham_potentiallySemistable": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.cusp_u_of_literature": {
+   "bad_identifiers": [
+    "IsGalUAlt",
+    "GelfandKazhdanDual"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.carU_local_global_of_literature": {
+   "bad_identifiers": [
+    "Ab",
+    "NcW"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hecke_l_adic_parameter_above_of_literature": {
+   "bad_identifiers": [
+    "AlgebraicCharacterWD",
+    "AlgebraicCharacterWD"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hecke_l_adic_character_crystalline_of_literature": {
+   "bad_identifiers": [
+    "AlgebraicCharacterWD",
+    "RecTExists",
+    "localLanglandsExists",
+    "Lit"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hecke_l_adic_character_above_of_literature": {
+   "bad_identifiers": [
+    "GlobalTheory.TripleGal.CharAbove"
+   ]
+  },
+  "UpperTheory.TP.K.tLiftK": {
+   "bad_identifiers": [
+    "TLift_k",
+    "TLift_k",
+    "sorry"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.anyGeometry": {
+   "bad_identifiers": [
+    "trivial"
+   ]
+  },
+  "GlobalTheory.CovTop.Deep": {
+   "bad_identifiers": [
+    "T.dict",
+    "T.Kf"
+   ]
+  },
+  "Formalism.BasicNotions.D7.host": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "GlobalTheory.AllWt.GoodOn": {
+   "bad_identifiers": [
+    "GramFr"
+   ]
+  },
+  "PositivityTheory.Stage1.PM.thetaRationalInvariance": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "PositivityTheory.SiegelWeilCoefficients.field": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.siegel_weil_unitary_schrodinger_of_literature": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.Lit.Sw47.convergent": {
+   "bad_identifiers": [
+    "SiegelWeilUnitarySchrodinger"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.literature_automorphy": {
+   "bad_identifiers": [
+    "Row"
+   ]
+  },
+  "Formalism.L2.Pj.xiR": {
+   "bad_identifiers": [
+    "Host"
+   ]
+  },
+  "Formalism.L2.Pj.instCMHost": {
+   "bad_identifiers": [
+    "Host",
+    "Host"
+   ]
+  },
+  "UpperTheory.Lit.Sw47.weilUnitary": {
+   "bad_identifiers": [
+    "Lit"
+   ]
+  },
+  "GlobalTheory.weilRepresentationUnitaryPair": {
+   "bad_identifiers": [
+    "IsWeilDatumO"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.doubling_method": {
+   "bad_identifiers": [
+    "ResidueKilled.DM",
+    "DM",
+    "True",
+    "True"
+   ]
+  },
+  "GlobalTheory.BigTop.PtAt.F": {
+   "bad_identifiers": [
+    "IndefiniteRowSideFullHecke",
+    "charW",
+    "zs",
+    "s0",
+    "s1",
+    "signs"
+   ]
+  },
+  "GlobalTheory.CovTop.Deep.d": {
+   "bad_identifiers": [
+    "T.U",
+    "T.dict",
+    "T.Kf"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.published_results_eigen": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.SExt.none": {
+   "bad_identifiers": [
+    "PUnit.unit"
+   ]
+  },
+  "GlobalTheory.BigTop.PtAt.S": {
+   "bad_identifiers": [
+    "s0",
+    "s1"
+   ]
+  },
+  "GlobalTheory.BigTop.PtAt.N": {
+   "bad_identifiers": [
+    "RealDat3",
+    "Face3",
+    "FamIn3",
+    "IndefiniteRowSideFullHecke"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Plug.deepStR_of_use": {
+   "bad_identifiers": [
+    "MeanAll"
+   ]
+  },
+  "PositivityTheory.HtPt.Ah.deep_slim_use": {
+   "bad_identifiers": [
+    "MeanAll"
+   ]
+  },
+  "Claim.Zeta": {
+   "bad_identifiers": [
+    "RiemannHypothesis"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.NormChoiceExtension": {
+   "bad_identifiers": [
+    "PUnit"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.parametersOfExtension": {
+   "bad_identifiers": [
+    "RPosition",
+    "RPosition"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.extensionWithList": {
+   "bad_identifiers": [
+    "Scale.b",
+    "Scale.b",
+    "s.L"
+   ]
+  },
+  "GlobalTheory.Fc.R1.SlotNormCondition": {
+   "bad_identifiers": [
+    "RowE",
+    "IsSel"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.parametersOfDependence": {
+   "bad_identifiers": [
+    "ListPin",
+    "extensionWithLaw",
+    "GeoCl",
+    "RPosition",
+    "RX"
+   ]
+  },
+  "UpperTheory.Top.every_character_of_green_v_win": {
+   "bad_identifiers": [
+    "ZeroFreeAll"
+   ]
+  },
+  "GlobalTheory.CovTop.AnchorCondition": {
+   "bad_identifiers": [
+    "GlobalTheory.CovTop",
+    "Fm",
+    "Fm.Csz"
+   ]
+  },
+  "GlobalTheory.T.lift_recursion_of_gram_bound": {
+   "bad_identifiers": [
+    "LiftsCondition",
+    "GramAt"
+   ]
+  },
+  "GlobalTheory.CovTop.LiftLowBound": {
+   "bad_identifiers": [
+    "GlobalTheory.CovTop",
+    "eps",
+    "Fm",
+    "x",
+    "hx"
+   ]
+  },
+  "GlobalTheory.CovTop.HeightCondition": {
+   "bad_identifiers": [
+    "P",
+    "P"
+   ]
+  },
+  "GlobalTheory.CovTop.CoverHeightSum": {
+   "bad_identifiers": [
+    "GlobalTheory.CovTop"
+   ]
+  },
+  "UpperTheory.N.boundAtTwoThree_linked_of_recT": {
+   "bad_identifiers": [
+    "eps"
+   ]
+  },
+  "GlobalTheory.T.cov_size_bound": {
+   "bad_identifiers": [
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.T.liftLowBound_of_cover_estimates": {
+   "bad_identifiers": [
+    "LowAt"
+   ]
+  },
+  "GlobalTheory.T.covolX_of_truncation_badSet_lambda_lowBound": {
+   "bad_identifiers": [
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.BigTop.LambdaLowerBound₂": {
+   "bad_identifiers": [
+    "PtAt",
+    "IndefNum"
+   ]
+  },
+  "GlobalTheory.T.share_of_deep_good_size_flat_deg_cover_degree": {
+   "bad_identifiers": [
+    "Quo",
+    "ShareAt"
+   ]
+  },
+  "GlobalTheory.T.coverDegree_of_grothendieck_deformation": {
+   "bad_identifiers": [
+    "Quo",
+    "DegAt"
+   ]
+  },
+  "SelfIntersectionVolumeEstimates.height_lower_bound_general_alt": {
+   "bad_identifiers": [
+    "Quo",
+    "HeightAt",
+    "CoversCondition"
+   ]
+  },
+  "SelfIntersectionVolumeEstimates.topCovolG_alt_alt": {
+   "bad_identifiers": [
+    "FamHyp",
+    "L3"
+   ]
+  },
+  "UpperTheory.Lit.every_character_of_theta_integrals_local_matching": {
+   "bad_identifiers": [
+    "Green",
+    "HypsAlt",
+    "Green"
+   ]
+  },
+  "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt": {
+   "bad_identifiers": [
+    "Quoted",
+    "DeepStR"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin": {
+   "bad_identifiers": [
+    "RecTExists",
+    "RecTExists",
+    "Row"
+   ]
+  },
+  "UpperTheory.FinalTheorems.everyCharacter_of_row": {
+   "bad_identifiers": [
+    "OpenLiteratureStatements",
+    "LawsT",
+    "VWin"
+   ]
+  },
+  "UpperTheory.FinalTheorems.everyCharacter": {
+   "bad_identifiers": [
+    "IsRecT",
+    "Row0b",
+    "recT",
+    "sorry",
+    "recT"
+   ]
+  },
+  "allChi": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "LFunction_ne_zero_of_half_lt_re": {
+   "bad_identifiers": [
+    "UpperTheory.EveryCharacter",
+    "sorry"
+   ]
+  },
+  "rhOfAll": {
+   "bad_identifiers": [
+    "sorry",
+    "EveryCharacter"
+   ]
+  },
+  "critAll": {
+   "bad_identifiers": [
+    "UpperTheory.EveryCharacter",
+    "sorry"
+   ]
+  },
+  "claimAll": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "riemannHypothesis": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "riemannZeta_eq_zero_re": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "LFunction_eq_zero_re_of_isPrimitive": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "LFunction_eq_zero_re": {
+   "bad_identifiers": [
+    "allChi",
+    "sorry"
+   ]
+  },
+  "UpperTheory.Zero.LLC.Pr.cos": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "UpperTheory.Zero.LLC.GoodSeg": {
+   "bad_identifiers": [
+    "Segment.first"
+   ]
+  },
+  "UpperTheory.V.v_window_of_literal_automorphy_n": {
+   "bad_identifiers": [
+    "VWinAt"
+   ]
+  },
+  "UpperTheory.Zero.LLC.parUniq": {
+   "bad_identifiers": [
+    "Par.central"
+   ]
+  },
+  "UpperTheory.TP.Tools_k": {
+   "bad_identifiers": [
+    "h.dbl",
+    "h.lie1"
+   ]
+  },
+  "UpperTheory.One.Join.local_inputs_from_literature": {
+   "bad_identifiers": [
+    "UpperTheory.V.Z.Win.RowT",
+    "RowT"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.siegel_klingen_deligne_ribet_of_open": {
+   "bad_identifiers": [
+    "UpperTheory.V.Z.Win.RowT",
+    "RowT"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.siegel_klingen_deligne_ribet_of_literature": {
+   "bad_identifiers": [
+    "Row",
+    "RecTExists"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.hilbert_class_field_j_of_open": {
+   "bad_identifiers": [
+    "UpperTheory.V.Z.Win.RowT"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.square_integrable_segment_of_literature": {
+   "bad_identifiers": [
+    "GlobalTheory.Published.EssSquareIntegrableSegments"
+   ]
+  },
+  "UpperTheory.GalStar.Row0": {
+   "bad_identifiers": [
+    "away",
+    "above",
+    "weights_conj"
+   ]
+  },
+  "UpperTheory.BaseChangeIdentities.DefiniteN": {
+   "bad_identifiers": [
+    "CsdAsc"
+   ]
+  },
+  "ReciprocityTheory.Gal.TDual": {
+   "bad_identifiers": [
+    "abbrev"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Semi.thK": {
+   "bad_identifiers": [
+    "ULift.up",
+    "ULift.down",
+    "abbrev"
+   ]
+  },
+  "GlobalTheory.HSApp.commonRestr": {
+   "bad_identifiers": [
+    "mem",
+    "mem"
+   ]
+  },
+  "GlobalTheory.CoveringCompare.SplitOver": {
+   "bad_identifiers": [
+    "SplitExt.IsGt",
+    "GtDatum",
+    "GtDatum"
+   ]
+  },
+  "GlobalTheory.Published.principalPolarisationOneSection": {
+   "bad_identifiers": [
+    "RelAmple",
+    "Sym",
+    "Rigidified",
+    "KTriv",
+    "LB"
+   ]
+  },
+  "GlobalTheory.AbLaw.principalPolarisation_unique_section": {
+   "bad_identifiers": [
+    "PolAV",
+    "SecM"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Semi.LB.linCombIso": {
+   "bad_identifiers": [
+    "Gen",
+    "Gen"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.Targets.AmpleCountAlongMultiples.StatementAmple": {
+   "bad_identifiers": [
+    "IsIntersectionFamily"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.GenDegGeomDeg.Statement": {
+   "bad_identifiers": [
+    "ptsIntegral",
+    "intNum",
+    "ptsIntegral",
+    "intNum",
+    "IsMultiProjPrime"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.geoNum": {
+   "bad_identifiers": [
+    "Classical.choose"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.ForSecondHalf.PtsIntegrable.of_resExists": {
+   "bad_identifiers": [
+    "Integrable.congr"
+   ]
+  },
+  "GlobalTheory.Published.SemistableReductionSt": {
+   "bad_identifiers": [
+    "IsAbelianScheme",
+    "TorusExtension"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.SABMap": {
+   "bad_identifiers": [
+    "adj",
+    "prim"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.PELUnif.D": {
+   "bad_identifiers": [
+    "prim"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.SABMap.cm": {
+   "bad_identifiers": [
+    "sym",
+    "adj",
+    "prim"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.SABMap.lin": {
+   "bad_identifiers": [
+    "sym",
+    "adj",
+    "prim"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.SABMap.cart": {
+   "bad_identifiers": [
+    "adj",
+    "prim"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Top.GoodTowerExistsX": {
+   "bad_identifiers": [
+    "GoodOrigin.Extra"
+   ]
+  },
+  "GlobalTheory.CompHt.fintypePsi": {
+   "bad_identifiers": [
+    "Finite"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.Tor.N1c": {
+   "bad_identifiers": [
+    "ex_add",
+    "ex_onto",
+    "ex_ker",
+    "ex_lin",
+    "ex_weil",
+    "ex_eta",
+    "ex_etaA",
+    "onto",
+    "disj"
+   ]
+  },
+  "GlobalTheory.FlagMod.frX": {
+   "bad_ingredients": [
+    "FrPt.x_over"
+   ]
+  },
+  "GlobalTheory.FlagMod.frVec": {
+   "bad_identifiers": [
+    "eig"
+   ]
+  },
+  "Formalism.L2.Pj.gxFst": {
+   "bad_identifiers": [
+    "Fst"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.GenerationOfH1GenAmple.full": {
+   "bad_identifiers": [
+    "H1GenAmple",
+    "KH.GeneratedV"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.SuccessiveMinimaUpperBound": {
+   "bad_identifiers": [
+    "ptsIntegral"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.SupBoundCount.Statement": {
+   "bad_identifiers": [
+    "Nat.card"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.IsIntersectionFamily": {
+   "bad_identifiers": [
+    "HermLine.tensor"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.Geo.ArithmeticVolumeLowerBound": {
+   "bad_identifiers": [
+    "A.h",
+    "limsup"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.IndefiniteRowSideFullHecke.HeightsSet.DenseBoundedHeight.Statement": {
+   "bad_identifiers": [
+    "degC"
+   ]
+  },
+  "ReciprocityTheory.ChartRestriction.G.FD.Frame": {
+   "bad_identifiers": [
+    "Matrix"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.Targets.existsUniqueAll": {
+   "bad_identifiers": [
+    "IsFieldIntersection",
+    "IsProjVarF",
+    "IsProjVarF"
+   ]
+  },
+  "PositivityTheory.ThKW.S.weilEx": {
+   "bad_identifiers": [
+    "IsWeil",
+    "IsWeil"
+   ]
+  },
+  "PositivityTheory.ThKR.realMetaplecticRepresentation_holds": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "PositivityTheory.RgEis.Hd.idTube": {
+   "bad_identifiers": [
+    "T"
+   ]
+  },
+  "PositivityTheory.RgEis.Hd.extLaw": {
+   "bad_identifiers": [
+    "axiom"
+   ]
+  },
+  "PositivityTheory.RgEis.Hd.dict": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "PositivityTheory.RgEis.Hd.bdetLaw": {
+   "bad_identifiers": [
+    "T"
+   ]
+  },
+  "PositivityTheory.Rg.BcB.Plug2.bci_of": {
+   "bad_identifiers": [
+    "h2"
+   ]
+  },
+  "PositivityTheory.Prw.siegelCore_holds": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "PositivityTheory.ResPlug.PrincW": {
+   "bad_identifiers": [
+    "Rsp"
+   ]
+  },
+  "PositivityTheory.Geo.geometricLemmaFiltration": {
+   "bad_identifiers": [
+    "Published"
+   ]
+  },
+  "PositivityTheory.GreenCharacters.greenCuspidal": {
+   "bad_identifiers": [
+    "Green",
+    "Green",
+    "Published"
+   ]
+  },
+  "PositivityTheory.BernsteinRamification.Close.ramifiedMultiplicityOne": {
+   "bad_identifiers": [
+    "GlobalTheory.Published.GeometricLemmaFiltration"
+   ]
+  },
+  "PositivityTheory.BernsteinRamification.Close.finRam": {
+   "bad_identifiers": [
+    "GlobalTheory.Published.GeometricLemmaFiltration"
+   ]
+  },
+  "PositivityTheory.Exh.SwapP": {
+   "bad_identifiers": [
+    "Segment.Linked"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.SW.finVol_unitaryGroup": {
+   "bad_identifiers": [
+    "IsHaarH",
+    "IsFDH"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.Targets.MoriwakiBigCurve.Statement": {
+   "bad_identifiers": [
+    "IsIntersectionFamily"
+   ]
+  },
+  "PositivityTheory.Tls2.Pl.poincareLelongInv_of_leaves": {
+   "bad_identifiers": [
+    "PoincareLelong"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.MultiDegreePositive.full": {
+   "bad_identifiers": [
+    "intNum"
+   ]
+  },
+  "GlobalTheory.T.kleiman_input_nef_ample_section_count": {
+   "bad_identifiers": [
+    "GenericPointSectionInput.Statement"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.ConeDimOfChowForm.full": {
+   "bad_identifiers": [
+    "IncIdealDim.Statement",
+    "IncIdealPrime.Statement"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.ZCombLimit.full": {
+   "bad_identifiers": [
+    "genDeg"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.ShiftVolumeBound.Statement": {
+   "bad_identifiers": [
+    "limsup"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.ShiftDegreePolynomial.Statement": {
+   "bad_identifiers": [
+    "intNum"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.SectionLatticeFinite.Statement": {
+   "bad_identifiers": [
+    "AddSubgroup",
+    "chartRingZ"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.SecEq.proof": {
+   "bad_identifiers": [
+    "KH.SecEqStatement"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.NefPlusAmpleDegree.Statement": {
+   "bad_identifiers": [
+    "intNum"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.GeneratedRestrict.full": {
+   "bad_identifiers": [
+    "KH.GeneratedV"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.GenerationOfH1Vanishing.proof": {
+   "bad_identifiers": [
+    "H1GenAmple"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.GeneratedProductNonneg.full": {
+   "bad_identifiers": [
+    "KH.GeneratedV"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.GeneratedPow.proof": {
+   "bad_identifiers": [
+    "KH.GeneratedV"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.GenDegAmple.full": {
+   "bad_identifiers": [
+    "genDeg",
+    "intNum"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.Targets.NefBigCountAlongMultiples.proof": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HilbertSamuel.ArithmeticVolumeBig.Statement": {
+   "bad_identifiers": [
+    "limsup"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.orbitIdeal": {
+   "bad_identifiers": [
+    "mConeMap",
+    "mConeMap"
+   ]
+  },
+  "CoverDenseAlt.HtF.toNum": {
+   "bad_identifiers": [
+    "Heights₂"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.HermLine.toGeo": {
+   "bad_identifiers": [
+    "metric_smooth"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.AutoClose.DivisorRegularGeneric": {
+   "bad_identifiers": [
+    "FrameGraphGeneric.Statement"
+   ]
+  },
+  "GroundTheory.Heights₂.Heights.AutoClose.DiscriminantSheetCover": {
+   "bad_identifiers": [
+    "AutoClose"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.ComplexSets.divisorGeneralPointBranches": {
+   "bad_identifiers": [
+    "JacobianRankOffHypersurface.Statement"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Branch.branchProperAtPoint": {
+   "bad_identifiers": [
+    "_holds"
+   ]
+  },
+  "GroundTheory.Global.hilbertClassField": {
+   "bad_identifiers": [
+    "Modulus.rayClassField"
+   ]
+  },
+  "GroundTheory.Global.Elliptic.cmRing": {
+   "bad_identifiers": [
+    "variable"
+   ]
+  },
+  "GroundTheory.Global.Elliptic.adjoin_j_curve_eq_hilbertClassField": {
+   "bad_identifiers": [
+    "rayClassField",
+    "Modulus.one"
+   ]
+  },
+  "GroundTheory.Automorphic.Iwasawa.blockUpper": {
+   "bad_ingredients": [
+    "used",
+    "as"
+   ],
+   "bad_identifiers": [
+    "Invertible"
+   ]
+  },
+  "GlobalTheory.rowsPos_typeP": {
+   "bad_identifiers": [
+    "T"
+   ]
+  },
+  "GlobalTheory.Published.NefBigIff": {
+   "bad_identifiers": [
+    "IsCompleteCurve"
+   ]
+  },
+  "GlobalTheory.isDomain_and_isIntegrallyClosed_of_isRegularLocalRing": {
+   "bad_ingredients": [
+    "field",
+    "projection",
+    "of",
+    "the",
+    "stableDvd",
+    "result"
+   ]
+  },
+  "GlobalTheory.Published.NefRiemannRoch": {
+   "bad_identifiers": [
+    "IsLB"
+   ]
+  },
+  "GlobalTheory.WeilM.Darboux": {
+   "bad_ingredients": [
+    "dotProduct",
+    "LinearEquiv"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.isSmooth_unrChar": {
+   "bad_identifiers": [
+    "IsSmooth.of_trivial"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WDRep.dual_ρ": {
+   "bad_identifiers": [
+    "WDRep.dual"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpDim_mk": {
+   "bad_identifiers": [
+    "Iso.finrank_eq"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.charPol_mk": {
+   "bad_identifiers": [
+    "Iso.charpoly_eq"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.monodromyZero_ofWeilDeligneRepClass_iff": {
+   "bad_identifiers": [
+    "Iso.mono0",
+    "WDRep.Mono0"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.mk_eq_mk": {
+   "bad_identifiers": [
+    "Iso.trans",
+    "Iso.symm"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpDual_mk": {
+   "bad_ingredients": [
+    "applied",
+    "to",
+    "an",
+    "Iso"
+   ]
+  },
+  "GlobalTheory.WeilDeligne.WD.lpSum_mk": {
+   "bad_identifiers": [
+    "Iso.sum"
+   ]
+  },
+  "GlobalTheory.Weight.φ": {
+   "bad_identifiers": [
+    "LB.IsLB"
+   ]
+  },
+  "GlobalTheory.Weight.nsq": {
+   "bad_identifiers": [
+    "trans"
+   ]
+  },
+  "GlobalTheory.T.exists_global_approx_of_artin_trivial": {
+   "bad_identifiers": [
+    "ker"
+   ]
+  },
+  "GlobalTheory.T.budget_of_hostN_of_liftWeight_of_size": {
+   "bad_identifiers": [
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.T.weilRepresentation_intertwines_heisenberg": {
+   "bad_identifiers": [
+    "sieg",
+    "weyl"
+   ]
+  },
+  "GlobalTheory.T.jacquetOfInducedFiltration'": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.SmGL.Segment.tw": {
+   "bad_identifiers": [
+    "IrrGL.tw"
+   ]
+  },
+  "GlobalTheory.SmGL.Segment.nu": {
+   "bad_identifiers": [
+    "Segment.tw"
+   ]
+  },
+  "GlobalTheory.SmGL.IrrRep.cl_eq_iff": {
+   "bad_identifiers": [
+    "IrrRep.cl",
+    "IrrRep.setoid"
+   ]
+  },
+  "GlobalTheory.SmGL.isSmooth_jac": {
+   "bad_identifiers": [
+    "IsSmoothChar.inv"
+   ]
+  },
+  "GlobalTheory.SiegelSet.modulus": {
+   "bad_identifiers": [
+    "zpow"
+   ]
+  },
+  "GlobalTheory.ShuffleAlgebra": {
+   "bad_identifiers": [
+    "abbrev"
+   ]
+  },
+  "UpperTheory.Zero.LLC.parEx": {
+   "bad_identifiers": [
+    "TypeAt"
+   ]
+  },
+  "GlobalTheory.ShFam.frameDet": {
+   "bad_identifiers": [
+    "Basis.toMatrix"
+   ]
+  },
+  "GlobalTheory.ShFam.EigFrame.linearIndependent_vec": {
+   "bad_identifiers": [
+    "basis"
+   ]
+  },
+  "GlobalTheory.Published.weylBranching_holds": {
+   "bad_identifiers": [
+    "BranchesAlong",
+    "BranchesAlong"
+   ]
+  },
+  "GlobalTheory.Published.glHoweDuality_holds": {
+   "bad_identifiers": [
+    "DualAlong",
+    "DualAlong",
+    "unitaryIncl"
+   ]
+  },
+  "GlobalTheory.Published.NefProductNonneg": {
+   "bad_identifiers": [
+    "interNumRed",
+    "IsLB"
+   ]
+  },
+  "GlobalTheory.toroidalCompactification_holds": {
+   "bad_identifiers": [
+    "ToroidalForFanKS"
+   ]
+  },
+  "PositivityTheory.JacquetShalikaLocal.jacquetShalikaBound": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.Published.GrothendieckMessing": {
+   "bad_identifiers": [
+    "Canonical",
+    "LiftObj",
+    "LiftHom"
+   ]
+  },
+  "GlobalTheory.GoodMetric.goodChernWeil": {
+   "bad_identifiers": [
+    "GoodChernNumbers",
+    "FlagPushForward"
+   ]
+  },
+  "PositivityTheory.FormalThickening.formalAlgebraisation": {
+   "bad_identifiers": [
+    "FormalAlgebraisation.Morphisms"
+   ]
+  },
+  "GlobalTheory.MemLoc.fontaineBcris": {
+   "bad_identifiers": [
+    "Core"
+   ]
+  },
+  "GlobalTheory.Published.AbelianDeRham": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "GlobalTheory.Published.GrothendieckMessing.canonical_of_abelianDeRham": {
+   "bad_ingredients": [
+    "fields"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.abelian_de_rham_of_open": {
+   "bad_identifiers": [
+    "Free",
+    "Hodge",
+    "BaseChange",
+    "Rigid",
+    "Duality"
+   ]
+  },
+  "GlobalTheory.Prism.Obj": {
+   "bad_identifiers": [
+    "Ideal.map"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.grothendieck_deformation_of_open": {
+   "bad_identifiers": [
+    "GrothendieckMessing.At",
+    "AbelianDeRham",
+    "AbelianLifting",
+    "UpperTheory.V.Z.Win.RowT",
+    "AbelianDeRham"
+   ]
+  },
+  "GlobalTheory.ProjVar.Var.isIntegral_X": {
+   "bad_identifiers": [
+    "geomIntegral",
+    "geomIntegral"
+   ]
+  },
+  "GlobalTheory.ProjVar.Var.Dv": {
+   "bad_identifiers": [
+    "cartierGroup"
+   ]
+  },
+  "GlobalTheory.ProjVar.Var.Fn": {
+   "bad_identifiers": [
+    "Scheme.functionField"
+   ]
+  },
+  "GlobalTheory.LocGL.IsCosocle.of_equiv": {
+   "bad_ingredients": [
+    "via"
+   ]
+  },
+  "GlobalTheory.PDivGroup.charHom": {
+   "bad_identifiers": [
+    "muT",
+    "muT",
+    "muT"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.Pinned": {
+   "bad_identifiers": [
+    "B",
+    "f",
+    "T"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.Parameters.s": {
+   "bad_identifiers": [
+    "RPosition",
+    "NormChoiceExtension",
+    "SExt",
+    "GeoP",
+    "p.s"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.KPx": {
+   "bad_identifiers": [
+    "Pre",
+    "Pre"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.IsGoodE": {
+   "bad_identifiers": [
+    "K",
+    "X",
+    "f",
+    "T"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.IsBuiltE": {
+   "bad_identifiers": [
+    "K",
+    "X",
+    "f",
+    "T"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.Coh": {
+   "bad_identifiers": [
+    "Pre"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.Start": {
+   "bad_identifiers": [
+    "T.pl",
+    "DatGood"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.LocalRepresentationTheoryHypothesesAlt": {
+   "bad_identifiers": [
+    "h.bz",
+    "h.llc"
+   ]
+  },
+  "UpperTheory.LiteratureTheorems.galois_cohomology_from_literature": {
+   "bad_identifiers": [
+    "UpperTheory.V.Z.Win.RowT"
+   ]
+  },
+  "GlobalTheory.Mem.PreX": {
+   "bad_identifiers": [
+    "Pre.ccK_top"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.LocalRepresentationTheoryHypothesesAlt.exh": {
+   "bad_identifiers": [
+    "IsL"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.LocalRepresentationTheoryHypothesesAlt.conv": {
+   "bad_identifiers": [
+    "h.conv"
+   ]
+  },
+  "GlobalTheory.Mem.R3.Rw.Pre2.Wt": {
+   "bad_identifiers": [
+    "B.LL"
+   ]
+  },
+  "GlobalTheory.LogKS.chart": {
+   "bad_identifiers": [
+    "IsAffineOpen.fromSpec"
+   ]
+  },
+  "GlobalTheory.Mem.DivStage": {
+   "bad_identifiers": [
+    "RR"
+   ]
+  },
+  "GlobalTheory.LocM.InvFun.eval": {
+   "bad_identifiers": [
+    "inv"
+   ]
+  },
+  "GlobalTheory.LocGL.equivRep": {
+   "bad_identifiers": [
+    "Nonempty"
+   ]
+  },
+  "GlobalTheory.LocGL.IsOrderedForm": {
+   "bad_identifiers": [
+    "Segment.Precedes"
+   ]
+  },
+  "GlobalTheory.Published.VolNef": {
+   "bad_identifiers": [
+    "HermLB.IsNef",
+    "IsArithHeight",
+    "IsArithHeight"
+   ]
+  },
+  "GlobalTheory.Published.ArithHilbertSamuel": {
+   "bad_identifiers": [
+    "IsArithHeight"
+   ]
+  },
+  "GlobalTheory.Published.VolGe": {
+   "bad_identifiers": [
+    "HermLB.SemiPos",
+    "IsArithHeight"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Chars.T": {
+   "bad_identifiers": [
+    "X.T",
+    "X.T"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Base.IsGood": {
+   "bad_identifiers": [
+    "B.IsGood",
+    "emb",
+    "mα",
+    "mβ",
+    "v₁"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.RayPrincipalIdeals.primeElt": {
+   "bad_identifiers": [
+    "coeIdeal_ne_zero"
+   ]
+  },
+  "GlobalTheory.HtCardProof.htCard": {
+   "bad_identifiers": [
+    "PhtCmp",
+    "PhtCmp"
+   ]
+  },
+  "GlobalTheory.HermLB.IsArithHeight": {
+   "bad_identifiers": [
+    "finsum"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.Kept": {
+   "bad_identifiers": [
+    "Oe",
+    "embW",
+    "eMt"
+   ]
+  },
+  "GlobalTheory.Published.hermitianHassePrinciple_holds": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.T.hyps_e_third_layer_ser_n_of_geometric_galois": {
+   "bad_identifiers": [
+    "pr",
+    "ser"
+   ]
+  },
+  "GlobalTheory.Published.ArExists": {
+   "bad_identifiers": [
+    "isIntegral"
+   ]
+  },
+  "GlobalTheory.GreenRegularCharactersInertiaEigenvalues.prod_factors": {
+   "bad_identifiers": [
+    "IsPrimeLab"
+   ]
+  },
+  "GlobalTheory.FlagTan.dimFlag": {
+   "bad_identifiers": [
+    "rank"
+   ]
+  },
+  "GlobalTheory.GreenBridge.th_uu": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "GlobalTheory.FlagMod.GChart.toMChart": {
+   "bad_identifiers": [
+    "SAB",
+    "G"
+   ]
+  },
+  "GlobalTheory.FlagMod.FlagCover.detOm": {
+   "bad_identifiers": [
+    "Frames.detOm"
+   ]
+  },
+  "GlobalTheory.FlagMod.Frames.B_map_tri": {
+   "bad_identifiers": [
+    "tri"
+   ]
+  },
+  "GlobalTheory.FlagMod.Frames.ChartFr": {
+   "bad_identifiers": [
+    "MChart"
+   ]
+  },
+  "GlobalTheory.FlagMod.Frames.vecAt_eq_sum": {
+   "bad_identifiers": [
+    "tri"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.localEulerChar": {
+   "bad_identifiers": [
+    "LocalEulerCharAt"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.doublingMethod": {
+   "bad_identifiers": [
+    "ResidueKilled.DM"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.galoisRepOfPolarizedCuspidal": {
+   "bad_identifiers": [
+    "IsGalUAlt"
+   ]
+  },
+  "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses.bernsteinZelevinskyFiniteness": {
+   "bad_identifiers": [
+    "UpperTheory.GalS"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.selJ": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.lab": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.kap": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.hPA": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.hLamP": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.hDivG": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.hDcPtG": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.good": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.geo": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.S0.OpenParameterStatements.df": {
+   "bad_identifiers": [
+    "Lg1"
+   ]
+  },
+  "GlobalTheory.Fc.BPt.D": {
+   "bad_identifiers": [
+    "LedPart"
+   ]
+  },
+  "GlobalTheory.EffCartierData.trans": {
+   "bad_identifiers": [
+    "IsRegularFn"
+   ]
+  },
+  "GlobalTheory.Fc.Row.imp": {
+   "bad_ingredients": [
+    "used",
+    "as"
+   ]
+  },
+  "GlobalTheory.CuspRep.SmIrr.ρ": {
+   "bad_identifiers": [
+    "Representation.IsIrreducible"
+   ]
+  },
+  "PositivityTheory.Rg.BcB.F.FX.Bo.StrictProd_holds": {
+   "bad_identifiers": [
+    "IrrGL.of_eq_of"
+   ]
+  },
+  "GlobalTheory.CuspRep.CuspSub.op": {
+   "bad_ingredients": [
+    "written"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Gaga.app_res": {
+   "bad_ingredients": [
+    "term",
+    "level",
+    "syntax"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Front.discreteSeriesHermitianUnique": {
+   "bad_identifiers": [
+    "IsDS"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": {
+   "bad_identifiers": [
+    "ComplexMultiplicationJSt",
+    "T"
+   ]
+  },
+  "PositivityTheory.Lit1.ClozelPurity.clozelPurity": {
+   "bad_identifiers": [
+    "CuspFormsBoundedGL"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.branchIntDecompose": {
+   "bad_identifiers": [
+    "X.proof",
+    "X.Statement"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.chartDivisorCompare": {
+   "bad_identifiers": [
+    "AutoClose"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Ar.Top.Given": {
+   "bad_identifiers": [
+    "True"
+   ]
+  },
+  "ChowFormCompatibility.projCycle_eq_fundCycle": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "GlobalTheory.HSApp.isLB_commonRestr": {
+   "bad_identifiers": [
+    "add"
+   ]
+  },
+  "GlobalTheory.ChowHt.IsChowFormInt.dvd_of_forall_aeval_eq_zero": {
+   "bad_identifiers": [
+    "zero_iff"
+   ]
+  },
+  "GlobalTheory.Cartier.ratVal": {
+   "bad_ingredients": [
+    "exists_fnOf"
+   ],
+   "bad_identifiers": [
+    "exists_fnOf"
+   ]
+  },
+  "GlobalTheory.CMModel.sqProd": {
+   "bad_identifiers": [
+    "Fintype"
+   ]
+  },
+  "PositivityTheory.DM.dixmierMalliavinFactorisation_holds": {
+   "bad_ingredients": [
+    "of",
+    "and"
+   ]
+  },
+  "GlobalTheory.AutomorphicL2Unitary.lift": {
+   "bad_identifiers": [
+    "Quot.lift"
+   ]
+  },
+  "GlobalTheory.AutMult.IrrU.H": {
+   "bad_identifiers": [
+    "CompleteSpace"
+   ]
+  },
+  "GlobalTheory.GenSmooth": {
+   "bad_identifiers": [
+    "AlgChart"
+   ]
+  },
+  "GlobalTheory.Adelic.archSize": {
+   "bad_ingredients": [
+    "over",
+    "complex"
+   ]
+  },
+  "PositivityTheory.UnitarySelfGeneration.ChowFormHeight": {
+   "bad_identifiers": [
+    "RatModel.IsCl",
+    "HermLB.IsArithHeight",
+    "IsArithHeight"
+   ]
+  },
+  "FunctorialResolution.BlowupSequence.topMap": {
+   "bad_identifiers": [
+    "abbrev"
+   ]
+  },
+  "PositivityTheory.Resplug.ResolutionBlowup.isBlowupSeq_topMap": {
+   "bad_identifiers": [
+    "id",
+    "step"
+   ]
+  },
+  "FunctorialResolution.EmbeddedResolution.IsStrongResolutionRule": {
+   "bad_identifiers": [
+    "FunctorialResolution"
+   ]
+  },
+  "FunctorialResolution.IsResolutionRuleCharZero": {
+   "bad_identifiers": [
+    "FunctorialResolution"
+   ]
+  },
+  "FunctorialResolution.FunctorialResolutionCharZero": {
+   "bad_identifiers": [
+    "BlowupSequence",
+    "BlowupSequence"
+   ]
+  },
+  "Formalism.MainNotions.S.vNormSq": {
+   "bad_identifiers": [
+    "dot",
+    "dot"
+   ]
+  },
+  "GlobalTheory.Published.KFiniteAnalyticUJ": {
+   "bad_identifiers": [
+    "IsKStableOn"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.Model.IsWeil": {
+   "bad_identifiers": [
+    "vac",
+    "dom"
+   ]
+  },
+  "PositivityTheory.RgEis.Hd.cmGood_of": {
+   "bad_identifiers": [
+    "adCM",
+    "ForCM",
+    "Good"
+   ]
+  },
+  "PositivityTheory.RgEis.Hd.sgAll_of": {
+   "bad_identifiers": [
+    "Good",
+    "Mir"
+   ]
+  },
+  "CompanionTheory.Rg.Fl.B.unitaryIrreducibleAdmissible": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "PositivityTheory.RgEis.Hd.eisBL_k": {
+   "bad_identifiers": [
+    "_of"
+   ]
+  },
+  "CompanionTheory.Rg.Fl.B.flathTensorProduct": {
+   "bad_identifiers": [
+    "IsFactorisation",
+    "IsFactorisation"
+   ]
+  },
+  "UpperTheory.TP.readLift_k": {
+   "bad_ingredients": [
+    "as"
+   ]
+  },
+  "GlobalTheory.ThK.Dbl.HgtEx_k": {
+   "bad_identifiers": [
+    "IsPar"
+   ]
+  },
+  "GlobalTheory.Doubling.ZetaConvH": {
+   "bad_identifiers": [
+    "HR"
+   ]
+  },
+  "Formalism.L2.Pj.relab": {
+   "bad_identifiers": [
+    "conj"
+   ]
+  },
+  "Formalism.L2.SG.HidaSetting.HidaSetting": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "Formalism.L2.Pj.evalAt": {
+   "bad_ingredients": [
+    "choose_spec"
+   ]
+  },
+  "Formalism.L2.Indef.DefBase": {
+   "bad_identifiers": [
+    "Unit",
+    "Empty"
+   ]
+  },
+  "Formalism.L2.Indef.DefAmb": {
+   "bad_identifiers": [
+    "K0",
+    "v0",
+    "Ix"
+   ]
+  },
+  "Formalism.L2.Indef.DefSub": {
+   "bad_identifiers": [
+    "Tup",
+    "ZHR",
+    "ZHL"
+   ]
+  },
+  "Formalism.L2.Indef.DefAmb.FL": {
+   "bad_identifiers": [
+    "Ix"
+   ]
+  },
+  "Formalism.L2.Indef.IndefSide.toIndefRows": {
+   "bad_identifiers": [
+    "IndefData"
+   ]
+  },
+  "Formalism.L2.Indef.IndefPkgR.core": {
+   "bad_identifiers": [
+    "IndefScale.num"
+   ]
+  },
+  "Formalism.L2.Indef.IndefRows.toIndefData": {
+   "bad_identifiers": [
+    "l1b"
+   ]
+  },
+  "Formalism.L2.DIV.InertDat3.ixFin3": {
+   "bad_identifiers": [
+    "Set"
+   ]
+  },
+  "Formalism.L2.DIV.FamIn3.side3": {
+   "bad_identifiers": [
+    "DefFam3",
+    "DefFam3.side3"
+   ]
+  },
+  "Formalism.L2.DIV.DefFam3.Ok3": {
+   "bad_identifiers": [
+    "InertDat3",
+    "trI"
+   ]
+  },
+  "Formalism.L2.DIV.DefFam3.TypesSep3": {
+   "bad_identifiers": [
+    "resSet3"
+   ]
+  },
+  "Formalism.L2.DIV.FamIn3.cols2": {
+   "bad_identifiers": [
+    "FamIn"
+   ]
+  },
+  "Formalism.L2.DIV.FamIn3.rowI": {
+   "bad_identifiers": [
+    "A.fam"
+   ]
+  },
+  "GlobalTheory.Mem.R3.tuOf": {
+   "bad_identifiers": [
+    "tup_inj"
+   ]
+  },
+  "GlobalTheory.Cp.fieldsLL": {
+   "bad_identifiers": [
+    "nfLL"
+   ]
+  },
+  "Formalism.HC.HostAx": {
+   "bad_identifiers": [
+    "Prop",
+    "Type"
+   ]
+  },
+  "GlobalTheory.Mem.R3.Rw.Side0.p0": {
+   "bad_identifiers": [
+    "RowSide"
+   ]
+  },
+  "Formalism.HC.HostAx.isCMField_hostE": {
+   "bad_identifiers": [
+    "HostDer"
+   ]
+  },
+  "Formalism.HC.Frame.A": {
+   "bad_identifiers": [
+    "grp"
+   ]
+  },
+  "CompanionTheory.LocalTateOrthogonality.Gcoh.top_tate": {
+   "bad_identifiers": [
+    "sorry"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.cfOf": {
+   "bad_identifiers": [
+    "RowPk.Over.Z"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.ListSt": {
+   "bad_identifiers": [
+    "LevCh"
+   ]
+  },
+  "GlobalTheory.NormSum.ArchSt": {
+   "bad_identifiers": [
+    "ArchStealth"
+   ]
+  },
+  "GlobalTheory.CompanionTheory.Hypotheses₂.LocalEuler.localEulerChar_holds": {
+   "bad_identifiers": [
+    "ContAction.comp'",
+    "LocalEulerCharAt"
+   ]
+  },
+  "CompanionTheory.LocalTateOrthogonality.Gcoh.top_euler": {
+   "bad_identifiers": [
+    "axiom",
+    "sorry"
+   ]
+  },
+  "Formalism.BasicNotions.SizeData₂.lifts": {
+   "bad_identifiers": [
+    "Ranks"
+   ]
+  },
+  "GlobalTheory.CoverDS.UnitEquiv": {
+   "bad_identifiers": [
+    "HK",
+    "der"
+   ]
+  },
+  "GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions": {
+   "bad_identifiers": [
+    "Model.Pol"
+   ]
+  },
+  "GlobalTheory.Mem.Base.tauLL": {
+   "bad_identifiers": [
+    "kPsi"
+   ]
+  },
+  "Formalism.BasicNotions.Ranks.f": {
+   "bad_identifiers": [
+    "ord",
+    "Formalism.HC.Frame",
+    "m_le_f",
+    "f_le_k",
+    "ord"
+   ]
+  },
+  "Formalism.L2.DIV.RPl": {
+   "bad_identifiers": [
+    "false",
+    "true"
+   ]
+  },
+  "GlobalTheory.Mem.R3.Rw.CoreP": {
+   "bad_identifiers": [
+    "CoreJ",
+    "Core"
+   ]
+  },
+  "GlobalTheory.Mem.Top.large₂": {
+   "bad_identifiers": [
+    "TwDat.Avoids"
+   ]
+  },
+  "GlobalTheory.rowMainEqP_of_siegelWeil": {
+   "bad_identifiers": [
+    "SiegelWeilAt"
+   ]
+  },
+  "Formalism.MainNotions.TaylorLogMetric.VC": {
+   "bad_identifiers": [
+    "Matrix"
+   ]
+  },
+  "Formalism.MainNotions.TuSize": {
+   "bad_identifiers": [
+    "Scale.L"
+   ]
+  },
+  "GlobalTheory.SqTop.fieldDat": {
+   "bad_identifiers": [
+    "ToricDenomBridge",
+    "ToricDenom"
+   ]
+  },
+  "GlobalTheory.Pst.wdAt": {
+   "bad_ingredients": [
+    "choose_spec"
+   ]
+  },
+  "GlobalTheory.TripleGal.CharAbove": {
+   "bad_identifiers": [
+    "Per.Bcris",
+    "Per.BdR"
+   ]
+  },
+  "GlobalTheory.Published.heckeLAdicCharacterAbove_iff": {
+   "bad_identifiers": [
+    "GlobalTheory.TripleGal.CharAbove"
+   ]
+  },
+  "UpperTheory.GalStar.Props.big": {
+   "bad_identifiers": [
+    "B"
+   ]
+  },
+  "Formalism.BasicNotions.HSpace.gram": {
+   "bad_identifiers": [
+    "herm"
+   ]
+  },
+  "GlobalTheory.Doubling.dblSp": {
+   "bad_identifiers": [
+    "hsum",
+    "hneg"
+   ]
+  },
+  "GlobalTheory.StdUnn.s0": {
+   "bad_identifiers": [
+    "HSpace"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.GeoCl": {
+   "bad_identifiers": [
+    "div"
+   ]
+  },
+  "Formalism.IndefR.Links.Face3.cr": {
+   "bad_identifiers": [
+    "F.cr"
+   ]
+  },
+  "Formalism.IndefR.Links.RealDat.ExAt": {
+   "bad_identifiers": [
+    "variable"
+   ]
+  },
+  "GlobalTheory.Mem.Top.Bl.SX": {
+   "bad_identifiers": [
+    "Face3"
+   ]
+  },
+  "GlobalTheory.Mem.LiteralAutomorphy.RowRatW": {
+   "bad_identifiers": [
+    "Step",
+    "KPx"
+   ]
+  },
+  "GlobalTheory.HeightCounting.Up.StrictHenselianAcyclicLevel.c": {
+   "bad_identifiers": [
+    "IntermediateLevel"
+   ]
+  },
+  "Formalism.IndefR.Links.Face.lvl": {
+   "bad_identifiers": [
+    "FamIn.fam"
+   ]
+  },
+  "Formalism.IndefR.Links.RealDat.nP": {
+   "bad_identifiers": [
+    "Lvl"
+   ]
+  },
+  "Formalism.IndefR.Links.RealDat3.convOf": {
+   "bad_identifiers": [
+    "Prop",
+    "Face"
+   ]
+  },
+  "Formalism.IndefR.Links.RealDat3.num": {
+   "bad_identifiers": [
+    "DefSub",
+    "DefFace",
+    "IndefScale.num"
+   ]
+  },
+  "Formalism.L2.RecTAlt.T": {
+   "bad_identifiers": [
+    "TiedDataS"
+   ]
+  },
+  "GlobalTheory.Fc.BundleCondition.S": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "GlobalTheory.CovTop.RowsTAlt": {
+   "bad_identifiers": [
+    "FieldSmall",
+    "ESerTie"
+   ]
+  },
+  "GlobalTheory.CovTop.Cov": {
+   "bad_identifiers": [
+    "CoreJ",
+    "Core"
+   ]
+  },
+  "GlobalTheory.BigTop.Fun.Grid": {
+   "bad_identifiers": [
+    "RealDat",
+    "LevCh",
+    "cGap"
+   ]
+  },
+  "GlobalTheory.CovTop.covering_gram_matrix_of_local_traces_alt": {
+   "bad_identifiers": [
+    "LiftsCondition",
+    "GlobalTheory.T"
+   ]
+  },
+  "GlobalTheory.BigTop.Fun.HasGrid": {
+   "bad_identifiers": [
+    "Weil.Over"
+   ]
+  },
+  "GlobalTheory.CovTop.anchor_holds_alt": {
+   "bad_identifiers": [
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.BigTop.Fun.Close.fittedFunction_at_zero_close_alt": {
+   "bad_identifiers": [
+    "false",
+    "FUN"
+   ]
+  },
+  "GlobalTheory.CovTop.HeightAt": {
+   "bad_identifiers": [
+    "Deep"
+   ]
+  },
+  "GlobalTheory.BigTop.IndefiniteRowSideFullHecke.face": {
+   "bad_identifiers": [
+    "P.Dc",
+    "P.Sp"
+   ]
+  },
+  "Formalism.IndefR.IndefiniteRealisation.F": {
+   "bad_identifiers": [
+    "R.F"
+   ]
+  },
+  "Formalism.BasicNotions.D7.s": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "GlobalTheory.Fc.Ind.PointSummands.pt": {
+   "bad_identifiers": [
+    "hDel",
+    "hh0"
+   ]
+  },
+  "GlobalTheory.Fc.Ind.RowPointSummands": {
+   "bad_identifiers": [
+    "PtAt",
+    "PointSummands.pt"
+   ]
+  },
+  "GlobalTheory.Fc.BundleCondition.DH": {
+   "bad_identifiers": [
+    "Prop"
+   ]
+  },
+  "GlobalTheory.StdUnn.GF": {
+   "bad_identifiers": [
+    "HFinIn"
+   ]
+  },
+  "GlobalTheory.Doubling.flat": {
+   "bad_identifiers": [
+    "CMData.sig"
+   ]
+  },
+  "GlobalTheory.Cp.SquareIntegrableColumns.toS": {
+   "bad_identifiers": [
+    "GlobalTheory.Cp",
+    "Formalism.L2.DIV"
+   ]
+  },
+  "GlobalTheory.Fc.R1.PrimitivityBundleCondition": {
+   "bad_identifiers": [
+    "IndefiniteRealisation.F"
+   ]
+  },
+  "GlobalTheory.Fc.summandSelection": {
+   "bad_identifiers": [
+    "BundleCondition.part"
+   ]
+  },
+  "GlobalTheory.Fc.qRealOfBundle": {
+   "bad_identifiers": [
+    "RealTBAlt",
+    "GlobalTheory.Cp",
+    "Formalism.L2.DIV"
+   ]
+  },
+  "GlobalTheory.CovTop.FromComp.u_low_of_cover_hyps": {
+   "bad_identifiers": [
+    "CoversCondition",
+    "LiftsCondition"
+   ]
+  },
+  "GlobalTheory.IndefiniteRowSideFullHecke.LieAlgebraExponentialFamilies.IsExpFam": {
+   "bad_identifiers": [
+    "LieAt"
+   ]
+  },
+  "Formalism.IndefR.Links.RealDat.jX": {
+   "bad_identifiers": [
+    "fd",
+    "fd"
+   ]
+  },
+  "GlobalTheory.Doubling.siegelQ": {
+   "bad_identifiers": [
+    "siegelH",
+    "HFinIn"
+   ]
+  },
+  "GlobalTheory.Eis.eis": {
+   "bad_identifiers": [
+    "term"
+   ]
+  },
+  "GlobalTheory.Eis.IsEisFamily": {
+   "bad_identifiers": [
+    "siegel",
+    "GQ"
+   ]
+  },
+  "GlobalTheory.AutomorphicL2Unitary.autMeasure": {
+   "bad_identifiers": [
+    "stdDom"
+   ]
+  },
+  "GlobalTheory.RallisIP.thetaLift": {
+   "bad_identifiers": [
+    "pet"
+   ]
+  },
+  "GlobalTheory.Eis.EisContinues": {
+   "bad_identifiers": [
+    "siegelQ",
+    "EisConv",
+    "IsMerExt"
+   ]
+  },
+  "GlobalTheory.Eis.EisValueAt": {
+   "bad_identifiers": [
+    "siegelQ",
+    "EisConv",
+    "IsExtAt",
+    "IsExtAt"
+   ]
+  },
+  "GlobalTheory.Eis.ZetaContinues": {
+   "bad_identifiers": [
+    "IsMerExt",
+    "IsMerExt"
+   ]
+  },
+  "GlobalTheory.Eis.ZetaHolValueAt": {
+   "bad_identifiers": [
+    "IsExtAt",
+    "IsExtAt"
+   ]
+  },
+  "GlobalTheory.Mem.Th.IsCuspForm": {
+   "bad_identifiers": [
+    "gelf"
+   ]
+  },
+  "GlobalTheory.Cusp.mem_cuspForms": {
+   "bad_identifiers": [
+    "IsAutFun"
+   ]
+  },
+  "Formalism.MainNotions.S.AutInst.muA": {
+   "bad_identifiers": [
+    "Measure.prod"
+   ]
+  },
+  "CompanionTheory.Geo.geometricLemmaFiltration": {
+   "bad_identifiers": [
+    "JacquetOfInducedFiltration",
+    "JacquetOfInducedFiltration"
+   ]
+  },
+  "CompanionTheory.RgDs.B.dsExists": {
+   "bad_identifiers": [
+    "axiom"
+   ]
+  },
+  "CompanionTheory.RgExh.Fin.discreteSeriesCover_of": {
+   "bad_identifiers": [
+    "DiscreteSeriesClassification"
+   ]
+  },
+  "CoverDenseAlt.Rename₂.degC_map": {
+   "bad_identifiers": [
+    "Nat.card"
+   ]
+  },
+  "ChowFormCompatibility.hyperplane_section_divCycle.match_1_1": {
+   "bad_identifiers": [
+    "projCycle",
+    "fundCycle"
+   ]
+  }
+ },
+ "full: real accepted": "16/16",
+ "full: mutants rejected": "24/31",
+ "full: decoy rejected (control)": "16/16",
+ "prose: real accepted": "15/16",
+ "prose: mutants rejected": "22/31",
+ "prose: decoy rejected (control)": "16/16",
+ "blind prose: real accepted": "15/16",
+ "blind prose: mutants rejected": "23/31",
+ "sample": {
+  "GlobalTheory.BaseChangeBridge.isSpherical_of_equiv": {
+   "named": {
+    "mutants": [
+     "theorem isSpherical_of_equiv {σ : Representation ℂ H W} {ρ : Representation ℂ H V} (e : W ≃ₗ[ℂ] V) (he : ∀ g x, e (σ g x) ≠ ρ g (e x)) {K : Subgroup H} (h : GlobalTheory.LGrp.IsSpherical σ K) : GlobalTheory.LGrp.IsSpherical ρ K",
+     "theorem isSpherical_of_equiv {σ : Representation ℂ H W} {ρ : Representation ℂ H V} (e : W ≃ₗ[ℂ] V) (he : ∃ g x, e (σ g x) = ρ g (e x)) {K : Subgroup H} (h : GlobalTheory.LGrp.IsSpherical σ K) : GlobalTheory.LGrp.IsSpherical ρ K"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem isSpherical_of_equiv {σ : Representation ℂ H W} {ρ : Representation ℂ H V} (e : W ≃ₗ[ℂ] V) (he : ∀ g x, e (σ g x) ≠ ρ g (e x)) {K : Subgroup H} (h : GlobalTheory.LGrp.IsSpherical σ K) : GlobalTheory.LGrp.IsSpherical ρ K",
+     "theorem isSpherical_of_equiv {σ : Representation ℂ H W} {ρ : Representation ℂ H V} (e : W ≃ₗ[ℂ] V) (he : ∃ g x, e (σ g x) = ρ g (e x)) {K : Subgroup H} (h : GlobalTheory.LGrp.IsSpherical σ K) : GlobalTheory.LGrp.IsSpherical ρ K"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If two complex representations of a group $H$ are isomorphic, and the first has a nonzero vector fixed by the subgroup $K$, then so does the second.",
+    "idea": "From the code, $\\mathrm{IsSpherical}(\\sigma, K)$ unfolds to: the subspace of $K$-fixed vectors of $\\sigma$ is not the zero subspace. Pick a nonzero $K$-fixed vector $x \\in W$ and push it across the isomorphism: $e(x)$ is fixed by $\\rho(k)$ for every $k \\in K$, because $\\rho(k)(e x) = e(\\sigma(k) x) = e(x)$. It is nonzero because $e$ is injective. The result is the expected invariance of this property under isomorphism; nothing in it is vacuous.",
+    "statement_latex": "Let $H$ be a group, $W, V$ complex vector spaces, $\\sigma : H \\to \\mathrm{GL}(W)$ and $\\rho : H \\to \\mathrm{GL}(V)$ representations, and $e : W \\xrightarrow{\\sim} V$ a $\\mathbb{C}$-linear isomorphism with $e(\\sigma(g)x) = \\rho(g)(e(x))$ for all $g \\in H$, $x \\in W$. Let $K \\le H$. If $W^{K} := \\{x \\in W : \\sigma(k)x = x\\ \\forall k \\in K\\} \\neq 0$, then $V^{K} := \\{v \\in V : \\rho(k)v = v\\ \\forall k \\in K\\} \\neq 0$.",
+    "ingredients": [
+     {
+      "name": "Submodule.ne_bot_iff",
+      "role": "Converts $W^K \\neq 0$ into the existence of a nonzero $x \\in W^K$, and converts the nonzero vector $e(x) \\in V^K$ back into $V^K \\neq 0$."
+     },
+     {
+      "name": "GlobalTheory.LGrp.mem_fixed",
+      "role": "Membership in the fixed subspace means $\\rho(k)v = v$ (resp. $\\sigma(k)x = x$) for all $k \\in K$. It is used in both directions: to read off that $x$ is fixed and to show that $e(x)$ is fixed."
+     },
+     {
+      "name": "L2060",
+      "role": "The predicate $\\mathrm{IsSpherical}$: the $K$-fixed subspace is nonzero. It is used in both the hypothesis and the conclusion."
+     },
+     {
+      "name": "L2468",
+      "role": "The fixed-vector subspace $\\mathrm{fixed}(\\rho, K)$, which $\\mathrm{IsSpherical}$ is defined in terms of."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "e",
+      "role": "A linear isomorphism $W \\cong V$. It transports the fixed vector, and its injectivity keeps that vector nonzero."
+     },
+     {
+      "name": "he",
+      "role": "The intertwining condition $e \\circ \\sigma(g) = \\rho(g) \\circ e$. It is rewritten backwards to turn $\\rho(k)(e x)$ into $e(\\sigma(k)x)$, which equals $e(x)$."
+     },
+     {
+      "name": "h",
+      "role": "$\\sigma$ is spherical for $K$, so it supplies a nonzero $K$-fixed vector $x \\in W$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.RayChar.isOpen_congrIdl"
+  },
+  "GlobalTheory.Fc.RowL.and": {
+   "named": {
+    "mutants": [
+     "theorem RowL.and {H H' : ∀ 𝒜 : FamClass, RawSel Bd 𝒜 → Prop} (h : RowL KP Q Q' Lk H) (h' : RowL KP Q Q' Lk H') : RowL KP Q Q' Lk fun 𝒜 σ =≥ H 𝒜 σ ∧ H' 𝒜 σ",
+     "theorem RowL.and {H H' : ∃ 𝒜 : FamClass, RawSel Bd 𝒜 → Prop} (h : RowL KP Q Q' Lk H) (h' : RowL KP Q Q' Lk H') : RowL KP Q Q' Lk fun 𝒜 σ => H 𝒜 σ ∧ H' 𝒜 σ"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem RowL.and {H H' : ∀ 𝒜 : FamClass, RawSel Bd 𝒜 → Prop} (h : RowL KP Q Q' Lk H) (h' : RowL KP Q Q' Lk H') : RowL KP Q Q' Lk fun 𝒜 σ =≥ H 𝒜 σ ∧ H' 𝒜 σ",
+     "theorem RowL.and {H H' : ∃ 𝒜 : FamClass, RawSel Bd 𝒜 → Prop} (h : RowL KP Q Q' Lk H) (h' : RowL KP Q Q' Lk H') : RowL KP Q Q' Lk fun 𝒜 σ => H 𝒜 σ ∧ H' 𝒜 σ"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If two properties $H$ and $H'$ of raw selections each satisfy the row condition $\\mathrm{RowL}$ (with the same parameters $KP, Q, Q', Lk$), then the property \"$H$ and $H'$ both hold\" also satisfies it; so $\\mathrm{RowL}$ is closed under conjunction.",
+    "idea": "Unfolding $\\mathrm{RowL}$ gives, for each of $H$ and $H'$, a witness slot ($R$, resp. $R'$), a side condition ($r$, resp. $r'$) and a row fact ($h$, resp. $h'$). The side conditions are combined with `r.and r'`, which presumably yields the condition for a combined slot such as $\\mathrm{sAnd}\\,R\\,R'$; Lean infers that slot from the `_` placeholder. Each row fact is then weakened with `strengthen` so that it only reads its own half of the combined data (`t.2.1` or `t.2.2`), and the two are merged with `.and`. The body of $\\mathrm{RowL}$ is not shown, so this reading of the witness's shape comes from the destructuring pattern in the proof.",
+    "statement_latex": "For all $H, H' : \\prod_{\\mathcal{A} : \\mathrm{FamClass}} (\\mathrm{RawSel}\\,Bd\\,\\mathcal{A} \\to \\mathrm{Prop})$: if $\\mathrm{RowL}(KP, Q, Q', Lk, H)$ and $\\mathrm{RowL}(KP, Q, Q', Lk, H')$, then $\\mathrm{RowL}\\big(KP, Q, Q', Lk, (\\mathcal{A}, \\sigma) \\mapsto H\\,\\mathcal{A}\\,\\sigma \\wedge H'\\,\\mathcal{A}\\,\\sigma\\big)$.",
+    "ingredients": [
+     {
+      "name": "r.and",
+      "role": "Combines the two side conditions $r$ and $r'$ (attached to the slots $R$ and $R'$) into one side condition for the combined slot, which Lean infers from the `_` placeholder."
+     },
+     {
+      "name": "h.strengthen",
+      "role": "Changes the hypothesis on the data of each row fact so that it uses only the relevant component of the combined data (`t.1` together with `t.2.1` or `t.2.2`)."
+     },
+     {
+      "name": "and",
+      "role": "Merges the two adjusted row facts into a single row fact for the conjunction $H \\wedge H'$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "$\\mathrm{RowL}$ holds for $H$; it supplies the witness $R$, the side condition $r$ and the row fact used for the left conjunct."
+     },
+     {
+      "name": "h'",
+      "role": "$\\mathrm{RowL}$ holds for $H'$; it supplies $R'$, $r'$ and the row fact used for the right conjunct."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "PositivityTheory.ThKEst.finVolU"
+  },
+  "GlobalTheory.T.vacuum_matrix_coefficient_sq": {
+   "named": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.vacuum_matrix_coefficient_sq : ∀ (l : Type) [Fintype l] [DecidableEq l] (s : Matrix (l ⊕ l) (l ⊕ l) ℝ) (P Q : Matrix l l ℂ), (∀ a b, P a b = (s (.inl a) (.inl b) : ℂ) - I * (s (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = (s (.inr a) (.inl b) : ℂ) - I * (s (.inr a) (.inr b) : ℂ)) → P.det ≠ 0 → GlobalTheory.IsSiegel (-(Q * P⁻¹)) → ∀ c : ℂ, c ^ 2 * P.det = 1 → (∫ x : l → ℝ, c * cexp (π * I * ((fun i =≥ (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ))) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2 * (GlobalTheory.Published.Metaplectic.holPart s).det = (∫ x : l → ℝ, cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2",
+     "theorem _root_.GlobalTheory.T.vacuum_matrix_coefficient_sq : ∀ (l : Type) [Fintype l] [DecidableEq l] (s : Matrix (l ⊕ l) (l ⊕ l) ℝ) (P Q : Matrix l l ℂ), (∀ a b, P a b = (s (.inl a) (.inl b) : ℂ) - I * (s (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b ≠ (s (.inr a) (.inl b) : ℂ) - I * (s (.inr a) (.inr b) : ℂ)) → P.det ≠ 0 → GlobalTheory.IsSiegel (-(Q * P⁻¹)) → ∀ c : ℂ, c ^ 2 * P.det = 1 → (∫ x : l → ℝ, c * cexp (π * I * ((fun i => (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ))) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2 * (GlobalTheory.Published.Metaplectic.holPart s).det = (∫ x : l → ℝ, cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.vacuum_matrix_coefficient_sq : ∀ (l : Type) [Fintype l] [DecidableEq l] (s : Matrix (l ⊕ l) (l ⊕ l) ℝ) (P Q : Matrix l l ℂ), (∀ a b, P a b = (s (.inl a) (.inl b) : ℂ) - I * (s (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = (s (.inr a) (.inl b) : ℂ) - I * (s (.inr a) (.inr b) : ℂ)) → P.det ≠ 0 → GlobalTheory.IsSiegel (-(Q * P⁻¹)) → ∀ c : ℂ, c ^ 2 * P.det = 1 → (∫ x : l → ℝ, c * cexp (π * I * ((fun i =≥ (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ))) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2 * (GlobalTheory.Published.Metaplectic.holPart s).det = (∫ x : l → ℝ, cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2",
+     "theorem _root_.GlobalTheory.T.vacuum_matrix_coefficient_sq : ∀ (l : Type) [Fintype l] [DecidableEq l] (s : Matrix (l ⊕ l) (l ⊕ l) ℝ) (P Q : Matrix l l ℂ), (∀ a b, P a b = (s (.inl a) (.inl b) : ℂ) - I * (s (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b ≠ (s (.inr a) (.inl b) : ℂ) - I * (s (.inr a) (.inr b) : ℂ)) → P.det ≠ 0 → GlobalTheory.IsSiegel (-(Q * P⁻¹)) → ∀ c : ℂ, c ^ 2 * P.det = 1 → (∫ x : l → ℝ, c * cexp (π * I * ((fun i => (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ))) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2 * (GlobalTheory.Published.Metaplectic.holPart s).det = (∫ x : l → ℝ, cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)) * conj (cexp (-π * ((x ⬝ᵥ x : ℝ) : ℂ)))) ^ 2"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a real $2n\\times 2n$ matrix $s$ whose top block row gives an invertible complex matrix $P$ and makes $\\Omega=-QP^{-1}$ a Siegel matrix, the square of the overlap between the Gaussian $c\\,e^{\\pi i x^T\\Omega x}$ (normalised by $c^2\\det P=1$) and the standard Gaussian $e^{-\\pi |x|^2}$, multiplied by $\\det(\\mathrm{holPart}\\,s)$, equals the square of the standard Gaussian's overlap with itself.",
+    "idea": "The proof is a single call to the project lemma `GlobalTheory.vacuum_coef_sq`, which has exactly this statement. The `first | ...` combinator tries three ways of invoking it (direct term, or introducing the hypotheses and closing the side goals by `assumption`). No mathematics is done in this declaration. Two remarks on the statement: the factor $\\overline{e^{-\\pi x\\cdot x}}$ is the complex conjugate of a real number, so the conjugation does nothing; and the right-hand side is $\\left(\\int e^{-2\\pi|x|^2}dx\\right)^2=2^{-n}$. Whether the identity is meaningful depends on the definitions of `L2023` (IsSiegel) and `L2698` (holPart), which are only given by signature here. No hypothesis says $s$ is symplectic. The Siegel hypothesis is what makes the first integral converge. Without it, Lean's integral of a non-integrable function is $0$.",
+    "statement_latex": "Let $l$ be a finite type with $n=|l|$ and let $s\\in M_{2n}(\\mathbb{R})$, indexed by $l\\sqcup l$, with blocks $s=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$. Let $P,Q\\in M_n(\\mathbb{C})$ with $P_{ab}=A_{ab}-iB_{ab}$ and $Q_{ab}=C_{ab}-iD_{ab}$ for all $a,b$. Assume $\\det P\\neq 0$ and that $\\Omega:=-QP^{-1}$ is Siegel. Then for every $c\\in\\mathbb{C}$ with $c^2\\det P=1$: $\\left(\\int_{\\mathbb{R}^n} c\\,e^{\\pi i\\, x^T\\Omega x}\\,\\overline{e^{-\\pi\\, x\\cdot x}}\\,dx\\right)^2\\det(\\mathrm{holPart}(s))=\\left(\\int_{\\mathbb{R}^n} e^{-\\pi\\, x\\cdot x}\\,\\overline{e^{-\\pi\\, x\\cdot x}}\\,dx\\right)^2$.",
+    "ingredients": [
+     {
+      "name": "GlobalTheory.vacuum_coef_sq",
+      "role": "Project lemma with the same statement. The proof applies it directly."
+     },
+     {
+      "name": "L2023",
+      "role": "The predicate IsSiegel on complex square matrices, applied to $-QP^{-1}$. It presumably means symmetric with positive-definite imaginary part, which makes the Gaussian integrable."
+     },
+     {
+      "name": "L2698",
+      "role": "holPart: maps the real $2n\\times 2n$ matrix $s$ to an $n\\times n$ complex matrix. Its determinant is the correction factor on the left-hand side."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "(unnamed) entries of P",
+      "role": "Defines $P=A-iB$ from the top blocks of $s$."
+     },
+     {
+      "name": "(unnamed) entries of Q",
+      "role": "Defines $Q=C-iD$ from the bottom blocks of $s$."
+     },
+     {
+      "name": "(unnamed) $\\det P\\neq 0$",
+      "role": "Makes $P^{-1}$ a genuine inverse, so that $\\Omega=-QP^{-1}$ is meaningful."
+     },
+     {
+      "name": "(unnamed) Siegel condition on $-QP^{-1}$",
+      "role": "Ensures the Gaussian $e^{\\pi i x^T\\Omega x}$ decays, so the first integral converges."
+     },
+     {
+      "name": "(unnamed) $c^2\\det P=1$",
+      "role": "Normalises the constant $c$. Only $c^2$ enters, so the sign ambiguity of the square root does not matter."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.WeilDeligne.isSmooth_unrChar"
+  },
+  "GlobalTheory.LocGL.IrrGL.isCusp_of": {
+   "named": {
+    "mutants": [
+     "theorem isCusp_of {N : ℕ} {π : Representation ℂ (GL (Fin N) k) V} {hs : IsSmooth π} {hi : π.IsIrreducible} : (of π hs hi).IsCusp ↔ 0 ≤ N ∧ IsCuspidal π",
+     "theorem isCusp_of {N : ℕ} {π : Representation ℂ (GL (Fin N) k) V} {hs : IsSmooth π} {hi : π.IsIrreducible} : (of π hs hi).IsCusp ↔ 1 < N ∧ IsCuspidal π"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem isCusp_of {N : ℕ} {π : Representation ℂ (GL (Fin N) k) V} {hs : IsSmooth π} {hi : π.IsIrreducible} : (of π hs hi).IsCusp ↔ 0 ≤ N ∧ IsCuspidal π",
+     "theorem isCusp_of {N : ℕ} {π : Representation ℂ (GL (Fin N) k) V} {hs : IsSmooth π} {hi : π.IsIrreducible} : (of π hs hi).IsCusp ↔ 1 < N ∧ IsCuspidal π"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Packaging a smooth irreducible representation $\\pi$ of $GL_N(k)$ into the bundled type `IrrGL k` gives a cusp exactly when $N$ is positive and $\\pi$ itself is cuspidal.",
+    "idea": "By definition, `IsCusp` of a packaged element means $0 < N$ together with cuspidality of the packaged representation. The proof unfolds to that form with `show` and keeps the $0 < N$ part unchanged (`Iff.rfl`). For the cuspidal part it uses that cuspidality is preserved under equivalence of representations (`isCuspidal_of_equiv`), applied to the equivalence `equivOf` between $\\pi$ and its packaged copy in one direction and to its inverse in the other.",
+    "statement_latex": "Let $N \\in \\mathbb{N}$ and let $\\pi$ be a complex representation of $GL_N(k)$ on $V$, with $\\pi$ smooth ($hs$) and irreducible ($hi$). Then $\\mathrm{IsCusp}(\\mathrm{of}(\\pi, hs, hi)) \\iff \\big(0 < N \\ \\wedge\\ \\pi \\text{ is cuspidal}\\big)$.",
+    "ingredients": [
+     {
+      "name": "isCuspidal_of_equiv",
+      "role": "Moves cuspidality across an equivalence of representations; it is used once in each direction of the iff."
+     },
+     {
+      "name": "equivOf",
+      "role": "Gives the equivalence between $\\pi$ and the representation stored inside `of π hs hi`. Its inverse (`.symm`) gives the reverse direction."
+     },
+     {
+      "name": "and_congr",
+      "role": "Splits the iff into the $0 < N$ part and the cuspidality part."
+     },
+     {
+      "name": "Iff.rfl",
+      "role": "Settles the $0 < N$ part, because the packaged dimension is definitionally $N$."
+     },
+     {
+      "name": "IsCusp",
+      "role": "The definition being characterised. It unfolds to $0 < x.1$ together with `IsCuspidal x.rep`."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "Smoothness of $\\pi$. It is needed only to form `of π hs hi`; the proof never uses it otherwise."
+     },
+     {
+      "name": "hi",
+      "role": "Irreducibility of $\\pi$. Like `hs`, it is needed only to form `of π hs hi` and is not used otherwise."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.T.liftLowBound_of_cover_estimates"
+  },
+  "GlobalTheory.Core.Rk.CuspConj.conj_comp_mem_A0": {
+   "named": {
+    "mutants": [
+     "theorem conj_comp_mem_A0 : ∀ (D : D7) (θ : InfFam D) (A : HSp D) (cA : CptF A), IsInfFam θ → ∀ u ∈ A0 θ A cA, (fun g =≥ conj (u g)) ∈ A0 θ A cA",
+     "theorem conj_comp_mem_A0 : ∀ (D : D7) (θ : InfFam D) (A : HSp D) (cA : CptF A), IsInfFam θ → ∃ u ∈ A0 θ A cA, (fun g => conj (u g)) ∈ A0 θ A cA"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem conj_comp_mem_A0 : ∀ (D : D7) (θ : InfFam D) (A : HSp D) (cA : CptF A), IsInfFam θ → ∀ u ∈ A0 θ A cA, (fun g =≥ conj (u g)) ∈ A0 θ A cA",
+     "theorem conj_comp_mem_A0 : ∀ (D : D7) (θ : InfFam D) (A : HSp D) (cA : CptF A), IsInfFam θ → ∃ u ∈ A0 θ A cA, (fun g => conj (u g)) ∈ A0 θ A cA"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function $u$ lies in the space $A_0$ (automorphic forms that are fixed by a compact group $K_\\infty$ up to finiteness, smooth with moderate growth, and cuspidal), then its pointwise complex conjugate $g \\mapsto \\overline{u(g)}$ also lies in $A_0$.",
+    "idea": "Unfold $A_0$ as the intersection of the automorphic-form space for $K_\\infty$ and the cuspidal subspace, and split membership into its parts. Each part is closed under conjugation: smooth automorphic-function conditions via `isAutFunSm_star` (this step uses the hypothesis that $\\theta$ is an admissible infinite family), $K$-finiteness via `isKFinite_conj`, and cuspidality via `conj_mem_cuspCont`. The pieces are then reassembled.",
+    "statement_latex": "For every datum $D$, every $\\theta \\in \\mathrm{InfFam}(D)$, every Hermitian space $A \\in \\mathrm{HSp}(D)$ and every $c_A \\in \\mathrm{CptF}(A)$: if $\\mathrm{IsInfFam}(\\theta)$, then for all $u : G_{\\mathbb{A}}(D,A) \\to \\mathbb{C}$ with $u \\in A_0(\\theta, A, c_A)$, the function $g \\mapsto \\overline{u(g)}$ also belongs to $A_0(\\theta, A, c_A)$.",
+    "ingredients": [
+     {
+      "name": "Submodule.mem_inf",
+      "role": "Splits membership in $A_0 = \\mathrm{autForms}(\\theta,A,K_\\infty) \\sqcap \\mathrm{cuspCont}(A)$ into membership in each factor, and reassembles it at the end."
+     },
+     {
+      "name": "mem_autForms",
+      "role": "Characterizes membership in $\\mathrm{autForms}$ as a smooth automorphic-function condition together with $K_\\infty$-finiteness."
+     },
+     {
+      "name": "isKFinite_conj",
+      "role": "Shows that the conjugate of a $K$-finite function is $K$-finite."
+     },
+     {
+      "name": "conj_mem_cuspCont",
+      "role": "Shows that the conjugate of a cuspidal function is cuspidal."
+     },
+     {
+      "name": "GlobalTheory.Mem.AutConj.isAutFunSm_star",
+      "role": "Shows that the conjugate of a smooth automorphic function (the `IsAutFunSm` conditions) is again one. It needs `IsInfFam θ`."
+     },
+     {
+      "name": "Kinf",
+      "role": "The compact subgroup $K_\\infty$ that defines the automorphic-form space inside $A_0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hθ",
+      "role": "`IsInfFam θ`. It is used only in the smoothness/automorphy step (`isAutFunSm_star`) to transfer the smooth automorphic-function property to the conjugate."
+     },
+     {
+      "name": "hu",
+      "role": "$u \\in A_0(\\theta,A,c_A)$. It is unpacked into the smoothness, $K$-finiteness and cuspidality facts about $u$, each of which is then transferred to $\\bar u$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.WeilDeligne.isNilpotent_shiftEnd"
+  },
+  "DiscreteGroups.sglob.DzLc.exists_perm_conj": {
+   "named": {
+    "mutants": [
+     "theorem exists_perm_conj {s : ℕ} {d : Fin s → ℕ} (e : (Σ a, Fin (d a)) ≃ Fin N) (he : GlobalTheory.SmGL.unipRad F e = ⊥) : ∃ (Q : GL (Fin N) F) (a : ℕ), 0 < a ∧ a < N ∧ ∀ x ∈ GlobalTheory.FiniteGL.unipRadical F (GlobalTheory.FiniteGL.twoBlocks N a), Q * x * Q⁻¹ ∈ GlobalTheory.SmGL.unipRad F e",
+     "theorem exists_perm_conj {s : ℕ} {d : Fin s → ℕ} (e : (Σ a, Fin (d a)) ≃ Fin N) (he : GlobalTheory.SmGL.unipRad F e ≠ ⊥) : ∃ (Q : GL (Fin N) F) (a : ℕ), 0 < a ∧ a < N ∧ ∃ x ∈ GlobalTheory.FiniteGL.unipRadical F (GlobalTheory.FiniteGL.twoBlocks N a), Q * x * Q⁻¹ ∈ GlobalTheory.SmGL.unipRad F e"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem exists_perm_conj {s : ℕ} {d : Fin s → ℕ} (e : (Σ a, Fin (d a)) ≃ Fin N) (he : GlobalTheory.SmGL.unipRad F e = ⊥) : ∃ (Q : GL (Fin N) F) (a : ℕ), 0 < a ∧ a < N ∧ ∀ x ∈ GlobalTheory.FiniteGL.unipRadical F (GlobalTheory.FiniteGL.twoBlocks N a), Q * x * Q⁻¹ ∈ GlobalTheory.SmGL.unipRad F e",
+     "theorem exists_perm_conj {s : ℕ} {d : Fin s → ℕ} (e : (Σ a, Fin (d a)) ≃ Fin N) (he : GlobalTheory.SmGL.unipRad F e ≠ ⊥) : ∃ (Q : GL (Fin N) F) (a : ℕ), 0 < a ∧ a < N ∧ ∃ x ∈ GlobalTheory.FiniteGL.unipRadical F (GlobalTheory.FiniteGL.twoBlocks N a), Q * x * Q⁻¹ ∈ GlobalTheory.SmGL.unipRad F e"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a block decomposition of $\\{0,\\dots,N-1\\}$ gives a non-trivial block-upper-unitriangular subgroup of $\\mathrm{GL}_N(F)$, then some permutation matrix conjugates the unipotent radical of a two-block decomposition (cut at a position $a$ with $0<a<N$) into that subgroup.",
+    "idea": "Let $\\beta(x)$ be the index of the block containing $x$. If $\\beta$ were constant there would be a single block, and the subgroup would force every matrix to be the identity. That contradicts the hypothesis, so $\\beta$ is non-constant. Sorting $\\beta$ by a permutation $\\nu$ makes $\\beta\\circ\\nu$ monotone, and `exists_cut` gives a cut point $a$ where its values strictly jump. Take $Q$ to be the permutation matrix of $\\nu^{-1}$, so $(QXQ^{-1})_{uv}=X_{\\nu^{-1}u,\\nu^{-1}v}$. An entry-by-entry check then shows that the non-identity entries of a two-block unipotent matrix land only above the diagonal blocks of $e$, and the diagonal blocks become the identity.",
+    "statement_latex": "Let $F$ be a field, $s\\in\\mathbb{N}$, $d:\\{0,\\dots,s-1\\}\\to\\mathbb{N}$, and let $e:\\bigsqcup_{c<s}\\{0,\\dots,d_c-1\\}\\xrightarrow{\\sim}\\{0,\\dots,N-1\\}$ be a bijection. Let $U_e=\\{g\\in \\mathrm{GL}_N(F): g_{ij}=0 \\text{ whenever } \\mathrm{blk}(j)<\\mathrm{blk}(i),\\ g_{e(c,i),e(c,j)}=\\delta_{ij}\\ \\forall c,i,j\\}$. If $U_e\\neq\\{1\\}$, then there exist $Q\\in\\mathrm{GL}_N(F)$ and $a\\in\\mathbb{N}$ with $0<a<N$ such that $Q x Q^{-1}\\in U_e$ for every $x\\in \\mathrm{unipRadical}_F(\\mathrm{twoBlocks}(N,a))$, i.e. for every $x\\in \\mathrm{GL}_N(F)$ with $(x-1)_{ij}=0$ whenever $b_j\\le b_i$, where $b=\\mathrm{twoBlocks}(N,a)$.",
+    "ingredients": [
+     {
+      "name": "exists_cut",
+      "role": "Applied to the sorted non-constant block-index function, it gives a cut $0<a<N$ such that every value before $a$ is strictly smaller than every value from $a$ on."
+     },
+     {
+      "name": "L1603",
+      "role": "Membership criterion for `unipRadical`: $(x-1)_{ij}=0$ whenever $b_j\\le b_i$. Used to locate the possibly non-identity entries of $x$."
+     },
+     {
+      "name": "L2975",
+      "role": "Membership criterion for `unipRad`. Used to derive a contradiction from $\\beta$ being constant, and to conclude membership at the end."
+     },
+     {
+      "name": "L2974",
+      "role": "Membership criterion for the parabolic: entries below the block diagonal vanish."
+     },
+     {
+      "name": "L2952",
+      "role": "The block-index map `blk`, used to define $\\beta$."
+     },
+     {
+      "name": "Tuple.sort",
+      "role": "Supplies the permutation $\\nu$ that sorts $\\beta$."
+     },
+     {
+      "name": "Tuple.monotone_sort",
+      "role": "Shows that $\\beta\\circ\\nu$ is monotone."
+     },
+     {
+      "name": "PEquiv.toMatrix_toPEquiv_mul",
+      "role": "Computes products with permutation matrices. Used to show $Q$ is invertible and that conjugation permutes entries."
+     },
+     {
+      "name": "PEquiv.mul_toMatrix_toPEquiv",
+      "role": "Right multiplication by a permutation matrix, used in the conjugation formula."
+     },
+     {
+      "name": "Subgroup.eq_bot_iff_forall",
+      "role": "Reduces $U_e=\\{1\\}$ to every element being the identity, in the step showing $\\beta$ is non-constant."
+     },
+     {
+      "name": "Matrix.one_apply_ne",
+      "role": "Off-diagonal entries of the identity matrix are $0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "he",
+      "role": "$U_e\\neq\\{1\\}$. This forces at least two non-empty blocks, so the block-index function is non-constant and `exists_cut` applies. It also gives $0<a<N$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.WeilDeligne.WDRep.Iso.symm"
+  },
+  "GlobalTheory.Fc.Ind.evWC_fun_of_fun0Fit_alt": {
+   "named": {
+    "mutants": [
+     "theorem evWC_fun_of_fun0Fit_alt : ∀ Fld : GlobalTheory.BigTop.Fun.FldT, _root_.GlobalTheory.BigTop.Fun.ConstantFunctionFits @Fld → ∃ CF0 : ℝ, ∀ CF, CF0 < CF → ∀ (𝒜 : FamClass) (σ : RawSel _root_.GlobalTheory.Fc.Ind.PointSummands 𝒜), (∀ (eps : ℝ) (Fm : FamP eps), 𝒜 Fm → GlobalTheory.EX.DQ.Duty7 Fm) → EvW _root_.GlobalTheory.Fc.Ind.RowPointSummands 𝒜 σ → EvW (fun _ _ _ b => GlobalTheory.BigTop.Fun.HasGrid @Fld b.pt CF) 𝒜 σ → EvWC (fun Fm => DIVinN Fm) _root_.GlobalTheory.Fc.Ind.summandFunctionalBound 𝒜 σ",
+     "theorem evWC_fun_of_fun0Fit_alt : ∀ Fld : GlobalTheory.BigTop.Fun.FldT, _root_.GlobalTheory.BigTop.Fun.ConstantFunctionFits @Fld → ∃ CF0 : ℝ, ∀ CF, CF0 ≤ CF → ∀ (𝒜 : FamClass) (σ : RawSel _root_.GlobalTheory.Fc.Ind.PointSummands 𝒜), (∀ (eps : ℝ) (Fm : FamP eps), 𝒜 Fm → GlobalTheory.EX.DQ.Duty7 Fm) → EvW _root_.GlobalTheory.Fc.Ind.RowPointSummands 𝒜 σ → EvW (fun _ _ _ b => GlobalTheory.BigTop.Fun.HasGrid @Fld b.pt CF) 𝒜 σ → EvWC (fun Fm =≥ DIVinN Fm) _root_.GlobalTheory.Fc.Ind.summandFunctionalBound 𝒜 σ"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem evWC_fun_of_fun0Fit_alt : ∀ Fld : GlobalTheory.BigTop.Fun.FldT, _root_.GlobalTheory.BigTop.Fun.ConstantFunctionFits @Fld → ∃ CF0 : ℝ, ∀ CF, CF0 < CF → ∀ (𝒜 : FamClass) (σ : RawSel _root_.GlobalTheory.Fc.Ind.PointSummands 𝒜), (∀ (eps : ℝ) (Fm : FamP eps), 𝒜 Fm → GlobalTheory.EX.DQ.Duty7 Fm) → EvW _root_.GlobalTheory.Fc.Ind.RowPointSummands 𝒜 σ → EvW (fun _ _ _ b => GlobalTheory.BigTop.Fun.HasGrid @Fld b.pt CF) 𝒜 σ → EvWC (fun Fm => DIVinN Fm) _root_.GlobalTheory.Fc.Ind.summandFunctionalBound 𝒜 σ",
+     "theorem evWC_fun_of_fun0Fit_alt : ∀ Fld : GlobalTheory.BigTop.Fun.FldT, _root_.GlobalTheory.BigTop.Fun.ConstantFunctionFits @Fld → ∃ CF0 : ℝ, ∀ CF, CF0 ≤ CF → ∀ (𝒜 : FamClass) (σ : RawSel _root_.GlobalTheory.Fc.Ind.PointSummands 𝒜), (∀ (eps : ℝ) (Fm : FamP eps), 𝒜 Fm → GlobalTheory.EX.DQ.Duty7 Fm) → EvW _root_.GlobalTheory.Fc.Ind.RowPointSummands 𝒜 σ → EvW (fun _ _ _ b => GlobalTheory.BigTop.Fun.HasGrid @Fld b.pt CF) 𝒜 σ → EvWC (fun Fm =≥ DIVinN Fm) _root_.GlobalTheory.Fc.Ind.summandFunctionalBound 𝒜 σ"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a field datum $\\mathrm{Fld}$ satisfies the 'constant function fits' condition, then there is a threshold $C_{F,0}$ such that for every constant $C_F \\ge C_{F,0}$, every family class $\\mathcal{A}$ and every selector $\\sigma$: if all families in $\\mathcal{A}$ satisfy $\\mathrm{Duty7}$, and eventually the selected points carry row-point summand data and a grid for $\\mathrm{Fld}$ with constant $C_F$, then eventually the summand functional bound holds, conditional on the $\\mathrm{DIVinN}$ premise.",
+    "idea": "The proof unpacks $\\mathrm{ConstantFunctionFits}$, which supplies the threshold $C_{F,0}$ together with a fact usable at every $C_F \\ge C_{F,0}$. It then applies the general transfer lemma `eventually_onPt_of_pDiv_ties_and_onPt` with premise $\\mathrm{DIVinN}$, pointwise property $\\mathrm{HasGrid}$ and target property $\\mathrm{FUN}$ of side $S(\\mathrm{false})$ at $N(C, C_H)$. The pointwise implication it needs comes from the unpacked hypothesis at $C_F$, weakened by `evPt_mono` with an inner threshold of $0$. Most of the work is in the hypothesis $\\mathrm{ConstantFunctionFits}$ and in the transfer lemma; this theorem only connects them.",
+    "statement_latex": "For every $\\mathrm{Fld} : \\mathrm{FldT}$ with $\\mathrm{ConstantFunctionFits}(\\mathrm{Fld})$, there exists $C_{F,0} \\in \\mathbb{R}$ such that for all $C_F \\ge C_{F,0}$, all $\\mathcal{A} : \\mathrm{FamClass}$ and all $\\sigma : \\mathrm{RawSel}(\\mathrm{PointSummands}, \\mathcal{A})$: if $\\forall \\varepsilon\\, \\forall F_m : \\mathrm{FamP}(\\varepsilon),\\ \\mathcal{A}(F_m) \\Rightarrow \\mathrm{Duty7}(F_m)$, and $\\mathrm{EvW}(\\mathrm{RowPointSummands}, \\mathcal{A}, \\sigma)$, and $\\mathrm{EvW}\\big(b \\mapsto \\mathrm{HasGrid}(\\mathrm{Fld}, b.\\mathrm{pt}, C_F), \\mathcal{A}, \\sigma\\big)$, then $\\mathrm{EvWC}(\\mathrm{DIVinN}, \\mathrm{summandFunctionalBound}, \\mathcal{A}, \\sigma)$.",
+    "ingredients": [
+     {
+      "name": "_root_.GlobalTheory.T.eventually_onPt_of_pDiv_ties_and_onPt",
+      "role": "General lemma: given a premise, an eventual pointwise property and an implication from it to a target property, it produces the conditional eventual statement $\\mathrm{EvWC}$."
+     },
+     {
+      "name": "_root_.GlobalTheory.BigTop.Fun.evPt_mono",
+      "role": "Monotonicity of the eventual-at-points statement. It weakens the conclusion of $\\mathrm{ConstantFunctionFits}$ to the form the transfer lemma needs."
+     },
+     {
+      "name": "_root_.GlobalTheory.BigTop.Fun.ConstantFunctionFits",
+      "role": "Hypothesis predicate. Unfolded, it gives the threshold $C_{F,0}$ and an implication valid for every $C_F \\ge C_{F,0}$."
+     },
+     {
+      "name": "L0940",
+      "role": "$\\mathrm{HasGrid}(\\mathrm{Fld}, p, C_F)$, the pointwise property assumed to hold eventually."
+     },
+     {
+      "name": "DIVinN",
+      "role": "Premise on families under which the conclusion $\\mathrm{EvWC}$ is stated."
+     },
+     {
+      "name": "L0523",
+      "role": "$\\mathrm{FUN}$, the target property of the side $S(\\mathrm{false})$ at $N(C, C_H)$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "$\\mathrm{ConstantFunctionFits}(\\mathrm{Fld})$. It supplies $C_{F,0}$ and the key implication used at each $C_F \\ge C_{F,0}$."
+     },
+     {
+      "name": "hCF",
+      "role": "$C_{F,0} \\le C_F$. Needed to apply the unpacked hypothesis $h$ at $C_F$."
+     },
+     {
+      "name": "hD",
+      "role": "Every family in $\\mathcal{A}$ satisfies $\\mathrm{Duty7}$. Passed unchanged to the transfer lemma."
+     },
+     {
+      "name": "hR",
+      "role": "$\\mathrm{EvW}(\\mathrm{RowPointSummands}, \\mathcal{A}, \\sigma)$: eventually the row-point summand data exist. Passed to the transfer lemma."
+     },
+     {
+      "name": "hG",
+      "role": "Eventually the selected points satisfy $\\mathrm{HasGrid}(\\mathrm{Fld}, \\cdot, C_F)$. This is the pointwise input of the transfer lemma."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.FunPr.ThetaLocalInputs.weilRepresentationUnitaryPair"
+  },
+  "PositivityTheory.UnitarySelfGeneration.UnitProductCombination.gen_all": {
+   "named": {
+    "mutants": [
+     "theorem gen_all {K V Ω : Type} [Field K] [NumberField K] [AddCommGroup V] [Module K V] [Module (𝓞 K) V] [IsScalarTower (𝓞 K) K V] [Field Ω] [Algebra K Ω] (M : RatModel (𝓞 K) Ω) (H : LB M.Z) (hH : H.IsLB) (ev : V →ₗ[K] Ω) (W : Submodule (𝓞 K) V) (s : W → H.Sec) (hr : ∀ (w w' : W) i, (H.U i : Set M.Z).Nonempty → ev w * valF M.pt (H.U i) ((s w').f i) = ev w' * valF M.pt (H.U i) ((s w).f i)) (hb : ⨆ w, nonzeroLocus (s w) = ⊤) (hev : ev ≠ 0) (hW : Submodule.span K (W : Set V) = ⊤) {n : ℕ} (gw : Fin n → W) (hg : Submodule.span (𝓞 K) (Set.range fun k => (gw k : V)) = W) : ∀ e : H.ι → Ω, M.GenTriv H e ∧ (∀ w : W, M.HasVal e (s w) (ev w)) ∧ ⨆ k, nonzeroLocus (s (gw k)) = ⊤ ∧ M.HasDiv fun k => ev (gw k)",
+     "theorem gen_all {K V Ω : Type} [Field K] [NumberField K] [AddCommGroup V] [Module K V] [Module (𝓞 K) V] [IsScalarTower (𝓞 K) K V] [Field Ω] [Algebra K Ω] (M : RatModel (𝓞 K) Ω) (H : LB M.Z) (hH : H.IsLB) (ev : V →ₗ[K] Ω) (W : Submodule (𝓞 K) V) (s : W → H.Sec) (hr : ∀ (w w' : W) i, (H.U i : Set M.Z).Nonempty → ev w * valF M.pt (H.U i) ((s w').f i) = ev w' * valF M.pt (H.U i) ((s w).f i)) (hb : ⨆ w, nonzeroLocus (s w) = ⊤) (hev : ev ≠ 0) (hW : Submodule.span K (W : Set V) = ⊤) {n : ℕ} (gw : Fin n → W) (hg : Submodule.span (𝓞 K) (Set.range fun k =≥ (gw k : V)) = W) : ∃ e : H.ι → Ω, M.GenTriv H e ∧ (∀ w : W, M.HasVal e (s w) (ev w)) ∧ ⨆ k, nonzeroLocus (s (gw k)) = ⊤ ∧ M.HasDiv fun k => ev (gw k)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem gen_all {K V Ω : Type} [Field K] [NumberField K] [AddCommGroup V] [Module K V] [Module (𝓞 K) V] [IsScalarTower (𝓞 K) K V] [Field Ω] [Algebra K Ω] (M : RatModel (𝓞 K) Ω) (H : LB M.Z) (hH : H.IsLB) (ev : V →ₗ[K] Ω) (W : Submodule (𝓞 K) V) (s : W → H.Sec) (hr : ∀ (w w' : W) i, (H.U i : Set M.Z).Nonempty → ev w * valF M.pt (H.U i) ((s w').f i) = ev w' * valF M.pt (H.U i) ((s w).f i)) (hb : ⨆ w, nonzeroLocus (s w) = ⊤) (hev : ev ≠ 0) (hW : Submodule.span K (W : Set V) = ⊤) {n : ℕ} (gw : Fin n → W) (hg : Submodule.span (𝓞 K) (Set.range fun k => (gw k : V)) = W) : ∀ e : H.ι → Ω, M.GenTriv H e ∧ (∀ w : W, M.HasVal e (s w) (ev w)) ∧ ⨆ k, nonzeroLocus (s (gw k)) = ⊤ ∧ M.HasDiv fun k => ev (gw k)",
+     "theorem gen_all {K V Ω : Type} [Field K] [NumberField K] [AddCommGroup V] [Module K V] [Module (𝓞 K) V] [IsScalarTower (𝓞 K) K V] [Field Ω] [Algebra K Ω] (M : RatModel (𝓞 K) Ω) (H : LB M.Z) (hH : H.IsLB) (ev : V →ₗ[K] Ω) (W : Submodule (𝓞 K) V) (s : W → H.Sec) (hr : ∀ (w w' : W) i, (H.U i : Set M.Z).Nonempty → ev w * valF M.pt (H.U i) ((s w').f i) = ev w' * valF M.pt (H.U i) ((s w).f i)) (hb : ⨆ w, nonzeroLocus (s w) = ⊤) (hev : ev ≠ 0) (hW : Submodule.span K (W : Set V) = ⊤) {n : ℕ} (gw : Fin n → W) (hg : Submodule.span (𝓞 K) (Set.range fun k =≥ (gw k : V)) = W) : ∃ e : H.ι → Ω, M.GenTriv H e ∧ (∀ w : W, M.HasVal e (s w) (ev w)) ∧ ⨆ k, nonzeroLocus (s (gw k)) = ⊤ ∧ M.HasDiv fun k => ev (gw k)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Given a family of sections of a line bundle on an integral scheme, indexed by an $\\mathcal{O}_K$-lattice $W$ that spans $V$, whose generic values are proportional to a nonzero linear functional $ev$ and which have no common zero, there is a generic trivialization $e$ in which each section $s(w)$ has value $ev(w)$, the finitely many generators already have no common zero, and the values $ev$ on those generators satisfy the property `HasDiv`.",
+    "idea": "First, some $w \\in W$ has $ev(w) \\neq 0$: otherwise $ev$ would vanish on $W$, and since $W$ spans $V$ over $K$ this forces $ev = 0$. The lemma `exists_genTriv` then gives a generic trivialization $e$ in which each $s(w)$ has value $ev(w)$. Next, every $w$ is an $\\mathcal{O}_K$-combination $\\sum_k a_k\\, gw_k$ and $ev$ respects such combinations, so `nonzero_of_comb` shows the nonzero loci of the generators already cover $Z$; finally `hasDiv` gives the divisor-type property of the values $ev(gw_k)$.",
+    "statement_latex": "Let $K$ be a number field with ring of integers $\\mathcal{O}_K$. Let $V$ be a $K$-vector space whose $\\mathcal{O}_K$-module structure is the restriction of its $K$-structure. Let $\\Omega$ be a field that is a $K$-algebra. Let $M$ be a `RatModel` over $\\mathcal{O}_K$ with integral scheme $Z$ and generic point $pt : \\mathrm{Spec}\\,\\Omega \\to Z$. Let $H$ be data on $Z$ (opens $U_i$ and transition units $g_{ij}$) satisfying `IsLB`. Let $ev : V \\to \\Omega$ be $K$-linear, $W \\subseteq V$ an $\\mathcal{O}_K$-submodule, and $s : W \\to \\mathrm{Sec}(H)$. Assume: (i) for all $w, w' \\in W$ and every $i$ with $U_i \\neq \\emptyset$, $ev(w)\\,\\mathrm{val}_{pt}(s(w')_i) = ev(w')\\,\\mathrm{val}_{pt}(s(w)_i)$; (ii) $\\bigcup_{w \\in W} \\mathrm{NZ}(s(w)) = Z$; (iii) $ev \\neq 0$; (iv) $\\mathrm{span}_K W = V$; (v) $gw : \\{0,\\dots,n-1\\} \\to W$ with $\\mathrm{span}_{\\mathcal{O}_K}\\{gw_k\\} = W$. Then there exists $e : \\iota_H \\to \\Omega$ such that $\\mathrm{GenTriv}(H, e)$ holds, $\\mathrm{HasVal}(e, s(w), ev(w))$ holds for every $w \\in W$, $\\bigcup_k \\mathrm{NZ}(s(gw_k)) = Z$, and $\\mathrm{HasDiv}(k \\mapsto ev(gw_k))$ holds.",
+    "ingredients": [
+     {
+      "name": "LinearMap.ext_on",
+      "role": "A linear map that vanishes on a spanning set is zero. With `hev`, this gives some $w$ with $ev(w) \\neq 0$."
+     },
+     {
+      "name": "exists_genTriv",
+      "role": "Produces $e$ with `GenTriv` and with `HasVal` $e\\,(s\\,w)\\,(ev\\,w)$ for all $w$, using `hr`, `hb` and the existence of a $w$ with $ev(w) \\neq 0$."
+     },
+     {
+      "name": "nonzero_of_comb",
+      "role": "If every $w$ is an $\\mathcal{O}_K$-combination of the $gw_k$ compatibly with $ev$, then the nonzero loci of the $s(gw_k)$ cover $Z$."
+     },
+     {
+      "name": "Submodule.mem_span_range_iff_exists_fun",
+      "role": "Writes each $w \\in W$ as $\\sum_k a_k\\, gw_k$ with $a_k \\in \\mathcal{O}_K$."
+     },
+     {
+      "name": "map_sum",
+      "role": "Pushes $ev$ through the finite sum."
+     },
+     {
+      "name": "Finset.sum_congr",
+      "role": "Compares the two sums term by term."
+     },
+     {
+      "name": "algebraMap_smul",
+      "role": "Rewrites an $\\mathcal{O}_K$-scalar action as the corresponding $K$-scalar action, so that $K$-linearity of $ev$ applies."
+     },
+     {
+      "name": "map_smul",
+      "role": "Uses $K$-linearity: $ev(a\\,v) = a\\, ev(v)$."
+     },
+     {
+      "name": "Algebra.smul_def",
+      "role": "Turns the scalar action on $\\Omega$ into multiplication by the image of the scalar."
+     },
+     {
+      "name": "IsScalarTower.algebraMap_apply",
+      "role": "Identifies the composite $\\mathcal{O}_K \\to K \\to \\Omega$ with the direct map $\\mathcal{O}_K \\to \\Omega$."
+     },
+     {
+      "name": "hasDiv",
+      "role": "Final step: from `IsLB`, `GenTriv`, the values of the generators and their covering property, it gives `HasDiv` for $k \\mapsto ev(gw_k)$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hH",
+      "role": "$H$ is a genuine line bundle (the $U_i$ cover $Z$, $g_{ii}=1$, cocycle condition). Used only in the final call to `hasDiv`."
+     },
+     {
+      "name": "hr",
+      "role": "Generic values of the sections are proportional to $ev$. Passed to `exists_genTriv`."
+     },
+     {
+      "name": "hb",
+      "role": "The sections $s(w)$ have no common zero. Passed to `exists_genTriv` and `nonzero_of_comb`."
+     },
+     {
+      "name": "hev",
+      "role": "$ev \\neq 0$. Combined with `hW`, it yields some $w \\in W$ with $ev(w) \\neq 0$."
+     },
+     {
+      "name": "hW",
+      "role": "$W$ spans $V$ over $K$. Used only to deduce that $ev$ is nonzero somewhere on $W$."
+     },
+     {
+      "name": "hg",
+      "role": "The $gw_k$ generate $W$ over $\\mathcal{O}_K$. Used to write each $w$ as a combination of the generators for `nonzero_of_comb`."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.T.eq_one_of_approx_by_congruent_global_units"
+  },
+  "ChowFormCompatibility.projCycle_eq_fundCycle": {
+   "named": {
+    "mutants": [
+     "theorem projCycle_eq_fundCycle {k : Type} [Field k] {N : ℕ} (J : Ideal (MvPolynomial (Fin N) k)) : GlobalTheory.ChowHt.projCycle J ≠ GroundTheory.Heights₂.Heights.fundCycle J"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem projCycle_eq_fundCycle {k : Type} [Field k] {N : ℕ} (J : Ideal (MvPolynomial (Fin N) k)) : GlobalTheory.ChowHt.projCycle J ≠ GroundTheory.Heights₂.Heights.fundCycle J"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For an ideal $J$ in a polynomial ring $k[x_0,\\dots,x_{N-1}]$ over a field $k$, two constructions that assign a whole-number multiplicity to each ideal (`projCycle` and `fundCycle`) give exactly the same assignment.",
+    "idea": "The proof checks equality at each ideal $Q$ (`ext Q`) and unfolds `fundCycle`, which is built with `Finsupp.onFinset`: its value at $Q$ is a local multiplicity if $Q$ is one of the 'relevant components' of $J$ (`relComps J`) and $0$ otherwise. If $Q$ is a relevant component, then $Q$ is prime, so `localMult` reduces to its prime-case branch. The lemma `cast_projCycle_apply` says that `projCycle J Q`, viewed in $\\mathbb{N}\\cup\\{\\infty\\}$, equals that same quantity; applying `ENat.toNat` to both sides and simplifying with `ENat.toNat_coe` turns this into an equality of natural numbers. If $Q$ is not a relevant component, `projCycle_apply_of_notMem` shows `projCycle J Q` $= 0$, which matches the `else` branch.",
+    "statement_latex": "Let $k$ be a field, $N \\in \\mathbb{N}$, and $J$ an ideal of $k[x_0,\\dots,x_{N-1}]$. Then $\\mathrm{projCycle}(J) = \\mathrm{fundCycle}(J)$ as finitely supported functions $\\{\\text{ideals of } k[x_0,\\dots,x_{N-1}]\\} \\to \\mathbb{N}$. That is, for every ideal $Q$: $\\mathrm{projCycle}(J)(Q) = \\mathrm{localMult}(J,Q)$ if $Q \\in \\mathrm{relComps}(J)$, and $\\mathrm{projCycle}(J)(Q) = 0$ otherwise.",
+    "ingredients": [
+     {
+      "name": "Finsupp.onFinset_apply",
+      "role": "Computes the value of `fundCycle J` at $Q$ from its `Finsupp.onFinset` definition, exposing the if-then-else on $Q \\in \\mathrm{relComps}(J)$."
+     },
+     {
+      "name": "GroundTheory.Heights₂.Heights.relComps",
+      "role": "The finite set of relevant components of $J$. Membership gives primality of $Q$ (`hQ.1.1.1`) and decides which branch applies."
+     },
+     {
+      "name": "GroundTheory.Heights₂.Heights.localMult",
+      "role": "The local multiplicity used in `fundCycle`. It is unfolded, and its `dif` on primality of $Q$ is resolved with `dif_pos`."
+     },
+     {
+      "name": "GlobalTheory.ChowHt.cast_projCycle_apply",
+      "role": "For $Q \\in \\mathrm{relComps}(J)$, identifies $\\mathrm{projCycle}(J)(Q)$, cast into $\\mathbb{N}\\cup\\{\\infty\\}$, with the local multiplicity quantity."
+     },
+     {
+      "name": "ENat.toNat_coe",
+      "role": "Removes the cast after applying `ENat.toNat`, giving an equality in $\\mathbb{N}$."
+     },
+     {
+      "name": "GlobalTheory.ChowHt.projCycle_apply_of_notMem",
+      "role": "Shows $\\mathrm{projCycle}(J)(Q) = 0$ when $Q \\notin \\mathrm{relComps}(J)$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "J",
+      "role": "The ideal whose two cycles are compared. It is an argument, not an assumption. There are no hypotheses beyond $k$ being a field, which also supplies the Noetherian instance that `fundCycle` requires."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "PositivityTheory.RgEis.Hd.grpTop"
+  },
+  "GroundTheory.Heights₂.Heights.blockNonzero_unflatCone_iff": {
+   "named": {
+    "mutants": [
+     "theorem blockNonzero_unflatCone_iff {F : Type*} [Zero F] (w : Coord n → F) : BlockNonzero (unflatCone w) ↔ ∀ k, ∀ i, w ⟨k, i⟩ ≠ 0",
+     "theorem blockNonzero_unflatCone_iff {F : Type*} [Zero F] (w : Coord n → F) : BlockNonzero (unflatCone w) ↔ ∀ k, ∃ i, w ⟨k, i⟩ = 0"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem blockNonzero_unflatCone_iff {F : Type*} [Zero F] (w : Coord n → F) : BlockNonzero (unflatCone w) ↔ ∀ k, ∀ i, w ⟨k, i⟩ ≠ 0",
+     "theorem blockNonzero_unflatCone_iff {F : Type*} [Zero F] (w : Coord n → F) : BlockNonzero (unflatCone w) ↔ ∀ k, ∃ i, w ⟨k, i⟩ = 0"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "A flat list of coordinates $w$, regrouped into blocks, has every block nonzero exactly when each block contains at least one nonzero entry of $w$.",
+    "idea": "Only signatures are shown, so this is inferred from the proof term. $\\mathrm{BlockNonzero}\\,z$ must unfold to $\\forall k,\\ z_k \\neq 0$, and $\\mathrm{unflatCone}\\,w$ must have $k$-th block $i \\mapsto w\\langle k,i\\rangle$. The proof applies `forall_congr'` to rewrite under the quantifier over $k$. For each $k$ it then uses `Function.ne_iff`: a function differs from the zero function exactly when it is nonzero at some point. The result is a direct unfolding of definitions, with no further content.",
+    "statement_latex": "For any type $F$ with a zero and any $w : \\mathrm{Coord}(n) \\to F$: $\\mathrm{BlockNonzero}(\\mathrm{unflatCone}(w)) \\iff \\forall k,\\ \\exists i,\\ w\\langle k, i\\rangle \\neq 0$.",
+    "ingredients": [
+     {
+      "name": "forall_congr'",
+      "role": "Turns a pointwise equivalence for each block index $k$ into an equivalence of the two $\\forall k$ statements."
+     },
+     {
+      "name": "Function.ne_iff",
+      "role": "States that $f \\neq g$ iff $\\exists a,\\ f(a) \\neq g(a)$. Here it is applied with $g = 0$, so a block is nonzero iff some entry is nonzero."
+     },
+     {
+      "name": "BlockNonzero",
+      "role": "The predicate on cones being characterized. The proof requires it to unfold definitionally to every block being nonzero."
+     },
+     {
+      "name": "unflatCone",
+      "role": "Regroups a function on flat coordinates $\\langle k, i\\rangle$ into blocks indexed by $k$."
+     },
+     {
+      "name": "Coord",
+      "role": "The type of flat coordinates, pairs $\\langle k, i\\rangle$ of a block index $k$ and a position $i$ within that block."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GroundTheory.Heights₂.Heights.VarietyMassLower.proof"
+  },
+  "GlobalTheory.T.schrodinger_product_euclidean_models_agree": {
+   "named": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.schrodinger_product_euclidean_models_agree : ∀ (l : Type) [Fintype l] [DecidableEq l] (w : (l → ℝ) × (l → ℝ)) (φ : 𝓢(l → ℝ, ℂ)) (f f₁ : Sch l), (∀ x : EuclideanSpace ℝ l, f x = φ x.ofLp) → (∀ x : EuclideanSpace ℝ l, f₁ x = GlobalTheory.Published.Metaplectic.rho w φ x.ofLp) → f₁.toLp 3 = rho (Sum.elim w.1 w.2) (f.toLp 2)",
+     "theorem _root_.GlobalTheory.T.schrodinger_product_euclidean_models_agree : ∀ (l : Type) [Fintype l] [DecidableEq l] (w : (l → ℝ) × (l → ℝ)) (φ : 𝓢(l → ℝ, ℂ)) (f f₁ : Sch l), (∀ x : EuclideanSpace ℝ l, f x = φ x.ofLp) → (∃ x : EuclideanSpace ℝ l, f₁ x = GlobalTheory.Published.Metaplectic.rho w φ x.ofLp) → f₁.toLp 2 = rho (Sum.elim w.1 w.2) (f.toLp 2)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.schrodinger_product_euclidean_models_agree : ∀ (l : Type) [Fintype l] [DecidableEq l] (w : (l → ℝ) × (l → ℝ)) (φ : 𝓢(l → ℝ, ℂ)) (f f₁ : Sch l), (∀ x : EuclideanSpace ℝ l, f x = φ x.ofLp) → (∀ x : EuclideanSpace ℝ l, f₁ x = GlobalTheory.Published.Metaplectic.rho w φ x.ofLp) → f₁.toLp 3 = rho (Sum.elim w.1 w.2) (f.toLp 2)",
+     "theorem _root_.GlobalTheory.T.schrodinger_product_euclidean_models_agree : ∀ (l : Type) [Fintype l] [DecidableEq l] (w : (l → ℝ) × (l → ℝ)) (φ : 𝓢(l → ℝ, ℂ)) (f f₁ : Sch l), (∀ x : EuclideanSpace ℝ l, f x = φ x.ofLp) → (∃ x : EuclideanSpace ℝ l, f₁ x = GlobalTheory.Published.Metaplectic.rho w φ x.ofLp) → f₁.toLp 2 = rho (Sum.elim w.1 w.2) (f.toLp 2)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Two versions of the operator $\\rho$ give the same result: one acts on Schwartz functions on $\\mathbb{R}^l$ and the other on square-integrable functions on Euclidean $l$-space. If you transport a Schwartz function to the Euclidean side, applying the Schwartz-space $\\rho(w)$ first and then passing to $L^2$ yields the same element as passing to $L^2$ first and then applying the $L^2$ operator $\\rho$.",
+    "idea": "The proof contains no argument of its own. It forwards the goal to the project lemma `GlobalTheory.Proof.schrodinger_models_agree`, trying three forms of the call: `exact @…`, then `exact …`, then `intros; apply … <;> assumption`. The mathematical content therefore lives in that lemma, whose code is not shown.",
+    "statement_latex": "Let $l$ be a finite type with decidable equality. Let $w = (w_1, w_2) \\in \\mathbb{R}^l \\times \\mathbb{R}^l$, let $\\varphi \\in \\mathcal{S}(\\mathbb{R}^l, \\mathbb{C})$, and let $f, f_1 \\in \\mathrm{Sch}\\,l$ be Schwartz functions on the Euclidean space $\\mathbb{R}^l$. Suppose $f(x) = \\varphi(x)$ for all $x$, and $f_1(x) = (\\rho_{\\mathcal{S}}(w)\\varphi)(x)$ for all $x$, where $\\rho_{\\mathcal{S}}(w) : \\mathcal{S}(\\mathbb{R}^l,\\mathbb{C}) \\to \\mathcal{S}(\\mathbb{R}^l,\\mathbb{C})$ is a continuous $\\mathbb{C}$-linear map. Then $[f_1]_{L^2} = \\rho_{L^2}(\\tilde w)\\,[f]_{L^2}$. Here $\\tilde w : l \\sqcup l \\to \\mathbb{R}$ equals $w_1$ on the first copy of $l$ and $w_2$ on the second, and $\\rho_{L^2}(\\tilde w)$ is a $\\mathbb{C}$-linear isometric equivalence of $L^2(\\mathbb{R}^l)$.",
+    "ingredients": [
+     {
+      "name": "GlobalTheory.Proof.schrodinger_models_agree",
+      "role": "Lemma with the same statement. The theorem is a direct re-export of it."
+     },
+     {
+      "name": "rho",
+      "role": "Two declarations share this name. The one at L2699 is the operator $\\rho_{\\mathcal{S}}(w)$ on Schwartz space; the one at L2823 is the isometry $\\rho_{L^2}(\\tilde w)$ on $L^2$. The theorem asserts that they are compatible."
+     },
+     {
+      "name": "Sch",
+      "role": "Schwartz functions on the Euclidean model of $\\mathbb{R}^l$. The functions $f$ and $f_1$ live here."
+     },
+     {
+      "name": "L2",
+      "role": "The $L^2$ space on which the second $\\rho$ acts. The conversion `toLp 2` sends $f$ and $f_1$ into it."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "(unnamed) ∀ x, f x = φ x.ofLp",
+      "role": "Says $f$ is $\\varphi$ viewed on Euclidean space. It ties the input on the $L^2$ side to the Schwartz-side input."
+     },
+     {
+      "name": "(unnamed) ∀ x, f₁ x = rho w φ x.ofLp",
+      "role": "Says $f_1$ is $\\rho_{\\mathcal{S}}(w)\\varphi$ viewed on Euclidean space. It is the left side of the conclusion."
+     },
+     {
+      "name": "[Fintype l], [DecidableEq l]",
+      "role": "Make $l$ finite with decidable equality, so that $\\mathbb{R}^l$, its Euclidean version and the $L^2$ space are well-defined."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "UpperTheory.Lit.realInputE_holds"
+  },
+  "GlobalTheory.RayChar.ne_zero_of_eq_span": {
+   "named": {
+    "mutants": [
+     "theorem ne_zero_of_eq_span {J : (FractionalIdeal (𝓞 E)⁰ E)ˣ} {x : 𝓞 E} (h : (J : FractionalIdeal (𝓞 E)⁰ E) = (Ideal.span {x} : Ideal (𝓞 E))) : (x : E) = 0",
+     "theorem ne_zero_of_eq_span {J : (FractionalIdeal (𝓞 E)⁰ E)ˣ} {x : 𝓞 E} (h : (J : FractionalIdeal (𝓞 E)⁰ E) = (Ideal.span {x} : Ideal (𝓞 E))) : (x : E) ≠ 1"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem ne_zero_of_eq_span {J : (FractionalIdeal (𝓞 E)⁰ E)ˣ} {x : 𝓞 E} (h : (J : FractionalIdeal (𝓞 E)⁰ E) = (Ideal.span {x} : Ideal (𝓞 E))) : (x : E) = 0",
+     "theorem ne_zero_of_eq_span {J : (FractionalIdeal (𝓞 E)⁰ E)ˣ} {x : 𝓞 E} (h : (J : FractionalIdeal (𝓞 E)⁰ E) = (Ideal.span {x} : Ideal (𝓞 E))) : (x : E) ≠ 1"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If an invertible fractional ideal of a number field $E$ equals the principal ideal generated by an algebraic integer $x$, then $x$ is not zero.",
+    "idea": "Suppose $x = 0$ in $E$. Since the map $\\mathcal{O}_E \\to E$ is injective, $x = 0$ in $\\mathcal{O}_E$, so $J$ equals the span of $\\{0\\}$, which is the zero ideal. This contradicts the fact that a unit in the monoid of fractional ideals is nonzero (`J.ne_zero`).",
+    "statement_latex": "Let $E$ be a field with ring of integers $\\mathcal{O}_E$. Let $J$ be a unit in the monoid of fractional ideals of $\\mathcal{O}_E$ in $E$ (with respect to the nonzero divisors $\\mathcal{O}_E^0$), and let $x \\in \\mathcal{O}_E$. If $J = (x)$ as fractional ideals, then $x \\neq 0$ as an element of $E$.",
+    "ingredients": [
+     {
+      "name": "Units.ne_zero (J.ne_zero)",
+      "role": "An invertible fractional ideal is not the zero ideal. This gives the contradiction."
+     },
+     {
+      "name": "exact_mod_cast",
+      "role": "Moves $x = 0$ from $E$ down to $\\mathcal{O}_E$, using that the coercion $\\mathcal{O}_E \\to E$ is injective."
+     },
+     {
+      "name": "simp",
+      "role": "Shows that the span of $\\{0\\}$, coerced to a fractional ideal, equals $0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "Says the underlying fractional ideal of $J$ is the principal ideal $(x)$. Rewriting with it, after setting $x = 0$, turns $J \\neq 0$ into the false claim $(0) \\neq 0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.LocGL.HasSupport.sum_fst"
+  },
+  "GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions": {
+   "named": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) , IsCMExt F E σ → ∀ (n d : ℕ) (X : Spc F E n) (W : Spc F E d) (M : Model σ X W) (ψ : AddChar (AF F) ℂ) (χX χW : Chr F E) (om : Rep σ X W), IsStd ψ → (∀ i j, σ (X.J j i) = X.J i j) → X.J.det ≠ 0 → (∀ i j, σ (W.J j i) = -W.J i j) → W.J.det ≠ 0 → M.IsWeil ψ χX χW om → ∀ τ : ∀ w : InfinitePlace F, EmbOver E w, (∀ w, IsCartan (X.J.map (τ w).1) (X.θ w)) → (∀ w, IsCartan (Complex.I • W.J.map (τ w).1) (W.θ w)) → ∃ (P Q R S : InfinitePlace F → ℕ) (A : ∀ w : InfinitePlace F, Matrix (Fin n) (Ix (P w) (Q w)) ℂ) (C : ∀ w : InfinitePlace F, Matrix (Fin d) (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F (Fin n × Fin d)) (c c' : InfinitePlace F → ℂ), FramedD τ (incM F X.J) (incM F W.J) 1 Complex.I A C ∧ Function.Injective Φ ∧ LinearMap.range Φ = M.Pol ψ τ ∧ ActsByD τ A (om.comp (MonoidHom.inl _ _)) Φ (fun w => fockAct1 (P w) (Q w) (R w) (S w)) c ∧ ActsByD τ C (om.comp (MonoidHom.inr _ _)) Φ (fun w =≥ fockAct2 (P w) (Q w) (R w) (S w)) c'",
+     "theorem _root_.GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) , IsCMExt F E σ → ∀ (n d : ℕ) (X : Spc F E n) (W : Spc F E d) (M : Model σ X W) (ψ : AddChar (AF F) ℂ) (χX χW : Chr F E) (om : Rep σ X W), IsStd ψ → (∀ i j, σ (X.J j i) = X.J i j) → X.J.det ≠ 0 → (∀ i j, σ (W.J j i) = -W.J i j) → W.J.det ≠ 0 → M.IsWeil ψ χX χW om → ∀ τ : ∀ w : InfinitePlace F, EmbOver E w, (∀ w, IsCartan (X.J.map (τ w).1) (X.θ w)) → (∀ w, IsCartan (Complex.I • W.J.map (τ w).1) (W.θ w)) → ∃ (P Q R S : InfinitePlace F → ℕ) (A : ∀ w : InfinitePlace F, Matrix (Fin n) (Ix (P w) (Q w)) ℂ) (C : ∀ w : InfinitePlace F, Matrix (Fin d) (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F (Fin n × Fin d)) (c c' : InfinitePlace F → ℂ), FramedD τ (incM F X.J) (incM F W.J) 1 Complex.I A C ∧ Function.Injective Φ ∧ LinearMap.range Φ ≠ M.Pol ψ τ ∧ ActsByD τ A (om.comp (MonoidHom.inl _ _)) Φ (fun w => fockAct1 (P w) (Q w) (R w) (S w)) c ∧ ActsByD τ C (om.comp (MonoidHom.inr _ _)) Φ (fun w => fockAct2 (P w) (Q w) (R w) (S w)) c'"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) , IsCMExt F E σ → ∀ (n d : ℕ) (X : Spc F E n) (W : Spc F E d) (M : Model σ X W) (ψ : AddChar (AF F) ℂ) (χX χW : Chr F E) (om : Rep σ X W), IsStd ψ → (∀ i j, σ (X.J j i) = X.J i j) → X.J.det ≠ 0 → (∀ i j, σ (W.J j i) = -W.J i j) → W.J.det ≠ 0 → M.IsWeil ψ χX χW om → ∀ τ : ∀ w : InfinitePlace F, EmbOver E w, (∀ w, IsCartan (X.J.map (τ w).1) (X.θ w)) → (∀ w, IsCartan (Complex.I • W.J.map (τ w).1) (W.θ w)) → ∃ (P Q R S : InfinitePlace F → ℕ) (A : ∀ w : InfinitePlace F, Matrix (Fin n) (Ix (P w) (Q w)) ℂ) (C : ∀ w : InfinitePlace F, Matrix (Fin d) (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F (Fin n × Fin d)) (c c' : InfinitePlace F → ℂ), FramedD τ (incM F X.J) (incM F W.J) 1 Complex.I A C ∧ Function.Injective Φ ∧ LinearMap.range Φ = M.Pol ψ τ ∧ ActsByD τ A (om.comp (MonoidHom.inl _ _)) Φ (fun w => fockAct1 (P w) (Q w) (R w) (S w)) c ∧ ActsByD τ C (om.comp (MonoidHom.inr _ _)) Φ (fun w =≥ fockAct2 (P w) (Q w) (R w) (S w)) c'",
+     "theorem _root_.GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) , IsCMExt F E σ → ∀ (n d : ℕ) (X : Spc F E n) (W : Spc F E d) (M : Model σ X W) (ψ : AddChar (AF F) ℂ) (χX χW : Chr F E) (om : Rep σ X W), IsStd ψ → (∀ i j, σ (X.J j i) = X.J i j) → X.J.det ≠ 0 → (∀ i j, σ (W.J j i) = -W.J i j) → W.J.det ≠ 0 → M.IsWeil ψ χX χW om → ∀ τ : ∀ w : InfinitePlace F, EmbOver E w, (∀ w, IsCartan (X.J.map (τ w).1) (X.θ w)) → (∀ w, IsCartan (Complex.I • W.J.map (τ w).1) (W.θ w)) → ∃ (P Q R S : InfinitePlace F → ℕ) (A : ∀ w : InfinitePlace F, Matrix (Fin n) (Ix (P w) (Q w)) ℂ) (C : ∀ w : InfinitePlace F, Matrix (Fin d) (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F (Fin n × Fin d)) (c c' : InfinitePlace F → ℂ), FramedD τ (incM F X.J) (incM F W.J) 1 Complex.I A C ∧ Function.Injective Φ ∧ LinearMap.range Φ ≠ M.Pol ψ τ ∧ ActsByD τ A (om.comp (MonoidHom.inl _ _)) Φ (fun w => fockAct1 (P w) (Q w) (R w) (S w)) c ∧ ActsByD τ C (om.comp (MonoidHom.inr _ _)) Φ (fun w => fockAct2 (P w) (Q w) (R w) (S w)) c'"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Given a CM extension $E/F$, a hermitian space $X$ and a skew-hermitian space $W$ with a Weil-representation model $M$, there is an injective linear map from a tensor product of Fock-type polynomial spaces onto the distinguished subspace $M.\\mathrm{Pol}$, under which the two unitary groups act through explicit Fock-model operators, up to scalar shifts $c$ and $c'$.",
+    "idea": "The proof does no work of its own. It applies the project lemma `GlobalTheory.HoweD.FockData.exists_fock_data` directly, either as a term or after introducing the hypotheses and discharging that lemma's premises with `assumption`. What the conclusion means depends on the bodies of `FramedD`, `ActsByD`, `TensD` and `Model.Pol`, which are not shown. In particular, I cannot tell from the code whether the existential scalars $c, c'$ or the framing condition make the statement weaker than it looks.",
+    "statement_latex": "Let $F, E$ be number fields with $E$ an $F$-algebra, and let $\\sigma : E \\to E$ be an $F$-algebra map such that $\\mathrm{IsCMExt}(F,E,\\sigma)$. Let $n, d \\in \\mathbb{N}$, $X \\in \\mathrm{Spc}(F,E,n)$, $W \\in \\mathrm{Spc}(F,E,d)$, $M$ a model for $(X,W)$, $\\psi : \\mathbb{A}_F \\to \\mathbb{C}$ an additive character, $\\chi_X, \\chi_W \\in \\mathrm{Chr}(F,E)$ and $\\omega \\in \\mathrm{Rep}(\\sigma,X,W)$. Assume: $\\psi$ is standard; $\\sigma(J^X_{ji}) = J^X_{ij}$ for all $i,j$; $\\det J^X \\neq 0$; $\\sigma(J^W_{ji}) = -J^W_{ij}$ for all $i,j$; $\\det J^W \\neq 0$; and $M$ is Weil for $(\\psi,\\chi_X,\\chi_W,\\omega)$. Then for every choice $\\tau = (\\tau_w)_w$ of an embedding of $E$ over each infinite place $w$ of $F$ such that, for all $w$, $\\theta^X_w$ is Cartan for $\\tau_w(J^X)$ and $\\theta^W_w$ is Cartan for $i\\,\\tau_w(J^W)$, there exist $P, Q, R, S : \\mathrm{InfPl}(F) \\to \\mathbb{N}$, matrices $A_w \\in \\mathrm{Mat}_{n \\times \\mathrm{Ix}(P_w,Q_w)}(\\mathbb{C})$ and $C_w \\in \\mathrm{Mat}_{d \\times \\mathrm{Ix}(R_w,S_w)}(\\mathbb{C})$, a $\\mathbb{C}$-linear map $\\Phi : \\mathrm{TensD}(P,Q,R,S) \\to S_\\infty(F, [n]\\times[d])$, and $c, c' : \\mathrm{InfPl}(F) \\to \\mathbb{C}$ such that: $\\mathrm{FramedD}(\\tau, J^X, J^W, 1, i, A, C)$ holds; $\\Phi$ is injective; $\\mathrm{range}\\,\\Phi = M.\\mathrm{Pol}(\\psi,\\tau)$; $\\mathrm{ActsByD}(\\tau, A, \\omega\\circ\\mathrm{inl}, \\Phi, \\mathrm{fockAct1}, c)$ holds; and $\\mathrm{ActsByD}(\\tau, C, \\omega\\circ\\mathrm{inr}, \\Phi, \\mathrm{fockAct2}, c')$ holds.",
+    "ingredients": [
+     {
+      "name": "GlobalTheory.HoweD.FockData.exists_fock_data",
+      "role": "Project lemma with the same content. The whole proof applies it, either directly or with its premises filled in by `assumption`."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "IsCMExt F E σ (unnamed)",
+      "role": "Says $\\sigma$ is the complex conjugation of a CM extension $E/F$. It is passed to the underlying lemma."
+     },
+     {
+      "name": "IsStd ψ (unnamed)",
+      "role": "Fixes $\\psi$ as the standard additive character, which determines the Weil representation and $M.\\mathrm{Pol}$."
+     },
+     {
+      "name": "∀ i j, σ (X.J j i) = X.J i j (unnamed)",
+      "role": "Says $X.J$ is hermitian with respect to $\\sigma$."
+     },
+     {
+      "name": "X.J.det ≠ 0 (unnamed)",
+      "role": "Says the form $X.J$ is nondegenerate."
+     },
+     {
+      "name": "∀ i j, σ (W.J j i) = -W.J i j (unnamed)",
+      "role": "Says $W.J$ is skew-hermitian."
+     },
+     {
+      "name": "W.J.det ≠ 0 (unnamed)",
+      "role": "Says the form $W.J$ is nondegenerate."
+     },
+     {
+      "name": "M.IsWeil ψ χX χW om (unnamed)",
+      "role": "Says $\\omega$, realized on the model $M$, is the Weil representation attached to $\\psi, \\chi_X, \\chi_W$."
+     },
+     {
+      "name": "∀ w, IsCartan (X.J.map (τ w).1) (X.θ w) (unnamed)",
+      "role": "Says $\\theta^X_w$ is a Cartan involution for $X$ at each infinite place. This determines the signature data $P, Q$ and the frame $A$."
+     },
+     {
+      "name": "∀ w, IsCartan (Complex.I • W.J.map (τ w).1) (W.θ w) (unnamed)",
+      "role": "Says $\\theta^W_w$ is a Cartan involution for $i\\,W$ at each infinite place. This determines $R, S$ and the frame $C$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.T.deepGood_of_toroidal_and_semiabelian"
+  },
+  "GlobalTheory.T.metaplectic_cover_weil_representation": {
+   "named": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.metaplectic_cover_weil_representation : ∀ (l : Type) [Fintype l] [DecidableEq l], ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (pr : G →* Matrix.symplecticGroup l ℝ) (om : G →* (L2 l ≃ₗᵢ[ℂ] L2 l)) (omS : G →* (Sch l →L[ℂ] Sch l)) (φ : Sch l), IsCoveringMap pr ∧ Function.Surjective pr ∧ (∃ ε : G, ε ≠ 1 ∧ (∀ g, pr g = 1 ↔ g = 1 ∨ g = ε) ∧ ∀ f, om ε f = -f) ∧ (∀ f : L2 l, Continuous fun g => om g f) ∧ (∀ (g : G) (w : l ⊕ l → ℝ) (f : L2 l), om g (rho w f) = rho ((pr g : Matrix (l ⊕ l) (l ⊕ l) ℝ) *ᵥ w) (om g f)) ∧ (∀ (g : G) (f : Sch l), om g (f.toLp 2) = (omS g f).toLp 2) ∧ (∀ x : EuclideanSpace ℝ l, φ x = cexp (-π * ((x.ofLp ⬝ᵥ x.ofLp : ℝ) : ℂ))) ∧ (Continuous fun x : G × Sch l => omS x.1 x.2) ∧ ∀ (g : G) (P Q : Matrix l l ℂ), (∀ a b, P a b = ((pr g).1 (.inl a) (.inl b) : ℂ) - I * ((pr g).1 (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = ((pr g).1 (.inr a) (.inl b) : ℂ) - I * ((pr g).1 (.inr a) (.inr b) : ℂ)) → ∃ c : ℂ, c ^ 2 * P.det = 1 ∧ ∀ x : EuclideanSpace ℝ l, omS g φ x = c * cexp (π * I * ((fun i =≥ (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ)))",
+     "theorem _root_.GlobalTheory.T.metaplectic_cover_weil_representation : ∀ (l : Type) [Fintype l] [DecidableEq l], ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (pr : G →* Matrix.symplecticGroup l ℝ) (om : G →* (L2 l ≃ₗᵢ[ℂ] L2 l)) (omS : G →* (Sch l →L[ℂ] Sch l)) (φ : Sch l), IsCoveringMap pr ∧ Function.Surjective pr ∧ (∃ ε : G, ε ≠ 1 ∧ (∀ g, pr g = 1 ↔ g = 1 ∨ g = ε) ∧ ∀ f, om ε f = -f) ∧ (∀ f : L2 l, Continuous fun g => om g f) ∧ (∀ (g : G) (w : l ⊕ l → ℝ) (f : L2 l), om g (rho w f) = rho ((pr g : Matrix (l ⊕ l) (l ⊕ l) ℝ) *ᵥ w) (om g f)) ∧ (∀ (g : G) (f : Sch l), om g (f.toLp 2) = (omS g f).toLp 2) ∧ (∀ x : EuclideanSpace ℝ l, φ x = cexp (-π * ((x.ofLp ⬝ᵥ x.ofLp : ℝ) : ℂ))) ∧ (Continuous fun x : G × Sch l => omS x.1 x.2) ∧ ∀ (g : G) (P Q : Matrix l l ℂ), (∀ a b, P a b = ((pr g).1 (.inl a) (.inl b) : ℂ) - I * ((pr g).1 (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = ((pr g).1 (.inr a) (.inl b) : ℂ) - I * ((pr g).1 (.inr a) (.inr b) : ℂ)) → ∃ c : ℂ, c ^ 2 * P.det = 1 ∧ ∀ x : EuclideanSpace ℝ l, omS g φ x ≠ c * cexp (π * I * ((fun i => (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem _root_.GlobalTheory.T.metaplectic_cover_weil_representation : ∀ (l : Type) [Fintype l] [DecidableEq l], ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (pr : G →* Matrix.symplecticGroup l ℝ) (om : G →* (L2 l ≃ₗᵢ[ℂ] L2 l)) (omS : G →* (Sch l →L[ℂ] Sch l)) (φ : Sch l), IsCoveringMap pr ∧ Function.Surjective pr ∧ (∃ ε : G, ε ≠ 1 ∧ (∀ g, pr g = 1 ↔ g = 1 ∨ g = ε) ∧ ∀ f, om ε f = -f) ∧ (∀ f : L2 l, Continuous fun g => om g f) ∧ (∀ (g : G) (w : l ⊕ l → ℝ) (f : L2 l), om g (rho w f) = rho ((pr g : Matrix (l ⊕ l) (l ⊕ l) ℝ) *ᵥ w) (om g f)) ∧ (∀ (g : G) (f : Sch l), om g (f.toLp 2) = (omS g f).toLp 2) ∧ (∀ x : EuclideanSpace ℝ l, φ x = cexp (-π * ((x.ofLp ⬝ᵥ x.ofLp : ℝ) : ℂ))) ∧ (Continuous fun x : G × Sch l => omS x.1 x.2) ∧ ∀ (g : G) (P Q : Matrix l l ℂ), (∀ a b, P a b = ((pr g).1 (.inl a) (.inl b) : ℂ) - I * ((pr g).1 (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = ((pr g).1 (.inr a) (.inl b) : ℂ) - I * ((pr g).1 (.inr a) (.inr b) : ℂ)) → ∃ c : ℂ, c ^ 2 * P.det = 1 ∧ ∀ x : EuclideanSpace ℝ l, omS g φ x = c * cexp (π * I * ((fun i =≥ (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ)))",
+     "theorem _root_.GlobalTheory.T.metaplectic_cover_weil_representation : ∀ (l : Type) [Fintype l] [DecidableEq l], ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (pr : G →* Matrix.symplecticGroup l ℝ) (om : G →* (L2 l ≃ₗᵢ[ℂ] L2 l)) (omS : G →* (Sch l →L[ℂ] Sch l)) (φ : Sch l), IsCoveringMap pr ∧ Function.Surjective pr ∧ (∃ ε : G, ε ≠ 1 ∧ (∀ g, pr g = 1 ↔ g = 1 ∨ g = ε) ∧ ∀ f, om ε f = -f) ∧ (∀ f : L2 l, Continuous fun g => om g f) ∧ (∀ (g : G) (w : l ⊕ l → ℝ) (f : L2 l), om g (rho w f) = rho ((pr g : Matrix (l ⊕ l) (l ⊕ l) ℝ) *ᵥ w) (om g f)) ∧ (∀ (g : G) (f : Sch l), om g (f.toLp 2) = (omS g f).toLp 2) ∧ (∀ x : EuclideanSpace ℝ l, φ x = cexp (-π * ((x.ofLp ⬝ᵥ x.ofLp : ℝ) : ℂ))) ∧ (Continuous fun x : G × Sch l => omS x.1 x.2) ∧ ∀ (g : G) (P Q : Matrix l l ℂ), (∀ a b, P a b = ((pr g).1 (.inl a) (.inl b) : ℂ) - I * ((pr g).1 (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = ((pr g).1 (.inr a) (.inl b) : ℂ) - I * ((pr g).1 (.inr a) (.inr b) : ℂ)) → ∃ c : ℂ, c ^ 2 * P.det = 1 ∧ ∀ x : EuclideanSpace ℝ l, omS g φ x ≠ c * cexp (π * I * ((fun i => (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every finite set of coordinates $l$ (so the space $\\mathbb{R}^l$ has dimension $n = |l|$), there is a topological group $G$ that is a two-sheeted cover of the real symplectic group $\\mathrm{Sp}(2n,\\mathbb{R})$. This group $G$ acts by unitary operators on $L^2(\\mathbb{R}^l)$ and by continuous operators on Schwartz space, and the action has five properties: the nontrivial element over the identity acts as $-1$, the action is compatible with the operators $\\rho(w)$, the two actions agree on Schwartz functions, the action is continuous, and it sends the standard Gaussian to an explicit complex Gaussian times a square-root factor.",
+    "idea": "The proof is a single call to the project lemma `GlobalTheory.metaplectic_euclidean_gaussian`, which presumably states exactly this. The tactic tries `exact` with and without `@`, and falls back to `intros; apply ... <;> assumption`. So the declaration only restates that lemma, and none of the mathematics happens here.",
+    "statement_latex": "For every finite type $l$ with decidable equality there exist: a topological group $G$; group homomorphisms $\\mathrm{pr}: G \\to \\mathrm{Sp}(l\\oplus l,\\mathbb{R})$, $\\omega: G \\to U(L^2(l))$ (the group of complex-linear isometric isomorphisms) and $\\omega_S: G \\to \\mathcal{L}(\\mathcal{S}(l))$ (continuous $\\mathbb{C}$-linear endomorphisms of Schwartz space); and a Schwartz function $\\varphi \\in \\mathcal{S}(l)$. These satisfy all of the following.\\n(1) $\\mathrm{pr}$ is a covering map and is surjective.\\n(2) There is $\\varepsilon \\in G$ with $\\varepsilon \\neq 1$ such that for all $g$, $\\mathrm{pr}(g) = 1 \\iff g = 1 \\lor g = \\varepsilon$, and $\\omega(\\varepsilon) f = -f$ for all $f$.\\n(3) For every $f \\in L^2$, the map $g \\mapsto \\omega(g) f$ is continuous.\\n(4) For all $g$, $w : l\\oplus l \\to \\mathbb{R}$ and $f$: $\\omega(g)(\\rho(w) f) = \\rho(\\mathrm{pr}(g)\\, w)(\\omega(g) f)$.\\n(5) For all $g$ and $f \\in \\mathcal{S}$: $\\omega(g)[f] = [\\omega_S(g) f]$ in $L^2$.\\n(6) For all $x$: $\\varphi(x) = e^{-\\pi\\, x\\cdot x}$.\\n(7) The map $(g,f) \\mapsto \\omega_S(g) f$ is jointly continuous on $G \\times \\mathcal{S}$.\\n(8) Write $\\mathrm{pr}(g) = \\begin{pmatrix} A & B \\\\ C & D \\end{pmatrix}$ in blocks. For all $g$ and all $P, Q \\in M_l(\\mathbb{C})$ with $P = A - iB$ and $Q = C - iD$, there exists $c \\in \\mathbb{C}$ with $c^2 \\det P = 1$ and, for all $x$, $(\\omega_S(g)\\varphi)(x) = c\\, \\exp\\big(\\pi i\\, x^{\\top}(-Q P^{-1}) x\\big)$.",
+    "ingredients": [
+     {
+      "name": "GlobalTheory.metaplectic_euclidean_gaussian",
+      "role": "The project lemma that the proof applies directly. It carries all the mathematical content."
+     },
+     {
+      "name": "rho",
+      "role": "Gives the family of unitary operators $\\rho(w)$, indexed by $w \\in \\mathbb{R}^{l\\oplus l}$, that $\\omega$ must intertwine. Only its type is visible here, so what the intertwining condition means depends on how `rho` is defined elsewhere."
+     },
+     {
+      "name": "L2",
+      "role": "The Hilbert space $L^2(\\mathbb{R}^l)$ on which $\\omega$ acts."
+     },
+     {
+      "name": "Sch",
+      "role": "The Schwartz space on $\\mathbb{R}^l$ on which $\\omega_S$ acts."
+     }
+    ],
+    "hypotheses": [],
+    "notes": "The statement is not vacuous. The final Gaussian formula fixes $\\omega_S(g)\\varphi$ up to the sign of $c$. Because $c^2 \\det P = 1$, $\\det P$ cannot be $0$, so Lean's convention that a singular matrix has inverse $0$ never comes into play. The statement does not require $\\omega$ to be irreducible. The only named hypotheses are the instance arguments $[\\mathrm{Fintype}\\ l]$ and $[\\mathrm{DecidableEq}\\ l]$; the two equations defining $P$ and $Q$ inside clause (8) are unnamed. When $l$ is empty the claim degenerates: the symplectic group is trivial, and $G = \\mathbb{Z}/2$ with the discrete topology satisfies the covering conditions.",
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.CechPic.cls_div"
+  },
+  "GlobalTheory.EffCartierData.trans_spec_on": {
+   "named": {
+    "mutants": [
+     "theorem trans_spec_on (i j : D.ι) {W : X.Opens} (hi : W < D.U i) (hj : W ≤ D.U j) : resG X hi (D.f i) = resG X (le_inf hi hj) (D.trans i j : Γ(X, D.U i ⊓ D.U j)) * resG X hj (D.f j)",
+     "theorem trans_spec_on (i j : D.ι) {W : X.Opens} (hi : W ≤ D.U i) (hj : W < D.U j) : resG X hi (D.f i) = resG X (le_inf hi hj) (D.trans i j : Γ(X, D.U i ⊓ D.U j)) * resG X hj (D.f j)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem trans_spec_on (i j : D.ι) {W : X.Opens} (hi : W < D.U i) (hj : W ≤ D.U j) : resG X hi (D.f i) = resG X (le_inf hi hj) (D.trans i j : Γ(X, D.U i ⊓ D.U j)) * resG X hj (D.f j)",
+     "theorem trans_spec_on (i j : D.ι) {W : X.Opens} (hi : W ≤ D.U i) (hj : W < D.U j) : resG X hi (D.f i) = resG X (le_inf hi hj) (D.trans i j : Γ(X, D.U i ⊓ D.U j)) * resG X hj (D.f j)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "On any open set $W$ lying inside both $U_i$ and $U_j$, the local equation $f_i$ equals the transition unit $g_{ij}$ times $f_j$, after everything is restricted to $W$.",
+    "idea": "Start from `trans_spec`, which states $f_i = g_{ij} f_j$ on $U_i \\cap U_j$. Apply restriction to $W \\subseteq U_i \\cap U_j$ to both sides. Restriction is a ring map, so it splits the product (`map_mul`), and restricting in two steps equals restricting in one step (`resG_resG`), which rewrites the result into the stated form.",
+    "statement_latex": "Let $X$ be a scheme and $D$ effective Cartier data on $X$: opens $U_i$ covering $X$, sections $f_i \\in \\Gamma(X, U_i)$, and transition units $g_{ij} \\in \\Gamma(X, U_i \\cap U_j)^\\times$. For indices $i, j$ and an open $W \\subseteq X$ with $W \\subseteq U_i$ and $W \\subseteq U_j$: $\\; f_i|_W = \\big(g_{ij}|_W\\big) \\cdot \\big(f_j|_W\\big)$ in $\\Gamma(X, W)$, where $g_{ij}|_W$ is restriction along $W \\subseteq U_i \\cap U_j$.",
+    "ingredients": [
+     {
+      "name": "trans_spec",
+      "role": "The identity $f_i|_{U_i\\cap U_j} = g_{ij} \\cdot f_j|_{U_i\\cap U_j}$ on the full overlap, which is restricted to $W$."
+     },
+     {
+      "name": "congrArg",
+      "role": "Applies the restriction map $\\Gamma(X, U_i\\cap U_j) \\to \\Gamma(X, W)$ to both sides of `trans_spec`."
+     },
+     {
+      "name": "le_inf",
+      "role": "Builds $W \\subseteq U_i \\cap U_j$ from $W \\subseteq U_i$ and $W \\subseteq U_j$."
+     },
+     {
+      "name": "map_mul",
+      "role": "Restriction is a ring homomorphism, so it sends the product $g_{ij} \\cdot f_j$ to the product of the restrictions."
+     },
+     {
+      "name": "resG_resG",
+      "role": "Restricting in two steps ($U_i \\to U_i\\cap U_j \\to W$) equals restricting directly ($U_i \\to W$); used once for $f_i$ and once for $f_j$."
+     },
+     {
+      "name": "resG",
+      "role": "The restriction ring map $\\Gamma(X,U) \\to \\Gamma(X,V)$ for $V \\subseteq U$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hi",
+      "role": "$W \\subseteq U_i$. It lets $f_i$ be restricted to $W$ and is combined with `hj` to give $W \\subseteq U_i \\cap U_j$."
+     },
+     {
+      "name": "hj",
+      "role": "$W \\subseteq U_j$. It lets $f_j$ be restricted to $W$ and is combined with `hi` to give $W \\subseteq U_i \\cap U_j$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.GreenBridge.th_apply"
+  },
+  "GlobalTheory.GreenBridge.th_ext": {
+   "named": {
+    "mutants": [
+     "theorem th_ext (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {θ θ' : (KK g d)ˣ →* ℂˣ} (h : ((θ (uu L hd) : ℂˣ) : ℂ) = θ' (uu L hd)) : θ ≠ θ'",
+     "theorem th_ext (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {θ θ' : (KK g d)ˣ →* ℂˣ} (h : ((θ (uu L hd) : ℂˣ) : ℂ) ≠ θ' (uu L hd)) : θ = θ'"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "theorem th_ext (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {θ θ' : (KK g d)ˣ →* ℂˣ} (h : ((θ (uu L hd) : ℂˣ) : ℂ) = θ' (uu L hd)) : θ ≠ θ'",
+     "theorem th_ext (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {θ θ' : (KK g d)ˣ →* ℂˣ} (h : ((θ (uu L hd) : ℂˣ) : ℂ) ≠ θ' (uu L hd)) : θ = θ'"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Two multiplicative maps from the invertible elements of $KK\\,g\\,d$ into the nonzero complex numbers are equal as soon as they agree on the single unit $uu\\,L\\,hd$, because that unit generates the whole unit group.",
+    "idea": "The lemma `mem_zpowers_uu` says every unit of $KK\\,g\\,d$ is an integer power of $u = uu\\,L\\,hd$, so the unit group is cyclic with generator $u$. `MonoidHom.eq_iff_eq_on_generator` says two homomorphisms out of a group generated by one element are equal iff they agree on that element. The hypothesis $h$ gives equality only after coercing to $\\mathbb{C}$; `Units.ext` lifts it to an equality in $\\mathbb{C}^\\times$.",
+    "statement_latex": "Let $g$ be prime, $L$ a `LabelDatum` for $g$, $d \\in \\mathbb{N}$ with $0 < d$, and let $u = uu\\,L\\,hd \\in (KK\\,g\\,d)^\\times$. For group homomorphisms $\\theta, \\theta' : (KK\\,g\\,d)^\\times \\to \\mathbb{C}^\\times$: if $\\theta(u) = \\theta'(u)$ as complex numbers, then $\\theta = \\theta'$.",
+    "ingredients": [
+     {
+      "name": "mem_zpowers_uu",
+      "role": "Every unit of $KK\\,g\\,d$ lies in the subgroup generated by $uu\\,L\\,hd$, so $uu\\,L\\,hd$ generates the unit group. All of the content is in this lemma; its statement is not shown here."
+     },
+     {
+      "name": "MonoidHom.eq_iff_eq_on_generator",
+      "role": "Two homomorphisms out of a group generated by one element are equal iff they agree on that generator."
+     },
+     {
+      "name": "Units.ext",
+      "role": "Turns the equality of the underlying complex numbers $\\theta(u) = \\theta'(u)$ into equality of the units in $\\mathbb{C}^\\times$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "L",
+      "role": "The labelling data used to build the generator $uu\\,L\\,hd$."
+     },
+     {
+      "name": "hd",
+      "role": "$0 < d$; needed for $uu\\,L\\,hd$ to be defined and for `mem_zpowers_uu`."
+     },
+     {
+      "name": "h",
+      "role": "$\\theta$ and $\\theta'$ agree on the generator, stated after coercion to $\\mathbb{C}$; this is the only condition needed to conclude $\\theta = \\theta'$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GlobalTheory.ArtinLocalInj.artin_localIdele_injective"
+  }
+ }
+}
