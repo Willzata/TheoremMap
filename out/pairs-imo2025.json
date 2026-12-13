@@ -91,6 +91,24 @@
   "haves_per_theorem": 6.0
  },
  {
+  "writer": "human (compfiles)",
+  "problem": "IMO 2025 P3",
+  "lines": 504,
+  "tokens": 3858,
+  "haves": 121,
+  "sorry": 0,
+  "declarations": 7,
+  "theorems": 4,
+  "duplicates": 0,
+  "depth": 2,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 30.25
+ },
+ {
   "writer": "Seed-Prover",
   "problem": "IMO 2025 P4",
   "lines": 3772,
@@ -128,6 +146,24 @@
   "haves_per_theorem": 11.73076923076923
  },
  {
+  "writer": "human (compfiles)",
+  "problem": "IMO 2025 P4",
+  "lines": 593,
+  "tokens": 7378,
+  "haves": 136,
+  "sorry": 0,
+  "declarations": 73,
+  "theorems": 64,
+  "duplicates": 0,
+  "depth": 11,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 2.125
+ },
+ {
   "writer": "Seed-Prover",
   "problem": "IMO 2025 P5",
   "lines": 719,
@@ -162,5 +198,23 @@
    "propext"
   ],
   "haves_per_theorem": 5.533333333333333
+ },
+ {
+  "writer": "human (compfiles)",
+  "problem": "IMO 2025 P5",
+  "lines": 459,
+  "tokens": 5726,
+  "haves": 73,
+  "sorry": 0,
+  "declarations": 37,
+  "theorems": 26,
+  "duplicates": 0,
+  "depth": 6,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "haves_per_theorem": 2.8076923076923075
  }
 ]
