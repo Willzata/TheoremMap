@@ -169,10 +169,11 @@ def loads(text: str):
 
     Models often write `\\operatorname` or `\\frac` with a single backslash
     inside JSON strings. The first is invalid JSON; the second is silently
-    read as a form feed plus "rac". Doubling every lone backslash before a
-    letter keeps the LaTeX intact (a JSON escape like \\n then reads as the
-    two characters, which is harmless here).
+    read as a form feed plus "rac"; `\\{` is invalid. Doubling every lone
+    backslash not followed by a quote, slash or backslash keeps the LaTeX
+    intact (a JSON escape like \\n then reads as the two characters, which is
+    harmless here).
     """
     import re
 
-    return json.loads(re.sub(r"(?<!\\)\\(?=[A-Za-z])", r"\\\\", text))
+    return json.loads(re.sub(r"(?<!\\)\\(?=[^\"\\/])", r"\\\\", text))

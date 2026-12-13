@@ -37,7 +37,7 @@ def clusters(r: Report, cards: dict, min_size: int = 5, model: str | None = None
         if not lines:
             return {"title": f"Group of {len(members)}", "summary": ""}
         reply = ask("\n".join(lines), SYSTEM, model)
-        blocks = re.findall(r"```json\s*\n(.*?)```", reply, re.S)
+        blocks = re.findall(r"```json\s*\n(.*?)```", reply, re.S) or re.findall(r"\{.*\}", reply, re.S)
         try:
             j = loads(blocks[-1])
             return {"title": j.get("title", ""), "summary": j.get("summary", "")}
