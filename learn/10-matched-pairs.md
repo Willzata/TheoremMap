@@ -1,0 +1,49 @@
+# Matched pairs: the same problem, different writers
+
+Comparing whole libraries mixes up who wrote the proof with what it is
+about (Lean Census names this as its main limit). Comparing proofs of the
+same problem removes the subject.
+
+Sizes are tokens (comments and layout ignored; the counter is calibrated
+against ProofOptimizer's within 1%), counted from the source files. Graph
+figures come from extracting each built project.
+
+## IMO 2025: Seed-Prover, Aristotle (Harmonic) and people
+
+The human solutions are from compfiles (P1 Yizheng Zhu; P3 Shahar
+Blumentzvaig; P4 Joseph Myers and Markus Rydh; P5 Joseph Myers).
+
+| Problem | People | Aristotle | Seed-Prover |
+|---|---|---|---|
+| P1 | 10,253 | 19,649 (1.9×) | 49,652 (4.8×) |
+| P3 | 3,858 | 4,459 (1.2×) | 20,736 (5.4×) |
+| P4 | 7,378 | 18,317 (2.5×) | 41,228 (5.6×) |
+| P5 | 5,726 | 8,640 (1.5×) | 11,430 (2.0×) |
+
+- People wrote the shortest proof of every problem; Aristotle came second
+  every time; Seed-Prover was longest every time.
+- Seed-Prover proves the same statement more than once: 31, 11, 36 and 4
+  duplicated statements across P1, P3, P4, P5 (Aristotle 0 to 2, people 0).
+- Structure: the human P1 has 171 declarations, 0.9 `have` steps per
+  theorem and depth 16 (many small named lemmas); Seed-Prover's has 80
+  declarations and 18.1 `have` steps per theorem (few large theorems).
+  The human P3 is the exception: 4 theorems with many inline steps.
+
+## Putnam 2025: three AI provers (no human Lean solutions exist)
+
+Seed-Prover 1.5 (11 of 12; no A5), AxiomProver (12/12), Numina's agent
+(Claude Code with Lean tools, 12/12). AxiomProver's `sorry` occurrences are
+only in its `problem.lean` statement files; solutions are counted from
+`solution.lean`.
+
+On the 11 problems all three solved, median tokens: Numina 7,721,
+AxiomProver 10,183, Seed-Prover 13,777. Numina's is the shortest on 7,
+AxiomProver's on 4, Seed-Prover's on none. The same problem can differ six
+times over between AI writers (B1: 3,901 against 14,233).
+
+## Caveats
+
+Four IMO problems and eleven Putnam problems are small samples. Length is
+not readability. The human IMO solutions were written after the
+competition, with time to polish; the AI ones were produced under
+competition conditions or soon after.

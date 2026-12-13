@@ -34,3 +34,4 @@ Complex analysis (needed for PNT and RH):
 - Tristan Needham, *Visual Complex Analysis*. Pictures first.
 - Elias Stein and Rami Shakarchi, *Complex Analysis*. Chapters 1–3 and 6 (zeta and PNT).
 9. [09-prior-work.md](09-prior-work.md): what Lean Census and others already measure, and what is left to TheoremMap.
+10. [10-matched-pairs.md](10-matched-pairs.md): the same IMO and Putnam problems proved by different AI systems and by people.
