@@ -406,7 +406,17 @@
     "lines": 631,
     "tokens": 8517,
     "haves": 191,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 26,
+    "theorems": 26,
+    "duplicates": 2,
+    "depth": 3,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 7.346153846153846
    },
    {
     "problem": "A1",
@@ -414,7 +424,17 @@
     "lines": 556,
     "tokens": 6605,
     "haves": 165,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 24,
+    "theorems": 23,
+    "duplicates": 0,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 7.173913043478261
    },
    {
     "problem": "A1",
@@ -422,7 +442,17 @@
     "lines": 365,
     "tokens": 5173,
     "haves": 140,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 1,
+    "theorems": 1,
+    "duplicates": 0,
+    "depth": 0,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 140.0
    },
    {
     "problem": "A2",
@@ -430,7 +460,17 @@
     "lines": 469,
     "tokens": 5557,
     "haves": 202,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 18,
+    "theorems": 18,
+    "duplicates": 2,
+    "depth": 6,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 11.222222222222221
    },
    {
     "problem": "A2",
@@ -438,7 +478,17 @@
     "lines": 458,
     "tokens": 5057,
     "haves": 155,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 28,
+    "theorems": 26,
+    "duplicates": 0,
+    "depth": 11,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 5.961538461538462
    },
    {
     "problem": "A2",
@@ -446,7 +496,17 @@
     "lines": 401,
     "tokens": 5469,
     "haves": 210,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 6,
+    "theorems": 6,
+    "duplicates": 0,
+    "depth": 2,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 35.0
    },
    {
     "problem": "A3",
@@ -454,7 +514,17 @@
     "lines": 927,
     "tokens": 13777,
     "haves": 260,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 28,
+    "theorems": 23,
+    "duplicates": 0,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 11.304347826086957
    },
    {
     "problem": "A3",
@@ -462,7 +532,17 @@
     "lines": 1089,
     "tokens": 10635,
     "haves": 176,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 111,
+    "theorems": 79,
+    "duplicates": 4,
+    "depth": 16,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 2.2278481012658227
    },
    {
     "problem": "A3",
@@ -470,7 +550,17 @@
     "lines": 422,
     "tokens": 4786,
     "haves": 105,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 32,
+    "theorems": 23,
+    "duplicates": 0,
+    "depth": 6,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 4.565217391304348
    },
    {
     "problem": "A4",
@@ -478,7 +568,17 @@
     "lines": 1095,
     "tokens": 13893,
     "haves": 356,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 28,
+    "theorems": 28,
+    "duplicates": 0,
+    "depth": 5,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 12.714285714285714
    },
    {
     "problem": "A4",
@@ -486,7 +586,17 @@
     "lines": 825,
     "tokens": 10183,
     "haves": 188,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 36,
+    "theorems": 32,
+    "duplicates": 0,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 5.875
    },
    {
     "problem": "A4",
@@ -494,7 +604,17 @@
     "lines": 605,
     "tokens": 8276,
     "haves": 190,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 15,
+    "theorems": 11,
+    "duplicates": 0,
+    "depth": 2,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 17.272727272727273
    },
    {
     "problem": "A5",
@@ -507,7 +627,17 @@
     "lines": 1878,
     "tokens": 20665,
     "haves": 439,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 65,
+    "theorems": 52,
+    "duplicates": 4,
+    "depth": 12,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 8.442307692307692
    },
    {
     "problem": "A5",
@@ -515,7 +645,17 @@
     "lines": 3263,
     "tokens": 35435,
     "haves": 722,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 113,
+    "theorems": 85,
+    "duplicates": 0,
+    "depth": 11,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 8.494117647058824
    },
    {
     "problem": "A6",
@@ -523,7 +663,17 @@
     "lines": 881,
     "tokens": 14525,
     "haves": 261,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 36,
+    "theorems": 36,
+    "duplicates": 4,
+    "depth": 5,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 7.25
    },
    {
     "problem": "A6",
@@ -531,7 +681,17 @@
     "lines": 468,
     "tokens": 6635,
     "haves": 151,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 32,
+    "theorems": 29,
+    "duplicates": 0,
+    "depth": 10,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 5.206896551724138
    },
    {
     "problem": "A6",
@@ -539,7 +699,17 @@
     "lines": 835,
     "tokens": 10459,
     "haves": 268,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 47,
+    "theorems": 41,
+    "duplicates": 0,
+    "depth": 4,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 6.536585365853658
    },
    {
     "problem": "B1",
@@ -547,7 +717,17 @@
     "lines": 849,
     "tokens": 11301,
     "haves": 304,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 18,
+    "theorems": 18,
+    "duplicates": 0,
+    "depth": 6,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 16.88888888888889
    },
    {
     "problem": "B1",
@@ -555,7 +735,17 @@
     "lines": 1179,
     "tokens": 14233,
     "haves": 315,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 53,
+    "theorems": 49,
+    "duplicates": 0,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 6.428571428571429
    },
    {
     "problem": "B1",
@@ -563,7 +753,17 @@
     "lines": 328,
     "tokens": 3901,
     "haves": 110,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 6,
+    "theorems": 6,
+    "duplicates": 0,
+    "depth": 2,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 18.333333333333332
    },
    {
     "problem": "B2",
@@ -571,7 +771,17 @@
     "lines": 1613,
     "tokens": 24930,
     "haves": 555,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 48,
+    "theorems": 48,
+    "duplicates": 0,
+    "depth": 8,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 11.5625
    },
    {
     "problem": "B2",
@@ -579,7 +789,17 @@
     "lines": 346,
     "tokens": 4894,
     "haves": 85,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 29,
+    "theorems": 27,
+    "duplicates": 0,
+    "depth": 5,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 3.1481481481481484
    },
    {
     "problem": "B2",
@@ -587,7 +807,17 @@
     "lines": 690,
     "tokens": 8428,
     "haves": 173,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 15,
+    "theorems": 14,
+    "duplicates": 0,
+    "depth": 3,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 12.357142857142858
    },
    {
     "problem": "B3",
@@ -595,7 +825,17 @@
     "lines": 584,
     "tokens": 5505,
     "haves": 210,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 23,
+    "theorems": 23,
+    "duplicates": 0,
+    "depth": 3,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 9.130434782608695
    },
    {
     "problem": "B3",
@@ -603,7 +843,17 @@
     "lines": 302,
     "tokens": 3356,
     "haves": 107,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 15,
+    "theorems": 11,
+    "duplicates": 0,
+    "depth": 5,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 9.727272727272727
    },
    {
     "problem": "B3",
@@ -611,7 +861,17 @@
     "lines": 292,
     "tokens": 3319,
     "haves": 100,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 9,
+    "theorems": 9,
+    "duplicates": 0,
+    "depth": 2,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 11.11111111111111
    },
    {
     "problem": "B4",
@@ -619,7 +879,17 @@
     "lines": 628,
     "tokens": 7817,
     "haves": 165,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 23,
+    "theorems": 18,
+    "duplicates": 2,
+    "depth": 6,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 9.166666666666666
    },
    {
     "problem": "B4",
@@ -627,7 +897,17 @@
     "lines": 993,
     "tokens": 12048,
     "haves": 224,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 23,
+    "theorems": 23,
+    "duplicates": 0,
+    "depth": 5,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 9.73913043478261
    },
    {
     "problem": "B4",
@@ -635,7 +915,17 @@
     "lines": 648,
     "tokens": 7721,
     "haves": 142,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 15,
+    "theorems": 10,
+    "duplicates": 0,
+    "depth": 4,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 14.2
    },
    {
     "problem": "B5",
@@ -643,7 +933,17 @@
     "lines": 2499,
     "tokens": 32366,
     "haves": 917,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 81,
+    "theorems": 81,
+    "duplicates": 8,
+    "depth": 6,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 11.320987654320987
    },
    {
     "problem": "B5",
@@ -651,7 +951,17 @@
     "lines": 1310,
     "tokens": 15000,
     "haves": 375,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 68,
+    "theorems": 66,
+    "duplicates": 0,
+    "depth": 10,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 5.681818181818182
    },
    {
     "problem": "B5",
@@ -659,7 +969,17 @@
     "lines": 929,
     "tokens": 10166,
     "haves": 275,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 57,
+    "theorems": 48,
+    "duplicates": 0,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 5.729166666666667
    },
    {
     "problem": "B6",
@@ -667,7 +987,17 @@
     "lines": 2594,
     "tokens": 35214,
     "haves": 657,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 164,
+    "theorems": 164,
+    "duplicates": 51,
+    "depth": 7,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 4.0060975609756095
    },
    {
     "problem": "B6",
@@ -675,7 +1005,17 @@
     "lines": 862,
     "tokens": 12766,
     "haves": 297,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 33,
+    "theorems": 30,
+    "duplicates": 0,
+    "depth": 9,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 9.9
    },
    {
     "problem": "B6",
@@ -683,7 +1023,17 @@
     "lines": 1820,
     "tokens": 28234,
     "haves": 767,
-    "sorry": 0
+    "sorry": 0,
+    "declarations": 48,
+    "theorems": 44,
+    "duplicates": 4,
+    "depth": 10,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "haves_per_theorem": 17.431818181818183
    }
   ]
  }

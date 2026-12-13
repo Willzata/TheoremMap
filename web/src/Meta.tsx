@@ -10,7 +10,7 @@ type Row = {
   compress?: { n: number; accepted: number; median_cut: number; interval: [number, number]; median_length: number } | null;
   project_lines?: [number, number];
 };
-type Pair = { problem: string; writer: string; tokens?: number; missing?: boolean };
+type Pair = { problem: string; writer: string; tokens?: number; missing?: boolean; axioms?: string[] };
 type MetaData = { projects: Row[]; pairs: Record<string, Pair[]> };
 
 const AI = "#d0681e";
@@ -79,6 +79,7 @@ function PairTable({ rows, title }: { rows: Pair[]; title: string }) {
                 {cells.map((c, i) => (
                   <td key={i} className="num" style={{ fontWeight: vals[i] === best ? 700 : 400 }}>
                     {!c || c.missing ? "–" : c.tokens?.toLocaleString()}
+                    {c?.axioms?.includes("Lean.ofReduceBool") && <sup title="uses native_decide">†</sup>}
                   </td>
                 ))}
               </tr>
@@ -86,7 +87,11 @@ function PairTable({ rows, title }: { rows: Pair[]; title: string }) {
           })}
         </tbody>
       </table>
-      <p className="def">Tokens of Lean code (comments and layout ignored). Bold: the shortest proof of that problem.</p>
+      <p className="def">
+        Tokens of Lean code (comments and layout ignored). Bold: the shortest proof of that problem.
+        {rows.some((r) => r.axioms?.includes("Lean.ofReduceBool")) &&
+          " †: the proof uses native_decide, so it trusts Lean's compiler as well as its kernel."}
+      </p>
     </div>
   );
 }

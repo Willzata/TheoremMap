@@ -28,6 +28,13 @@ Blumentzvaig; P4 Joseph Myers and Markus Rydh; P5 Joseph Myers).
   theorem and depth 16 (many small named lemmas); Seed-Prover's has 80
   declarations and 18.1 `have` steps per theorem (few large theorems).
   The human P3 is the exception: 4 theorems with many inline steps.
+- Trust: Aristotle's P3 and P4 use `native_decide` (axiom
+  `Lean.ofReduceBool`). Lean checks those steps by compiling and running
+  code rather than by its kernel, so the proof trusts the compiler too.
+  Seed-Prover's and the human proofs use only the three standard axioms.
+- Compression (median cut of the longest proofs, failures counted as 0):
+  Seed-Prover 83%, Aristotle 3%, people 0% (only 3 targets). Seed-Prover's
+  length is mostly removable; Aristotle's is not.
 
 ## Putnam 2025: three AI provers (no human Lean solutions exist)
 
@@ -40,6 +47,23 @@ On the 11 problems all three solved, median tokens: Numina 7,721,
 AxiomProver 10,183, Seed-Prover 13,777. Numina's is the shortest on 7,
 AxiomProver's on 4, Seed-Prover's on none. The same problem can differ six
 times over between AI writers (B1: 3,901 against 14,233).
+
+Graph metrics on the same 11 problems (all three projects built and
+extracted):
+
+| | Seed-Prover 1.5 | AxiomProver | Numina agent |
+|---|---|---|---|
+| Duplicated statements / theorems | 69 / 483 (51 of them in B6) | 4 / 395 | 4 / 213 |
+| Median declarations per problem | 28 | 32 | 15 |
+| Median dependency depth | 6 | 7 | 3 |
+| Median `have` steps per theorem | 11.2 | 6.0 | 14.2 |
+
+- Seed-Prover repeats itself on Putnam as on IMO; the other two almost never
+  do.
+- Numina's agent writes few, long theorems (A1 is one theorem with 140
+  `have` steps); AxiomProver splits work into more, smaller lemmas.
+- None of the 35 Putnam proofs uses `native_decide`; all use only the three
+  standard axioms.
 
 ## Caveats
 
