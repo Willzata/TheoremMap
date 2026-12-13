@@ -1,0 +1,5502 @@
+{
+ "n": 545,
+ "unmatched": [],
+ "median_ratio": 11.0,
+ "quartiles": [
+  5.764705882352941,
+  11.0,
+  19.0
+ ],
+ "ai_shorter": 5,
+ "with_search_left": 81,
+ "with_native_decide": 0,
+ "per_project": {
+  "ConNF": {
+   "n": 70,
+   "median_ratio": 6.377777777777778,
+   "ai_shorter": 2
+  },
+  "FLT": {
+   "n": 57,
+   "median_ratio": 23.0,
+   "ai_shorter": 1
+  },
+  "HepLean": {
+   "n": 89,
+   "median_ratio": 6.785714285714286,
+   "ai_shorter": 1
+  },
+  "Seymour": {
+   "n": 97,
+   "median_ratio": 9.285714285714286,
+   "ai_shorter": 1
+  },
+  "carleson": {
+   "n": 75,
+   "median_ratio": 9.796610169491526,
+   "ai_shorter": 0
+  },
+  "foundation": {
+   "n": 71,
+   "median_ratio": 11.5,
+   "ai_shorter": 0
+  },
+  "mathlib": {
+   "n": 86,
+   "median_ratio": 13.820921985815602,
+   "ai_shorter": 0
+  }
+ },
+ "rows": [
+  {
+   "theorem": "ConNF.BaseSupport.le_add_left",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 31,
+   "ai_tokens": 49,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.BaseSupport.le_add_right",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 35,
+   "ai_tokens": 43,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Enumeration.add_rel_dom",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 18,
+   "ai_tokens": 245,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Enumeration.derivBot_rel",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 2,
+   "ai_tokens": 79,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Enumeration.eq_of_scoderiv_mem",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 21,
+   "ai_tokens": 166,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Enumeration.not_mem_empty",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 10,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Enumeration.scoderiv_botDeriv_eq",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 19,
+   "ai_tokens": 297,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Enumeration.scoderiv_rel",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 10,
+   "ai_tokens": 359,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Enumeration.smulPath_rel",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 2,
+   "ai_tokens": 82,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Path.botDeriv_scoderiv",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 5,
+   "ai_tokens": 49,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Path.coderiv_deriv'",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 24,
+   "ai_tokens": 71,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Path.scoderiv_index_injective",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 19,
+   "ai_tokens": 229,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Path.scoderiv_left_inj",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 2,
+   "ai_tokens": 73,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.Closed.scoderiv",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 101,
+   "ai_tokens": 284,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.PreStrong.add",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 78,
+   "ai_tokens": 192,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.derivBot_atoms",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 2,
+   "ai_tokens": 38,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.derivBot_nearLitters",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 2,
+   "ai_tokens": 38,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.eq_of_atom_mem_scoderiv_botDeriv",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 3,
+   "ai_tokens": 90,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.eq_of_nearLitter_mem_scoderiv_botDeriv",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 3,
+   "ai_tokens": 89,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.le_add_left",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 10,
+   "ai_tokens": 90,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.le_add_right",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 10,
+   "ai_tokens": 62,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.raise_strong'",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 17,
+   "ai_tokens": 292,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.scoderiv_botDeriv_eq",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 14,
+   "ai_tokens": 345,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.scoderiv_deriv_eq",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 23,
+   "ai_tokens": 2348,
+   "ai_lemmas": 7,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.sderiv_atoms",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 2,
+   "ai_tokens": 37,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Support.sderiv_nearLitters",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 2,
+   "ai_tokens": 37,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.TSet.exists_compl",
+   "project": "ConNF",
+   "created": "2024-12-02",
+   "human_tokens": 47,
+   "ai_tokens": 89,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.TSet.exists_insertion3",
+   "project": "ConNF",
+   "created": "2024-12-02",
+   "human_tokens": 370,
+   "ai_tokens": 441,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.TSet.exists_up",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 106,
+   "ai_tokens": 321,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.TSet.mem_smul_iff'",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 62,
+   "ai_tokens": 569,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.TSet.op_eq_singleton_iff",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 21,
+   "ai_tokens": 615,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.TSet.singleton_eq_up_iff",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 13,
+   "ai_tokens": 246,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.Tree.mul_deriv",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 2,
+   "ai_tokens": 53,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.allPermEquiv_forget",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 21,
+   "ai_tokens": 52,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.allPerm_deriv_nil'",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 2,
+   "ai_tokens": 35,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.allPerm_deriv_sderiv'",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 2,
+   "ai_tokens": 49,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.allPerm_inv_sderiv'",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 16,
+   "ai_tokens": 258,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.apply_eq_of_isWellOrder'",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 221,
+   "ai_tokens": 1513,
+   "ai_lemmas": 6,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.apply_eq_of_isWellOrder",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 67,
+   "ai_tokens": 829,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.externalRel_converse",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 12,
+   "ai_tokens": 50,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.externalRel_smul",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 18,
+   "ai_tokens": 68,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.heq_cast_eq_iff",
+   "project": "ConNF",
+   "created": "2024-11-29",
+   "human_tokens": 8,
+   "ai_tokens": 45,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.heq_funext",
+   "project": "ConNF",
+   "created": "2024-11-29",
+   "human_tokens": 23,
+   "ai_tokens": 337,
+   "ai_lemmas": 4,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.insertion2'_spec",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 12,
+   "ai_tokens": 70,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.insertion3'_spec",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 12,
+   "ai_tokens": 74,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.internallyWellOrdered_of_common_support",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 34,
+   "ai_tokens": 146,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.lt_higherIndex",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 8,
+   "ai_tokens": 47,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_cardinalOne_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 8,
+   "ai_tokens": 37,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_codom_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 78,
+   "ai_tokens": 113,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_cross_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 117,
+   "ai_tokens": 99,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_doubleSingleton_iff",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 96,
+   "ai_tokens": 1690,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_field_iff",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 16,
+   "ai_tokens": 59,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_orderedPairs_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 13,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_powerset_iff",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 80,
+   "ai_tokens": 107,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_sUnion_iff",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 104,
+   "ai_tokens": 61,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_singletonUnion_iff",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 59,
+   "ai_tokens": 332,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_smallUnion_iff",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 9,
+   "ai_tokens": 59,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_typeLower_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 11,
+   "ai_tokens": 55,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_union_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 20,
+   "ai_tokens": 80,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.mem_univ_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 15,
+   "ai_tokens": 55,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.membership_spec",
+   "project": "ConNF",
+   "created": "2025-01-07",
+   "human_tokens": 70,
+   "ai_tokens": 729,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.op_mem_converse_iff",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 24,
+   "ai_tokens": 110,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.sUnion_singleton_symmetric",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 36,
+   "ai_tokens": 142,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.singletonImage'_spec",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 11,
+   "ai_tokens": 66,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.singletonImage_spec",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 49,
+   "ai_tokens": 66,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.smul_eq_smul_of_le",
+   "project": "ConNF",
+   "created": "2024-11-30",
+   "human_tokens": 56,
+   "ai_tokens": 594,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.tSet_ext'",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 29,
+   "ai_tokens": 75,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.tSet_nonempty",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 21,
+   "ai_tokens": 299,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.typedMem_singleton_iff'",
+   "project": "ConNF",
+   "created": "2024-12-01",
+   "human_tokens": 28,
+   "ai_tokens": 63,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConNF.vCross_spec",
+   "project": "ConNF",
+   "created": "2025-01-06",
+   "human_tokens": 10,
+   "ai_tokens": 149,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "AddSubgroup.index_smul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 7,
+   "ai_tokens": 448,
+   "ai_lemmas": 2,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Complex.volume_complex_smul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 39,
+   "ai_tokens": 585,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DenseRange.piMap",
+   "project": "FLT",
+   "created": "2025-02-02",
+   "human_tokens": 19,
+   "ai_tokens": 498,
+   "ai_lemmas": 4,
+   "ai_search_left": 3,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "IsDedekindDomain.HeightOneSpectrum.adicCompletionComapSemialgHom_coe",
+   "project": "FLT",
+   "created": "2025-01-31",
+   "human_tokens": 14,
+   "ai_tokens": 85,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionComapAlgHom_tmul_apply",
+   "project": "FLT",
+   "created": "2025-02-02",
+   "human_tokens": 7,
+   "ai_tokens": 1285,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LinearMap.det_mul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 33,
+   "ai_tokens": 25,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.addHaarScalarFactor_smul_congr'",
+   "project": "FLT",
+   "created": "2024-12-08",
+   "human_tokens": 19,
+   "ai_tokens": 720,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.addHaarScalarFactor_smul_eq_distribHaarChar",
+   "project": "FLT",
+   "created": "2024-12-02",
+   "human_tokens": 3,
+   "ai_tokens": 814,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.addHaarScalarFactor_smul_eq_distribHaarChar_inv",
+   "project": "FLT",
+   "created": "2024-12-02",
+   "human_tokens": 15,
+   "ai_tokens": 198,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.distribHaarChar_eq_div",
+   "project": "FLT",
+   "created": "2024-12-02",
+   "human_tokens": 14,
+   "ai_tokens": 328,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.distribHaarChar_eq_of_measure_smul_eq_mul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 21,
+   "ai_tokens": 168,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.distribHaarChar_pos",
+   "project": "FLT",
+   "created": "2024-12-02",
+   "human_tokens": 16,
+   "ai_tokens": 446,
+   "ai_lemmas": 2,
+   "ai_search_left": 3,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.domSMul_apply",
+   "project": "FLT",
+   "created": "2025-01-23",
+   "human_tokens": 34,
+   "ai_tokens": 46,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Measure.integral_domSMul",
+   "project": "FLT",
+   "created": "2025-01-23",
+   "human_tokens": 16,
+   "ai_tokens": 724,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "NumberField.InfinitePlace.Completion.comapSemialgHom_cont",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 2,
+   "ai_tokens": 120,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "NumberField.InfinitePlace.comap_apply",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 2,
+   "ai_tokens": 38,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "NumberField.InfinitePlace.comp_of_comap_eq",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 7,
+   "ai_tokens": 167,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Padic.submodule_one_eq_closedBall",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 11,
+   "ai_tokens": 91,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Padic.volume_closedBall_one",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 2,
+   "ai_tokens": 121,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Padic.volume_padicInt_smul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 11,
+   "ai_tokens": 53,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Padic.volume_padic_smul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 40,
+   "ai_tokens": 858,
+   "ai_lemmas": 5,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.closure_nonZeroDivisors_padicInt",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 111,
+   "ai_tokens": 2490,
+   "ai_lemmas": 6,
+   "ai_search_left": 5,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.coe_coeRingHom",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 2,
+   "ai_tokens": 19,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.exists_unit_mul_p_pow_eq",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 13,
+   "ai_tokens": 110,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.image_coe_smul_set",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 6,
+   "ai_tokens": 162,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.isMeasurableEmbedding_coe",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 13,
+   "ai_tokens": 658,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.isOpenEmbedding_coe",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 45,
+   "ai_tokens": 972,
+   "ai_lemmas": 8,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.nnnorm_mul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 8,
+   "ai_tokens": 80,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.nnnorm_p",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 8,
+   "ai_tokens": 319,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.nnnorm_pow",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 8,
+   "ai_tokens": 129,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.nnnorm_units",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 8,
+   "ai_tokens": 789,
+   "ai_lemmas": 5,
+   "ai_search_left": 3,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.volume_padicInt_smul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 21,
+   "ai_tokens": 833,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.volume_univ",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 2,
+   "ai_tokens": 19,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Pi.semialgHom_apply",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 2,
+   "ai_tokens": 136,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Rat.ringOfIntegersEquiv_eq_algebraMap",
+   "project": "FLT",
+   "created": "2025-01-06",
+   "human_tokens": 12,
+   "ai_tokens": 236,
+   "ai_lemmas": 4,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Real.volume_real_smul",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 9,
+   "ai_tokens": 513,
+   "ai_lemmas": 7,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "SemialgHom.baseChange_of_algebraMap_tmul_right",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 8,
+   "ai_tokens": 53,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "SemialgHom.commutes",
+   "project": "FLT",
+   "created": "2025-01-31",
+   "human_tokens": 25,
+   "ai_tokens": 780,
+   "ai_lemmas": 7,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "SemialgHom.map_smul",
+   "project": "FLT",
+   "created": "2025-01-31",
+   "human_tokens": 5,
+   "ai_tokens": 548,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "SemialgHom.toLinearMap_eq_coe",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subgroup.index_map_of_bijective",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 15,
+   "ai_tokens": 898,
+   "ai_lemmas": 8,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subgroup.relIndex_ne_zero",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 2,
+   "ai_tokens": 14,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Submodule.coe_sup'",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 6,
+   "ai_tokens": 33,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Submodule.exists_mem_sup",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 6,
+   "ai_tokens": 142,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Submodule.forall_mem_sup",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 7,
+   "ai_tokens": 161,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subrepresentation.coe_inf",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 2,
+   "ai_tokens": 33,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subrepresentation.coe_sup",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 4,
+   "ai_tokens": 222,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subrepresentation.toSubmodule_inf",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 2,
+   "ai_tokens": 26,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subrepresentation.toSubmodule_injective",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 9,
+   "ai_tokens": 58,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subrepresentation.toSubmodule_sup",
+   "project": "FLT",
+   "created": "2024-12-21",
+   "human_tokens": 2,
+   "ai_tokens": 26,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "UniformSpace.Completion.mapRingHom_apply",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 2,
+   "ai_tokens": 85,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "UniformSpace.Completion.mapRingHom_coe",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 9,
+   "ai_tokens": 210,
+   "ai_lemmas": 3,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WithAbs.norm_eq_abs",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 2,
+   "ai_tokens": 22,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WithAbs.uniformContinuous_algebraMap",
+   "project": "FLT",
+   "created": "2025-02-05",
+   "human_tokens": 5,
+   "ai_tokens": 819,
+   "ai_lemmas": 4,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "distribHaarChar_padicInt",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 28,
+   "ai_tokens": 660,
+   "ai_lemmas": 5,
+   "ai_search_left": 4,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "distribHaarChar_real",
+   "project": "FLT",
+   "created": "2024-12-11",
+   "human_tokens": 29,
+   "ai_tokens": 298,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "induced_continuous_mul",
+   "project": "FLT",
+   "created": "2024-12-10",
+   "human_tokens": 10,
+   "ai_tokens": 469,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CreateAnnihilate.not_normalOrder_annihilate_iff_false",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 14,
+   "ai_tokens": 57,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CreateAnnihilate.sum_eq",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 21,
+   "ai_tokens": 103,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.CrAnSection.drop_congr",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 5,
+   "ai_tokens": 59,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.anPart_mul_anPart_swap",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 46,
+   "ai_tokens": 290,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.anPart_mul_crPart_eq_superCommute",
+   "project": "HepLean",
+   "created": "2025-01-22",
+   "human_tokens": 7,
+   "ai_tokens": 108,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.anPart_superCommute_normalOrder_ofFieldOpList_sum",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 83,
+   "ai_tokens": 155,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.bosonicProj_bosonicProj_eq_bosonicProj",
+   "project": "HepLean",
+   "created": "2025-02-05",
+   "human_tokens": 4,
+   "ai_tokens": 72,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.bosonicProj_eq_bosonicProjFree",
+   "project": "HepLean",
+   "created": "2025-02-05",
+   "human_tokens": 2,
+   "ai_tokens": 29,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.fermionicProjF_mem_ideal",
+   "project": "HepLean",
+   "created": "2025-02-05",
+   "human_tokens": 33,
+   "ai_tokens": 122,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.fermionicProjFree_zero_of_\u03b9_zero",
+   "project": "HepLean",
+   "created": "2025-02-05",
+   "human_tokens": 16,
+   "ai_tokens": 183,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.fermionicProj_mem_bosonic",
+   "project": "HepLean",
+   "created": "2025-02-05",
+   "human_tokens": 18,
+   "ai_tokens": 100,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.fermionicProj_of_bosonic_part",
+   "project": "HepLean",
+   "created": "2025-01-28",
+   "human_tokens": 10,
+   "ai_tokens": 69,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.normalOrder_normalOrder_left",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 39,
+   "ai_tokens": 49,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.normalOrder_ofFieldOpList_mul_anPart_swap",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 11,
+   "ai_tokens": 179,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.normalOrder_superCommute_eq_zero",
+   "project": "HepLean",
+   "created": "2025-02-07",
+   "human_tokens": 27,
+   "ai_tokens": 462,
+   "ai_lemmas": 4,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.normalOrder_timeOrder_ofFieldOpList_eq_eqTimeOnly_empty",
+   "project": "HepLean",
+   "created": "2025-02-07",
+   "human_tokens": 7,
+   "ai_tokens": 134,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.ofFieldOp_mul_ofFieldOp_eq_superCommute",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 71,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.superCommute_ofCrAnList_ofFieldOpList",
+   "project": "HepLean",
+   "created": "2025-02-06",
+   "human_tokens": 15,
+   "ai_tokens": 475,
+   "ai_lemmas": 4,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.superCommute_ofCrAnList_ofFieldOpList_eq_sum",
+   "project": "HepLean",
+   "created": "2025-02-06",
+   "human_tokens": 19,
+   "ai_tokens": 112,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.superCommute_ofFieldOpList_ofFieldOpList",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 15,
+   "ai_tokens": 1308,
+   "ai_lemmas": 8,
+   "ai_search_left": 4,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.timeOrder_eq_\u03b9_timeOrderF",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 2,
+   "ai_tokens": 32,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.timeOrder_ofFieldOpList_singleton",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 10,
+   "ai_tokens": 256,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.\u03b9_commute_fieldOpFreeAlgebra_superCommuteF_ofCrAnOpF_ofCrAnOpF",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 41,
+   "ai_tokens": 706,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.\u03b9_normalOrderF_superCommuteF_eq_zero_mul_left",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 12,
+   "ai_tokens": 45,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.\u03b9_normalOrderF_superCommuteF_ofCrAnListF_ofCrAnListF_eq_zero_mul",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 39,
+   "ai_tokens": 86,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.\u03b9_superCommuteF_ofCrAnOpF_superCommuteF_ofCrAnOpF_ofCrAnOpF",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 22,
+   "ai_tokens": 80,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.\u03b9_superCommuteF_zero_of_fermionic",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 36,
+   "ai_tokens": 228,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpAlgebra.\u03b9_timeOrderF_superCommuteF_neq_time",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 98,
+   "ai_tokens": 493,
+   "ai_lemmas": 2,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.anPartF_mul_crPartF_eq_superCommuteF",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 7,
+   "ai_tokens": 167,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.anPartF_negAsymp",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 6,
+   "ai_tokens": 37,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.bonsonic_superCommuteF_symm",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 11,
+   "ai_tokens": 145,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.bosonicProjF_of_fermionic_part",
+   "project": "HepLean",
+   "created": "2025-02-05",
+   "human_tokens": 10,
+   "ai_tokens": 65,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.crPartF_mul_anPartF_eq_superCommuteF",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 7,
+   "ai_tokens": 63,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.mulLinearMap_apply",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 2,
+   "ai_tokens": 31,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.normTimeOrder_ofCrAnListF",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 14,
+   "ai_tokens": 291,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.normalOrderF_crPartF_mul_anPartF",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 24,
+   "ai_tokens": 175,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.normalOrderF_normalOrderF_left",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 19,
+   "ai_tokens": 52,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.normalOrderF_normalOrderF_right",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 19,
+   "ai_tokens": 90,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.normalOrderF_superCommuteF_annihilate_create",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 39,
+   "ai_tokens": 724,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.ofCrAnListF_bosonic_or_fermionic",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 33,
+   "ai_tokens": 128,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.ofCrAnOpF_mul_ofCrAnListF_eq_superCommuteF",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 10,
+   "ai_tokens": 80,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.ofFieldOpF_eq_crPartF_add_anPartF",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 35,
+   "ai_tokens": 286,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.ofFieldOpListF_mul_ofFieldOpListF_eq_superCommuteF",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 7,
+   "ai_tokens": 65,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.superCommuteF_anPartF_ofFieldOpListF",
+   "project": "HepLean",
+   "created": "2025-02-03",
+   "human_tokens": 58,
+   "ai_tokens": 129,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.superCommuteF_crPartF_crPartF",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 189,
+   "ai_tokens": 585,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.superCommuteF_ofCrAnListF_ofCrAnListF",
+   "project": "HepLean",
+   "created": "2025-02-06",
+   "human_tokens": 17,
+   "ai_tokens": 100,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.FieldOpFreeAlgebra.timeOrderF_timeOrderF_left",
+   "project": "HepLean",
+   "created": "2025-01-30",
+   "human_tokens": 19,
+   "ai_tokens": 47,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.annihilateFilter_cons_create",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 15,
+   "ai_tokens": 55,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.sum_crAnSections_timeOrder",
+   "project": "HepLean",
+   "created": "2025-01-27",
+   "human_tokens": 15,
+   "ai_tokens": 393,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldSpecification.timeOrderSign_pair_not_ordered",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 24,
+   "ai_tokens": 82,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldStatistic.bosonic_mul_bosonic",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 2,
+   "ai_tokens": 11,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldStatistic.bosonic_neq_iff_fermionic_eq",
+   "project": "HepLean",
+   "created": "2024-12-20",
+   "human_tokens": 8,
+   "ai_tokens": 23,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldStatistic.ofList_append",
+   "project": "HepLean",
+   "created": "2024-12-20",
+   "human_tokens": 95,
+   "ai_tokens": 391,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "FieldStatistic.ofList_freeMonoid",
+   "project": "HepLean",
+   "created": "2024-12-20",
+   "human_tokens": 4,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HepLean.Fin.equivCons_symm_succ",
+   "project": "HepLean",
+   "created": "2024-12-10",
+   "human_tokens": 45,
+   "ai_tokens": 96,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HepLean.Fin.involutionAddEquiv_cast",
+   "project": "HepLean",
+   "created": "2025-01-05",
+   "human_tokens": 11,
+   "ai_tokens": 90,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HepLean.Fin.involutionCons_ext",
+   "project": "HepLean",
+   "created": "2025-01-04",
+   "human_tokens": 53,
+   "ai_tokens": 861,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HepLean.Fin.involutionNoFixed_card_odd",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 18,
+   "ai_tokens": 119,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HepLean.Fin.involutionNoFixed_card_succ",
+   "project": "HepLean",
+   "created": "2025-01-04",
+   "human_tokens": 15,
+   "ai_tokens": 318,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HepLean.List.get_eq_insertIdx_succAbove",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 5,
+   "ai_tokens": 166,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HepLean.List.insertionSort_get_comp_insertionSortEquiv",
+   "project": "HepLean",
+   "created": "2024-12-17",
+   "human_tokens": 10,
+   "ai_tokens": 304,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Lorentz.SL2C.toSelfAdjointMap_mul",
+   "project": "HepLean",
+   "created": "2025-01-10",
+   "human_tokens": 38,
+   "ai_tokens": 40,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Wick.koszulSign_mul_self",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 60,
+   "ai_tokens": 275,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Wick.koszulSign_singleton",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 8,
+   "ai_tokens": 49,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.card_of_isfull_even",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 13,
+   "ai_tokens": 224,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.eqTimeContractSet_of_not_haveEqTime",
+   "project": "HepLean",
+   "created": "2025-02-01",
+   "human_tokens": 51,
+   "ai_tokens": 566,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.extractEquiv_equiv",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 50,
+   "ai_tokens": 134,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.fin_list_sorted_indexOf_mem",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 32,
+   "ai_tokens": 837,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.getDualErase_isSome_iff_getDual?_isSome",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 22,
+   "ai_tokens": 59,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.insertAndContract_isSome_getDual?_self",
+   "project": "HepLean",
+   "created": "2025-01-24",
+   "human_tokens": 8,
+   "ai_tokens": 96,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.insertAndContract_some_getDual?_self_not_none",
+   "project": "HepLean",
+   "created": "2025-01-24",
+   "human_tokens": 8,
+   "ai_tokens": 155,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.insertLift_injective",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 22,
+   "ai_tokens": 325,
+   "ai_lemmas": 2,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.join_fstFieldOfContract_joinLiftLeft",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 26,
+   "ai_tokens": 56,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.join_not_gradingCompliant_of_left_not_gradingCompliant",
+   "project": "HepLean",
+   "created": "2025-02-01",
+   "human_tokens": 66,
+   "ai_tokens": 62,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.join_singleton_sign_right",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 7,
+   "ai_tokens": 117,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.mem_subContraction_or_quotContraction",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 237,
+   "ai_tokens": 602,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.mem_uncontracted_insertAndContractNat_some_iff",
+   "project": "HepLean",
+   "created": "2025-01-24",
+   "human_tokens": 328,
+   "ai_tokens": 927,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.of_singleton_eq",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 16,
+   "ai_tokens": 99,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.quotContraction_fstFieldOfContract_uncontractedListEmd",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 42,
+   "ai_tokens": 285,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.self_getDual?_get_mem",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 8,
+   "ai_tokens": 169,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.sign_congr",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 5,
+   "ai_tokens": 54,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.singleton_fstFieldOfContract",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 33,
+   "ai_tokens": 106,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.singleton_sndFieldOfContract",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 33,
+   "ai_tokens": 65,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.sndFieldOfContract_mem",
+   "project": "HepLean",
+   "created": "2025-01-20",
+   "human_tokens": 7,
+   "ai_tokens": 44,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.subContraction_card_plus_quotContraction_card_eq",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 11,
+   "ai_tokens": 172,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.timeContract_insert_none",
+   "project": "HepLean",
+   "created": "2025-02-05",
+   "human_tokens": 12,
+   "ai_tokens": 126,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.uncontractedListEmd_empty",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 10,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.uncontractedListEmd_mem_uncontracted",
+   "project": "HepLean",
+   "created": "2025-01-31",
+   "human_tokens": 6,
+   "ai_tokens": 208,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "WickContraction.uncontractedList_getElem_uncontractedIndexEquiv_symm",
+   "project": "HepLean",
+   "created": "2025-01-22",
+   "human_tokens": 6,
+   "ai_tokens": 83,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "BinaryMatroid.isBinary",
+   "project": "Seymour",
+   "created": "2025-01-09",
+   "human_tokens": 4,
+   "ai_tokens": 78,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CircuitMatroid.indep_subset",
+   "project": "Seymour",
+   "created": "2024-12-18",
+   "human_tokens": 4,
+   "ai_tokens": 93,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CircuitPredicate.C3_strong_circuit_elim",
+   "project": "Seymour",
+   "created": "2024-12-21",
+   "human_tokens": 79,
+   "ai_tokens": 331,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CircuitPredicate.strong_circuit_elim_weak_circuit_elim",
+   "project": "Seymour",
+   "created": "2024-12-21",
+   "human_tokens": 163,
+   "ai_tokens": 650,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CircuitPredicate.toIndepPredicate_indepEmpty",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 18,
+   "ai_tokens": 65,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CircuitPredicate.toIndepPredicate_subsetGround",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 5,
+   "ai_tokens": 35,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm1.disjoint_inter",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 2,
+   "ai_tokens": 38,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm2.circuit_form",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 5,
+   "ai_tokens": 72,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm2.disjoint_M\u2081",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 33,
+   "ai_tokens": 261,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.disjoint_inter_M\u2081_M\u2082",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 13,
+   "ai_tokens": 517,
+   "ai_lemmas": 6,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.disjoint_inter_M\u2081_inter",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 3,
+   "ai_tokens": 377,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.disjoint_inter_M\u2081_inter_M\u2082",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 4,
+   "ai_tokens": 127,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.disjoint_inter_M\u2081_p",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 4,
+   "ai_tokens": 329,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.disjoint_inter_M\u2082_M\u2081",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 15,
+   "ai_tokens": 256,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.singleton_subset_M\u2081",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 8,
+   "ai_tokens": 96,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.singleton_subset_inter",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 4,
+   "ai_tokens": 120,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitForm3.sum2_singleton_eq",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 38,
+   "ai_tokens": 677,
+   "ai_lemmas": 4,
+   "ai_search_left": 6,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitsAux.eq_symmDiff",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 2,
+   "ai_tokens": 54,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DeltaSumCircuitsAux.udc_right",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 2,
+   "ai_tokens": 43,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Disjoint.decomposition_isRegular_both",
+   "project": "Seymour",
+   "created": "2025-02-01",
+   "human_tokens": 8,
+   "ai_tokens": 48,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.IsTotallyUnimodular.comp_cols",
+   "project": "Seymour",
+   "created": "2024-12-20",
+   "human_tokens": 22,
+   "ai_tokens": 67,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.IsTotallyUnimodular.comp_rows",
+   "project": "Seymour",
+   "created": "2024-12-20",
+   "human_tokens": 22,
+   "ai_tokens": 176,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.IsTotallyUnimodular.toMatrixUnionUnion",
+   "project": "Seymour",
+   "created": "2024-12-20",
+   "human_tokens": 12,
+   "ai_tokens": 220,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.indepCols_subset",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 53,
+   "ai_tokens": 349,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.overZ2_isTotallyUnimodular",
+   "project": "Seymour",
+   "created": "2025-01-09",
+   "human_tokens": 37,
+   "ai_tokens": 245,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.Circuit.indep_diff_singleton",
+   "project": "Seymour",
+   "created": "2024-12-21",
+   "human_tokens": 7,
+   "ai_tokens": 214,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.Circuit.isUnionDisjointCircuits",
+   "project": "Seymour",
+   "created": "2025-01-07",
+   "human_tokens": 16,
+   "ai_tokens": 57,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.Circuit.nonempty",
+   "project": "Seymour",
+   "created": "2024-12-21",
+   "human_tokens": 12,
+   "ai_tokens": 65,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.Circuit.not_empty",
+   "project": "Seymour",
+   "created": "2025-01-15",
+   "human_tokens": 3,
+   "ai_tokens": 97,
+   "ai_lemmas": 4,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.Circuit.not_ssubset_circuit",
+   "project": "Seymour",
+   "created": "2024-12-21",
+   "human_tokens": 10,
+   "ai_tokens": 116,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.Circuit.ssubset_not_circuit",
+   "project": "Seymour",
+   "created": "2024-12-21",
+   "human_tokens": 8,
+   "ai_tokens": 100,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.DisjointCircuitFamily.union_nonempty_dep",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 16,
+   "ai_tokens": 95,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.IsGraphic.isRegular",
+   "project": "Seymour",
+   "created": "2025-01-09",
+   "human_tokens": 37,
+   "ai_tokens": 91,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.IsUnionDisjointCircuits.dep_or_empty",
+   "project": "Seymour",
+   "created": "2025-01-07",
+   "human_tokens": 12,
+   "ai_tokens": 62,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.emptyUnionDisjointCircuits",
+   "project": "Seymour",
+   "created": "2025-01-07",
+   "human_tokens": 6,
+   "ai_tokens": 28,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.ext_iff_circuit",
+   "project": "Seymour",
+   "created": "2025-01-09",
+   "human_tokens": 12,
+   "ai_tokens": 101,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.indepAug'",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 230,
+   "ai_tokens": 20,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.indepEmpty",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 2,
+   "ai_tokens": 20,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.indepMaximal",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 2,
+   "ai_tokens": 47,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.loop_iff_circuit",
+   "project": "Seymour",
+   "created": "2025-01-16",
+   "human_tokens": 47,
+   "ai_tokens": 303,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.separator_coloop",
+   "project": "Seymour",
+   "created": "2024-12-26",
+   "human_tokens": 65,
+   "ai_tokens": 201,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.separator_loop",
+   "project": "Seymour",
+   "created": "2024-12-26",
+   "human_tokens": 70,
+   "ai_tokens": 334,
+   "ai_lemmas": 2,
+   "ai_search_left": 3,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matroid.singleton_separator_iff",
+   "project": "Seymour",
+   "created": "2024-12-26",
+   "human_tokens": 38,
+   "ai_tokens": 184,
+   "ai_lemmas": 3,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepr.toVectorMatroid_A",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 2,
+   "ai_tokens": 24,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepresentation.E_eq",
+   "project": "Seymour",
+   "created": "2024-12-05",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepresentation.Is3sumOf.disjoXY",
+   "project": "Seymour",
+   "created": "2024-12-05",
+   "human_tokens": 28,
+   "ai_tokens": 48,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepresentation.Is3sumOf.indep",
+   "project": "Seymour",
+   "created": "2024-12-05",
+   "human_tokens": 230,
+   "ai_tokens": 1269,
+   "ai_lemmas": 11,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepresentation.Is3sumOf.interXX",
+   "project": "Seymour",
+   "created": "2024-12-05",
+   "human_tokens": 32,
+   "ai_tokens": 73,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepresentation.Is3sumOf.interYY",
+   "project": "Seymour",
+   "created": "2024-12-05",
+   "human_tokens": 34,
+   "ai_tokens": 71,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepresentation.indep_eq",
+   "project": "Seymour",
+   "created": "2024-12-05",
+   "human_tokens": 2,
+   "ai_tokens": 16,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StandardRepresentation_2sum_B",
+   "project": "Seymour",
+   "created": "2024-12-05",
+   "human_tokens": 22,
+   "ai_tokens": 107,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ThreeSumAssumptions.decomposition_isRegular_both",
+   "project": "Seymour",
+   "created": "2025-02-01",
+   "human_tokens": 8,
+   "ai_tokens": 72,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.build2sumCircuitMatroid_circuitPred",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 2,
+   "ai_tokens": 26,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.build2sum_E",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 2,
+   "ai_tokens": 43,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.build2sum_circuit",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 4,
+   "ai_tokens": 48,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.circuitType2_not_ssubset",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 34,
+   "ai_tokens": 141,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.decomposition_isRegular_both",
+   "project": "Seymour",
+   "created": "2025-02-01",
+   "human_tokens": 8,
+   "ai_tokens": 90,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.inter_nonempty",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 4,
+   "ai_tokens": 93,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.inter_singleton",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 4,
+   "ai_tokens": 58,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.inter_singleton_not_coloop_M\u2081",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 10,
+   "ai_tokens": 115,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.inter_singleton_not_coloop_M\u2082",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 10,
+   "ai_tokens": 66,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.symm",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 29,
+   "ai_tokens": 226,
+   "ai_lemmas": 8,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.twoSumCircuitPred_circuitNotSsubset",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 41,
+   "ai_tokens": 193,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumAssumptions.twoSumCircuitPred_notCircuitEmpty",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 66,
+   "ai_tokens": 128,
+   "ai_lemmas": 2,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType1.disjoint_inter",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 2,
+   "ai_tokens": 25,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType1.subset_M\u2081_diff_inter",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 8,
+   "ai_tokens": 188,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType1.subset_union",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 4,
+   "ai_tokens": 82,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType2.circuit_M\u2082",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 2,
+   "ai_tokens": 35,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType2.disjoint_circuitType1",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 7,
+   "ai_tokens": 65,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType2.disjoint_inter",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 2,
+   "ai_tokens": 38,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType2.subset_M\u2082_diff_inter",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 8,
+   "ai_tokens": 107,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType2.subset_union",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 4,
+   "ai_tokens": 69,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType3.disjoint_inter_M\u2082_inter",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 3,
+   "ai_tokens": 133,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TwoSumCircuitType3.subset_union",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 3,
+   "ai_tokens": 150,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ValidFamily.mem_of_elem",
+   "project": "Seymour",
+   "created": "2025-01-14",
+   "human_tokens": 6,
+   "ai_tokens": 55,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ValidFamily.outside",
+   "project": "Seymour",
+   "created": "2025-01-14",
+   "human_tokens": 18,
+   "ai_tokens": 149,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "VectorMatroid.dual_exists_standardRepr",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 17,
+   "ai_tokens": 118,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "VectorMatroid.indepCols_empty",
+   "project": "Seymour",
+   "created": "2025-01-08",
+   "human_tokens": 6,
+   "ai_tokens": 33,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "VectorMatroid.toMatroid_E",
+   "project": "Seymour",
+   "created": "2025-01-07",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "deltaSumCircuitForm_left",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 17,
+   "ai_tokens": 179,
+   "ai_lemmas": 4,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "deltaSumCircuitPred_not_circuit_empty",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 35,
+   "ai_tokens": 56,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "diff_inter_disjoint_diff_inter",
+   "project": "Seymour",
+   "created": "2025-02-03",
+   "human_tokens": 10,
+   "ai_tokens": 138,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "diff_subset_parent",
+   "project": "Seymour",
+   "created": "2024-12-18",
+   "human_tokens": 8,
+   "ai_tokens": 44,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "disjoint_nonempty_not_ssubset",
+   "project": "Seymour",
+   "created": "2024-12-14",
+   "human_tokens": 14,
+   "ai_tokens": 137,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "disjoint_of_singleton_inter_both_wo",
+   "project": "Seymour",
+   "created": "2024-12-26",
+   "human_tokens": 6,
+   "ai_tokens": 207,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "disjoint_of_singleton_inter_left_wo",
+   "project": "Seymour",
+   "created": "2024-12-26",
+   "human_tokens": 3,
+   "ai_tokens": 150,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "disjoint_of_singleton_inter_subset_left",
+   "project": "Seymour",
+   "created": "2024-12-26",
+   "human_tokens": 47,
+   "ai_tokens": 198,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "disjoint_of_singleton_inter_subset_right",
+   "project": "Seymour",
+   "created": "2024-12-26",
+   "human_tokens": 17,
+   "ai_tokens": 146,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "finset_of_cardinality_between",
+   "project": "Seymour",
+   "created": "2025-01-02",
+   "human_tokens": 82,
+   "ai_tokens": 491,
+   "ai_lemmas": 5,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "inter_subset_parent_right",
+   "project": "Seymour",
+   "created": "2024-12-18",
+   "human_tokens": 9,
+   "ai_tokens": 44,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "set_union_union_eq_rev",
+   "project": "Seymour",
+   "created": "2025-01-09",
+   "human_tokens": 12,
+   "ai_tokens": 40,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "singleton_inter_subset_right",
+   "project": "Seymour",
+   "created": "2024-12-18",
+   "human_tokens": 9,
+   "ai_tokens": 117,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ssubset_disjoint_nonempty_union",
+   "project": "Seymour",
+   "created": "2024-12-19",
+   "human_tokens": 16,
+   "ai_tokens": 169,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "sub_union_diff_sub_union",
+   "project": "Seymour",
+   "created": "2024-12-14",
+   "human_tokens": 10,
+   "ai_tokens": 54,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "symmDiff_empty_eq",
+   "project": "Seymour",
+   "created": "2024-12-21",
+   "human_tokens": 12,
+   "ai_tokens": 25,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "symmDiff_eq_alt",
+   "project": "Seymour",
+   "created": "2025-01-03",
+   "human_tokens": 3,
+   "ai_tokens": 47,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "toUnion_toSum",
+   "project": "Seymour",
+   "created": "2024-11-30",
+   "human_tokens": 21,
+   "ai_tokens": 162,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "C5_1_2_optimized_le'",
+   "project": "carleson",
+   "created": "2025-01-06",
+   "human_tokens": 214,
+   "ai_tokens": 1392,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "C6_forest'",
+   "project": "carleson",
+   "created": "2025-01-06",
+   "human_tokens": 11,
+   "ai_tokens": 330,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ConvexOn_rpow_left",
+   "project": "carleson",
+   "created": "2025-02-03",
+   "human_tokens": 54,
+   "ai_tokens": 768,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Grid.scale_succ",
+   "project": "carleson",
+   "created": "2025-01-20",
+   "human_tokens": 96,
+   "ai_tokens": 379,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.AEStronglyMeasurable.enorm'",
+   "project": "carleson",
+   "created": "2025-02-07",
+   "human_tokens": 5,
+   "ai_tokens": 184,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.AESubadditiveOn.zero",
+   "project": "carleson",
+   "created": "2025-01-13",
+   "human_tokens": 42,
+   "ai_tokens": 267,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.BoundedCompactSupport.finset_sum",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 54,
+   "ai_tokens": 227,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.BoundedCompactSupport.isBoundedSupport'",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 70,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.BoundedCompactSupport.mul",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 5,
+   "ai_tokens": 33,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.BoundedCompactSupport.of_norm_le_const_mul",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 8,
+   "ai_tokens": 726,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.HasCompactSupport.of_support_subset_isBounded",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 8,
+   "ai_tokens": 159,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.HasWeakType.memW\u2112p",
+   "project": "carleson",
+   "created": "2025-01-13",
+   "human_tokens": 23,
+   "ai_tokens": 427,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.HasWeakType.toReal",
+   "project": "carleson",
+   "created": "2025-01-20",
+   "human_tokens": 25,
+   "ai_tokens": 216,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Integrable.indicator_const",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 14,
+   "ai_tokens": 993,
+   "ai_lemmas": 7,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.Mem\u2112p.eLpNormEssSup_lt_top",
+   "project": "carleson",
+   "created": "2025-01-13",
+   "human_tokens": 12,
+   "ai_tokens": 48,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.distribution_add_le_of_enorm",
+   "project": "carleson",
+   "created": "2025-01-13",
+   "human_tokens": 173,
+   "ai_tokens": 1857,
+   "ai_lemmas": 6,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.distribution_toReal_eq",
+   "project": "carleson",
+   "created": "2025-01-20",
+   "human_tokens": 21,
+   "ai_tokens": 570,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.isBounded_range_iff_forall_norm_le",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 6,
+   "ai_tokens": 194,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "MeasureTheory.measure_real_ball_two_le_same_iterate",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 37,
+   "ai_tokens": 661,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.cc_subset_oc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 98,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.cc_subset_oo",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 18,
+   "ai_tokens": 98,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.co_subset_cc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 16,
+   "ai_tokens": 98,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.co_subset_co",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 98,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.measurableSet_cc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 8,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.measurableSet_co",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 8,
+   "ai_tokens": 37,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.measurableSet_oc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 8,
+   "ai_tokens": 37,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.measurableSet_oi",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 8,
+   "ai_tokens": 29,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.oc_eq",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 12,
+   "ai_tokens": 347,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.oc_eq_empty",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 9,
+   "ai_tokens": 87,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.oc_subset_cc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 21,
+   "ai_tokens": 122,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.oc_subset_oo",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 18,
+   "ai_tokens": 138,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.Annulus.oo_eq",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 12,
+   "ai_tokens": 189,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.cc_subset_cc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 16,
+   "ai_tokens": 125,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.cc_subset_co",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 103,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.cc_top_eq_empty",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 227,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.cc_union_oc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 21,
+   "ai_tokens": 293,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.cc_union_oi",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 22,
+   "ai_tokens": 168,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.cc_union_oo",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 23,
+   "ai_tokens": 349,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.ci_eq_annulus",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 15,
+   "ai_tokens": 160,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.ci_eq_of_lt_top",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 16,
+   "ai_tokens": 379,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.co_subset_oc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 144,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.co_subset_oo",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 18,
+   "ai_tokens": 107,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.co_union_ci",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 20,
+   "ai_tokens": 150,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.measurableSet_ci",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 24,
+   "ai_tokens": 85,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.measurableSet_co",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 48,
+   "ai_tokens": 151,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oc_subset_co",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 156,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oc_union_oo",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 21,
+   "ai_tokens": 280,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oo_eq_empty",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 9,
+   "ai_tokens": 268,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oo_subset_cc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 16,
+   "ai_tokens": 127,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oo_subset_co",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 17,
+   "ai_tokens": 178,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oo_subset_oi",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 12,
+   "ai_tokens": 69,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oo_subset_oo",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 18,
+   "ai_tokens": 160,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.EAnnulus.oo_union_cc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 23,
+   "ai_tokens": 237,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.indicator_eq_indicator_one_mul",
+   "project": "carleson",
+   "created": "2024-12-09",
+   "human_tokens": 11,
+   "ai_tokens": 84,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TileStructure.Forest.approxOnCube_apply",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 265,
+   "ai_tokens": 769,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TileStructure.Forest.exists_p_of_mem_\u03c3",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 28,
+   "ai_tokens": 112,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TileStructure.Forest.exp_sub_one_le",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 10,
+   "ai_tokens": 276,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TileStructure.Forest.norm_approxOnCube_le_approxOnCube_norm",
+   "project": "carleson",
+   "created": "2025-01-20",
+   "human_tokens": 28,
+   "ai_tokens": 1046,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TileStructure.Forest.s_le_s_of_mem_\ud835\udcdb",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 59,
+   "ai_tokens": 578,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "TileStructure.Forest.subset_of_mem_\ud835\udcdb",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 15,
+   "ai_tokens": 309,
+   "ai_lemmas": 4,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ball_eq_of_grid_eq",
+   "project": "carleson",
+   "created": "2024-12-05",
+   "human_tokens": 9,
+   "ai_tokens": 170,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "dist_mem_Ioo_of_Ks_ne_zero",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 94,
+   "ai_tokens": 1959,
+   "ai_lemmas": 6,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "eLpNormEssSup_toReal_eq",
+   "project": "carleson",
+   "created": "2025-01-20",
+   "human_tokens": 21,
+   "ai_tokens": 373,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "eLpNormEssSup_toReal_le",
+   "project": "carleson",
+   "created": "2025-01-13",
+   "human_tokens": 16,
+   "ai_tokens": 710,
+   "ai_lemmas": 6,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "eLpNorm_toReal_le",
+   "project": "carleson",
+   "created": "2025-01-20",
+   "human_tokens": 16,
+   "ai_tokens": 301,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "inv_q_sub_half_nonneg",
+   "project": "carleson",
+   "created": "2025-01-06",
+   "human_tokens": 14,
+   "ai_tokens": 204,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "le_upperRadius",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 16,
+   "ai_tokens": 130,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "mean_zero_oscillation",
+   "project": "carleson",
+   "created": "2025-01-23",
+   "human_tokens": 31,
+   "ai_tokens": 1307,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "oscillation_le_cdist",
+   "project": "carleson",
+   "created": "2025-01-08",
+   "human_tokens": 23,
+   "ai_tokens": 443,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "pairwiseDisjoint_iteratedMaximalSubfamily_image",
+   "project": "carleson",
+   "created": "2025-01-06",
+   "human_tokens": 18,
+   "ai_tokens": 292,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "pairwiseDisjoint_\u212d\u2085",
+   "project": "carleson",
+   "created": "2025-01-06",
+   "human_tokens": 8,
+   "ai_tokens": 253,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "spectral_projection_bound_lp",
+   "project": "carleson",
+   "created": "2025-01-23",
+   "human_tokens": 18,
+   "ai_tokens": 118,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "support_\u03c8S_subset_Icc",
+   "project": "carleson",
+   "created": "2025-01-30",
+   "human_tokens": 110,
+   "ai_tokens": 771,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "volume_G_lt_top",
+   "project": "carleson",
+   "created": "2025-01-06",
+   "human_tokens": 7,
+   "ai_tokens": 93,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "volume_G_ne_top",
+   "project": "carleson",
+   "created": "2025-01-06",
+   "human_tokens": 2,
+   "ai_tokens": 19,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.IsCutFree.cast",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 6,
+   "ai_tokens": 95,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.IsCutFree.genelalizeByNewver_isCutFree",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 6,
+   "ai_tokens": 87,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.IsCutFree.not_cut",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 5,
+   "ai_tokens": 40,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.isCutFree_all_iff",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 12,
+   "ai_tokens": 40,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.isCutFree_and_iff",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 23,
+   "ai_tokens": 63,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.isCutFree_ex_iff",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 13,
+   "ai_tokens": 44,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.isCutFree_map_iff_isCutFree",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.isCutFree_or_iff",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 12,
+   "ai_tokens": 40,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Derivation.isCutFree_wk_iff",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 13,
+   "ai_tokens": 58,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Hauptsatz.neg_inf_p_eq",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 5,
+   "ai_tokens": 31,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_all\u2081",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 24,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_all\u2082",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 23,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_and\u2081",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 30,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_and\u2082",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_and\u2083",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 32,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_cast",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 6,
+   "ai_tokens": 39,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_eaxm",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 23,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_ex\u2081",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 24,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_ex\u2082",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_gen",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 30,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_imply\u2081",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_imply\u2082",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 52,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_mdp'",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 55,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_mdp",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 44,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_or\u2081",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 30,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_or\u2082",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_or\u2083",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 30,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.HilbertProof\u1d62.depth_verum",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 24,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.LawfulSyntacticRewriting.rewrite_substs_nil",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 24,
+   "ai_tokens": 693,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.PositiveDerivationFrom.graft_isCutFree_of_isCutFree",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 11,
+   "ai_tokens": 118,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Rew.bShift_eq_rewrite",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 9,
+   "ai_tokens": 38,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Rew.id_app",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 2,
+   "ai_tokens": 19,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Rew.substs_bv",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 15,
+   "ai_tokens": 93,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Rew.substs_bvar",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 6,
+   "ai_tokens": 65,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Semiformula.substitute_doubleNegation",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 4,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.FirstOrder.Sequent.neg_neg_eq",
+   "project": "foundation",
+   "created": "2024-12-09",
+   "human_tokens": 6,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.IntProp.Formula.hVal_neg",
+   "project": "foundation",
+   "created": "2025-01-02",
+   "human_tokens": 2,
+   "ai_tokens": 50,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.IntProp.Formula.toModalFormula.def_and",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 3,
+   "ai_tokens": 32,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.IntProp.Formula.toModalFormula.def_atom",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 3,
+   "ai_tokens": 21,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.IntProp.Formula.toModalFormula.def_bot",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 3,
+   "ai_tokens": 15,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.IntProp.Formula.toModalFormula.def_imp",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 3,
+   "ai_tokens": 29,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.IntProp.Formula.toModalFormula.def_or",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 3,
+   "ai_tokens": 32,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.IntProp.Formula.toModalFormula.def_top",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 3,
+   "ai_tokens": 22,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Formula.toNNFormula_atom",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 2,
+   "ai_tokens": 23,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Formula.toNNFormula_falsum",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 2,
+   "ai_tokens": 25,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.GL.undecidable_higherIndependency_of_consistency",
+   "project": "foundation",
+   "created": "2025-01-01",
+   "human_tokens": 12,
+   "ai_tokens": 36,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.GL.undecidable_independency_of_consistency",
+   "project": "foundation",
+   "created": "2025-01-01",
+   "human_tokens": 12,
+   "ai_tokens": 99,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.GL.unprovable_higherIndependency_of_consistency",
+   "project": "foundation",
+   "created": "2025-01-01",
+   "human_tokens": 19,
+   "ai_tokens": 79,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.GL.unprovable_independency",
+   "project": "foundation",
+   "created": "2025-01-01",
+   "human_tokens": 11,
+   "ai_tokens": 114,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.K4_weakerThan_K45",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 8,
+   "ai_tokens": 82,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.K4_weakerThan_KD4",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 8,
+   "ai_tokens": 133,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.K5_weakerThan_K45",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 8,
+   "ai_tokens": 126,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.K5_weakerThan_KD5",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 8,
+   "ai_tokens": 161,
+   "ai_lemmas": 3,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.KB_weakerThan_KDB",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 8,
+   "ai_tokens": 109,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.KD_weakerThan_KDB",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 8,
+   "ai_tokens": 113,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Hilbert.Kripke.canonicalFrame.is_confluent_of_subset_dot2",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 16,
+   "ai_tokens": 422,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Kripke.SerialEuclideanFrameClass.is_geach",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 18,
+   "ai_tokens": 71,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Kripke.SerialSymmetricFrameClass.is_geach",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 18,
+   "ai_tokens": 50,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Kripke.SerialTransitiveEuclideanFrameClass.is_geach",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 20,
+   "ai_tokens": 909,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Kripke.SerialTransitiveFrameClass.is_geach",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 17,
+   "ai_tokens": 760,
+   "ai_lemmas": 8,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Kripke.SymmetricEuclideanFrameClass.is_geach",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 18,
+   "ai_tokens": 865,
+   "ai_lemmas": 7,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.Kripke.TransitiveEuclideanFrameClass.is_geach",
+   "project": "foundation",
+   "created": "2024-12-07",
+   "human_tokens": 18,
+   "ai_tokens": 52,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.NNFormula.Kripke.Satisfies.natom_def",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 9,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.NNFormula.toFormula_atom",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 2,
+   "ai_tokens": 21,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.NNFormula.toFormula_falsum",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 2,
+   "ai_tokens": 17,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.NNFormula.toFormula_natom",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 2,
+   "ai_tokens": 25,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.Modal.NNFormula.toFormula_verum",
+   "project": "foundation",
+   "created": "2025-01-24",
+   "human_tokens": 2,
+   "ai_tokens": 20,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "LO.System.dne_or!",
+   "project": "foundation",
+   "created": "2025-01-01",
+   "human_tokens": 5,
+   "ai_tokens": 63,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "List.Vector.get_one",
+   "project": "foundation",
+   "created": "2024-12-23",
+   "human_tokens": 11,
+   "ai_tokens": 209,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "List.Vector.ofFn_vecCons",
+   "project": "foundation",
+   "created": "2024-12-23",
+   "human_tokens": 11,
+   "ai_tokens": 138,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Mathlib.List.Vector.cons_get",
+   "project": "foundation",
+   "created": "2024-12-23",
+   "human_tokens": 11,
+   "ai_tokens": 238,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "AddValuation.ofValuation_apply",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 35,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "AddValuation.ofValuation_symm_eq",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 44,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "AddValuation.ofValuation_toValuation",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 21,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "AddValuation.toValuation_ofValuation",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 24,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CanonicallyOrderedAdd.mul_pos",
+   "project": "mathlib",
+   "created": "2025-01-16",
+   "human_tokens": 13,
+   "ai_tokens": 404,
+   "ai_lemmas": 3,
+   "ai_search_left": 3,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CanonicallyOrderedAdd.pow_pos",
+   "project": "mathlib",
+   "created": "2025-01-16",
+   "human_tokens": 7,
+   "ai_tokens": 184,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CharacterModule.dual_bijective_iff_bijective",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 24,
+   "ai_tokens": 201,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CharacterModule.dual_injective_iff_surjective",
+   "project": "mathlib",
+   "created": "2025-01-09",
+   "human_tokens": 16,
+   "ai_tokens": 43,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CharacterModule.dual_injective_of_surjective",
+   "project": "mathlib",
+   "created": "2025-01-09",
+   "human_tokens": 35,
+   "ai_tokens": 162,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "CharacterModule.surjective_of_dual_injective",
+   "project": "mathlib",
+   "created": "2025-01-09",
+   "human_tokens": 69,
+   "ai_tokens": 539,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Complex.deriv_cpow_const",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 7,
+   "ai_tokens": 108,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Complex.deriv_ofReal_cpow_const",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 8,
+   "ai_tokens": 117,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ComplexShape.Embedding.op_boundaryGE_iff",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 3,
+   "ai_tokens": 17,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ComplexShape.Embedding.op_boundaryLE_iff",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 3,
+   "ai_tokens": 861,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Condensed.hasExactLimitsOfShape",
+   "project": "mathlib",
+   "created": "2024-12-06",
+   "human_tokens": 50,
+   "ai_tokens": 124,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ContMDiffMap.coe_one",
+   "project": "mathlib",
+   "created": "2025-01-09",
+   "human_tokens": 2,
+   "ai_tokens": 39,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DifferentiableAt.ofReal_cpow_const",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 10,
+   "ai_tokens": 305,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "DifferentiableWithinAt.cpow_const",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 7,
+   "ai_tokens": 92,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Finset.sup'_univ_eq_ciSup",
+   "project": "mathlib",
+   "created": "2024-12-10",
+   "human_tokens": 8,
+   "ai_tokens": 106,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.extendHomologyIso_hom_homology\u03b9",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 27,
+   "ai_tokens": 800,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.extendHomologyIso_hom_naturality",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 16,
+   "ai_tokens": 123,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.extendHomologyIso_inv_homology\u03b9",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 23,
+   "ai_tokens": 556,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.extend_exactAt",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 6,
+   "ai_tokens": 137,
+   "ai_lemmas": 3,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.homology\u03c0_extendHomologyIso_hom",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 44,
+   "ai_tokens": 161,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.homology\u03c0_extendHomologyIso_inv",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 25,
+   "ai_tokens": 1616,
+   "ai_lemmas": 9,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.pOpcycles_extendOpcyclesIso_hom",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 25,
+   "ai_tokens": 1025,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.pOpcycles_extendOpcyclesIso_inv",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 42,
+   "ai_tokens": 574,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "HomologicalComplex.quasiIso_extendMap_iff",
+   "project": "mathlib",
+   "created": "2025-01-17",
+   "human_tokens": 71,
+   "ai_tokens": 529,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "IsApproximateSubgroup.card_mul_self_le",
+   "project": "mathlib",
+   "created": "2025-01-11",
+   "human_tokens": 13,
+   "ai_tokens": 459,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "IsAtom.bot_lt",
+   "project": "mathlib",
+   "created": "2025-01-02",
+   "human_tokens": 3,
+   "ai_tokens": 55,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "IsCoatom.lt_top",
+   "project": "mathlib",
+   "created": "2025-01-02",
+   "human_tokens": 3,
+   "ai_tokens": 58,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "List.reduceOption_eq_concat_iff",
+   "project": "mathlib",
+   "created": "2025-01-11",
+   "human_tokens": 99,
+   "ai_tokens": 786,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "List.reduceOption_eq_nil_iff",
+   "project": "mathlib",
+   "created": "2025-01-11",
+   "human_tokens": 35,
+   "ai_tokens": 206,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "List.reduceOption_eq_singleton_iff",
+   "project": "mathlib",
+   "created": "2025-01-11",
+   "human_tokens": 87,
+   "ai_tokens": 421,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.det_updateCol_add_self",
+   "project": "mathlib",
+   "created": "2024-12-11",
+   "human_tokens": 18,
+   "ai_tokens": 268,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.det_updateCol_eq_zero",
+   "project": "mathlib",
+   "created": "2024-12-11",
+   "human_tokens": 10,
+   "ai_tokens": 119,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.det_updateCol_smul_left",
+   "project": "mathlib",
+   "created": "2024-12-11",
+   "human_tokens": 20,
+   "ai_tokens": 507,
+   "ai_lemmas": 5,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Matrix.det_updateCol_sum",
+   "project": "mathlib",
+   "created": "2024-12-11",
+   "human_tokens": 30,
+   "ai_tokens": 652,
+   "ai_lemmas": 6,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Nat.decidablePrime_csimp",
+   "project": "mathlib",
+   "created": "2024-12-20",
+   "human_tokens": 6,
+   "ai_tokens": 119,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.norm_eq_zpow_neg_valuation",
+   "project": "mathlib",
+   "created": "2024-12-21",
+   "human_tokens": 12,
+   "ai_tokens": 335,
+   "ai_lemmas": 4,
+   "ai_search_left": 3,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.valuation_coe_nonneg",
+   "project": "mathlib",
+   "created": "2024-12-21",
+   "human_tokens": 32,
+   "ai_tokens": 123,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.valuation_mul",
+   "project": "mathlib",
+   "created": "2024-12-21",
+   "human_tokens": 19,
+   "ai_tokens": 445,
+   "ai_lemmas": 2,
+   "ai_search_left": 4,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PadicInt.valuation_pow",
+   "project": "mathlib",
+   "created": "2024-12-21",
+   "human_tokens": 9,
+   "ai_tokens": 121,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.coeff_mul_invOneSubPow_eq_hilbertPoly_eval",
+   "project": "mathlib",
+   "created": "2024-12-02",
+   "human_tokens": 245,
+   "ai_tokens": 2301,
+   "ai_lemmas": 4,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.eq_hilbertPoly_of_forall_coeff_eq_eval",
+   "project": "mathlib",
+   "created": "2024-12-09",
+   "human_tokens": 23,
+   "ai_tokens": 321,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.existsUnique_hilbertPoly",
+   "project": "mathlib",
+   "created": "2024-12-18",
+   "human_tokens": 81,
+   "ai_tokens": 708,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.hilbertPoly_X_pow_succ",
+   "project": "mathlib",
+   "created": "2024-12-02",
+   "human_tokens": 6,
+   "ai_tokens": 66,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.hilbertPoly_eq_zero_of_le_rootMultiplicity_one",
+   "project": "mathlib",
+   "created": "2024-12-09",
+   "human_tokens": 101,
+   "ai_tokens": 778,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.hilbertPoly_mul_one_sub_pow_add",
+   "project": "mathlib",
+   "created": "2024-12-04",
+   "human_tokens": 30,
+   "ai_tokens": 415,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.hilbertPoly_smul",
+   "project": "mathlib",
+   "created": "2024-12-20",
+   "human_tokens": 69,
+   "ai_tokens": 193,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.hilbertPoly_succ",
+   "project": "mathlib",
+   "created": "2024-12-20",
+   "human_tokens": 2,
+   "ai_tokens": 50,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.hilbertPoly_zero_right",
+   "project": "mathlib",
+   "created": "2024-12-20",
+   "human_tokens": 2,
+   "ai_tokens": 27,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.natDegree_hilbertPoly_of_ne_zero",
+   "project": "mathlib",
+   "created": "2024-12-09",
+   "human_tokens": 48,
+   "ai_tokens": 109,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.natDegree_hilbertPoly_of_ne_zero_of_rootMultiplicity_lt",
+   "project": "mathlib",
+   "created": "2024-12-09",
+   "human_tokens": 221,
+   "ai_tokens": 3004,
+   "ai_lemmas": 6,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.natDegree_preHilbertPoly",
+   "project": "mathlib",
+   "created": "2024-12-09",
+   "human_tokens": 47,
+   "ai_tokens": 649,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.preHilbertPoly",
+   "project": "mathlib",
+   "created": "2024-12-02",
+   "human_tokens": 32,
+   "ai_tokens": 119,
+   "ai_lemmas": 1,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Polynomial.preHilbertPoly_eq_choose_sub_add",
+   "project": "mathlib",
+   "created": "2024-12-02",
+   "human_tokens": 76,
+   "ai_tokens": 1184,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PowerSeries.invOneSubPow_add",
+   "project": "mathlib",
+   "created": "2024-12-04",
+   "human_tokens": 8,
+   "ai_tokens": 349,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PowerSeries.invOneSubPow_inv_zero_eq_one",
+   "project": "mathlib",
+   "created": "2024-12-02",
+   "human_tokens": 13,
+   "ai_tokens": 35,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PowerSeries.one_sub_pow_add_mul_invOneSubPow_val_eq_one_sub_pow",
+   "project": "mathlib",
+   "created": "2024-12-04",
+   "human_tokens": 13,
+   "ai_tokens": 580,
+   "ai_lemmas": 4,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "PowerSeries.one_sub_pow_mul_invOneSubPow_val_add_eq_invOneSubPow_val",
+   "project": "mathlib",
+   "created": "2024-12-04",
+   "human_tokens": 15,
+   "ai_tokens": 729,
+   "ai_lemmas": 6,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.pairwiseDisjoint_iff",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 21,
+   "ai_tokens": 331,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Set.pairwiseDisjoint_pair_insert",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 34,
+   "ai_tokens": 716,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "SetLike.covBy_iff'",
+   "project": "mathlib",
+   "created": "2025-01-14",
+   "human_tokens": 44,
+   "ai_tokens": 619,
+   "ai_lemmas": 2,
+   "ai_search_left": 3,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "SetLike.covBy_iff",
+   "project": "mathlib",
+   "created": "2025-01-14",
+   "human_tokens": 44,
+   "ai_tokens": 319,
+   "ai_lemmas": 2,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "SetLike.isCoatom_iff",
+   "project": "mathlib",
+   "created": "2025-01-14",
+   "human_tokens": 28,
+   "ai_tokens": 351,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "StrictConvexSpace.of_strictConvex_unitClosedBall",
+   "project": "mathlib",
+   "created": "2024-12-18",
+   "human_tokens": 17,
+   "ai_tokens": 265,
+   "ai_lemmas": 3,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Submodule.span_range_update_add_smul",
+   "project": "mathlib",
+   "created": "2024-12-29",
+   "human_tokens": 125,
+   "ai_tokens": 1127,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Submodule.span_range_update_sub_smul",
+   "project": "mathlib",
+   "created": "2024-12-29",
+   "human_tokens": 12,
+   "ai_tokens": 212,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subsemiring.coe_toNonUnitalSubsemiring",
+   "project": "mathlib",
+   "created": "2025-01-02",
+   "human_tokens": 2,
+   "ai_tokens": 21,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subsemiring.mem_toNonUnitalSubsemiring",
+   "project": "mathlib",
+   "created": "2025-01-02",
+   "human_tokens": 3,
+   "ai_tokens": 24,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Subsemiring.toNonUnitalSubsemiring_injective",
+   "project": "mathlib",
+   "created": "2025-01-02",
+   "human_tokens": 21,
+   "ai_tokens": 137,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Valuation.ofAddValuation_apply",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 41,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Valuation.ofAddValuation_symm_eq",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 19,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Valuation.ofAddValuation_toAddValuation",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 28,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Valuation.toAddValuation_apply",
+   "project": "mathlib",
+   "created": "2024-12-16",
+   "human_tokens": 2,
+   "ai_tokens": 37,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "Valuation.val_mrange_zero",
+   "project": "mathlib",
+   "created": "2025-01-14",
+   "human_tokens": 2,
+   "ai_tokens": 26,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ZLattice.covolume.frontier_equivFun",
+   "project": "mathlib",
+   "created": "2024-12-18",
+   "human_tokens": 16,
+   "ai_tokens": 388,
+   "ai_lemmas": 2,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ZLattice.covolume.tendsto_card_div_pow'",
+   "project": "mathlib",
+   "created": "2024-12-18",
+   "human_tokens": 58,
+   "ai_tokens": 977,
+   "ai_lemmas": 4,
+   "ai_search_left": 1,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ZLattice.covolume.tendsto_card_div_pow",
+   "project": "mathlib",
+   "created": "2024-12-18",
+   "human_tokens": 39,
+   "ai_tokens": 701,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ZLattice.covolume.tendsto_card_le_div''_aux",
+   "project": "mathlib",
+   "created": "2024-12-18",
+   "human_tokens": 61,
+   "ai_tokens": 577,
+   "ai_lemmas": 2,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "ZLattice.covolume.tendsto_card_le_div",
+   "project": "mathlib",
+   "created": "2024-12-18",
+   "human_tokens": 77,
+   "ai_tokens": 941,
+   "ai_lemmas": 2,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "hasDerivAt_ofReal_cpow_const'",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 561,
+   "ai_tokens": 3081,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "hasDerivAt_ofReal_cpow_const",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 29,
+   "ai_tokens": 748,
+   "ai_lemmas": 6,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "isBigO_deriv_ofReal_cpow_const_atTop",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 27,
+   "ai_tokens": 295,
+   "ai_lemmas": 3,
+   "ai_search_left": 2,
+   "ai_native_decide": 0
+  },
+  {
+   "theorem": "isTheta_deriv_ofReal_cpow_const_atTop",
+   "project": "mathlib",
+   "created": "2025-01-20",
+   "human_tokens": 110,
+   "ai_tokens": 1602,
+   "ai_lemmas": 5,
+   "ai_search_left": 0,
+   "ai_native_decide": 0
+  }
+ ]
+}

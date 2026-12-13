@@ -91,3 +91,35 @@ On IMO the AI writers lean on automation more than people do. On Putnam the
 three AI writers sit near the human IMO figure, so automation share alone
 does not identify an AI writer. Confounder: the human files use Lean 4.37
 (with `grind`); Seed-Prover's IMO set uses 4.14 and Aristotle's 4.20.
+
+## miniCTX-v2: Seed-Prover against the original authors (545 theorems)
+
+miniCTX-v2 (l3lab, public dataset) takes theorems from seven real Lean
+projects (ConNF, FLT, HepLean, Seymour, Carleson, foundation, Mathlib) and
+keeps each human proof. Seed-Prover published its proofs of 545 of them
+(`Seed-Prover/SeedProver/miniCTX-v2`); every one matches a dataset entry.
+Code: `theoremmap/minictx.py`, output `out/minictx-pairs.json`.
+
+AI size: the published attempt section minus the theorem statement, so
+helper lemmas count. Human size: the dataset's proof text. Same token
+counter. Not re-checked in Lean.
+
+- Median ratio AI/human 11× (quartiles 5.8× and 19×). The AI proof is
+  shorter in 5 of 545.
+- By project, median ratio: ConNF 6.4×, HepLean 6.8×, Seymour 9.3×,
+  Carleson 9.8×, foundation 11.5×, Mathlib 13.8×, FLT 23×.
+- Many human proofs are one step: 129 of 545 are five tokens or fewer
+  (often `rfl`). Seed-Prover's median there is 37 tokens; 17 exceed 100
+  (e.g. `ComplexShape.Embedding.op_boundaryLE_iff`: human `by rfl`,
+  Seed-Prover 861 tokens over five helper lemmas).
+- Where the human proof is 50 tokens or more (63 theorems) the median ratio
+  is 5.5×, AI shorter in 4.
+- 81 of 545 AI proofs still contain a search command (`exact?`, `apply?`,
+  `rw?`, `simp?`). Lean accepts these when the search succeeds, but they
+  re-run the search on every build and hide which lemma was used.
+- Median 2 helper lemmas per AI proof (named `round1_…`).
+
+What it suggests: in the projects' own context, where the authors know the
+definitions, much of what people prove in one step (definitional unfolding,
+an existing lemma) Seed-Prover proves from scratch. This matches its IMO
+and Putnam pattern (long, repetitive) and its high compressibility (83%).

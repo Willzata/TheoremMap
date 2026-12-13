@@ -12,7 +12,19 @@ type Row = {
 };
 type Pair = { problem: string; writer: string; tokens?: number; missing?: boolean; axioms?: string[] };
 type Tactics = { per_1k: Record<string, number>; automation_share: number };
-type MetaData = { projects: Row[]; pairs: Record<string, Pair[]>; tactics?: Record<string, Record<string, Tactics>> };
+type MiniCtx = {
+  n: number;
+  median_ratio: number;
+  ai_shorter: number;
+  with_search_left: number;
+  per_project: Record<string, { n: number; median_ratio: number; ai_shorter: number }>;
+};
+type MetaData = {
+  projects: Row[];
+  pairs: Record<string, Pair[]>;
+  tactics?: Record<string, Record<string, Tactics>>;
+  minictx?: MiniCtx;
+};
 
 function TacticTable({ data, title }: { data: Record<string, Tactics>; title: string }) {
   return (
@@ -178,6 +190,45 @@ export default function Meta() {
           on one problem can be six-fold.
         </p>
       </section>
+
+      {d.minictx && (
+        <section className="panel">
+          <h3>Research-level theorems: Seed-Prover against the original authors</h3>
+          <p className="def">
+            miniCTX-v2 takes theorems from seven real Lean projects, each with its human proof. Seed-Prover published
+            proofs of {d.minictx.n}. Ratio: Seed-Prover's tokens (helper lemmas included) over the human proof's
+            tokens, same counter.
+          </p>
+          <table className="tests">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Theorems</th>
+                <th>Median ratio</th>
+                <th>AI shorter</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(d.minictx.per_project).map(([p, v]) => (
+                <tr key={p}>
+                  <td>{p}</td>
+                  <td className="num">{v.n}</td>
+                  <td className="num">{v.median_ratio.toFixed(1)}×</td>
+                  <td className="num">{v.ai_shorter}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            Seed-Prover's proof is a median {d.minictx.median_ratio.toFixed(0)} times the human one and shorter in{" "}
+            {d.minictx.ai_shorter} of {d.minictx.n}. Many human proofs are one step (a quarter are five tokens or
+            fewer, often <code>rfl</code>); where the human proof has 50 tokens or more the ratio is still 5.5×.{" "}
+            {d.minictx.with_search_left} of Seed-Prover's proofs still contain a search command such as{" "}
+            <code>exact?</code>, which Lean accepts but which a person would replace with the lemma it finds. These are
+            the files as published; we have not re-checked them in Lean.
+          </p>
+        </section>
+      )}
 
       {d.tactics?.imo2025 && (
         <section className="panel">

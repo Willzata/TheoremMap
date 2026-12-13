@@ -1300,5 +1300,55 @@
     "hint_terms_max": 3
    }
   }
+ },
+ "minictx": {
+  "n": 545,
+  "unmatched": [],
+  "median_ratio": 11.0,
+  "quartiles": [
+   5.764705882352941,
+   11.0,
+   19.0
+  ],
+  "ai_shorter": 5,
+  "with_search_left": 81,
+  "with_native_decide": 0,
+  "per_project": {
+   "ConNF": {
+    "n": 70,
+    "median_ratio": 6.377777777777778,
+    "ai_shorter": 2
+   },
+   "FLT": {
+    "n": 57,
+    "median_ratio": 23.0,
+    "ai_shorter": 1
+   },
+   "HepLean": {
+    "n": 89,
+    "median_ratio": 6.785714285714286,
+    "ai_shorter": 1
+   },
+   "Seymour": {
+    "n": 97,
+    "median_ratio": 9.285714285714286,
+    "ai_shorter": 1
+   },
+   "carleson": {
+    "n": 75,
+    "median_ratio": 9.796610169491526,
+    "ai_shorter": 0
+   },
+   "foundation": {
+    "n": 71,
+    "median_ratio": 11.5,
+    "ai_shorter": 0
+   },
+   "mathlib": {
+    "n": 86,
+    "median_ratio": 13.820921985815602,
+    "ai_shorter": 0
+   }
+  }
  }
 }
