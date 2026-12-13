@@ -11,7 +11,40 @@ type Row = {
   project_lines?: [number, number];
 };
 type Pair = { problem: string; writer: string; tokens?: number; missing?: boolean; axioms?: string[] };
-type MetaData = { projects: Row[]; pairs: Record<string, Pair[]> };
+type Tactics = { per_1k: Record<string, number>; automation_share: number };
+type MetaData = { projects: Row[]; pairs: Record<string, Pair[]>; tactics?: Record<string, Record<string, Tactics>> };
+
+function TacticTable({ data, title }: { data: Record<string, Tactics>; title: string }) {
+  return (
+    <div className="pairtable">
+      <h3>{title}</h3>
+      <table className="tests">
+        <thead>
+          <tr>
+            <th>Writer</th>
+            <th>Automation</th>
+            <th>Most used (per 1,000 tokens)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(data).map(([w, t]) => (
+            <tr key={w}>
+              <td style={{ color: colour(w) }}>{w}</td>
+              <td className="num">{Math.round(100 * t.automation_share)}%</td>
+              <td>
+                {Object.entries(t.per_1k)
+                  .sort((a, b) => b[1] - a[1])
+                  .slice(0, 4)
+                  .map(([k, v]) => `${k} ${v.toFixed(1)}`)
+                  .join(", ")}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 const AI = "#d0681e";
 const HUMAN = "#1a5fb4";
@@ -145,6 +178,26 @@ export default function Meta() {
           on one problem can be six-fold.
         </p>
       </section>
+
+      {d.tactics?.imo2025 && (
+        <section className="panel">
+          <h3>Which tactics</h3>
+          <p className="def">
+            Automation: share of tactic uses that are search procedures (simp, omega, linarith, nlinarith, norm_num,
+            aesop, decide, grind and similar) rather than single steps (rw, exact, apply, intro). Same problems as above.
+          </p>
+          <div className="pairgrid">
+            <TacticTable data={d.tactics.imo2025} title="IMO 2025" />
+            {d.tactics.putnam2025 && <TacticTable data={d.tactics.putnam2025} title="Putnam 2025 (11 problems)" />}
+          </div>
+          <p>
+            On IMO 2025 both AI systems lean on automation more than the human writers (51% and 56% against 33%);
+            Aristotle uses aesop and decide most. On Putnam 2025 the three AI systems sit at 33–40%, close to the human
+            IMO figure, so automation share is not a reliable sign of an AI writer. The human files use a newer Lean
+            with grind, which the AI systems' versions lack.
+          </p>
+        </section>
+      )}
 
       <section className="panel">
         <h3>Repeating itself</h3>

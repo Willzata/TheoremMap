@@ -71,3 +71,23 @@ Four IMO problems and eleven Putnam problems are small samples. Length is
 not readability. The human IMO solutions were written after the
 competition, with time to polish; the AI ones were produced under
 competition conditions or soon after.
+
+## Tactic profile (no model; `theoremmap/tactics.py`)
+
+Automation share: tactic uses that are search procedures (simp, omega,
+linarith, nlinarith, norm_num, aesop, decide, grind and similar) as a share
+of all counted tactic uses.
+
+| | Automation | Most used per 1,000 tokens |
+|---|---|---|
+| IMO: Seed-Prover | 51% | linarith 8.6, exact 5.6, omega 4.8, rw 4.6 |
+| IMO: Aristotle | 56% | aesop 10.2, exact 9.4, norm_num 6.9, rw 5.8 |
+| IMO: people | 33% | simp 11.2, rw 10.6, exact 6.0, intro 5.5 |
+| Putnam: Seed-Prover 1.5 | 34% | exact 6.5, rw 5.9, linarith 3.1, intro 2.5 |
+| Putnam: AxiomProver | 33% | rw 8.9, exact 7.0, simp 6.3, omega 4.0 |
+| Putnam: Numina agent | 40% | rw 7.9, simp 6.1, exact 5.5, omega 4.9 |
+
+On IMO the AI writers lean on automation more than people do. On Putnam the
+three AI writers sit near the human IMO figure, so automation share alone
+does not identify an AI writer. Confounder: the human files use Lean 4.37
+(with `grind`); Seed-Prover's IMO set uses 4.14 and Aristotle's 4.20.

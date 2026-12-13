@@ -21,6 +21,7 @@ out/*
 !out/erdos-corpus.json
 !out/*-reproved.json
 !out/*-putnam2025.json
+!out/tactics-*.json
 !out/*-drift.json
 !out/*-gold.json
 !out/counterfeit*.json

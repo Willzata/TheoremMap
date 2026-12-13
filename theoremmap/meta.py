@@ -86,7 +86,8 @@ def build(out: Path) -> dict:
     pairs = {}
     for f in sorted(out.glob("pairs-*.json")):
         pairs[f.stem.removeprefix("pairs-")] = json.loads(f.read_text())
-    return {"projects": rows, "pairs": pairs}
+    tac = out / "tactics-pairs.json"
+    return {"projects": rows, "pairs": pairs, "tactics": json.loads(tac.read_text()) if tac.exists() else {}}
 
 
 def reproved(project: Path, graph: Path, cache: Path) -> dict:
