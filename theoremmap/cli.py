@@ -198,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "reproved":
         from .meta import reproved
         toolchain = (args.project / "lean-toolchain").read_text().strip().split(":")[-1]
-        cache = args.graph.parent / f"mathlib-hashes-{toolchain}.tsv"
+        cache = (args.graph.parent / f"mathlib-hashes-{toolchain}.tsv").resolve()
         res = reproved(args.project.resolve(), args.graph, cache)
         (args.graph.parent / f"{args.graph.stem}-reproved.json").write_text(json.dumps(res, indent=1))
         print(f"{res['in_mathlib']} of {res['theorems']} theorems ({res['share']:.1%}) state something Mathlib already has")
