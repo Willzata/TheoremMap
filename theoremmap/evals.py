@@ -75,7 +75,8 @@ def unused_hypotheses(project: Path, module: str, cache: dict) -> dict[int, list
 
 def mechanical(project: Path, report: Report, name: str, card: dict, lint_cache: dict) -> dict:
     d = report.nodes[name]
-    src = decl_text(project, d["module"], d["start_line"], d["end_line"])
+    positioned = d["start_line"] is not None  # Lean-generated declarations have no source
+    src = decl_text(project, d["module"], d["start_line"], d["end_line"]) if positioned else ""
     known = known_names(report, name, src)
     binders = {b["name"] for b in d["binders"]}
     bad_ingredients = []
@@ -84,7 +85,7 @@ def mechanical(project: Path, report: Report, name: str, card: dict, lint_cache:
         for tok in re.findall(r"[A-Za-z_][\w'.]*", i.get("name", "")):
             if tok not in known and tok.split(".")[-1] not in known:
                 bad_ingredients.append(tok)
-    lint = unused_hypotheses(project, d["module"], lint_cache)
+    lint = unused_hypotheses(project, d["module"], lint_cache) if positioned else {}
     unused = {v for ln, vs in lint.items() if d["start_line"] <= ln <= d["end_line"] for v in vs}
     bad_hyps, unused_given_role = [], []
     for h in card.get("hypotheses", []):
