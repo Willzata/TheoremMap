@@ -1,0 +1,2229 @@
+{
+ "summaries": 130,
+ "mechanical_pass": "129/130",
+ "mechanical_failures": {
+  "IMO2025P4Solve2.s": {
+   "bad_hypotheses": [
+    "h"
+   ]
+  }
+ },
+ "full: real accepted": "24/24",
+ "full: mutants rejected": "45/48",
+ "full: decoy rejected (control)": "24/24",
+ "prose: real accepted": "24/24",
+ "prose: mutants rejected": "40/48",
+ "prose: decoy rejected (control)": "24/24",
+ "blind prose: real accepted": "24/24",
+ "blind prose: mutants rejected": "43/48",
+ "sample": {
+  "IMO2025P4Solve2.lem_s_N_bound_no_2_3": {
+   "named": {
+    "mutants": [
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h_card : (3 : ℕ) < N.properDivisors.card) (h2 : ¬(2 : ℕ) ∣ N) (h3 : ¬(3 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N",
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h2 : ¬(2 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h_card : (3 : ℕ) < N.properDivisors.card) (h2 : ¬(2 : ℕ) ∣ N) (h3 : ¬(3 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N",
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h2 : ¬(2 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a positive whole number $N$ is divisible by neither $2$ nor $3$ and has at least three proper divisors, then the quantity $s(N)$ is smaller than $N$. Judging from the proof, $s(N)$ is the sum of the three largest proper divisors of $N$, but the definition of $s$ is not among the code I was given.",
+    "idea": "First it shows that every proper divisor $d$ of $N$ satisfies $d \\le N/5$. Write $N = d k$; then $k \\ge 2$, and $k \\in \\{2,3,4\\}$ is impossible because $2 \\nmid N$ and $3 \\nmid N$, so $k \\ge 5$. Next it sorts the proper divisors in decreasing order and splits on the length of that list. Lengths $0$, $1$, $2$ contradict the hypothesis of at least three proper divisors. In the cases with three or more divisors, the three largest $a, b, c$ are each at most $N/5$, so a sum like $a+b+c \\le 3N/5 < N$ follows by arithmetic (`grind`).",
+    "statement_latex": "For $N \\in \\mathbb{N}$ with $0 < N$, $3 \\le \\#\\{d : d \\mid N,\\ d < N\\}$, $2 \\nmid N$ and $3 \\nmid N$, we have $s(N) < N$. Here $s$ is a project definition not shown in the code; the proof's case analysis indicates $s(N) = a+b+c$, where $a \\ge b \\ge c$ are the three largest proper divisors of $N$.",
+    "ingredients": [
+     {
+      "name": "Nat.le_div_iff_mul_le",
+      "role": "Rewrites $d \\le N/5$ as $5d \\le N$, which is the form needed for the bound on proper divisors."
+     },
+     {
+      "name": "Nat.mul_mod",
+      "role": "Used with `norm_num` to rule out the cofactor $k=4$: if $N = 4d$ then $2 \\mid N$, contradicting `h2`."
+     },
+     {
+      "name": "Finset.sort",
+      "role": "Lists the proper divisors in decreasing order so the proof can name the largest ones $a, b, c$."
+     },
+     {
+      "name": "Finset.ext_iff",
+      "role": "Turns the equality between the sorted list (as a set) and the set of proper divisors into a membership statement for each element, so $a, b, c$ are known to be proper divisors."
+     },
+     {
+      "name": "List.toFinset",
+      "role": "Converts the sorted list back to a finite set so it can be compared with `N.properDivisors`."
+     },
+     {
+      "name": "List.length",
+      "role": "Comparing list lengths rules out the cases with fewer than three divisors, using `h_card`."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "Requires $N > 0$. It is not cited by name, but the automation (`aesop`, `simp_all`) has it available."
+     },
+     {
+      "name": "h_card",
+      "role": "Requires at least three proper divisors. It rules out the cases where the sorted list has length $0$, $1$ or $2$."
+     },
+     {
+      "name": "h2",
+      "role": "Requires $2 \\nmid N$. It excludes the cofactors $k=2$ and $k=4$ when proving every proper divisor is at most $N/5$."
+     },
+     {
+      "name": "h3",
+      "role": "Requires $3 \\nmid N$. It excludes the cofactor $k=3$ in the same bound."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P4Solve2.lem_s_N_val_div_by_6_v2_eq_1_yes_5"
+  },
+  "IMO2025P4Solve2.lem_s_N_less_than_N_if_not_div_by_6": {
+   "named": {
+    "mutants": [
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h6 : ¬(6 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N",
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h6 : ¬(6 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h6 : ¬(6 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N",
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h6 : ¬(6 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a positive whole number $N$ with at least three proper divisors and not divisible by $6$, the quantity $s(N)$ is strictly smaller than $N$. The code does not say what the function $s$ is.",
+    "idea": "The proof splits into three cases: $2 \\mid N$ (then $3 \\nmid N$), $3 \\mid N$ but $2 \\nmid N$, and neither. Each case is handed to a matching lemma. In the first case, $3 \\nmid N$ comes from the hypothesis $6 \\nmid N$: if $2 \\mid N$ and $3 \\mid N$ then $\\operatorname{lcm}(2,3) = 6 \\mid N$. The other two cases are closed by `exact?`, a library search that the source leaves unresolved; they presumably match L0082 and L0080.",
+    "statement_latex": "For all $N \\in \\mathbb{N}$ with $0 < N$, $3 \\le \\#\\{d : d \\mid N,\\ d < N\\}$ and $6 \\nmid N$, we have $s(N) < N$, where $s : \\mathbb{N} \\to \\mathbb{N}$ is the project function `L0093` (written `s` in the code). Its definition is not shown.",
+    "ingredients": [
+     {
+      "name": "lem_s_N_bound_yes_2_no_3",
+      "role": "Covers the case $2 \\mid N$, $3 \\nmid N$. Its stated form is L0081."
+     },
+     {
+      "name": "Nat.lcm_dvd",
+      "role": "From $2 \\mid N$ and $3 \\mid N$ it gives $\\operatorname{lcm}(2,3) = 6 \\mid N$, which contradicts $6 \\nmid N$. This yields $3 \\nmid N$ in the first case."
+     },
+     {
+      "name": "L0082",
+      "role": "Likely the result found by `exact?` for the case $3 \\mid N$, $2 \\nmid N$."
+     },
+     {
+      "name": "L0080",
+      "role": "Likely the result found by `exact?` for the case $2 \\nmid N$, $3 \\nmid N$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "$0 < N$. Passed on to each case lemma."
+     },
+     {
+      "name": "h_card",
+      "role": "$N$ has at least $3$ proper divisors. Passed on to each case lemma."
+     },
+     {
+      "name": "h6",
+      "role": "$6 \\nmid N$. Rules out $N$ being divisible by both $2$ and $3$, so the three cases cover every possibility. Used directly to get $3 \\nmid N$ when $2 \\mid N$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P4.S"
+  },
+  "IMO2025P1.lem_k0_possible": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∀ p ∈ IMO2025P1.s n, ∃ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card = (1 : ℕ)",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∀ p ∈ IMO2025P1.s n, ∃ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card ≠ (0 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∀ p ∈ IMO2025P1.s n, ∃ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card = (1 : ℕ)",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∀ p ∈ IMO2025P1.s n, ∃ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card ≠ (0 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every $n \\ge 3$ there are $n$ distinct genuine lines in the plane that together cover every point of the set $s(n)$, and none of these lines is \"sunny\".",
+    "idea": "The witness is the family of vertical lines $x = i$ for $i = 1, \\dots, n$. Each is written as $1\\cdot x + 0\\cdot y + (-i) = 0$, which shows it is a genuine line. The count $n$ and the fact that no line is sunny come from the auxiliary lemma `lem_k0_construction` (shown as `L0005`). Coverage is a direct check: a point of $s(n)$ has first coordinate equal to some integer $i \\in [1, n]$, so it lies on the line $x = i$. `aesop` unfolds $s(n)$ and `linarith` closes the bound.",
+    "statement_latex": "For every $n \\in \\mathbb{N}$ with $n \\ge 3$ there is a finite set $\\mathcal{L}$ of subsets of $\\mathbb{R}^2$ such that: (i) every $\\ell \\in \\mathcal{L}$ has the form $\\ell = \\{(x,y) : ax + by + c = 0\\}$ for some $a, b, c \\in \\mathbb{R}$ with $\\neg(a = 0 \\wedge b = 0)$; (ii) $|\\mathcal{L}| = n$; (iii) for every $p \\in s(n)$ there is $\\ell \\in \\mathcal{L}$ with $p \\in \\ell$; (iv) $|\\{\\ell \\in \\mathcal{L} : \\mathrm{Sunny}(\\ell)\\}| = 0$.",
+    "ingredients": [
+     {
+      "name": "lem_k0_construction",
+      "role": "Corresponds to `L0005`. For $n \\ge 3$ the image of $i \\mapsto \\{v : v_1 = i\\}$ over $i \\in [1, n]$ has exactly $n$ elements, and each of these vertical lines satisfies `L0000`. The last step uses this property to show no vertical line is `Sunny`, so `L0000` behaves as a \"not sunny\" condition. The proof names the two conjuncts `lines` and `hlines`, but `lines` is actually the cardinality fact."
+     },
+     {
+      "name": "aesop",
+      "role": "Splits the goal into its conjuncts and unfolds the membership conditions for the image and for $s(n)$."
+     },
+     {
+      "name": "linarith",
+      "role": "Closes the linear arithmetic goals: the line-equation identity $1\\cdot x + 0 + (-i) = 0 \\iff x = i$, and the bound on a point's first coordinate in the coverage step."
+     },
+     {
+      "name": "norm_num",
+      "role": "Proves $\\neg(1 = 0 \\wedge 0 = 0)$, the non-degeneracy condition for the coefficients."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "The assumption $n \\ge 3$. It is used only to invoke `lem_k0_construction`, which requires it. The vertical-line construction itself would work for any $n$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5.q"
+  },
+  "IMO2025P3.odd_n_gives_f_n_one": {
+   "named": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_gt_one : n > (1 : ℕ+)) : f n = (1 : ℕ+)",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_odd : Odd ↑n) (hn_gt_one : n > (2 : ℕ+)) : f n = (1 : ℕ+)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_gt_one : n > (1 : ℕ+)) : f n = (1 : ℕ+)",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_odd : Odd ↑n) (hn_gt_one : n > (2 : ℕ+)) : f n = (1 : ℕ+)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $f$ satisfies the project's \"bonza\" condition and the only prime in its special set $S(f)$ is $2$, then $f$ sends every odd number $n > 1$ to $1$.",
+    "idea": "Each prime $p \\mid n$ is odd, so $p \\neq 2$ and $p \\notin S(f)$. Unfolding $S$ then gives $f(p) = 1$, and the bonza condition at $(n, p)$ yields $f(n) \\mid p^n - 1$, so $\\gcd(f(n), p) = 1$. Coprimality with every prime factor of $n$ gives $\\gcd(f(n), n) = 1$. Together with $f(n) \\mid n^n$ (lemma L0034) this forces $f(n) \\mid 1$, so $f(n) = 1$.",
+    "statement_latex": "Let $f : \\mathbb{N}_{>0} \\to \\mathbb{N}_{>0}$ satisfy the project predicate $\\mathrm{isBonza}(f)$, and suppose $S(f) = \\{2\\}$. Then for every $n \\in \\mathbb{N}_{>0}$ with $n$ odd and $n > 1$, we have $f(n) = 1$. (Here $S$ is the project's map L0029. From the proof, $S(f)$ behaves like the set of primes $p$ with $f(p) \\neq 1$, and $\\mathrm{isBonza}(f)$ applied to $(n, p)$ gives $f(n) \\mid p^n - f(p)^{f(n)}$. Neither definition is shown in the code.)",
+    "ingredients": [
+     {
+      "name": "f_n_divides_n_n",
+      "role": "Lemma L0034: for bonza $f$, $f(n) \\mid n^n$. Combined with coprimality, this gives $f(n) \\mid 1$."
+     },
+     {
+      "name": "Set.eq_singleton_iff_unique_mem",
+      "role": "Rewrites $S(f) = \\{2\\}$ as: $2 \\in S(f)$, and every element of $S(f)$ equals $2$."
+     },
+     {
+      "name": "even_iff_two_dvd",
+      "role": "Shows $2 \\nmid n$ because $n$ is odd, so no prime factor of $n$ equals $2$."
+     },
+     {
+      "name": "Nat.prime_dvd_prime_iff_eq",
+      "role": "Used in simplification to identify a prime that equals $2$."
+     },
+     {
+      "name": "ZMod.eq_iff_modEq_nat",
+      "role": "Turns the bonza divisibility at $(n, p)$ into the congruence giving $f(n) \\mid p^n - 1$."
+     },
+     {
+      "name": "Nat.Coprime.coprime_dvd_left",
+      "role": "Since $f(n) \\mid p^n - 1$ and $p^n - 1$ is coprime to $p$, it follows that $f(n)$ is coprime to $p$."
+     },
+     {
+      "name": "Nat.Prime.coprime_iff_not_dvd",
+      "role": "Reduces coprimality with the prime $p$ to showing $p \\nmid p^n - 1$."
+     },
+     {
+      "name": "ZMod.natCast_zmod_eq_zero_iff_dvd",
+      "role": "Checks $p \\nmid p^n - 1$ by computing in $\\mathbb{Z}/p$, where $p^n - 1 = -1 \\neq 0$."
+     },
+     {
+      "name": "Nat.coprime_of_dvd",
+      "role": "Proves $\\gcd(f(n), n) = 1$ by checking that no prime divides both."
+     },
+     {
+      "name": "Nat.dvd_gcd",
+      "role": "Combines divisibilities into divisibility of a gcd."
+     },
+     {
+      "name": "Nat.Coprime.pow_right",
+      "role": "From $\\gcd(f(n), n) = 1$, gets $\\gcd(f(n), n^n) = 1$, so $f(n) \\mid n^n$ forces $f(n) \\mid 1$."
+     },
+     {
+      "name": "Nat.eq_one_of_dvd_one",
+      "role": "A natural number dividing $1$ equals $1$."
+     },
+     {
+      "name": "PNat.eq",
+      "role": "Transfers the equality $f(n) = 1$ from $\\mathbb{N}$ back to $\\mathbb{N}_{>0}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "The bonza property of $f$. It is applied at $(n, p)$ to get $f(n) \\mid p^n - 1$, and passed to L0034 to get $f(n) \\mid n^n$."
+     },
+     {
+      "name": "hS",
+      "role": "$S(f) = \\{2\\}$. It rules out every odd prime $p$ from $S(f)$, which gives $f(p) = 1$."
+     },
+     {
+      "name": "hn_odd",
+      "role": "$n$ is odd, so $2 \\nmid n$ and every prime factor of $n$ lies outside $S(f)$."
+     },
+     {
+      "name": "hn_gt_one",
+      "role": "$n > 1$. The argument never uses it explicitly. For $n = 1$ the same argument gives $f(1) \\mid 1$, so the hypothesis looks unnecessary."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5Statement.BazzaStrategy.Wins"
+  },
+  "IMO2025P4Solve2.lem_s_N_bound_yes_3_no_2": {
+   "named": {
+    "mutants": [
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h3 : (3 : ℕ) ∣ N) (h2 : ¬(2 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N",
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h2 : ¬(2 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h3 : (3 : ℕ) ∣ N) (h2 : ¬(2 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N",
+     "(N : ℕ) (hpos : (0 : ℕ) < N) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h2 : ¬(2 : ℕ) ∣ N) : IMO2025P4Solve2.s N < N"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $N$ is a positive odd multiple of $3$ with at least three proper divisors, then adding up $N/d$ over the three smallest divisors $d > 1$ of $N$ gives less than $N$.",
+    "idea": "By the project lemma L0085, $s(N) = N/d_1 + N/d_2 + N/d_3$, where $d_1 < d_2 < d_3$ are the three smallest divisors of $N$ that exceed $1$. Because $N$ is odd, $d_1 \\ge 3$ and $d_2 \\ge 5$ (it is odd and different from $d_1$). Also $d_3 \\ge 7$, since $d_3 = 6$ would make $2 \\mid N$; the proof gets these bounds by case-checking small values and using that the sorted list has no repeats. So $s(N) \\le \\lfloor N/3\\rfloor + \\lfloor N/5\\rfloor + \\lfloor N/7\\rfloor$, and this is $< N$ for $N \\ge 1$ because $\\tfrac13+\\tfrac15+\\tfrac17 = \\tfrac{71}{105} < 1$ (closed by `grind`). The hypothesis $3 \\mid N$ is never needed mathematically: the argument works for every odd $N$ with at least three proper divisors, so the statement is more special than it has to be.",
+    "statement_latex": "Let $s = \\mathrm{L0093} : \\mathbb{N} \\to \\mathbb{N}$. For every $N \\in \\mathbb{N}$ with $0 < N$, $3 \\le \\#\\{d : d \\mid N,\\ d < N\\}$, $3 \\mid N$ and $2 \\nmid N$, we have $s(N) < N$. Here, by L0085, $s(N) = \\lfloor N/d_1 \\rfloor + \\lfloor N/d_2 \\rfloor + \\lfloor N/d_3 \\rfloor$, where $d_1 < d_2 < d_3$ are the three smallest divisors of $N$ other than $1$.",
+    "ingredients": [
+     {
+      "name": "L0085",
+      "role": "Rewrites $s(N)$ as $N/d_1 + N/d_2 + N/d_3$ over the three smallest divisors $> 1$. The proof finds it with `exact?`."
+     },
+     {
+      "name": "Finset.sort_sorted",
+      "role": "The sorted list of divisors is in increasing order, so $d_1 \\le d_2 \\le d_3$."
+     },
+     {
+      "name": "Finset.sort_nodup",
+      "role": "The sorted list has no repeated entries, which turns $\\le$ into $<$ between consecutive entries."
+     },
+     {
+      "name": "Nat.cons_self_properDivisors",
+      "role": "Relates the set of divisors to the proper divisors, so the count hypothesis shows the list has length at least $3$."
+     },
+     {
+      "name": "Finset.card_erase_of_mem",
+      "role": "Gives the size of the divisor set after removing $1$, used in the length bookkeeping."
+     },
+     {
+      "name": "Finset.erase_eq_iff_eq_insert",
+      "role": "Used to rule out degenerate short divisor lists."
+     },
+     {
+      "name": "Finset.eq_singleton_iff_unique_mem",
+      "role": "Used to rule out degenerate short divisor lists."
+     },
+     {
+      "name": "Nat.mod_eq_zero_of_dvd",
+      "role": "Shows every divisor of odd $N$ is odd: an even divisor would force $2 \\mid N$."
+     },
+     {
+      "name": "lt_of_le_of_ne",
+      "role": "Turns $d_2 \\le d_3$ and $d_2 \\ne d_3$ into $d_2 < d_3$."
+     },
+     {
+      "name": "Nat.div_le_div_left",
+      "role": "A larger divisor gives a smaller quotient: $d \\ge 3 \\Rightarrow N/d \\le N/3$, and likewise for $5$ and $7$."
+     },
+     {
+      "name": "add_le_add_three",
+      "role": "Adds the three quotient bounds to get $s(N) \\le N/3 + N/5 + N/7$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "$N > 0$. Needed for the final strict inequality $N/3 + N/5 + N/7 < N$, which fails at $N = 0$."
+     },
+     {
+      "name": "h_card",
+      "role": "At least three proper divisors. Needed to apply L0085 and to make sure $d_1, d_2, d_3$ exist."
+     },
+     {
+      "name": "h3",
+      "role": "$3 \\mid N$. Not needed mathematically; the bounds $d_1 \\ge 3$, $d_2 \\ge 5$, $d_3 \\ge 7$ use only that $N$ is odd. It appears only as context for the automation."
+     },
+     {
+      "name": "h2",
+      "role": "$N$ is odd. Gives $d_1 \\ne 2$, makes every divisor odd (so $d_2 \\ne 4$), and rules out $d_3 = 6$ because $6 \\mid N$ would imply $2 \\mid N$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5.AliceStrategy.Wins"
+  },
+  "IMO2025P4Solve2.lem_non_div_6_terminates": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), (0 : ℕ) < a n) (h_succ : ∀ (n : ℕ), a (n + (1 : ℕ)) = IMO2025P4Solve2.s (a n)) (h_inf : ∀ (n : ℕ), (3 : ℕ) < (a n).properDivisors.card) (k : ℕ) : (6 : ℕ) ∣ a k",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), (0 : ℕ) < a n) (h_succ : ∀ (n : ℕ), a (n + (1 : ℕ)) = IMO2025P4Solve2.s (a n)) (h_inf : ∀ (n : ℕ), (4 : ℕ) ≤ (a n).properDivisors.card) (k : ℕ) : (6 : ℕ) ∣ a k"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), (0 : ℕ) < a n) (h_succ : ∀ (n : ℕ), a (n + (1 : ℕ)) = IMO2025P4Solve2.s (a n)) (h_inf : ∀ (n : ℕ), (3 : ℕ) < (a n).properDivisors.card) (k : ℕ) : (6 : ℕ) ∣ a k",
+     "(a : ℕ → ℕ) (h_pos : ∀ (n : ℕ), (0 : ℕ) < a n) (h_succ : ∀ (n : ℕ), a (n + (1 : ℕ)) = IMO2025P4Solve2.s (a n)) (h_inf : ∀ (n : ℕ), (4 : ℕ) ≤ (a n).properDivisors.card) (k : ℕ) : (6 : ℕ) ∣ a k"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a sequence of positive whole numbers is produced by repeatedly applying the map $s$, and every term has at least three proper divisors, then every term is divisible by $6$.",
+    "idea": "Suppose some term $a_k$ is not divisible by $6$. Then $s(a_k) < a_k$ and $s(a_k)$ is also not divisible by $6$. By induction every later term is not divisible by $6$, so the sequence strictly decreases from index $k$ on. A strictly decreasing sequence of naturals takes infinitely many distinct values, yet all those values lie below $a_k$, which is a contradiction.",
+    "statement_latex": "Let $s : \\mathbb{N} \\to \\mathbb{N}$ be the project's map and let $a : \\mathbb{N} \\to \\mathbb{N}$ satisfy $0 < a_n$, $a_{n+1} = s(a_n)$, and $3 \\le \\#\\{d : d \\mid a_n,\\ d < a_n\\}$ for all $n$. Then $6 \\mid a_k$ for all $k \\in \\mathbb{N}$.",
+    "ingredients": [
+     {
+      "name": "lem_s_N_less_than_N_if_not_div_by_6",
+      "role": "Gives $s(N) < N$ when $N > 0$, $N$ has at least $3$ proper divisors, and $6 \\nmid N$; this matches the project fact L0084."
+     },
+     {
+      "name": "L0077",
+      "role": "Gives $6 \\nmid s(N)$ when $N$ has at least $3$ proper divisors and $6 \\nmid N$. The `exact?` search step presumably finds this fact."
+     },
+     {
+      "name": "Set.finite_iff_bddAbove",
+      "role": "Shows the set of values $\\{a_{k+m}\\}$ is finite because it is bounded above by $a_k$."
+     },
+     {
+      "name": "strictAnti_nat_of_succ_lt",
+      "role": "Turns $a_{m+1} < a_m$ for each step into the statement that the shifted sequence is strictly decreasing."
+     },
+     {
+      "name": "StrictAnti.injective",
+      "role": "A strictly decreasing sequence never repeats a value."
+     },
+     {
+      "name": "Set.infinite_range_of_injective",
+      "role": "An injective sequence has infinitely many values, which contradicts finiteness."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_pos",
+      "role": "Each $a_n > 0$. It is needed only to apply the lemma giving $s(a_n) < a_n$."
+     },
+     {
+      "name": "h_succ",
+      "role": "The recursion $a_{n+1} = s(a_n)$. It carries non-divisibility by $6$ forward and gives the strict decrease."
+     },
+     {
+      "name": "h_inf",
+      "role": "Each $a_n$ has at least $3$ proper divisors. Both facts about $s$ require this."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P3.odd_n_gives_f_n_one"
+  },
+  "IMO2025P5.lemExistenceOfKForAlice": {
+   "named": {
+    "mutants": [
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) : ∀ (K : ℕ), (1 : ℕ) ≤ K ∧ lam > IMO2025P5.f K",
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) : ∃ (K : ℕ), (1 : ℕ) < K ∧ lam > IMO2025P5.f K"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) : ∀ (K : ℕ), (1 : ℕ) ≤ K ∧ lam > IMO2025P5.f K",
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) : ∃ (K : ℕ), (1 : ℕ) < K ∧ lam > IMO2025P5.f K"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a real number $\\lambda$ is strictly larger than $1/\\sqrt{2}$, then some term $f(K)$ of the sequence $f$, with index $K \\ge 1$, lies strictly below $\\lambda$.",
+    "idea": "The lemma `lemFLimit` says $f(n) \\to 1/\\sqrt{2}$. Since $\\lambda > 1/\\sqrt{2}$, the set $\\{x : x < \\lambda\\}$ is a neighbourhood of the limit. So there is an $N$ with $f(n) < \\lambda$ for all $n \\ge N$. Taking $K = N+1$ gives $K \\ge 1$ and $f(K) < \\lambda$. The code calls the sequence `f` and the limit lemma `lemFLimit`. I am assuming these are the project declarations shown as `L0102` (a map $\\mathbb{N} \\to \\mathbb{R}$) and `L0111` (its limit is $1/\\sqrt{2}$), since their types match. The result is an elementary consequence of the limit. It asks only for one index $K$, not for all large $K$.",
+    "statement_latex": "Let $f : \\mathbb{N} \\to \\mathbb{R}$ with $f(n) \\to \\tfrac{1}{\\sqrt{2}}$. For every $\\lambda \\in \\mathbb{R}$ with $\\lambda > \\tfrac{1}{\\sqrt{2}}$, there exists $K \\in \\mathbb{N}$ with $1 \\le K$ and $\\lambda > f(K)$.",
+    "ingredients": [
+     {
+      "name": "lemFLimit",
+      "role": "States $f(n) \\to 1/\\sqrt{2}$ as $n \\to \\infty$. This is the only fact about $f$ the proof uses."
+     },
+     {
+      "name": "gt_mem_nhds",
+      "role": "Since $1/\\sqrt{2} < \\lambda$, the set $\\{x : x < \\lambda\\}$ is a neighbourhood of $1/\\sqrt{2}$."
+     },
+     {
+      "name": "Filter.eventually_atTop",
+      "role": "Turns 'eventually $f(n) < \\lambda$' into an explicit $N$ with $f(n) < \\lambda$ for all $n \\ge N$."
+     },
+     {
+      "name": "linarith",
+      "role": "Checks the side conditions $1 \\le N+1$ and $N+1 \\ge N$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hlam",
+      "role": "The assumption $\\lambda > 1/\\sqrt{2}$. It makes $\\{x : x < \\lambda\\}$ a neighbourhood of the limit, so the sequence eventually falls below $\\lambda$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P1.lem_k1_possible"
+  },
+  "IMO2025P3.even_n_power_of_two": {
+   "named": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_even : Even ↑n) : ∀ (k : ℕ), ↑(f n) = (2 : ℕ) ^ k",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_even : Even ↑n) : ∃ (k : ℕ), ↑(f n) = (3 : ℕ) ^ k"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_even : Even ↑n) : ∀ (k : ℕ), ↑(f n) = (2 : ℕ) ^ k",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (hn_even : Even ↑n) : ∃ (k : ℕ), ↑(f n) = (3 : ℕ) ^ k"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function $f$ on positive integers satisfies the condition `isBonza` and the only prime in the set $S(f)$ is $2$, then for every even $n$ the value $f(n)$ is a power of $2$. The evenness assumption is never used, so the proof as written would give this for every $n$. The proof also ends in an unresolved `exact?`, so it is not finished.",
+    "idea": "First, any prime $p$ dividing $f(n)$ lies in $S(f)$. The `isBonza` hypothesis, applied to $(n,p)$, gives a congruence modulo $f(n)$. Reducing it modulo $p$ forces $f(p) > 1$, because $f(p) = 1$ would give $0 \\equiv 1 \\pmod p$. From how membership in $S(f)$ is built, $S(f)$ appears to be the set of primes $p$ with $f(p) > 1$, and `isBonza` appears to say $b^a \\equiv f(b)^{f(a)} \\pmod{f(a)}$; both readings are inferred from the proof, not from the definitions. Since $S(f) = \\{2\\}$, every prime factor of $f(n)$ equals $2$. Writing $f(n)$ as the product of its prime factor list, that list consists only of $2$'s, so $f(n) = 2^k$. The last step is left as `exact?`, a search tactic standing in for a proof term, so the proof is incomplete as given.",
+    "statement_latex": "Let $f : \\mathbb{N}_{>0} \\to \\mathbb{N}_{>0}$ satisfy $\\mathrm{isBonza}(f)$ and $S(f) = \\{2\\}$. Let $n \\in \\mathbb{N}_{>0}$ be even. Then there exists $k \\in \\mathbb{N}$ with $f(n) = 2^k$.",
+    "ingredients": [
+     {
+      "name": "Nat.ModEq",
+      "role": "Form of the congruence supplied by `isBonza`; `.of_dvd` reduces a congruence modulo $f(n)$ to one modulo a divisor $p$ of $f(n)$."
+     },
+     {
+      "name": "Nat.pow_mod",
+      "role": "Rewrites powers modulo $p$ so that $p^n \\bmod p$ simplifies and the case $f(p)=1$ yields a contradiction."
+     },
+     {
+      "name": "PNat.dvd_iff",
+      "role": "Converts divisibility between positive naturals and divisibility of the underlying naturals."
+     },
+     {
+      "name": "PNat.one_le",
+      "role": "Gives $f(p) \\ge 1$, which combined with $f(p) \\ne 1$ yields $f(p) > 1$."
+     },
+     {
+      "name": "Classical.not_not",
+      "role": "Turns 'no odd prime divides $f(n)$' into 'every prime divisor of $f(n)$ equals $2$'."
+     },
+     {
+      "name": "PNat.ne_zero",
+      "role": "Shows $f(n) \\neq 0$, which is needed to factor it into primes."
+     },
+     {
+      "name": "Nat.prod_primeFactorsList",
+      "role": "Writes $f(n)$ as the product of its list of prime factors."
+     },
+     {
+      "name": "List.prod_eq_pow_single",
+      "role": "A list whose entries are all $2$ has product $2^{k}$, where $k$ is the number of entries."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "$\\mathrm{isBonza}(f)$. Applied at $(n,p)$, it gives the congruence that forces $f(p) > 1$ for every prime $p$ dividing $f(n)$."
+     },
+     {
+      "name": "hS",
+      "role": "$S(f) = \\{2\\}$. Used to conclude that every prime divisor of $f(n)$, being in $S(f)$, equals $2$."
+     },
+     {
+      "name": "hn_even",
+      "role": "$n$ is even. Never used in the proof, so the conclusion would hold for all $n$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5.lemBazzaObjectiveUpperBound"
+  },
+  "IMO2025P1.lem_kn_permutation_setup": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_covers_1_1 : ((1 : ℝ), (1 : ℝ)) ∈ L1) : ∃ (σ : Equiv.Perm { i : ℕ // i ∈ Finset.Icc (2 : ℕ) n }),\n  ∀ (j : { i : ℕ // i ∈ Finset.Icc (2 : ℕ) n }),\n    ∃! l : Set (ℝ × ℝ), l ∈ L \\ {L1} ∧ ((1 : ℝ), ↑↑j) ∈ l ∧ (↑↑(σ j), (1 : ℝ)) ∈ l",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_in : L1 ∈ L) (h_L1_covers_1_1 : ((1 : ℝ), (1 : ℝ)) ∈ L1) : ∃ (σ : Equiv.Perm { i : ℕ // i ∈ Finset.Icc (2 : ℕ) n }),\n  ∀ (j : { i : ℕ // i ∈ Finset.Icc (3 : ℕ) n }),\n    ∃! l : Set (ℝ × ℝ), l ∈ L \\ {L1} ∧ ((1 : ℝ), ↑↑j) ∈ l ∧ (↑↑(σ j), (1 : ℝ)) ∈ l"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_covers_1_1 : ((1 : ℝ), (1 : ℝ)) ∈ L1) : ∃ (σ : Equiv.Perm { i : ℕ // i ∈ Finset.Icc (2 : ℕ) n }),\n  ∀ (j : { i : ℕ // i ∈ Finset.Icc (2 : ℕ) n }),\n    ∃! l : Set (ℝ × ℝ), l ∈ L \\ {L1} ∧ ((1 : ℝ), ↑↑j) ∈ l ∧ (↑↑(σ j), (1 : ℝ)) ∈ l",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_in : L1 ∈ L) (h_L1_covers_1_1 : ((1 : ℝ), (1 : ℝ)) ∈ L1) : ∃ (σ : Equiv.Perm { i : ℕ // i ∈ Finset.Icc (2 : ℕ) n }),\n  ∀ (j : { i : ℕ // i ∈ Finset.Icc (3 : ℕ) n }),\n    ∃! l : Set (ℝ × ℝ), l ∈ L \\ {L1} ∧ ((1 : ℝ), ↑↑j) ∈ l ∧ (↑↑(σ j), (1 : ℝ)) ∈ l"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $n$ lines, all of them sunny, cover the point set $s(n)$ and one of them, $L_1$, passes through $(1,1)$, then the other $n-1$ lines pair the points $(1,j)$ with the points $(i,1)$ for $2 \\le i,j \\le n$ through a permutation: for each $j$ exactly one of those lines passes through both $(1,j)$ and $(\\sigma(j),1)$.",
+    "idea": "Unfolding $\\mathrm{Sunny}$ as the proof does, a sunny line has the form $\\{a x + b y = c\\}$ with $a \\ne 0$ and $b \\ne 0$ (plus a third condition). Such a line is neither vertical nor horizontal, so it meets the column $x=1$ in at most one point and the row $y=1$ in at most one point. Each point $(1,j)$ with $j \\ge 2$ is covered by some line, and that line cannot be $L_1$, since $L_1$ already contains $(1,1)$ and would then have to be vertical. Distinct $j$ give distinct lines, so $n-1$ points map injectively into the $(n-1)$-element set $L \\setminus \\{L_1\\}$, and a counting argument makes this map a bijection. The same holds for the points $(i,1)$. The permutation $\\sigma$ is the first bijection composed with the inverse of the second; uniqueness of the line comes from uniqueness of the line through $(1,j)$. The hypothesis $n \\ge 3$ is never used.",
+    "statement_latex": "Let $n \\in \\mathbb{N}$ with $n \\ge 3$. Let $L$ be a finite set of subsets of $\\mathbb{R}^2$ with $|L| = n$ such that every $l \\in L$ is $\\mathrm{Sunny}$ and every $p \\in s(n)$ lies in some $l \\in L$. Let $L_1 \\in L$ with $(1,1) \\in L_1$. Then there is a permutation $\\sigma$ of $\\{2,\\dots,n\\}$ such that for every $j \\in \\{2,\\dots,n\\}$ there is exactly one $l \\in L \\setminus \\{L_1\\}$ with $(1,j) \\in l$ and $(\\sigma(j),1) \\in l$.",
+    "ingredients": [
+     {
+      "name": "Finset.eq_of_subset_of_card_le",
+      "role": "Shows that the image of $j \\mapsto$ (line through $(1,j)$), and of $i \\mapsto$ (line through $(i,1)$), is all of $L \\setminus \\{L_1\\}$: it is a subset whose size is at least that of $L \\setminus \\{L_1\\}$."
+     },
+     {
+      "name": "Finset.card_image_of_injective",
+      "role": "The image of an injective map from $\\{2,\\dots,n\\}$ has $n-1$ elements."
+     },
+     {
+      "name": "Finset.card_sdiff",
+      "role": "Computes $|L \\setminus \\{L_1\\}| = n - 1$."
+     },
+     {
+      "name": "Finset.image_subset_iff",
+      "role": "Shows the chosen lines all lie in $L \\setminus \\{L_1\\}$."
+     },
+     {
+      "name": "mul_left_cancel₀",
+      "role": "Cancels the nonzero coefficient $a$ or $b$ of a sunny line, so two points on the same row or column of the line must coincide. This gives injectivity."
+     },
+     {
+      "name": "mul_ne_zero",
+      "role": "With $b \\ne 0$ and $j - 1 \\ne 0$, gives $b(j-1) \\ne 0$, which rules out $L_1$ passing through $(1,j)$."
+     },
+     {
+      "name": "sub_ne_zero_of_ne",
+      "role": "Gives $j - 1 \\ne 0$ for $j \\ge 2$."
+     },
+     {
+      "name": "Finite.injective_iff_surjective",
+      "role": "Upgrades the injective map $\\sigma'$ on the finite set $\\{2,\\dots,n\\}$ to a bijection."
+     },
+     {
+      "name": "Equiv.ofBijective",
+      "role": "Packages the bijection $\\sigma'$ as a permutation."
+     },
+     {
+      "name": "Nat.cast_injective",
+      "role": "Moves equalities of indices from $\\mathbb{R}$ back to $\\mathbb{N}$."
+     },
+     {
+      "name": "Finset.mem_Icc",
+      "role": "Turns $j \\in \\{2,\\dots,n\\}$ into the bounds $2 \\le j \\le n$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $n \\ge 3$. It is not used anywhere in the proof."
+     },
+     {
+      "name": "h_card",
+      "role": "$|L| = n$. Used to get $|L \\setminus \\{L_1\\}| = n-1$ for the counting argument."
+     },
+     {
+      "name": "h_sunny",
+      "role": "Each line has the form $a x + b y = c$ with $a \\ne 0$ and $b \\ne 0$. This gives injectivity (one point per line on $x=1$ and on $y=1$) and shows $L_1$ misses $(1,j)$ and $(i,1)$ for $i,j \\ge 2$."
+     },
+     {
+      "name": "h_cover",
+      "role": "Every point of $s(n)$ is on some line of $L$. Applied to $(1,j)$ and $(i,1)$, which the proof shows lie in $s(n)$, to get the lines that exist."
+     },
+     {
+      "name": "h_L1_in",
+      "role": "$L_1 \\in L$. Needed so that $|L \\setminus \\{L_1\\}| = n - 1$ and so that $L_1$ is sunny."
+     },
+     {
+      "name": "h_L1_covers_1_1",
+      "role": "$(1,1) \\in L_1$. Rules out $L_1$ covering any $(1,j)$ or $(i,1)$ with $i,j \\ge 2$, because $L_1$ would then be vertical or horizontal."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P1.lem_kn_derangement"
+  },
+  "IMO2025P3.v2_bound_formula": {
+   "named": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (k : ℕ) (m : ℕ) (hk : k > (1 : ℕ)) (hm_odd : Odd m) (hn_def : ↑n = (2 : ℕ) ^ k * m) : padicValNat (2 : ℕ) ↑(f n) ≤ k + (2 : ℕ)",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (k : ℕ) (m : ℕ) (hk : k ≥ (1 : ℕ)) (hm_odd : Odd m) (hn_def : ↑n = (2 : ℕ) ^ k * m) : padicValNat (2 : ℕ) ↑(f n) ≤ k + (3 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (k : ℕ) (m : ℕ) (hk : k > (1 : ℕ)) (hm_odd : Odd m) (hn_def : ↑n = (2 : ℕ) ^ k * m) : padicValNat (2 : ℕ) ↑(f n) ≤ k + (2 : ℕ)",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS : IMO2025P3.S f = {(2 : ℕ+)}) (n : ℕ+) (k : ℕ) (m : ℕ) (hk : k ≥ (1 : ℕ)) (hm_odd : Odd m) (hn_def : ↑n = (2 : ℕ) ^ k * m) : padicValNat (2 : ℕ) ↑(f n) ≤ k + (3 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $f$ satisfies the project's \"bonza\" condition and $2$ is the only prime that $f$ sends to something bigger than $1$, then for an even number $n = 2^k m$ with $m$ odd, the power of $2$ dividing $f(n)$ is at most $2^{k+2}$.",
+    "idea": "The bonza condition and $S f = \\{2\\}$ give $f(p) = 1$ for every odd prime $p$, hence $f(n) \\mid p^n - 1$. Taking $p = 3$ gives $f(n) \\mid 3^{2^k m} - 1$. Factoring $3^{2^k m} - 1 = (3^{2^k} - 1)\\cdot\\sum_{i<m} 3^{2^k i}$ shows its $2$-adic valuation equals $v_2(3^{2^k} - 1) = k + 2$: the second factor is a sum of $m$ odd terms, so it is odd, and the value $k + 2$ comes from induction using $3^{2^{k+1}} - 1 = (3^{2^k} - 1)(3^{2^k} + 1)$. Divisibility then bounds the exponent of $2$ in $f(n)$.",
+    "statement_latex": "Let $f : \\mathbb{N}_{>0} \\to \\mathbb{N}_{>0}$ satisfy $\\mathrm{isBonza}(f)$ and $S(f) = \\{2\\}$. Let $n \\in \\mathbb{N}_{>0}$ and $k, m \\in \\mathbb{N}$ with $k \\ge 1$, $m$ odd, and $n = 2^k m$. Then $v_2(f(n)) \\le k + 2$.",
+    "ingredients": [
+     {
+      "name": "even_n_power_of_two",
+      "role": "Shows that $f(n)$ is a power of $2$ because $n$ is even. Part of the setup; the final bound does not really depend on it."
+     },
+     {
+      "name": "mul_geom_sum",
+      "role": "Factors $3^{2^k m} - 1$ as $(3^{2^k} - 1)\\sum_{i<m} (3^{2^k})^i$."
+     },
+     {
+      "name": "padicValNat.mul",
+      "role": "Makes the $2$-adic valuation additive over the factorizations."
+     },
+     {
+      "name": "padicValNat.eq_zero_of_not_dvd",
+      "role": "Gives $v_2 = 0$ for the odd geometric sum and for the odd number $m$."
+     },
+     {
+      "name": "Nat.le_induction",
+      "role": "Induction on $k \\ge 1$ proving $v_2(3^{2^k} - 1) = k + 2$."
+     },
+     {
+      "name": "Nat.sq_sub_sq",
+      "role": "Difference of squares $3^{2^{k+1}} - 1 = (3^{2^k} - 1)(3^{2^k} + 1)$ in the induction step."
+     },
+     {
+      "name": "one_lt_pow₀",
+      "role": "Shows $3^{\\dots} > 1$, so the subtractions are nonzero."
+     },
+     {
+      "name": "Nat.factorization_le_iff_dvd",
+      "role": "Turns $f(n) \\mid 3^n - 1$ into the comparison of prime exponents that gives the bound at $2$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "The bonza property of $f$. As used here it gives $f(n) \\mid p^n - f(p)^{f(n)}$ for every prime $p$. Its exact definition is not shown."
+     },
+     {
+      "name": "hS",
+      "role": "$S(f) = \\{2\\}$. As used, $S(f)$ is the set of primes $p$ with $f(p) > 1$, so $f(p) = 1$ for every odd prime $p$."
+     },
+     {
+      "name": "hk",
+      "role": "$k \\ge 1$. Makes $n$ even, and is the base case of the induction for $v_2(3^{2^k} - 1) = k + 2$. For $k = 0$ that formula fails."
+     },
+     {
+      "name": "hm_odd",
+      "role": "$m$ is odd. Makes the geometric sum odd and gives $v_2(m) = 0$."
+     },
+     {
+      "name": "hn_def",
+      "role": "$n = 2^k m$. Rewrites $3^n - 1$ in factorable form."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P4Solve2.lem_s_N_formula"
+  },
+  "IMO2025P5.lemBazzaObjectiveUpperBound": {
+   "named": {
+    "mutants": [
+     "(lam : ℝ) (K : ℕ) (hK : (2 : ℕ) < K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((2 : ℕ) * (K - (1 : ℕ)))) ≤ ↑K * √(2 : ℝ)",
+     "(lam : ℝ) (K : ℕ) (hK : (2 : ℕ) ≤ K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((3 : ℕ) * (K - (1 : ℕ)))) ≤ ↑K * √(2 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(lam : ℝ) (K : ℕ) (hK : (2 : ℕ) < K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((2 : ℕ) * (K - (1 : ℕ)))) ≤ ↑K * √(2 : ℝ)",
+     "(lam : ℝ) (K : ℕ) (hK : (2 : ℕ) ≤ K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((3 : ℕ) * (K - (1 : ℕ)))) ≤ ↑K * √(2 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "In the game where Alice uses her reference strategy with parameter $K$ against any Bazza strategy, as long as the first $2K-2$ moves are all legal, the sum of the numbers played so far plus $\\sqrt{2K - (\\text{sum of their squares})}$ is at most $K\\sqrt{2}$.",
+    "idea": "Validity of the move at index $2K-3$ gives $q_{2(K-1)} \\le 2(K-1)$. Unfolding the reference strategy shows Alice plays $0$ at every even index $2i$ with $i < K-1$, so both the partial sum $s$ and the square sum $q$ reduce to Bazza's $K-1$ odd-index moves. Cauchy–Schwarz then gives $s \\le \\sqrt{(K-1)q}$. A second Cauchy–Schwarz-type bound, $\\sqrt{(K-1)q} + \\sqrt{2K-q} \\le \\sqrt{K \\cdot 2K} = K\\sqrt{2}$, finishes the proof. Caveats: the definitions of ValidMove, $s$, $q$ and the reference strategy are not shown. That $s$ is the sum and $q$ the sum of squares of the first $n$ terms is inferred from how the proof unfolds them. The proof also contains an `exact?` call, which is a search command and not a finished proof term, so this proof is not in final form.",
+    "statement_latex": "Let $\\lambda \\in \\mathbb{R}$, $K \\in \\mathbb{N}$ with $2 \\le K$, and let $B$ be any Bazza strategy. Let $x = \\mathrm{play}(A_{\\lambda,K}, B)$, where $A_{\\lambda,K}$ is Alice's reference strategy. Suppose $\\mathrm{ValidMove}(\\lambda, x, m)$ holds for every $m < 2K-2$. Then $s_x(2(K-1)) + \\sqrt{2K - q_x(2(K-1))} \\le K\\sqrt{2}$, where (as the proof uses them) $s_x(n) = \\sum_{i<n} x_i$ and $q_x(n) = \\sum_{i<n} x_i^2$.",
+    "ingredients": [
+     {
+      "name": "Real.le_sqrt_of_sq_le",
+      "role": "Turns the squared Cauchy–Schwarz bounds into bounds involving square roots."
+     },
+     {
+      "name": "Finset.sum_union",
+      "role": "Splits sums over $[0, 2(K-1))$ into an even-index part and an odd-index part."
+     },
+     {
+      "name": "Finset.sum_eq_zero",
+      "role": "Shows the even-index (Alice) part of each sum is zero."
+     },
+     {
+      "name": "Nat.even_or_odd'",
+      "role": "Writes each index as $2b$ or $2b+1$, used to prove the range decomposition."
+     },
+     {
+      "name": "Finset.range_eq_Ico",
+      "role": "Matches the range in $q$ with the form in which the validity hypothesis is stated."
+     },
+     {
+      "name": "Real.sqrt_mul",
+      "role": "Splits $\\sqrt{(K-1)q}$ as $\\sqrt{K-1}\\sqrt{q}$ for the final inequality."
+     },
+     {
+      "name": "Real.mul_self_sqrt",
+      "role": "Supplies $\\sqrt{a}^2 = a$ for nonnegative $a$ to the nonlinear arithmetic steps."
+     },
+     {
+      "name": "sq_nonneg",
+      "role": "Supplies the square $(\\sqrt{K-1}\\sqrt{2K-q} - \\sqrt{q})^2 \\ge 0$ that proves the two-term Cauchy–Schwarz step."
+     },
+     {
+      "name": "Finset.sum_nonneg",
+      "role": "Shows $q \\ge 0$."
+     },
+     {
+      "name": "Real.sqrt_le_iff",
+      "role": "Proves $\\sqrt{K \\cdot 2K} \\le K\\sqrt{2}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hK",
+      "role": "$K \\ge 2$. This guarantees $K-1 \\ge 1$, so the index $2K-3$ exists and natural-number subtraction behaves, and it gives $K - 1 \\ge 0$ when cast to the reals."
+     },
+     {
+      "name": "h_valid",
+      "role": "Every move before index $2K-2$ is legal. It is used only at $m = 2K-3$, to get $q_{2(K-1)} \\le 2(K-1)$. That makes $2K - q$ positive, so the square root is a true square root and is not clipped to $0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5Statement.AliceStrategy.Wins"
+  },
+  "IMO2025P1.lem_kn_impossible": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : n > (4 : ℕ)) : ¬∃ (L : Finset (Set (ℝ × ℝ))), L.card = n ∧ (∀ l ∈ L, IMO2025P1.Sunny l) ∧ ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l",
+     "(n : ℕ) (hn : n ≥ (4 : ℕ)) : ¬∀ (L : Finset (Set (ℝ × ℝ))), L.card = n ∧ (∀ l ∈ L, IMO2025P1.Sunny l) ∧ ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : n > (4 : ℕ)) : ¬∃ (L : Finset (Set (ℝ × ℝ))), L.card = n ∧ (∀ l ∈ L, IMO2025P1.Sunny l) ∧ ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l",
+     "(n : ℕ) (hn : n ≥ (4 : ℕ)) : ¬∀ (L : Finset (Set (ℝ × ℝ))), L.card = n ∧ (∀ l ∈ L, IMO2025P1.Sunny l) ∧ ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every whole number $n \\ge 4$, there is no collection of exactly $n$ different subsets of the plane, all of which are 'sunny', that together cover every point of the set $s(n)$.",
+    "idea": "The proof splits into the cases $n = 4$ and $n \\neq 4$. For $n = 4$ it substitutes $n = 4$ and closes the goal with `exact?`, a search tactic that finds an existing lemma; from the project list this is presumably the separate $n = 4$ impossibility result L0015, but the code does not name it. For $n \\neq 4$ it turns $n \\ge 4$ and $n \\ne 4$ into $4 < n$, which in $\\mathbb{N}$ means $n \\ge 5$, and applies `lem_kn_impossible_n_ge_5`. The theorem only joins two existing results; the definitions of `Sunny` and `s` are not shown here, so the code alone does not say what 'sunny' means or which points $s(n)$ contains.",
+    "statement_latex": "For all $n \\in \\mathbb{N}$ with $n \\ge 4$: there is no finite set $L$ of subsets of $\\mathbb{R}^2$ with $|L| = n$, $\\mathrm{Sunny}(\\ell)$ for every $\\ell \\in L$, and such that for every $p \\in s(n)$ there exists $\\ell \\in L$ with $p \\in \\ell$.",
+    "ingredients": [
+     {
+      "name": "lem_kn_impossible_n_ge_5",
+      "role": "Gives the same impossibility for every $n \\ge 5$. It handles the case $n \\neq 4$."
+     },
+     {
+      "name": "lt_of_ne'",
+      "role": "Used as `hn.lt_of_ne' hn4`: combines $n \\ge 4$ with $n \\ne 4$ to get $4 < n$, i.e. $n \\ge 5$, which is the hypothesis `lem_kn_impossible_n_ge_5` needs."
+     },
+     {
+      "name": "exact?",
+      "role": "A search tactic, not a lemma. It closes the case $n = 4$ by finding a matching library or project lemma, presumably the $n = 4$ result L0015. A finished proof would normally replace it with the explicit lemma name."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "The assumption $n \\ge 4$. After ruling out $n = 4$, it is combined with $n \\ne 4$ to get $n \\ge 5$, so the general lemma applies."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P1.NonSunny"
+  },
+  "IMO2025P3.main_theorem": {
+   "named": {
+    "mutants": [
+     "(IsBonza : (ℕ+ → ℕ+) → Prop) (hisBonza : ∀ (f : ℕ+ → ℕ+), IsBonza f ↔ ∀ (a b : ℕ+), ↑b ^ ↑a ≡ ↑(f b) ^ ↑(f a) [MOD ↑(f a)]) : IsLeast {c : ℝ | ∀ (f : ℕ+ → ℕ+), IsBonza f → ∀ (n : ℕ+), ↑↑(f n) < c * ↑↑n} (4 : ℝ)",
+     "(IsBonza : (ℕ+ → ℕ+) → Prop) (hisBonza : ∀ (f : ℕ+ → ℕ+), IsBonza f ↔ ∀ (a b : ℕ+), ↑b ^ ↑a ≡ ↑(f b) ^ ↑(f a) [MOD ↑(f a)]) : IsLeast {c : ℝ | ∃ (f : ℕ+ → ℕ+), IsBonza f → ∀ (n : ℕ+), ↑↑(f n) ≤ c * ↑↑n} (4 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(IsBonza : (ℕ+ → ℕ+) → Prop) (hisBonza : ∀ (f : ℕ+ → ℕ+), IsBonza f ↔ ∀ (a b : ℕ+), ↑b ^ ↑a ≡ ↑(f b) ^ ↑(f a) [MOD ↑(f a)]) : IsLeast {c : ℝ | ∀ (f : ℕ+ → ℕ+), IsBonza f → ∀ (n : ℕ+), ↑↑(f n) < c * ↑↑n} (4 : ℝ)",
+     "(IsBonza : (ℕ+ → ℕ+) → Prop) (hisBonza : ∀ (f : ℕ+ → ℕ+), IsBonza f ↔ ∀ (a b : ℕ+), ↑b ^ ↑a ≡ ↑(f b) ^ ↑(f a) [MOD ↑(f a)]) : IsLeast {c : ℝ | ∃ (f : ℕ+ → ℕ+), IsBonza f → ∀ (n : ℕ+), ↑↑(f n) ≤ c * ↑↑n} (4 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Call a function from positive integers to positive integers \"bonza\" if $f(a)$ always divides $b^a - f(b)^{f(a)}$; the theorem says $4$ is the smallest constant $c$ with $f(n) \\le c\\,n$ for every bonza $f$ and every $n$.",
+    "idea": "There are two halves. For the upper bound, the project lemma `upper_bound_four` gives $f(n) \\le 4n$ for every bonza $f$, so $4$ lies in the set. For minimality, every $c < 4$ is refuted by one explicit function `f_construction`: `construction_bonza` shows it is bonza, and it takes the value $16$ at $n = 4$, so $16 > 4c$. The value $f(4) = 16$ is not stated as a separate lemma; Lean accepts it when it checks `show c * 4 < 16`.",
+    "statement_latex": "Let $\\mathrm{IsBonza}$ be a predicate on functions $f : \\mathbb{N}_{>0} \\to \\mathbb{N}_{>0}$ such that $\\mathrm{IsBonza}(f) \\iff \\forall a, b \\in \\mathbb{N}_{>0},\\ b^{a} \\equiv f(b)^{f(a)} \\pmod{f(a)}$. Then $4$ is the least element of $\\{\\, c \\in \\mathbb{R} \\mid \\forall f,\\ \\mathrm{IsBonza}(f) \\Rightarrow \\forall n \\in \\mathbb{N}_{>0},\\ f(n) \\le c\\, n \\,\\}$. That is, $4$ belongs to this set, and every $c$ in the set satisfies $4 \\le c$.",
+    "ingredients": [
+     {
+      "name": "f_construction",
+      "role": "The explicit function $\\mathbb{N}_{>0} \\to \\mathbb{N}_{>0}$ (shown in the dependency list as `L0033`) with $f(4) = 16$. It shows that no constant below $4$ works."
+     },
+     {
+      "name": "construction_bonza",
+      "role": "Proves that `f_construction` satisfies the congruence condition (listed as `L0031 : L0037 L0033`). Through `hisBonza` this gives $\\mathrm{IsBonza}(\\texttt{f\\_construction})$."
+     },
+     {
+      "name": "upper_bound_four",
+      "role": "Proves $f(n) \\le 4n$ for every function satisfying the congruence condition (listed as `L0041`). This shows $4$ is in the set."
+     },
+     {
+      "name": "linarith",
+      "role": "Derives $4c < 16$ from $c < 4$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "IsBonza",
+      "role": "An arbitrary predicate on functions. The theorem treats it abstractly; its content comes only from `hisBonza`."
+     },
+     {
+      "name": "hisBonza",
+      "role": "Pins $\\mathrm{IsBonza}$ down as the condition $b^a \\equiv f(b)^{f(a)} \\pmod{f(a)}$ for all $a, b$. It is used to turn `construction_bonza` into $\\mathrm{IsBonza}(\\texttt{f\\_construction})$, and to feed bonza functions into `upper_bound_four`."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5.q"
+  },
+  "IMO2025P1.lem_kn_point_22": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_in : L1 ∈ L) (h_L1_covers_1_1 : ((1 : ℝ), (1 : ℝ)) ∈ L1) : L1 = {v : ℝ × ℝ | v.1 ≠ v.2}",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_in : L1 ∈ L) (h_L1_covers_1_1 : ((2 : ℝ), (1 : ℝ)) ∈ L1) : L1 = {v : ℝ × ℝ | v.1 = v.2}"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_in : L1 ∈ L) (h_L1_covers_1_1 : ((1 : ℝ), (1 : ℝ)) ∈ L1) : L1 = {v : ℝ × ℝ | v.1 ≠ v.2}",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) (L : Finset (Set (ℝ × ℝ))) (h_card : L.card = n) (h_sunny : ∀ l ∈ L, IMO2025P1.Sunny l) (h_cover : ∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) (L1 : Set (ℝ × ℝ)) (h_L1_in : L1 ∈ L) (h_L1_covers_1_1 : ((2 : ℝ), (1 : ℝ)) ∈ L1) : L1 = {v : ℝ × ℝ | v.1 = v.2}"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $n \\ge 3$ lines, all of them \"sunny\", together cover the point set $s(n)$, then any one of these lines that passes through $(1,1)$ must be exactly the diagonal $y = x$.",
+    "idea": "First it shows that $L_1$ contains $(2,2)$. Suppose instead that another line $l$ covers $(2,2)$. A sunny line meets the column $x=1$ in at most one point, and $L_1$ already uses $(1,1)$. So the $n-1$ points $(1,j)$ with $2 \\le j \\le n$ need $n-1$ distinct lines from $L \\setminus \\{L_1\\}$, a set of exactly $n-1$ lines; hence $l$ passes through some $(1,j)$. In the same way (via `lem_kn_setup`), $l$ passes through some $(i,1)$ with $i \\ge 2$. A case analysis on $i$ and $j$ shows that a line through $(2,2)$, $(1,j)$ and $(i,1)$ violates sunniness. Once $L_1$ contains both $(1,1)$ and $(2,2)$, its equation $ax+by+c=0$ forces $c=0$ and $a=-b$, so $L_1$ is $\\{x=y\\}$.",
+    "statement_latex": "Let $n \\in \\mathbb{N}$ with $n \\ge 3$. Let $L$ be a finite set of subsets of $\\mathbb{R}^2$ with $|L| = n$, where every $l \\in L$ satisfies $\\mathrm{Sunny}(l)$. Suppose that for every $p \\in s(n)$ there is some $l \\in L$ with $p \\in l$. Let $L_1 \\in L$ with $(1,1) \\in L_1$. Then $L_1 = \\{v \\in \\mathbb{R}^2 : v_1 = v_2\\}$.",
+    "ingredients": [
+     {
+      "name": "lem_kn_setup",
+      "role": "Under the same hypotheses, gives a line through $(1,1)$ such that every other line meets the row $\\{(i,1) : 2 \\le i \\le n\\}$ in exactly one point. Used to find $(i,1) \\in l$."
+     },
+     {
+      "name": "Finset.eq_of_subset_of_card_le",
+      "role": "Shows the map $j \\mapsto$ (line covering $(1,j)$) has image equal to all of $L \\setminus \\{L_1\\}$, by comparing cardinalities."
+     },
+     {
+      "name": "Finset.card_image_of_injOn",
+      "role": "The image has $n-1$ elements, because distinct points $(1,j)$ lie on distinct sunny lines."
+     },
+     {
+      "name": "Finset.card_sdiff",
+      "role": "Computes $|L \\setminus \\{L_1\\}| = n-1$."
+     },
+     {
+      "name": "mul_left_cancel₀",
+      "role": "Cancels the nonzero coefficient $b$ to show that a sunny line meets $x=1$ in at most one point."
+     },
+     {
+      "name": "Nat.cast_injective",
+      "role": "Transfers equalities of indices from $\\mathbb{R}$ back to $\\mathbb{N}$ in the final case analysis."
+     },
+     {
+      "name": "Finset.mem_sdiff",
+      "role": "Handles membership in $L \\setminus \\{L_1\\}$."
+     },
+     {
+      "name": "Finset.ext_iff",
+      "role": "Extracts from the set equality that $l$ is the line chosen for some $(1,j)$."
+     },
+     {
+      "name": "lt_or_gt_of_ne",
+      "role": "Splits the nonzero conditions $a \\ne 0$, $b \\ne 0$, etc. into sign cases so `nlinarith` can derive contradictions."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$n \\ge 3$. Ensures $(2,2) \\in s(n)$ and is needed to apply `lem_kn_setup`."
+     },
+     {
+      "name": "h_card",
+      "role": "$|L| = n$. Makes the count of $n-1$ lines against $n-1$ points on $x=1$ tight."
+     },
+     {
+      "name": "h_sunny",
+      "role": "Every line has the form $ax+by+c=0$ with $a \\ne 0$, $b \\ne 0$, and a third nondegeneracy condition (the proof's use of it suggests $a \\ne b$). So no line is parallel to an axis or to $x+y=0$. This drives every contradiction and the final identification of $L_1$."
+     },
+     {
+      "name": "h_cover",
+      "role": "Every point of $s(n)$ lies on some line of $L$. Supplies lines through $(2,2)$ and through each $(1,j)$."
+     },
+     {
+      "name": "h_L1_in",
+      "role": "$L_1 \\in L$, so $L_1$ is sunny and takes part in the counting."
+     },
+     {
+      "name": "h_L1_covers_1_1",
+      "role": "$(1,1) \\in L_1$. Rules out $L_1$ covering any other $(1,j)$, and together with $(2,2) \\in L_1$ pins $L_1$ down to $y=x$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5.ValidMove"
+  },
+  "IMO2025P5.lemAliceWinConditionFinalForm": {
+   "named": {
+    "mutants": [
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) (K : ℕ) (hK : (1 : ℕ) ≤ K ∧ lam > IMO2025P5.f K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.q xs ((2 : ℕ) * K - (1 : ℕ)) > (2 : ℝ) * ↑K ↔\n  lam * ((2 : ℝ) * ↑K - (1 : ℝ)) >\n    IMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((3 : ℕ) * (K - (1 : ℕ))))",
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) (K : ℕ) (hK : (1 : ℕ) ≤ K ∧ lam > IMO2025P5.f K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.q xs ((2 : ℕ) * K - (1 : ℕ)) ≥ (2 : ℝ) * ↑K ↔\n  lam * ((2 : ℝ) * ↑K - (1 : ℝ)) >\n    IMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((2 : ℕ) * (K - (1 : ℕ))))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) (K : ℕ) (hK : (1 : ℕ) ≤ K ∧ lam > IMO2025P5.f K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.q xs ((2 : ℕ) * K - (1 : ℕ)) > (2 : ℝ) * ↑K ↔\n  lam * ((2 : ℝ) * ↑K - (1 : ℝ)) >\n    IMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((3 : ℕ) * (K - (1 : ℕ))))",
+     "(lam : ℝ) (hlam : lam > (1 : ℝ) / √(2 : ℝ)) (K : ℕ) (hK : (1 : ℕ) ≤ K ∧ lam > IMO2025P5.f K) (bazza : IMO2025P5.BazzaStrategy) (h_valid : ∀ m < (2 : ℕ) * K - (2 : ℕ), IMO2025P5.ValidMove lam (IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza) m) : let xs := IMO2025P5.play (IMO2025P5.aliceReferenceStrategy lam K) bazza;\nIMO2025P5.q xs ((2 : ℕ) * K - (1 : ℕ)) ≥ (2 : ℝ) * ↑K ↔\n  lam * ((2 : ℝ) * ↑K - (1 : ℝ)) >\n    IMO2025P5.s xs ((2 : ℕ) * (K - (1 : ℕ))) + √((2 : ℝ) * ↑K - IMO2025P5.q xs ((2 : ℕ) * (K - (1 : ℕ))))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "When Alice plays her reference strategy against any Bazza strategy whose earlier moves were all valid, the sum of squares after her move at position $2K-2$ exceeds $2K$ exactly when her remaining linear budget $\\lambda(2K-1) - s$ exceeds $\\sqrt{2K - q}$, where $s$ and $q$ are the sum and the sum of squares of the earlier moves.",
+    "idea": "Two facts drive the proof. First, $q$ splits as $q(xs, 2K-1) = q(xs, 2(K-1)) + x_{2K-2}^2$. Second, unfolding the reference strategy shows Alice's move is $x_{2K-2} = \\lambda(2K-1) - s(xs, 2(K-1))$, i.e. she spends all her remaining budget; the degenerate branches are ruled out using validity of earlier moves. Validity also gives $q(xs, 2(K-1)) \\le 2K$, so the square root has a nonnegative argument, and for $x \\ge 0$ the condition $x^2 > 2K - q$ is equivalent to $x > \\sqrt{2K - q}$ (via `Real.sqrt_lt` one way, `nlinarith` the other). Caveat: two steps use `exact?`, a search tactic rather than a finished proof term; it presumably finds the unfolding equation for `play`, but the proof text as written is not in final form.",
+    "statement_latex": "Let $\\lambda \\in \\mathbb{R}$ with $\\lambda > 1/\\sqrt{2}$, let $K \\in \\mathbb{N}$ with $1 \\le K$ and $\\lambda > f(K)$, and let $B$ be any Bazza strategy. Let $x = \\mathrm{play}(A_{\\lambda,K}, B)$, where $A_{\\lambda,K}$ is aliceReferenceStrategy. Assume $\\mathrm{ValidMove}(\\lambda, x, m)$ for every $m < 2K-2$ (natural-number subtraction). Then $q(x, 2K-1) > 2K \\iff \\lambda(2K-1) > s(x, 2(K-1)) + \\sqrt{2K - q(x, 2(K-1))}$. Here $\\sqrt{\\cdot}$ is `Real.sqrt`, which returns $0$ on negative inputs. From the proof, $q(x,n) = \\sum_{i<n} x_i^2$, and $s(x,n)$ is the running sum $\\sum_{i<n} x_i$.",
+    "ingredients": [
+     {
+      "name": "Real.sqrt_lt",
+      "role": "Converts $\\sqrt{a} < b$ into $a < b^2$ (given $a \\ge 0$, $b \\ge 0$) in the forward direction."
+     },
+     {
+      "name": "Real.sqrt_nonneg",
+      "role": "Nonnegativity of the square root, used in both directions."
+     },
+     {
+      "name": "Real.mul_self_sqrt",
+      "role": "$\\sqrt{a}\\cdot\\sqrt{a} = a$ for $a \\ge 0$, fed to `nlinarith` in the reverse direction."
+     },
+     {
+      "name": "NNReal.coe_nonneg",
+      "role": "Alice's move is a nonnegative real, so the remaining budget $\\lambda(2K-1) - s$ is $\\ge 0$."
+     },
+     {
+      "name": "Finset.sum_range_succ",
+      "role": "Splits $q$ at $2K-1$ into $q$ at $2K-2$ plus the last square."
+     },
+     {
+      "name": "Finset.range_eq_Ico",
+      "role": "Rewrites the range so the validity bound on the sum of squares can be applied."
+     },
+     {
+      "name": "Nat.mul_div_cancel_left",
+      "role": "Simplifies $2K/2 = K$ to identify the move at an even index as Alice's."
+     },
+     {
+      "name": "inv_nonneg",
+      "role": "Handles the $K = 1$ case, where the bound involves $1/\\sqrt{2}$."
+     },
+     {
+      "name": "Nat.mul_succ",
+      "role": "Normalizes $2(K+1)$-style indices after case splitting on $K$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hlam",
+      "role": "$\\lambda > 1/\\sqrt{2}$. Not invoked explicitly; it is only available to the `simp_all` / `aesop` calls, e.g. for the $K = 1$ branch of the strategy."
+     },
+     {
+      "name": "hK",
+      "role": "$1 \\le K$ makes the natural-number indices $2K-2$, $2K-1$ and $K-1$ behave as expected. $\\lambda > f(K)$ selects the branch of the reference strategy in which Alice plays her full remaining budget."
+     },
+     {
+      "name": "h_valid",
+      "role": "Validity of all moves before index $2K-2$ gives $q(x, 2(K-1)) \\le 2K$. This makes the square root's argument nonnegative and rules out the strategy's degenerate branches."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P3.isBonza"
+  },
+  "IMO2025P1.lem_k3_possible": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∀ p ∈ IMO2025P1.s n, ∀ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card = (3 : ℕ)",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∃ p ∈ IMO2025P1.s n, ∃ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card = (3 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∀ p ∈ IMO2025P1.s n, ∀ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card = (3 : ℕ)",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : ∃ (lines : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ lines,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    lines.card = n ∧ (∃ p ∈ IMO2025P1.s n, ∃ l ∈ lines, p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny lines).card = (3 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every whole number $n \\ge 3$ there are $n$ distinct straight lines in the plane that together cover every point of the set $s(n)$, and exactly $3$ of them have the property $\\mathrm{Sunny}$.",
+    "idea": "Induction on $n$ starting at $n = 3$ via `Nat.le_induction`. The base case $n=3$ is left to `exact?`, a search tactic that is not a finished proof term; presumably it finds the base-case lemma (listed as L0023: $3$ lines covering $s(3)$, all $3$ sunny). The step applies `lem_induction_step` with $k = 3$: from $m \\ge 3$ lines covering $s(m)$ with $3$ sunny it produces $m+1$ lines covering $s(m+1)$ with $3$ sunny, and `aesop` discharges the side condition $n \\ge 3$. The code does not define $s$ or $\\mathrm{Sunny}$, so what the statement says about them depends on their definitions elsewhere.",
+    "statement_latex": "For all $n \\in \\mathbb{N}$ with $n \\ge 3$, there is a finite set $L$ of subsets of $\\mathbb{R}^2$ such that: (i) every $\\ell \\in L$ has the form $\\ell = \\{(x,y) : ax + by + c = 0\\}$ for some $a,b,c \\in \\mathbb{R}$ with $\\neg(a = 0 \\wedge b = 0)$; (ii) $|L| = n$; (iii) for every $p \\in s(n)$ there is $\\ell \\in L$ with $p \\in \\ell$; (iv) $|\\{\\ell \\in L : \\mathrm{Sunny}(\\ell)\\}| = 3$.",
+    "ingredients": [
+     {
+      "name": "Nat.le_induction",
+      "role": "Induction principle for statements about all $n \\ge 3$: prove the case $n = 3$, then the step from $n$ to $n+1$."
+     },
+     {
+      "name": "Nat.succ_le",
+      "role": "Rewrites the hypothesis $n \\ge 3$ into the form `Nat.le_induction` expects."
+     },
+     {
+      "name": "lem_induction_step",
+      "role": "With $k = 3$: turns a valid configuration of $m \\ge 3$ lines with $3$ sunny lines into one with $m+1$ lines and still $3$ sunny lines."
+     },
+     {
+      "name": "exact?",
+      "role": "Search tactic used for the base case $n = 3$. It stands in for a lemma it is expected to find (likely the base-case lemma L0023). As written, the proof is incomplete until this is replaced by an explicit term."
+     },
+     {
+      "name": "aesop",
+      "role": "Closes the leftover goal $n \\ge 3$ in the induction step."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$n \\ge 3$: sets $3$ as the starting point of the induction. It is also needed because exactly $3$ sunny lines requires at least $3$ lines."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P4.lem_fixed_point_form"
+  },
+  "IMO2025P4Solve2.lem_s_N_val_div_by_6_v2_ge_2": {
+   "named": {
+    "mutants": [
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h6 : (6 : ℕ) ∣ N) (h_v2 : (2 : ℕ) ≤ padicValNat (2 : ℕ) N) : (12 : ℕ) * IMO2025P4Solve2.s N ≠ (13 : ℕ) * N",
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h6 : (6 : ℕ) ∣ N) (h_v2 : (3 : ℕ) ≤ padicValNat (2 : ℕ) N) : (12 : ℕ) * IMO2025P4Solve2.s N = (13 : ℕ) * N"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h6 : (6 : ℕ) ∣ N) (h_v2 : (2 : ℕ) ≤ padicValNat (2 : ℕ) N) : (12 : ℕ) * IMO2025P4Solve2.s N ≠ (13 : ℕ) * N",
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) (h6 : (6 : ℕ) ∣ N) (h_v2 : (3 : ℕ) ≤ padicValNat (2 : ℕ) N) : (12 : ℕ) * IMO2025P4Solve2.s N = (13 : ℕ) * N"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $N$ has at least three proper divisors, is divisible by $6$, and is divisible by $4$, then the quantity $s(N)$ equals $\\tfrac{13}{12}N$, stated without fractions as $12\\,s(N) = 13N$.",
+    "idea": "The declaration $s$ is an opaque function $\\mathbb{N}\\to\\mathbb{N}$. The only fact used about it is the project formula `lem_s_N_formula`: $s(N) = N\\,(1/d_1 + 1/d_2 + 1/d_3)$, where $d_1 < d_2 < d_3$ are the three smallest divisors of $N$ greater than $1$. The proof shows these are $2, 3, 4$. Since $6 \\mid N$, both $2$ and $3$ divide $N$. Since $2 \\le v_2(N)$, $4 = 2^2$ divides $2^{v_2(N)}$, which divides $N$. Nothing strictly between $1$ and $4$ is missing, so the sorted list of divisors $>1$ is $2, 3, 4, \\dots$. Then $s(N) = N(1/2+1/3+1/4) = \\tfrac{13}{12}N$, and clearing denominators gives the result.",
+    "statement_latex": "For $N \\in \\mathbb{N}$ with $3 \\le \\#\\{d : d \\mid N,\\ d < N\\}$, $6 \\mid N$ and $2 \\le v_2(N)$: $12\\, s(N) = 13\\, N$, where $s$ is the project function satisfying $s(N) = N\\left(\\frac{1}{d_1}+\\frac{1}{d_2}+\\frac{1}{d_3}\\right)$, with $d_1<d_2<d_3$ the three smallest divisors of $N$ exceeding $1$.",
+    "ingredients": [
+     {
+      "name": "lem_s_N_formula",
+      "role": "Expresses $s(N)$ as $N(1/d_1+1/d_2+1/d_3)$ in terms of the three smallest divisors $>1$. It requires at least three proper divisors."
+     },
+     {
+      "name": "dvd_trans",
+      "role": "Chains divisibilities: $2 \\mid 6 \\mid N$, $3 \\mid 6 \\mid N$, and $4 \\mid 2^{v_2(N)} \\mid N$."
+     },
+     {
+      "name": "pow_dvd_pow",
+      "role": "Gives $2^2 \\mid 2^{v_2(N)}$ from $2 \\le v_2(N)$."
+     },
+     {
+      "name": "Nat.ordProj_dvd",
+      "role": "States that $2^{v_2(N)}$ divides $N$."
+     },
+     {
+      "name": "Finset.sort_insert",
+      "role": "Lets the sorted divisor list be computed as $2, 3, 4$ followed by the sorted divisors $>4$. This identifies $d_1, d_2, d_3$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_card",
+      "role": "Guarantees at least three proper divisors, the precondition for applying `lem_s_N_formula`."
+     },
+     {
+      "name": "h6",
+      "role": "Gives $2 \\mid N$ and $3 \\mid N$, so $2$ and $3$ are the two smallest divisors $>1$."
+     },
+     {
+      "name": "h_v2",
+      "role": "The $2$-adic valuation of $N$ is at least $2$, so $4 \\mid N$ and $4$ is the third smallest divisor $>1$. It also forces $N \\neq 0$, because Lean sets $v_2(0)=0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P1.lem_k2_impossible"
+  },
+  "IMO2025P4Solve2.lem_s_N_smallest_divisors": {
+   "named": {
+    "mutants": [
+     "(N : ℕ) (h_card : (3 : ℕ) < N.properDivisors.card) : let d₁ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(0 : ℕ)]!;\nlet d₂ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(1 : ℕ)]!;\nlet d₃ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(2 : ℕ)]!;\nIMO2025P4Solve2.s N = N / d₁ + N / d₂ + N / d₃",
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) : let d₁ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(0 : ℕ)]!;\nlet d₂ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(1 : ℕ)]!;\nlet d₃ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(3 : ℕ)]!;\nIMO2025P4Solve2.s N = N / d₁ + N / d₂ + N / d₃"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(N : ℕ) (h_card : (3 : ℕ) < N.properDivisors.card) : let d₁ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(0 : ℕ)]!;\nlet d₂ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(1 : ℕ)]!;\nlet d₃ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(2 : ℕ)]!;\nIMO2025P4Solve2.s N = N / d₁ + N / d₂ + N / d₃",
+     "(N : ℕ) (h_card : (3 : ℕ) ≤ N.properDivisors.card) : let d₁ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(0 : ℕ)]!;\nlet d₂ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(1 : ℕ)]!;\nlet d₃ := (Finset.sort (fun (x1 x2 : ℕ) => x1 ≤ x2) (N.divisors.erase (1 : ℕ)))[(3 : ℕ)]!;\nIMO2025P4Solve2.s N = N / d₁ + N / d₂ + N / d₃"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $N$ has at least three proper divisors, then $s(N)$ equals $N/d_1 + N/d_2 + N/d_3$, where $d_1 < d_2 < d_3$ are the three smallest divisors of $N$ other than $1$. In other words, the three largest proper divisors of $N$ are $N/d_1$, $N/d_2$, $N/d_3$.",
+    "idea": "The proof shows that the list of proper divisors sorted in decreasing order equals the list of divisors other than $1$, sorted in increasing order, with $d \\mapsto N/d$ applied to each entry. It checks that the mapped list is decreasing and has no repeats, and that it has the same elements as the proper divisors. Two such sorted lists must then be equal, so their first three entries agree, and unfolding $s$ finishes the proof. The definition of $s$ is not shown. The proof's use of the descending-sorted proper divisors suggests that $s(N)$ is the sum of the three largest proper divisors of $N$. The proof also still contains an `exact?` (a search placeholder), so as written it is not a finished proof script.",
+    "statement_latex": "For $N \\in \\mathbb{N}$ with $|\\{d : d \\mid N,\\ d < N\\}| \\ge 3$, let $d_1 \\le d_2 \\le d_3$ be the first three entries of the divisors of $N$ other than $1$, listed in increasing order. Then $s(N) = \\lfloor N/d_1 \\rfloor + \\lfloor N/d_2 \\rfloor + \\lfloor N/d_3 \\rfloor$.",
+    "ingredients": [
+     {
+      "name": "Nat.div_le_div_left",
+      "role": "If $d \\le d'$ then $N/d' \\le N/d$, so the map $d \\mapsto N/d$ turns an increasing list into a decreasing one."
+     },
+     {
+      "name": "Nat.pos_of_dvd_of_pos",
+      "role": "Divisors of a positive number are positive, so the divisions are well behaved."
+     },
+     {
+      "name": "Nat.dvd_of_mem_divisors",
+      "role": "Every entry of the sorted list really divides $N$."
+     },
+     {
+      "name": "Finset.mem_of_mem_erase",
+      "role": "Membership in the divisor set with $1$ removed implies membership in the full divisor set."
+     },
+     {
+      "name": "Finset.mem_sort",
+      "role": "Converts membership in the sorted list into membership in the finite set."
+     },
+     {
+      "name": "Finset.sort_sorted",
+      "role": "The sorted list of a finite set is indeed sorted."
+     },
+     {
+      "name": "List.nodup_map_iff_inj_on",
+      "role": "Reduces 'the mapped list has no repeats' to injectivity of $d \\mapsto N/d$ on divisors."
+     },
+     {
+      "name": "Finset.sort_nodup",
+      "role": "The sorted list of a finite set has no repeats."
+     },
+     {
+      "name": "Nat.div_dvd_of_dvd",
+      "role": "If $d \\mid N$ then $N/d \\mid N$."
+     },
+     {
+      "name": "Nat.div_lt_self",
+      "role": "For a divisor $d > 1$, $N/d < N$, so $N/d$ is a proper divisor."
+     },
+     {
+      "name": "Nat.div_mul_cancel",
+      "role": "Gives $(N/a)\\cdot a = N$, used to show that each proper divisor $a$ arises as $N/d$ with $d = N/a \\ne 1$."
+     },
+     {
+      "name": "Nat.div_div_self",
+      "role": "Gives $N/(N/a) = a$ for a divisor $a$, inverting the map."
+     },
+     {
+      "name": "Finset.ext_iff",
+      "role": "Turns the set equality into a statement about each element."
+     },
+     {
+      "name": "List.perm_iff_count",
+      "role": "Proves that two lists are rearrangements of each other by comparing how often each element occurs."
+     },
+     {
+      "name": "List.count_eq_zero_of_not_mem",
+      "role": "Handles elements absent from both lists in the count comparison."
+     },
+     {
+      "name": "List.eq_of_perm_of_sorted",
+      "role": "Two lists that are rearrangements of each other and both sorted are equal."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_card",
+      "role": "Requires that $N$ has at least three proper divisors. This excludes $N = 0$ and ensures the three indexed entries $d_1, d_2, d_3$ actually exist rather than being the default value $0$. It is not visibly invoked inside the proof. It may be needed by the hidden definition of $s$, which is unfolded in the final step."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P1Statement.main_theorem"
+  },
+  "IMO2025P4Solve2.lem_conditions_imply_form": {
+   "named": {
+    "mutants": [
+     "(N : ℕ) (a : ℕ) (hN : (0 : ℕ) < N) (h_v2 : padicValNat (2 : ℕ) N = (2 : ℕ) * a + (1 : ℕ)) (h_v3 : a + (1 : ℕ) ≤ padicValNat (3 : ℕ) N) (h_v5 : padicValNat (5 : ℕ) N = (0 : ℕ)) : ∃ (m : ℕ), (0 : ℕ) ≤ m ∧ m.Coprime (10 : ℕ) ∧ N = (6 : ℕ) * (12 : ℕ) ^ a * m",
+     "(N : ℕ) (a : ℕ) (hN : (0 : ℕ) < N) (h_v2 : padicValNat (2 : ℕ) N = (2 : ℕ) * a + (1 : ℕ)) (h_v5 : padicValNat (5 : ℕ) N = (0 : ℕ)) : ∃ (m : ℕ), (0 : ℕ) < m ∧ m.Coprime (10 : ℕ) ∧ N = (6 : ℕ) * (12 : ℕ) ^ a * m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(N : ℕ) (a : ℕ) (hN : (0 : ℕ) < N) (h_v2 : padicValNat (2 : ℕ) N = (2 : ℕ) * a + (1 : ℕ)) (h_v3 : a + (1 : ℕ) ≤ padicValNat (3 : ℕ) N) (h_v5 : padicValNat (5 : ℕ) N = (0 : ℕ)) : ∃ (m : ℕ), (0 : ℕ) ≤ m ∧ m.Coprime (10 : ℕ) ∧ N = (6 : ℕ) * (12 : ℕ) ^ a * m",
+     "(N : ℕ) (a : ℕ) (hN : (0 : ℕ) < N) (h_v2 : padicValNat (2 : ℕ) N = (2 : ℕ) * a + (1 : ℕ)) (h_v5 : padicValNat (5 : ℕ) N = (0 : ℕ)) : ∃ (m : ℕ), (0 : ℕ) < m ∧ m.Coprime (10 : ℕ) ∧ N = (6 : ℕ) * (12 : ℕ) ^ a * m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a positive whole number $N$ has exactly $2a+1$ factors of $2$, at least $a+1$ factors of $3$, and no factor of $5$, then $N$ equals $6 \\cdot 12^a$ times a positive number $m$ that shares no factor with $10$.",
+    "idea": "Since $2^{2a+1}$ and $3^{a+1}$ are coprime and each divides $N$ (by the valuation hypotheses), their product divides $N$, so $N = 2^{2a+1} 3^{a+1} M$. Take $m = M$: it is positive because $N > 0$. It is odd because $2 \\mid M$ would force $v_2(N) \\ge 2a+2$. It is not divisible by $5$ because that would make $5 \\mid N$. Finally $2^{2a+1} 3^{a+1} = 6 \\cdot 12^a$ is a ring identity.",
+    "statement_latex": "For $N, a \\in \\mathbb{N}$ with $0 < N$, $v_2(N) = 2a+1$, $a+1 \\le v_3(N)$, and $v_5(N) = 0$, there exists $m \\in \\mathbb{N}$ with $0 < m$, $\\gcd(m, 10) = 1$, and $N = 6 \\cdot 12^a \\cdot m$. Here $v_p$ is the $p$-adic valuation on $\\mathbb{N}$ (Lean's padicValNat).",
+    "ingredients": [
+     {
+      "name": "Nat.Coprime.mul_dvd_of_dvd_of_dvd",
+      "role": "If two coprime numbers $2^{2a+1}$ and $3^{a+1}$ both divide $N$, so does their product. This yields $N = 2^{2a+1} 3^{a+1} M$."
+     },
+     {
+      "name": "Nat.ordProj_dvd",
+      "role": "Gives $p^{v_p(N)} \\mid N$, applied with $p = 2$ and $p = 3$."
+     },
+     {
+      "name": "pow_dvd_pow",
+      "role": "From $a+1 \\le v_3(N)$, deduces $3^{a+1} \\mid 3^{v_3(N)}$."
+     },
+     {
+      "name": "dvd_trans",
+      "role": "Chains $3^{a+1} \\mid 3^{v_3(N)} \\mid N$."
+     },
+     {
+      "name": "Nat.coprime_mul_iff_right",
+      "role": "Splits $\\gcd(M, 2\\cdot 5) = 1$ into coprimality with $2$ and with $5$."
+     },
+     {
+      "name": "padicValNat.mul",
+      "role": "Additivity $v_2(xy) = v_2(x) + v_2(y)$. Shows that $2 \\mid M$ would push $v_2(N)$ above $2a+1$."
+     },
+     {
+      "name": "padicValNat.eq_zero_of_not_dvd",
+      "role": "Simp lemma used in the parity contradiction for the factor $2$."
+     },
+     {
+      "name": "even_iff_two_dvd",
+      "role": "Converts between divisibility by $2$ and evenness in the parity simplification."
+     },
+     {
+      "name": "Nat.Prime.coprime_iff_not_dvd",
+      "role": "For the prime $5$, coprimality with $M$ is equivalent to $5 \\nmid M$."
+     },
+     {
+      "name": "dvd_mul_of_dvd_right",
+      "role": "If $5 \\mid M$ then $5 \\mid N$, contradicting $v_5(N) = 0$ with $N > 0$."
+     },
+     {
+      "name": "pow_mul'",
+      "role": "Rewrites powers in the final identity $2^{2a+1} 3^{a+1} = 6 \\cdot 12^a$."
+     },
+     {
+      "name": "mul_pow",
+      "role": "Combines $4^a 3^a$ into $12^a$ in the final identity."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hN",
+      "role": "$0 < N$. Ensures $M > 0$. Also makes the valuations meaningful: $v_5(0) = 0$ in Lean, yet $5 \\mid 0$, so $v_5(N)=0$ only implies $5 \\nmid N$ when $N > 0$."
+     },
+     {
+      "name": "h_v2",
+      "role": "$v_2(N) = 2a+1$. The lower bound gives $2^{2a+1} \\mid N$; exactness shows $M$ is odd."
+     },
+     {
+      "name": "h_v3",
+      "role": "$a+1 \\le v_3(N)$, giving $3^{a+1} \\mid N$. It is only a lower bound, so $m$ may still be divisible by $3$."
+     },
+     {
+      "name": "h_v5",
+      "role": "$v_5(N) = 0$. Together with $N>0$ this gives $5 \\nmid N$, hence $5 \\nmid m$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5.lemBazzaWinsSmallLambda"
+  },
+  "IMO2025P1.lem_reduction": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (h_exists : ∃ (L : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L.card = n ∧\n      (∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) ∧\n        (Finset.filter IMO2025P1.Sunny L).card = k ∧\n          ({v : ℝ × ℝ | v.1 = (1 : ℝ)} ∈ L ∨\n            {v : ℝ × ℝ | v.2 = (1 : ℝ)} ∈ L ∨ {v : ℝ × ℝ | v.1 + v.2 = ↑n + (1 : ℝ)} ∈ L)) : ∃ (L' : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L',\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L'.card = n - (1 : ℕ) ∧\n      (∀ p ∈ IMO2025P1.s (n - (1 : ℕ)), ∃ l ∈ L', p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny L').card = k",
+     "(n : ℕ) (k : ℕ) (hn : n ≥ (4 : ℕ)) (h_exists : ∃ (L : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L,\n      ∀ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L.card = n ∧\n      (∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) ∧\n        (Finset.filter IMO2025P1.Sunny L).card = k ∧\n          ({v : ℝ × ℝ | v.1 = (1 : ℝ)} ∈ L ∨\n            {v : ℝ × ℝ | v.2 = (1 : ℝ)} ∈ L ∨ {v : ℝ × ℝ | v.1 + v.2 = ↑n + (1 : ℝ)} ∈ L)) : ∃ (L' : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L',\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L'.card = n - (1 : ℕ) ∧\n      (∀ p ∈ IMO2025P1.s (n - (1 : ℕ)), ∃ l ∈ L', p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny L').card = k"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (h_exists : ∃ (L : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L,\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L.card = n ∧\n      (∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) ∧\n        (Finset.filter IMO2025P1.Sunny L).card = k ∧\n          ({v : ℝ × ℝ | v.1 = (1 : ℝ)} ∈ L ∨\n            {v : ℝ × ℝ | v.2 = (1 : ℝ)} ∈ L ∨ {v : ℝ × ℝ | v.1 + v.2 = ↑n + (1 : ℝ)} ∈ L)) : ∃ (L' : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L',\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L'.card = n - (1 : ℕ) ∧\n      (∀ p ∈ IMO2025P1.s (n - (1 : ℕ)), ∃ l ∈ L', p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny L').card = k",
+     "(n : ℕ) (k : ℕ) (hn : n ≥ (4 : ℕ)) (h_exists : ∃ (L : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L,\n      ∀ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L.card = n ∧\n      (∀ p ∈ IMO2025P1.s n, ∃ l ∈ L, p ∈ l) ∧\n        (Finset.filter IMO2025P1.Sunny L).card = k ∧\n          ({v : ℝ × ℝ | v.1 = (1 : ℝ)} ∈ L ∨\n            {v : ℝ × ℝ | v.2 = (1 : ℝ)} ∈ L ∨ {v : ℝ × ℝ | v.1 + v.2 = ↑n + (1 : ℝ)} ∈ L)) : ∃ (L' : Finset (Set (ℝ × ℝ))),\n  (∀ line ∈ L',\n      ∃ (a : ℝ) (b : ℝ) (c : ℝ), ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n    L'.card = n - (1 : ℕ) ∧\n      (∀ p ∈ IMO2025P1.s (n - (1 : ℕ)), ∃ l ∈ L', p ∈ l) ∧ (Finset.filter IMO2025P1.Sunny L').card = k"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $n \\ge 4$ distinct lines cover the point set $s(n)$, exactly $k$ of them are \"sunny\", and one of the three boundary lines $x=1$, $y=1$ or $x+y=n+1$ is among them, then some $n-1$ lines cover $s(n-1)$ and exactly $k$ of those are sunny.",
+    "idea": "The proof splits on which boundary line is present. If it is $x=1$, delete it and shift every other line one unit left (replace $\\ell$ by $\\{v : (v_1+1, v_2) \\in \\ell\\}$). If it is $y=1$, delete it and shift every other line one unit down. If it is $x+y=n+1$, just delete it. In each case the shift is injective and sends lines to lines, so the count drops to exactly $n-1$. Each point $(a,b)$ of $s(n-1)$ moves to a point of $s(n)$, and that point is covered by a line other than the deleted one. Shifting preserves sunniness and the deleted line is not sunny, so the sunny count stays $k$.",
+    "statement_latex": "Let $n,k\\in\\mathbb{N}$ with $n\\ge 4$. Suppose there is a finite set $L$ of subsets of $\\mathbb{R}^2$ such that: every $\\ell\\in L$ equals $\\{(x,y): ax+by+c=0\\}$ for some reals $a,b,c$ with $\\neg(a=0\\wedge b=0)$; $|L|=n$; every $p\\in s(n)$ lies on some $\\ell\\in L$; $|\\{\\ell\\in L : \\mathrm{Sunny}(\\ell)\\}|=k$; and $\\{x=1\\}\\in L$ or $\\{y=1\\}\\in L$ or $\\{x+y=n+1\\}\\in L$. Then there is a finite set $L'$ of subsets of $\\mathbb{R}^2$ such that every $\\ell\\in L'$ is a line in the same sense, $|L'|=n-1$ (natural-number subtraction), every $p\\in s(n-1)$ lies on some $\\ell\\in L'$, and $|\\{\\ell\\in L' : \\mathrm{Sunny}(\\ell)\\}|=k$.",
+    "ingredients": [
+     {
+      "name": "Finset.card_image_of_injective",
+      "role": "Shows the shifted family of lines has the same size as the family after deletion, because the shift map is injective."
+     },
+     {
+      "name": "Finset.card_erase_of_mem",
+      "role": "Shows that erasing the line $x=1$ from $L$ leaves $n-1$ lines."
+     },
+     {
+      "name": "Finset.card_sdiff",
+      "role": "Shows that removing the singleton $\\{y=1\\}$ or $\\{x+y=n+1\\}$ leaves $n-1$ lines."
+     },
+     {
+      "name": "Finset.card_filter",
+      "role": "Rewrites the count of sunny lines as a sum of 0/1 indicators."
+     },
+     {
+      "name": "Finset.sum_image",
+      "role": "Moves the indicator sum through the injective shift map."
+     },
+     {
+      "name": "Finset.sum_erase_add",
+      "role": "Splits off the removed line $x=1$ from the sunny-count sum."
+     },
+     {
+      "name": "Finset.sum_eq_sum_diff_singleton_add",
+      "role": "Splits off the removed line $y=1$ or $x+y=n+1$ from the sunny-count sum."
+     },
+     {
+      "name": "Finset.filter_congr",
+      "role": "Identifies the sunny filter before and after the shift, using that shifting preserves sunniness."
+     },
+     {
+      "name": "Finset.sum_congr",
+      "role": "Same role as Finset.filter_congr, used in the $y=1$ case."
+     },
+     {
+      "name": "Set.ext_iff",
+      "role": "Proves equalities of point sets. It is used for injectivity of the shift and for showing the boundary lines are not sunny, by evaluating at specific points."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "Assumes $n\\ge 4$. The visible proof never uses it."
+     },
+     {
+      "name": "h_exists",
+      "role": "Supplies the original configuration: $n$ lines covering $s(n)$, $k$ of them sunny, one of them a boundary line. The case analysis is on which boundary line is present, and the new family $L'$ is built from this $L$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P3.fermat_congruence"
+  },
+  "IMO2025P3.finite_S_constraint": {
+   "named": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS_fin : (IMO2025P3.S f).Finite) (hS_nonempty : (IMO2025P3.S f).Nonempty) : IMO2025P3.S f = {(3 : ℕ+)}",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS_fin : (IMO2025P3.S f).Finite) (hS_nonempty : (IMO2025P3.S f).Nonempty) : IMO2025P3.S f ≠ {(2 : ℕ+)}"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS_fin : (IMO2025P3.S f).Finite) (hS_nonempty : (IMO2025P3.S f).Nonempty) : IMO2025P3.S f = {(3 : ℕ+)}",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (hS_fin : (IMO2025P3.S f).Finite) (hS_nonempty : (IMO2025P3.S f).Nonempty) : IMO2025P3.S f ≠ {(2 : ℕ+)}"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $f$ is a bonza function and the set $S(f)$ is finite and nonempty, then $S(f)$ is exactly $\\{2\\}$.",
+    "idea": "Suppose $S(f)$ contains some $p \\neq 2$ and let $M$ be the product of all elements of $S(f)$. The proof assumes every prime $q \\notin S(f)$ satisfies $q \\equiv 1 \\pmod{p}$ for each $p \\in S(f)$. This step is the `exact?` placeholder, which matches the shape of L0030 but is not a finished proof term. The elements of $S(f)$ are distinct primes, hence pairwise coprime, so these congruences combine to $q \\equiv 1 \\pmod{M}$. If $M>2$, take the smallest prime factor $q$ of $M-1$. Then $q \\notin S(f)$, since otherwise $q \\mid M$ and $q \\mid M-1$. So $M \\mid q-1$, but $0 < q-1 < M$, a contradiction. Hence $M \\le 2$, which contradicts $3 \\le p \\mid M$. Therefore every element of $S(f)$ equals $2$, and nonemptiness gives $S(f)=\\{2\\}$.",
+    "statement_latex": "Let $f:\\mathbb{N}^+\\to\\mathbb{N}^+$ satisfy $\\mathrm{isBonza}(f)$, and suppose $S(f)\\subseteq\\mathbb{N}^+$ is finite and nonempty. Then $S(f)=\\{2\\}$.",
+    "ingredients": [
+     {
+      "name": "Finset.prod_dvd_of_coprime",
+      "role": "If pairwise coprime numbers each divide $q-1$, then their product $M$ divides $q-1$."
+     },
+     {
+      "name": "Nat.coprime_primes",
+      "role": "Distinct primes in $S(f)$ are coprime. This uses the fact, extracted in the proof, that members of $S(f)$ are prime."
+     },
+     {
+      "name": "Nat.modEq_iff_dvd",
+      "role": "Converts between congruences mod $n$ and divisibility statements."
+     },
+     {
+      "name": "Nat.minFac_prime",
+      "role": "The smallest factor of $M-1$ is prime because $M-1>1$."
+     },
+     {
+      "name": "Nat.minFac_dvd",
+      "role": "That smallest prime factor $q$ divides $M-1$."
+     },
+     {
+      "name": "Finset.dvd_prod_of_mem",
+      "role": "Each element of $S(f)$ divides $M$. This rules out $q\\in S(f)$, and it gives $p \\mid M$ for the final bound."
+     },
+     {
+      "name": "Nat.dvd_sub'",
+      "role": "From $q\\mid M$ and $q\\mid M-1$, derives $q\\mid 1$."
+     },
+     {
+      "name": "Int.le_of_dvd",
+      "role": "From $M\\mid q-1$ with $q-1>0$, gets $M\\le q-1$."
+     },
+     {
+      "name": "Nat.le_of_dvd",
+      "role": "Gives $q\\le M-1$, and in the last step gives $p\\le M$."
+     },
+     {
+      "name": "Set.eq_singleton_iff_nonempty_unique_mem",
+      "role": "When no element differs from $2$, nonemptiness yields $S(f)=\\{2\\}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "The bonza property of $f$. It is presumably what the `exact?` step uses, via a fact like L0030, to get $q\\equiv 1 \\pmod p$ for primes $q\\notin S(f)$ and $p\\in S(f)$."
+     },
+     {
+      "name": "hS_fin",
+      "role": "Makes the product $M=\\prod_{p\\in S(f)} p$ well defined as a finite product."
+     },
+     {
+      "name": "hS_nonempty",
+      "role": "Used only at the end to rule out $S(f)=\\emptyset$ when every element equals $2$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P3.isBonza"
+  },
+  "IMO2025P3.upper_bound_four": {
+   "named": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (n : ℕ+) : ↑(f n) < (4 : ℕ) * ↑n",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (n : ℕ+) : ↑(f n) ≤ (5 : ℕ) * ↑n"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (n : ℕ+) : ↑(f n) < (4 : ℕ) * ↑n",
+     "(f : ℕ+ → ℕ+) (h : IMO2025P3.isBonza f) (n : ℕ+) : ↑(f n) ≤ (5 : ℕ) * ↑n"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function $f$ from positive integers to positive integers satisfies the project's \"bonza\" condition, then $f(n) \\le 4n$ for every positive integer $n$.",
+    "idea": "The proof splits on the set $S(f)$, which from its use is the set of primes $p$ with $f(p) > 1$. If $S(f)$ is infinite, choose $p \\in S(f)$ with $p > f(n)$; the congruence $f(n) \\equiv n \\pmod p$ (found by `exact?`, presumably the project lemma stated as L0035) gives $f(n) \\le n$. If $S(f)$ is empty, then $f(p) = 1$ for every prime $p$, so $f(n) \\mid p^n - 1$ for all primes $p$; a prime $q$ dividing $f(n)$ would then divide $q^n - 1$, which is impossible, so $f(n) = 1$. If $S(f)$ is finite and nonempty, it equals $\\{2\\}$. For even $n = 2^m l$ with $l$ odd, $f(n)$ is a power of $2$ with $2$-adic valuation at most $m+2$, so $f(n) \\le 2^{m+2} \\le 4n$. For odd $n > 1$, $f(n) = 1$. The case $n = 1$ comes from the bonza condition at $(1,1)$.",
+    "statement_latex": "For every $f : \\mathbb{N}_{>0} \\to \\mathbb{N}_{>0}$ satisfying $\\mathrm{isBonza}(f)$ and every $n \\in \\mathbb{N}_{>0}$: $f(n) \\le 4n$.",
+    "ingredients": [
+     {
+      "name": "finite_S_constraint",
+      "role": "If $S(f)$ is finite and nonempty, then $S(f) = \\{2\\}$."
+     },
+     {
+      "name": "even_n_power_of_two",
+      "role": "When $S(f) = \\{2\\}$ and $n$ is even, $f(n) = 2^k$ for some $k$."
+     },
+     {
+      "name": "v2_bound_formula",
+      "role": "When $S(f) = \\{2\\}$ and $n = 2^k m$ with $k \\ge 1$ and $m$ odd, $v_2(f(n)) \\le k + 2$."
+     },
+     {
+      "name": "odd_n_gives_f_n_one",
+      "role": "When $S(f) = \\{2\\}$ and $n > 1$ is odd, $f(n) = 1$."
+     },
+     {
+      "name": "Nat.exists_prime_and_dvd",
+      "role": "Gives a prime divisor $q$ of $f(n)$ when $f(n) \\ne 1$, in the case $S(f) = \\emptyset$."
+     },
+     {
+      "name": "padicValNat.pow",
+      "role": "Computes $v_2(2^k) = k$, turning the valuation bound into $k \\le m+2$."
+     },
+     {
+      "name": "Nat.not_dvd_ord_compl",
+      "role": "Shows that $n / 2^{v_2(n)}$ is odd."
+     },
+     {
+      "name": "Nat.ord_proj_dvd",
+      "role": "Shows that $2^{v_2(n)}$ divides $n$, which gives $n = 2^m l$."
+     },
+     {
+      "name": "pow_le_pow_right₀",
+      "role": "Gives $2^k \\le 2^{m+2}$ from $k \\le m+2$."
+     },
+     {
+      "name": "le_mul_of_one_le_left'",
+      "role": "Gives $n \\le 4n$ in the infinite case."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "$f$ is bonza. Its definition is not shown. From the proof, it gives divisibility relations such as $f(n) \\mid p^n - f(p)^{f(n)}$, and it is passed to every auxiliary lemma. It is also applied directly at $(n, p)$ in the empty case and at $(1, 1)$ to handle $n = 1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P1.lem_kn_point_22"
+  },
+  "IMO2025P1.lem_k1_construction": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : let L1 :=\n  insert {v : ℝ × ℝ | v.2 = v.1}\n    (Finset.image (fun (j : ℕ) => {v : ℝ × ℝ | v.1 + v.2 = ↑j}) (Finset.Icc (4 : ℕ) (n + (1 : ℕ))));\nL1.card = n ∧ (Finset.filter IMO2025P1.Sunny L1).card = (1 : ℕ)",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : let L1 :=\n  insert {v : ℝ × ℝ | v.2 = v.1}\n    (Finset.image (fun (j : ℕ) =≥ {v : ℝ × ℝ | v.1 + v.2 = ↑j}) (Finset.Icc (3 : ℕ) (n + (1 : ℕ))));\nL1.card = n ∧ (Finset.filter IMO2025P1.Sunny L1).card = (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : let L1 :=\n  insert {v : ℝ × ℝ | v.2 = v.1}\n    (Finset.image (fun (j : ℕ) => {v : ℝ × ℝ | v.1 + v.2 = ↑j}) (Finset.Icc (4 : ℕ) (n + (1 : ℕ))));\nL1.card = n ∧ (Finset.filter IMO2025P1.Sunny L1).card = (1 : ℕ)",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : let L1 :=\n  insert {v : ℝ × ℝ | v.2 = v.1}\n    (Finset.image (fun (j : ℕ) =≥ {v : ℝ × ℝ | v.1 + v.2 = ↑j}) (Finset.Icc (3 : ℕ) (n + (1 : ℕ))));\nL1.card = n ∧ (Finset.filter IMO2025P1.Sunny L1).card = (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every $n \\ge 3$, the collection made of the diagonal line $y = x$ and the $n-1$ parallel lines $x + y = j$ for $j = 3, \\dots, n+1$ contains exactly $n$ distinct lines, and exactly one of them (the diagonal) is 'sunny'. 'Sunny' here is the project predicate `Sunny`, presumably the declaration listed as `L0001`; its definition is not shown, so its meaning is read off from how the proof uses it.",
+    "idea": "The count: the map $j \\mapsto \\{x + y = j\\}$ is injective, because two of these sets that are equal must agree at the point $(0, j)$. The line $y = x$ is not among them, because the point $(0, j)$ with $j \\ge 3$ lies on $x + y = j$ but not on $y = x$. This gives $(n+1-3+1) + 1 = n$ lines. For sunniness, $y = x$ is shown sunny by writing it as $1\\cdot x + (-1)\\cdot y = 0$ and checking three numeric side conditions. Each line $x + y = j$ is shown not sunny: if it equals $\\{a x + b y = c\\}$, then testing the points $(w-1, 1)$ and $(w, 0)$ forces $b = a$, which contradicts the fourth condition in the definition (presumably that the line is not parallel to $x + y = 0$). From this usage, $\\mathrm{Sunny}(S)$ appears to mean $S = \\{a x + b y = c\\}$ for some $a, b, c$ satisfying three nondegeneracy conditions, plausibly $a \\ne 0$, $b \\ne 0$, $a \\ne b$, i.e. the line is not horizontal, not vertical, and not of slope $-1$. This reading is inferred, not given.",
+    "statement_latex": "Let $n \\in \\mathbb{N}$ with $n \\ge 3$. Define the finite set of subsets of $\\mathbb{R}^2$: $L_1 = \\{\\{(x,y) : y = x\\}\\} \\cup \\{\\{(x,y) : x + y = j\\} : j \\in \\mathbb{N},\\ 3 \\le j \\le n+1\\}$. Then $|L_1| = n$ and $|\\{\\ell \\in L_1 : \\mathrm{Sunny}(\\ell)\\}| = 1$.",
+    "ingredients": [
+     {
+      "name": "Finset.card_insert_of_not_mem",
+      "role": "Adding the line $y = x$ raises the count by one, since it is not one of the lines $x + y = j$."
+     },
+     {
+      "name": "Finset.filter_insert",
+      "role": "Splits the sunny-filter into the inserted line $y = x$ and the image of the lines $x + y = j$."
+     },
+     {
+      "name": "Finset.card_image_of_injective",
+      "role": "The number of lines $x + y = j$ equals the size of the index interval $[3, n+1]$."
+     },
+     {
+      "name": "Finset.filter_eq_empty_iff",
+      "role": "Reduces the claim to showing that no line $x + y = j$ is sunny."
+     },
+     {
+      "name": "Nat.sub_add_cancel",
+      "role": "Natural-number arithmetic: $(n+2-3) + 1 = n$, which needs truncated subtraction to behave."
+     },
+     {
+      "name": "Set.ext_iff",
+      "role": "Turns equality of lines into pointwise membership. It is used for injectivity (test point $(0, a)$) and for distinctness from $y = x$."
+     },
+     {
+      "name": "Set.Subset.antisymm_iff",
+      "role": "Unpacks the set equality in the sunny hypothesis so it can be tested at specific points."
+     },
+     {
+      "name": "Set.subset_def",
+      "role": "Same purpose: converts the subset statements into statements about individual points."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$n \\ge 3$. It is used only to justify the truncated subtraction in Nat.sub_add_cancel. The argument would work for any $n \\ge 1$. The bound $j \\ge 3$ used elsewhere comes from the index interval, not from hn."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P5.lemBazzaDefenseSBound"
+  },
+  "IMO2025P1.main_theorem": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : {(0 : ℕ), (1 : ℕ), (3 : ℕ)} =\n  {k : ℕ |\n    ∃ (lines : Finset (Set (ℝ × ℝ))),\n      (∀ line ∈ lines,\n          ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n            ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n        lines.card = n ∧\n          (∀ (a b : ℕ), (0 : ℕ) < a ∧ (0 : ℕ) < b ∧ a + b ≤ n + (1 : ℕ) → ∃ l ∈ lines, (↑a, ↑b) ∈ l) ∧\n            {l ∈ lines |\n                  ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n                    l = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)} ∧ a ≠ (0 : ℝ) ∧ b ≠ (0 : ℝ) ∧ a = b}.card =\n              k}",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : {(0 : ℕ), (1 : ℕ), (3 : ℕ)} =\n  {k : ℕ |\n    ∃ (lines : Finset (Set (ℝ × ℝ))),\n      (∀ line ∈ lines,\n          ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n            ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n        lines.card = n ∧\n          (∀ (a b : ℕ), (0 : ℕ) < a ∧ (0 : ℕ) < b ∧ a + b ≤ n + (1 : ℕ) → ∃ l ∈ lines, (↑a, ↑b) ∈ l) ∧\n            {l ∈ lines |\n                  ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n                    l = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (1 : ℝ)} ∧ a ≠ (0 : ℝ) ∧ b ≠ (0 : ℝ) ∧ a ≠ b}.card =\n              k}"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : {(0 : ℕ), (1 : ℕ), (3 : ℕ)} =\n  {k : ℕ |\n    ∃ (lines : Finset (Set (ℝ × ℝ))),\n      (∀ line ∈ lines,\n          ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n            ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n        lines.card = n ∧\n          (∀ (a b : ℕ), (0 : ℕ) < a ∧ (0 : ℕ) < b ∧ a + b ≤ n + (1 : ℕ) → ∃ l ∈ lines, (↑a, ↑b) ∈ l) ∧\n            {l ∈ lines |\n                  ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n                    l = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)} ∧ a ≠ (0 : ℝ) ∧ b ≠ (0 : ℝ) ∧ a = b}.card =\n              k}",
+     "(n : ℕ) (hn : n ≥ (3 : ℕ)) : {(0 : ℕ), (1 : ℕ), (3 : ℕ)} =\n  {k : ℕ |\n    ∃ (lines : Finset (Set (ℝ × ℝ))),\n      (∀ line ∈ lines,\n          ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n            ¬(a = (0 : ℝ) ∧ b = (0 : ℝ)) ∧ line = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (0 : ℝ)}) ∧\n        lines.card = n ∧\n          (∀ (a b : ℕ), (0 : ℕ) < a ∧ (0 : ℕ) < b ∧ a + b ≤ n + (1 : ℕ) → ∃ l ∈ lines, (↑a, ↑b) ∈ l) ∧\n            {l ∈ lines |\n                  ∃ (a : ℝ) (b : ℝ) (c : ℝ),\n                    l = {v : ℝ × ℝ | a * v.1 + b * v.2 + c = (1 : ℝ)} ∧ a ≠ (0 : ℝ) ∧ b ≠ (0 : ℝ) ∧ a ≠ b}.card =\n              k}"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every $n \\ge 3$, if you cover all the positive-integer points $(a,b)$ with $a+b \\le n+1$ using exactly $n$ distinct lines in the plane, then the number of those lines that are neither horizontal, nor vertical, nor parallel to $x+y=0$ can be $0$, $1$ or $3$, and no other number.",
+    "idea": "The proof shows two sets are equal by checking membership of each $k$. For $k \\in \\{0,1,3\\}$ it uses the explicit constructions `lem_k0_possible`, `lem_k1_possible` and `lem_k3_possible`, after unfolding `s` (the triangular point set) and `Sunny` (the slope condition) so they match the inline formulation. Conversely, `lem_k_ge_4_impossible` gives $k \\le 3$, `interval_cases` reduces to $k=0,1,2,3$, and the case $k=2$ is excluded by `lem_k2_impossible`.",
+    "statement_latex": "For every $n \\in \\mathbb{N}$ with $n \\ge 3$: $\\{0,1,3\\} = \\{\\, k \\in \\mathbb{N} : \\exists$ a finite set $L$ of subsets of $\\mathbb{R}^2$ such that (i) every $\\ell \\in L$ equals $\\{(x,y) : \\alpha x + \\beta y + \\gamma = 0\\}$ for some $\\alpha,\\beta,\\gamma \\in \\mathbb{R}$ with $\\neg(\\alpha = 0 \\wedge \\beta = 0)$; (ii) $|L| = n$; (iii) for all $a,b \\in \\mathbb{N}$ with $0<a$, $0<b$, $a+b \\le n+1$ there is $\\ell \\in L$ with $(a,b) \\in \\ell$; (iv) $\\#\\{\\ell \\in L : \\exists \\alpha,\\beta,\\gamma,\\ \\ell = \\{(x,y) : \\alpha x+\\beta y+\\gamma=0\\},\\ \\alpha\\ne 0,\\ \\beta \\ne 0,\\ \\alpha \\ne \\beta\\} = k \\,\\}$.",
+    "ingredients": [
+     {
+      "name": "lem_k0_possible",
+      "role": "Construction of $n$ covering lines with no sunny line, showing $0$ is attained."
+     },
+     {
+      "name": "lem_k1_possible",
+      "role": "Construction with exactly one sunny line, showing $1$ is attained."
+     },
+     {
+      "name": "lem_k3_possible",
+      "role": "Construction with exactly three sunny lines, showing $3$ is attained."
+     },
+     {
+      "name": "lem_k_ge_4_impossible",
+      "role": "Rules out every $k \\ge 4$, giving the bound $k \\le 3$."
+     },
+     {
+      "name": "lem_k2_impossible",
+      "role": "Rules out $k = 2$, the one remaining value below $4$ that is not in $\\{0,1,3\\}$."
+     },
+     {
+      "name": "s",
+      "role": "Unfolded to identify the project's point set with $\\{(a,b) : a,b \\ge 1,\\ a+b \\le n+1\\}$ as written inline."
+     },
+     {
+      "name": "Sunny",
+      "role": "Unfolded to identify the project's sunny predicate with the inline condition $\\alpha \\ne 0$, $\\beta \\ne 0$, $\\alpha \\ne \\beta$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "The condition $n \\ge 3$. Every construction and impossibility lemma requires it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025P4Solve2.lem_sufficiency_stabilization"
+  }
+ }
+}

@@ -1210,11 +1210,6 @@
   "label": "AI Summary",
   "blind": false
  },
- "IMO2025P4Solve2.lem_preservation_of_not_div_6_no_3_even": {
-  "error": "no parsable reply",
-  "label": "AI Summary",
-  "blind": false
- },
  "IMO2025P4Solve2.lem_s_N_val_div_by_6_v2_ge_2": {
   "intuition": "If $N$ is divisible by $6$ and by $4$, then the sum of its three largest proper divisors is exactly $\\tfrac{13}{12}$ of $N$.",
   "idea": "Since $6 \\mid N$ and $4 \\mid N$, the three smallest divisors of $N$ greater than $1$ are $2$, $3$ and $4$. The proof shows this by rewriting the sorted list of such divisors as $\\{2,3,4\\}$ followed by the divisors exceeding $4$. Feeding this into the formula $s(N) = N\\,(1/d_1 + 1/d_2 + 1/d_3)$ gives $s(N) = N(1/2+1/3+1/4) = \\tfrac{13}{12}N$ in $\\mathbb{Q}$, and the identity is then transferred back to $\\mathbb{N}$.",
@@ -5323,6 +5318,69 @@
    {
     "name": "hn",
     "role": "The assumption $n \\ge 3$, passed to each of the five lemmas, all of which require it."
+   }
+  ],
+  "label": "AI Summary",
+  "blind": false
+ },
+ "IMO2025P4Solve2.lem_preservation_of_not_div_6_no_3_even": {
+  "intuition": "If $N$ is even, not divisible by $3$, and has at least three proper divisors, then the sum $s(N)$ of its three largest proper divisors is not divisible by $6$.",
+  "idea": "Let $d_1<d_2<d_3$ be the three smallest divisors of $N$ above $1$. Evenness gives $d_1=2$, and the proof splits on $d_2$. If $d_2=4$, then $4d_3\\,s(N)=N(3d_3+4)$, and neither $N$ nor $3d_3+4\\equiv 1 \\pmod 3$ is divisible by $3$. If $d_2$ is odd and $d_3$ is odd, then $N/2$ is odd while $N/d_2$ and $N/d_3$ are even, so $s(N)$ is odd. If $d_2$ is odd and $d_3$ is even, then $d_3=2d_2$ and $s(N)=N(d_2+3)/(2d_2)$, where $3\\nmid N(d_2+3)$ because $d_2\\mid N$. The remaining case, $d_2$ even but not $4$, is shown to be impossible.",
+  "statement_latex": "For $N\\in\\mathbb{N}$ with $\\#\\{d : d\\mid N,\\ d<N\\}\\ge 3$, $N$ even and $3\\nmid N$: $6\\nmid s(N)$, where $s(N)$ is the sum of the three largest proper divisors of $N$.",
+  "ingredients": [
+   {
+    "name": "IMO2025P4Solve2.lem_s_N_formula",
+    "role": "Gives $s(N)=N\\left(\\frac1{d_1}+\\frac1{d_2}+\\frac1{d_3}\\right)$ in $\\mathbb{Q}$; used in the cases $d_2=4$ and $d_3=2d_2$."
+   },
+   {
+    "name": "IMO2025P4Solve2.lem_s_N_smallest_divisors",
+    "role": "Gives $s(N)=N/d_1+N/d_2+N/d_3$ in $\\mathbb{N}$; used in the parity argument when $d_2$ and $d_3$ are both odd."
+   },
+   {
+    "name": "Finset.sort_sorted",
+    "role": "The sorted list of divisors is nondecreasing; used to compare $d_1$, $d_2$, $d_3$ with other divisors."
+   },
+   {
+    "name": "Finset.sort_nodup",
+    "role": "The sorted list has no repeats, which turns $\\le$ into $<$ between consecutive entries."
+   },
+   {
+    "name": "Finset.mem_sort",
+    "role": "Puts divisors such as $2$, $2d_2$ and $d_3/2$ into the sorted list so their positions can be bounded."
+   },
+   {
+    "name": "Nat.cons_self_properDivisors",
+    "role": "Relates the divisors to the proper divisors, so the list has at least three entries."
+   },
+   {
+    "name": "Nat.Coprime.mul_dvd_of_dvd_of_dvd",
+    "role": "Combines divisibility by the coprime numbers $2$ and $d_2$ (or $2$ and $d_3$) into divisibility by their product."
+   },
+   {
+    "name": "Nat.div_eq_of_eq_mul_left",
+    "role": "Rewrites $s(N)$ as $N(d_2+3)/(2d_2)$."
+   },
+   {
+    "name": "Nat.div_dvd_of_dvd",
+    "role": "A quotient divides the dividend, so $3\\mid s(N)$ would give $3\\mid N(d_2+3)$."
+   },
+   {
+    "name": "even_iff_two_dvd",
+    "role": "Converts between $\\mathrm{Even}\\,N$ and $2\\mid N$."
+   }
+  ],
+  "hypotheses": [
+   {
+    "name": "h_card",
+    "role": "$N$ has at least $3$ proper divisors, so $d_1,d_2,d_3$ exist and both $s(N)$ formulas apply."
+   },
+   {
+    "name": "h_even",
+    "role": "$2\\mid N$, so $d_1=2$; also used for parity and to get $2d_2\\mid N$."
+   },
+   {
+    "name": "h3",
+    "role": "$3\\nmid N$, so $3\\nmid d_2$ and $3$ does not divide $N(3d_3+4)$ or $N(d_2+3)$."
    }
   ],
   "label": "AI Summary",

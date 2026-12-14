@@ -12938,11 +12938,6 @@
   "label": "AI Summary",
   "blind": false
  },
- "u_taylor_congr": {
-  "error": "no parsable reply",
-  "label": "AI Summary",
-  "blind": false
- },
  "antipodal_far_from_G": {
   "intuition": "If a point $R$ is at distance $r$ from a point $G$ in the plane, then the reflection of $G$ through $R$ (the point $2R - G$) is at distance $2r$ from $G$.",
   "idea": "The difference $(2R - G) - G$ is rewritten as $2(R - G)$. The norm of a scalar multiple equals the absolute value of the scalar times the norm, so the distance is $2\\,\\|R - G\\| = 2\\,\\mathrm{dist}(R,G) = 2r$. The positivity hypothesis on $r$ is never used, and the argument works for any norm and any $r$.",
@@ -19132,6 +19127,28 @@
     "role": "$1 \\le n$; required by all three comparison lemmas. It also rules out $n=0$, where the single empty sequence is trivially both maximal and alternating."
    }
   ],
+  "label": "AI Summary",
+  "blind": false
+ },
+ "u_taylor_congr": {
+  "intuition": "For the sequence $u$ defined by $u_0 = 0$ and $u_{k+1} = u_k^2 + u_k + 2$, jumping $j$ steps ahead from position $n$ gives $u_j + u_n P_j$ up to an error that is a multiple of $u_n^2$.",
+  "idea": "The proof is by induction on $j$, with $n$ fixed. First it derives the recurrence $u_{k+1} = u_k^2 + u_k + 2$ from $b_{k+1} = 2b_k^2 + b_k + 1$ and $u = 2b$, and the step $P_{m+1} = P_m(2u_m + 1)$. Writing the inductive hypothesis as $u_{n+m} = u_m + u_n P_m + k u_n^2$ and substituting into the recurrence, the difference $u_{n+m+1} - u_{m+1} - u_n P_{m+1}$ expands to $u_n^2\\,(P_m^2 + 2u_m k + 2P_m k u_n + k^2 u_n^2 + k)$, which is visibly a multiple of $u_n^2$. This is the first-order Taylor expansion of the iterated map around $0$, carried out by hand.",
+  "statement_latex": "For all $n, j \\in \\mathbb{N}$: $u_n^2 \\mid u_{n+j} - u_j - u_n P_j$ in $\\mathbb{Z}$, where $b_0 = 0$, $b_{k+1} = 2b_k^2 + b_k + 1$, $u_k = 2b_k$, and $P_j = \\prod_{i=0}^{j-1} (2u_i + 1)$.",
+  "ingredients": [
+   {
+    "name": "Finset.prod_range_succ",
+    "role": "Splits off the last factor of the product, giving $P_{m+1} = P_m (2u_m + 1)$."
+   },
+   {
+    "name": "pow_two",
+    "role": "Rewrites squares as products while unfolding $u$ and $b$, to derive $u_{k+1} = u_k^2 + u_k + 2$."
+   },
+   {
+    "name": "add_zero",
+    "role": "Simplifies $u_{n+0}$ to $u_n$ in the base case $j = 0$, where the expression becomes $u_n - 0 - u_n \\cdot 1 = 0$."
+   }
+  ],
+  "hypotheses": [],
   "label": "AI Summary",
   "blind": false
  }
