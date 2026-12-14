@@ -1,0 +1,2336 @@
+{
+ "summaries": 234,
+ "mechanical_pass": "222/234",
+ "mechanical_failures": {
+  "IMO2025.P5.round3_P_holds_for_large_n": {
+   "bad_hypotheses": [
+    "hs₁",
+    "hs₂"
+   ],
+   "unused_given_role": [
+    "hl0"
+   ]
+  },
+  "IMO2025.P5.imo2025_p5_draw_a_v22_main": {
+   "bad_hypotheses": [
+    "ha (inner)",
+    "h1 (inner)",
+    "h2 (inner)",
+    "h3 (inner)"
+   ]
+  },
+  "IMO2025.P4.val_5_of_a_succ_if_div_12_h_d_eq_an_div_2": {
+   "unused_given_role": [
+    "h_b_lt_an_div_2"
+   ]
+  },
+  "IMO2025.P4.prop_a0_divisible_by_31_h_lemma1": {
+   "unused_given_role": [
+    "hpos"
+   ]
+  },
+  "IMO2025.P4.prop_a0_divisible_by_31_case_analysis_for_m_times_2": {
+   "unused_given_role": [
+    "hpos"
+   ]
+  },
+  "IMO2025.P4.imo2025_p4_right1_main": {
+   "unused_given_role": [
+    "h1"
+   ]
+  },
+  "IMO2025.P4.a0_is_even1_h_lemma1": {
+   "unused_given_role": [
+    "hpos"
+   ]
+  },
+  "IMO2025.P4.round2_h2": {
+   "bad_identifiers": [
+    "Even.two_dvd",
+    "even_iff_two_dvd"
+   ]
+  },
+  "IMO2025.P3.f_is_not_identity_implies_f_p_eq_1_for_p_gt_2_p_divides_f_p_stronger": {
+   "unused_given_role": [
+    "hn"
+   ]
+  },
+  "IMO2025.P1.non_sunny_lines_cover_at_most_2_points_on_boundary_main": {
+   "unused_given_role": [
+    "hn"
+   ]
+  },
+  "IMO2025.P1.inductive_step_if_contains_rainy_diagonal_line_refined": {
+   "unused_given_role": [
+    "hn (second, $n\\ge 4$)"
+   ]
+  },
+  "IMO2025.P1.non_sunny_lines_cover_at_most_2_points_on_boundary": {
+   "bad_identifiers": [
+    "_h_main",
+    "_h_final"
+   ]
+  }
+ },
+ "full: real accepted": "30/30",
+ "full: mutants rejected": "55/59",
+ "full: decoy rejected (control)": "30/30",
+ "prose: real accepted": "30/30",
+ "prose: mutants rejected": "43/59",
+ "prose: decoy rejected (control)": "30/30",
+ "blind prose: real accepted": "30/30",
+ "blind prose: mutants rejected": "43/59",
+ "sample": {
+  "IMO2025.P3.round1_h_k_le_padic": {
+   "named": {
+    "mutants": [
+     "(n : ℤ) (f : ℤ → ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (hpos : ∀ k > (0 : ℤ), f k > (0 : ℤ)) (hf : ∀ (a b : ℤ), a ≥ (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (1 : ℤ)) : k ≤ padicValNat (2 : ℕ) ((3 : ℕ) ^ n.toNat - (1 : ℕ))",
+     "(n : ℤ) (f : ℤ → ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (hpos : ∀ k > (0 : ℤ), f k > (0 : ℤ)) (hf : ∃ (a b : ℤ), a > (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (1 : ℤ)) : k ≤ padicValNat (2 : ℕ) ((3 : ℕ) ^ n.toNat - (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℤ) (f : ℤ → ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (hpos : ∀ k > (0 : ℤ), f k > (0 : ℤ)) (hf : ∀ (a b : ℤ), a ≥ (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (1 : ℤ)) : k ≤ padicValNat (2 : ℕ) ((3 : ℕ) ^ n.toNat - (1 : ℕ))",
+     "(n : ℤ) (f : ℤ → ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (hpos : ∀ k > (0 : ℤ), f k > (0 : ℤ)) (hf : ∃ (a b : ℤ), a > (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (1 : ℤ)) : k ≤ padicValNat (2 : ℕ) ((3 : ℕ) ^ n.toNat - (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a positive integer $n$, if $2^k$ divides $3^n - 1$, then $k$ is at most the exponent of $2$ in $3^n - 1$. The function $f$ and its two hypotheses play no role.",
+    "idea": "The proof first shows $n$ (converted to a natural number) is at least $1$. It then moves the divisibility $2^k \\mid 3^n - 1$ from $\\mathbb{Z}$ to $\\mathbb{N}$, which is safe because $3^n \\ge 1$, so natural-number subtraction does not truncate. Finally it uses the fact that any power of $2$ dividing a nonzero number is bounded by its $2$-adic valuation. This is essentially the definition of the $2$-adic valuation; the assumption $n > 0$ matters because it makes $3^n - 1 \\neq 0$.",
+    "statement_latex": "Let $n \\in \\mathbb{Z}$, $f : \\mathbb{Z} \\to \\mathbb{Z}$, $k \\in \\mathbb{N}$. Assume $n > 0$; $f(m) > 0$ for all $m > 0$; $f(a) \\mid b^{a} - f(b)^{f(a)}$ for all $a, b > 0$; and $2^k \\mid 3^{n} - 1$ in $\\mathbb{Z}$. Then $k \\le v_2(3^{n} - 1)$, where $v_2$ is the $2$-adic valuation computed in $\\mathbb{N}$.",
+    "ingredients": [
+     {
+      "name": "round1_h_n_toNat_ge_one",
+      "role": "From $n > 0$, gives that $n$ as a natural number is at least $1$ (stated as L0128)."
+     },
+     {
+      "name": "round1_h_pow_div",
+      "role": "Transfers $2^k \\mid 3^n - 1$ from the integers to the natural numbers (stated as L0129)."
+     },
+     {
+      "name": "round1_h_main''",
+      "role": "From $2^k \\mid 3^n - 1$ in $\\mathbb{N}$, concludes $k \\le v_2(3^n - 1)$ (stated as L0127)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$n > 0$. Used to get $n \\ge 1$, so $3^n - 1$ is nonzero and the natural-number subtraction is exact."
+     },
+     {
+      "name": "hpos",
+      "role": "$f$ is positive on positive integers. Not used by the proof."
+     },
+     {
+      "name": "hf",
+      "role": "The divisibility condition on $f$. Not used by the proof."
+     },
+     {
+      "name": "h_2_pow_k_divides",
+      "role": "The main assumption $2^k \\mid 3^n - 1$ in $\\mathbb{Z}$, which is converted to $\\mathbb{N}$ and then turned into the valuation bound."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.exists_first_term_divisible_by_31_h3"
+  },
+  "IMO2025.P4.a0_is_even1_h_main": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e < b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_lemma1 : ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ) → a (n + (1 : ℕ)) < a n) (h_lemma2 : a (0 : ℕ) % (2 : ℕ) = (1 : ℕ) → ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ)) : Even (a (0 : ℕ))",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_lemma1 : ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ) → a (n + (1 : ℕ)) < a n) (h_lemma2 : a (0 : ℕ) % (2 : ℕ) = (1 : ℕ) → ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ)) : Even (a (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e < b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_lemma1 : ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ) → a (n + (1 : ℕ)) < a n) (h_lemma2 : a (0 : ℕ) % (2 : ℕ) = (1 : ℕ) → ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ)) : Even (a (0 : ℕ))",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_lemma1 : ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ) → a (n + (1 : ℕ)) < a n) (h_lemma2 : a (0 : ℕ) % (2 : ℕ) = (1 : ℕ) → ∀ (n : ℕ), a n % (2 : ℕ) = (1 : ℕ)) : Even (a (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a sequence of positive whole numbers shrinks at every odd term, and an odd starting term would force every term to be odd, then the starting term must be even.",
+    "idea": "Split on the parity of $a_0$. If $a_0$ is even there is nothing to do. If $a_0$ is odd, `h_lemma2` makes every term odd, so `h_lemma1` makes the sequence strictly decreasing; induction gives $a_n + n \\le a_0$, and at $n = a_0 + 1$ this contradicts $a_{a_0+1} > 0$. The divisor hypothesis `h1` is never used: the real content sits in the two assumed lemmas, so this is only the final assembly step of a larger argument.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ satisfy: (i) $a_n > 0$ for all $n$; (ii) for every $n$ there exist $b < c < d < a_n$, all dividing $a_n$, such that every $e < a_n$ with $e \\mid a_n$ satisfies $e \\le b$ or $e = c$ or $e = d$, and $a_{n+1} = b + c + d$; (iii) for all $n$, if $a_n \\equiv 1 \\pmod 2$ then $a_{n+1} < a_n$; (iv) if $a_0 \\equiv 1 \\pmod 2$ then $a_n \\equiv 1 \\pmod 2$ for all $n$. Then $a_0$ is even.",
+    "ingredients": [
+     {
+      "name": "Nat.even_iff",
+      "role": "Turns $a_0 \\bmod 2 = 0$ into the statement that $a_0$ is even, for the easy case."
+     },
+     {
+      "name": "omega",
+      "role": "Linear arithmetic over $\\mathbb{N}$: settles the parity case split, the induction step $a_{n+1} + (n+1) \\le a_n + n$, and the final contradiction."
+     },
+     {
+      "name": "linarith",
+      "role": "Chains the step inequality with the induction hypothesis to get $a_{n+1} + (n+1) \\le a_0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "Every term is positive. It gives the final contradiction: $a_{a_0+1} > 0$ is incompatible with $a_{a_0+1} + a_0 + 1 \\le a_0$."
+     },
+     {
+      "name": "h1",
+      "role": "Says each $a_{n+1}$ is the sum of the three largest proper divisors $b, c, d$ of $a_n$. It is not used anywhere in the proof."
+     },
+     {
+      "name": "h_lemma1",
+      "role": "An odd term is followed by a smaller term. Once all terms are odd, this makes the sequence strictly decreasing."
+     },
+     {
+      "name": "h_lemma2",
+      "role": "If $a_0$ is odd, every term is odd. This is what lets `h_lemma1` apply at every index in the odd case."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P3.lte_2_3n_minus_1"
+  },
+  "IMO2025.P1.inductive_step_if_contains_horizontal_line_h_filter_card_eq_k'": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l₀ : ℝ × ℝ) (hl₀_in_lines : l₀ ∈ lines) (hl₀_1 : l₀.1 = (0 : ℝ)) (h_filter_card : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 = (-1 : ℝ)) (lines.erase l₀)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) (lines.erase l₀)).card = k",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l₀ : ℝ × ℝ) (hl₀_in_lines : l₀ ∈ lines) (hl₀_1 : l₀.1 = (0 : ℝ)) (h_filter_card : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) (lines.erase l₀)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) (lines.erase l₀)).card ≠ k"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l₀ : ℝ × ℝ) (hl₀_in_lines : l₀ ∈ lines) (hl₀_1 : l₀.1 = (0 : ℝ)) (h_filter_card : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 = (-1 : ℝ)) (lines.erase l₀)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) (lines.erase l₀)).card = k",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l₀ : ℝ × ℝ) (hl₀_in_lines : l₀ ∈ lines) (hl₀_1 : l₀.1 = (0 : ℝ)) (h_filter_card : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) (lines.erase l₀)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) (lines.erase l₀)).card ≠ k"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If removing a line $l_0$ from a finite set of lines leaves the number of lines with first coordinate $\\neq 0, -1$ unchanged, and that number was $k$, then after removal it is still $k$; this is just chaining two equalities.",
+    "idea": "The proof applies the earlier lemma `inductive_step_if_contains_horizontal_line_h_filter_card_eq_k` (stated as L0009) to the same arguments. Logically it is a rewrite: `h_filter_card` equates the count after removal with the count before, and `hk` equates the count before with $k$. The statement is trivial and its name overstates it: the hypothesis that would actually justify the count being unchanged (that $l_0$ has first coordinate $0$, so the filter never counted it) is not used, because that conclusion is already assumed in `h_filter_card`.",
+    "statement_latex": "Let $n,k\\in\\mathbb{N}$, $V\\subseteq\\mathbb{R}$ finite, $L\\subseteq\\mathbb{R}\\times\\mathbb{R}$ finite, $P\\subseteq\\mathbb{N}\\times\\mathbb{N}$ finite. Write $F(S)=\\{\\ell\\in S : \\ell_1\\neq 0 \\wedge \\ell_1\\neq -1\\}$. Suppose $|F(L)|=k$, $l_0\\in L$, $(l_0)_1=0$, and $|F(L\\setminus\\{l_0\\})|=|F(L)|$. Then $|F(L\\setminus\\{l_0\\})|=k$.",
+    "ingredients": [
+     {
+      "name": "inductive_step_if_contains_horizontal_line_h_filter_card_eq_k",
+      "role": "The earlier lemma with exactly the same hypotheses and conclusion (shown as L0009). This declaration only forwards all arguments to it."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hk",
+      "role": "Says the count before removal, $|F(L)|$, equals $k$. Together with `h_filter_card` this gives the conclusion."
+     },
+     {
+      "name": "hl₀_in_lines",
+      "role": "Says $l_0\\in L$. It is passed along but not logically needed."
+     },
+     {
+      "name": "hl₀_1",
+      "role": "Says $(l_0)_1=0$, so $l_0$ is not counted by $F$. It is passed along but not logically needed, since `h_filter_card` already assumes the count is unchanged."
+     },
+     {
+      "name": "h_filter_card",
+      "role": "Says $|F(L\\setminus\\{l_0\\})|=|F(L)|$. Combined with `hk` by transitivity, it is the whole content of the result."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.round1_h_main'"
+  },
+  "IMO2025.P1.translation_equivalence_x_axis_main_proof": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (hn : n > (3 : ℕ)) (h : ∀ (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)),\n  verts'.card + lines'.card = n - (1 : ℕ) →\n    (∀ (p : ℕ × ℕ),\n        p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n →\n          (∃ l ∈ lines', l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 = x) →\n      (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k' →\n        k' = (0 : ℕ) ∨ k' = (1 : ℕ) ∨ k' = (3 : ℕ)) (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)) (h₁ : verts'.card + lines'.card = n - (1 : ℕ)) (h₂ : ∀ (p : ℕ × ℕ),\n  p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n → (∃ l ∈ lines', l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 ≠ x) (h₃ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k') (h₄ : k' = k) : k = (0 : ℕ) ∨ k = (1 : ℕ) ∨ k = (3 : ℕ)",
+     "(n : ℕ) (k : ℕ) (hn : n > (3 : ℕ)) (h : ∀ (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)),\n  verts'.card + lines'.card = n - (1 : ℕ) →\n    (∀ (p : ℕ × ℕ),\n        p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n →\n          (∃ l ∈ lines', l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 = x) →\n      (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k' →\n        k' = (0 : ℕ) ∨ k' = (1 : ℕ) ∨ k' = (3 : ℕ)) (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)) (h₁ : verts'.card + lines'.card = n - (1 : ℕ)) (h₂ : ∀ (p : ℕ × ℕ),\n  p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n → (∃ l ∈ lines', l.1 * ↑p.1 + l.2 ≠ ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 = x) (h₃ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k') (h₄ : k' = k) : k = (0 : ℕ) ∨ k = (1 : ℕ) ∨ k = (3 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (hn : n > (3 : ℕ)) (h : ∀ (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)),\n  verts'.card + lines'.card = n - (1 : ℕ) →\n    (∀ (p : ℕ × ℕ),\n        p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n →\n          (∃ l ∈ lines', l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 = x) →\n      (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k' →\n        k' = (0 : ℕ) ∨ k' = (1 : ℕ) ∨ k' = (3 : ℕ)) (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)) (h₁ : verts'.card + lines'.card = n - (1 : ℕ)) (h₂ : ∀ (p : ℕ × ℕ),\n  p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n → (∃ l ∈ lines', l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 ≠ x) (h₃ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k') (h₄ : k' = k) : k = (0 : ℕ) ∨ k = (1 : ℕ) ∨ k = (3 : ℕ)",
+     "(n : ℕ) (k : ℕ) (hn : n > (3 : ℕ)) (h : ∀ (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)),\n  verts'.card + lines'.card = n - (1 : ℕ) →\n    (∀ (p : ℕ × ℕ),\n        p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n →\n          (∃ l ∈ lines', l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 = x) →\n      (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k' →\n        k' = (0 : ℕ) ∨ k' = (1 : ℕ) ∨ k' = (3 : ℕ)) (k' : ℕ) (verts' : Finset ℝ) (lines' : Finset (ℝ × ℝ)) (h₁ : verts'.card + lines'.card = n - (1 : ℕ)) (h₂ : ∀ (p : ℕ × ℕ),\n  p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n → (∃ l ∈ lines', l.1 * ↑p.1 + l.2 ≠ ↑p.2) ∨ ∃ x ∈ verts', ↑p.1 = x) (h₃ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines').card = k') (h₄ : k' = k) : k = (0 : ℕ) ∨ k = (1 : ℕ) ∨ k = (3 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If we already assume that every covering of the lattice triangle $\\{(a,b): a,b \\ge 1,\\ a+b \\le n\\}$ by $n-1$ lines has $0$, $1$ or $3$ lines of slope other than $0$ and $-1$, then any particular such covering with $k$ of those lines has $k \\in \\{0,1,3\\}$. The statement is trivial: its hypothesis $h$ already contains the conclusion.",
+    "idea": "Apply the universal hypothesis $h$ to the given data $k'$, verts', lines' using $h_1, h_2, h_3$. This gives $k' \\in \\{0,1,3\\}$, and $h_4$ ($k' = k$) transfers this to $k$ through a case split closed by linarith. No geometry or combinatorics is involved, and the hypothesis $hn$ ($n > 3$) is never used.",
+    "statement_latex": "Let $n, k \\in \\mathbb{N}$ with $n > 3$. Write $T_n = \\{(a,b) \\in \\mathbb{N}^2 : a \\ge 1,\\ b \\ge 1,\\ a+b \\le n\\}$. Say a pair of finite sets $V \\subset \\mathbb{R}$ and $L \\subset \\mathbb{R}^2$ covers $T_n$ if every $(a,b) \\in T_n$ satisfies either $s a + c = b$ for some $(s,c) \\in L$, or $a = x$ for some $x \\in V$. Assume (h): for all $k' \\in \\mathbb{N}$ and all finite $V, L$ with $|V| + |L| = n-1$ that cover $T_n$ and satisfy $|\\{(s,c) \\in L : s \\ne 0,\\ s \\ne -1\\}| = k'$, we have $k' \\in \\{0,1,3\\}$. Suppose further that $k' \\in \\mathbb{N}$ and finite $V, L$ satisfy $|V|+|L| = n-1$ (with natural-number subtraction), cover $T_n$, satisfy $|\\{(s,c) \\in L : s \\ne 0,\\ s \\ne -1\\}| = k'$, and $k' = k$. Then $k = 0 \\lor k = 1 \\lor k = 3$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Turns $k' = k$ and the case value of $k'$ into the matching value of $k$."
+     },
+     {
+      "name": "Or.inl",
+      "role": "Builds the disjunction in the case $k = 0$; Or.inr is used for the other two cases."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $n > 3$. The proof never uses it."
+     },
+     {
+      "name": "h",
+      "role": "Asserts the full conclusion for every configuration. It does all the work, which makes the lemma circular."
+     },
+     {
+      "name": "h₁",
+      "role": "Says the total number of lines is $|V| + |L| = n-1$. It is passed to $h$."
+     },
+     {
+      "name": "h₂",
+      "role": "Says every lattice point of $T_n$ lies on a line $y = s x + c$ from $L$ or on a vertical line $x = c$ with $c \\in V$. It is passed to $h$."
+     },
+     {
+      "name": "h₃",
+      "role": "Says the number of lines in $L$ with slope not $0$ and not $-1$ is $k'$. It is passed to $h$."
+     },
+     {
+      "name": "h₄",
+      "role": "States $k' = k$. It transfers the conclusion from $k'$ to $k$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.round1_hb"
+  },
+  "IMO2025.P4.prop_a0_divisible_by_31_h3": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (j : ℕ) (hj1 : (3 : ℕ) ∣ a j) (h_j_eq_0 : j = (0 : ℕ)) : (3 : ℕ) ∣ a (0 : ℕ)",
+     "(a : ℕ → ℕ) (j : ℕ) (hj1 : (3 : ℕ) ∣ a j) (hj2 : ∀ i < j, ¬(3 : ℕ) ∣ a i) (h_j_eq_0 : j = (0 : ℕ)) : (3 : ℕ) ∣ a (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (j : ℕ) (hj1 : (3 : ℕ) ∣ a j) (h_j_eq_0 : j = (0 : ℕ)) : (3 : ℕ) ∣ a (0 : ℕ)",
+     "(a : ℕ → ℕ) (j : ℕ) (hj1 : (3 : ℕ) ∣ a j) (hj2 : ∀ i < j, ¬(3 : ℕ) ∣ a i) (h_j_eq_0 : j = (0 : ℕ)) : (3 : ℕ) ∣ a (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $3$ divides $a_j$ and $j$ equals $0$, then $3$ divides $a_0$; this is a direct substitution and has nothing to do with the number $31$ in the name.",
+    "idea": "The proof copies the hypothesis $3 \\mid a_j$, rewrites $j$ as $0$ using $j = 0$, and returns the result. The hypothesis that no earlier term is divisible by $3$ is never used. It would be vacuous here anyway, since there is no $i < 0$ in $\\mathbb{N}$.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ and $j \\in \\mathbb{N}$. Suppose $3 \\mid a_j$, $\\forall i < j,\\ 3 \\nmid a_i$, and $j = 0$. Then $3 \\mid a_0$.",
+    "ingredients": [],
+    "hypotheses": [
+     {
+      "name": "hj1",
+      "role": "Gives $3 \\mid a_j$. After substituting $j = 0$ this is exactly the conclusion."
+     },
+     {
+      "name": "hj2",
+      "role": "Says $3 \\nmid a_i$ for all $i < j$, so $j$ is the first index where $3$ divides the term. It is unused in the proof, and once $j = 0$ it says nothing."
+     },
+     {
+      "name": "h_j_eq_0",
+      "role": "Gives $j = 0$. It is used to rewrite $a_j$ as $a_0$ in hj1."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.round1_h14"
+  },
+  "IMO2025.P4.prop_a0_divisible_by_31_a_n_ge_4": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : a n ≥ (5 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (2 : ℕ)) = b + c + d) (n : ℕ) : a n ≥ (4 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : a n ≥ (5 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (2 : ℕ)) = b + c + d) (n : ℕ) : a n ≥ (4 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If every term of a sequence of positive integers has three distinct proper divisors (divisors smaller than the number itself), then every term is at least $4$. Nothing in the statement mentions $31$; the recurrence $a_{n+1} = b + c + d$ is never used.",
+    "idea": "For a fixed $n$, take the divisors $b < c < d < a_n$ supplied by the hypothesis. Since $0 \\mid a_n$ would force $a_n = 0$, contradicting positivity, we get $b \\ge 1$. Then $c \\ge 2$, $d \\ge 3$ and $a_n > d \\ge 3$, which `omega`/`linarith` close. The result is much weaker than the name suggests: it says nothing about $a_0$ being divisible by $31$, and the recurrence and the \"largest divisors\" clause play no role.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ with $a_n > 0$ for all $n$. Suppose that for every $n$ there are $b, c, d \\in \\mathbb{N}$ with $b < c < d < a_n$, $b \\mid a_n$, $c \\mid a_n$, $d \\mid a_n$, such that every $e < a_n$ with $e \\mid a_n$ satisfies $e \\le b$ or $e = c$ or $e = d$, and $a_{n+1} = b + c + d$. Then $a_n \\ge 4$ for all $n \\in \\mathbb{N}$.",
+    "ingredients": [],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "Gives $a_n > 0$. The proof uses it to rule out $b = 0$, since $0 \\mid a_n$ would force $a_n = 0$. It is logically redundant, because $d < a_n$ already forces $a_n > 0$."
+     },
+     {
+      "name": "h1",
+      "role": "Supplies, for each $n$, three distinct divisors $b < c < d < a_n$. Only the strict chain $b < c < d < a_n$ and $b \\mid a_n$ are used. The condition on all proper divisors $e$ and the recurrence $a_{n+1} = b + c + d$ are unused."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.round1_h_3_div_a0"
+  },
+  "IMO2025.P3.round1_h_pow_div": {
+   "named": {
+    "mutants": [
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (1 : ℤ)) (h_n_toNat_ge_one : n.toNat > (1 : ℕ)) : (2 : ℕ) ^ k ∣ (3 : ℕ) ^ n.toNat - (1 : ℕ)",
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (2 : ℤ)) (h_n_toNat_ge_one : n.toNat ≥ (1 : ℕ)) : (2 : ℕ) ^ k ∣ (3 : ℕ) ^ n.toNat - (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (1 : ℤ)) (h_n_toNat_ge_one : n.toNat > (1 : ℕ)) : (2 : ℕ) ^ k ∣ (3 : ℕ) ^ n.toNat - (1 : ℕ)",
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (h_2_pow_k_divides : (2 : ℤ) ^ k ∣ (3 : ℤ) ^ n.toNat - (2 : ℤ)) (h_n_toNat_ge_one : n.toNat ≥ (1 : ℕ)) : (2 : ℕ) ^ k ∣ (3 : ℕ) ^ n.toNat - (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $2^k$ divides $3^m - 1$ as integers, where $m$ is the natural number $n$ converted from an integer, then $2^k$ also divides $3^m - 1$ computed in the natural numbers.",
+    "idea": "The conclusion has no type annotation, so Lean reads it in $\\mathbb{N}$, where subtraction is truncated at $0$. The proof shows $3^m \\ge 3^1 \\ge 1$, so the natural-number subtraction $3^m - 1$ does not truncate and its cast to $\\mathbb{Z}$ equals the integer $3^m - 1$. `norm_cast` then moves the integer divisibility down to $\\mathbb{N}$. The statement is only a change of number system: the content is the same divisibility, and the hypotheses are stronger than needed, since $3^m \\ge 1$ holds for every $m$ and $hn$ is never used.",
+    "statement_latex": "Let $n \\in \\mathbb{Z}$, $k \\in \\mathbb{N}$, and $m = \\max(n,0) \\in \\mathbb{N}$ (Lean's `n.toNat`). If $n > 0$, $2^k \\mid 3^m - 1$ in $\\mathbb{Z}$, and $m \\ge 1$, then $2^k \\mid 3^m \\mathbin{\\dot-} 1$ in $\\mathbb{N}$, where $\\dot-$ is truncated subtraction.",
+    "ingredients": [
+     {
+      "name": "Nat.pow_le_pow_of_le_right",
+      "role": "Gives $3^m \\ge 3^1$ from $m \\ge 1$. `omega` then derives $3^m \\ge 1$, which ensures the natural-number subtraction $3^m - 1$ does not truncate."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $n > 0$. It is never used in the proof."
+     },
+     {
+      "name": "h_2_pow_k_divides",
+      "role": "The integer divisibility $2^k \\mid 3^m - 1$ in $\\mathbb{Z}$. It is cast down to give the conclusion."
+     },
+     {
+      "name": "h_n_toNat_ge_one",
+      "role": "States $m \\ge 1$. It is used to show $3^m \\ge 1$, so the integer and natural-number versions of $3^m - 1$ agree. It is not really needed, since $3^m \\ge 1$ holds for all $m$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.prop_a0_divisible_by_3"
+  },
+  "IMO2025.P3.fermat_little_theorem_int_version": {
+   "named": {
+    "mutants": [
+     "(q : ℕ) (x : ℤ) : ↑q ∣ x ^ q - x"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(q : ℕ) (x : ℤ) : ↑q ∣ x ^ q - x"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every prime $q$ and every integer $x$, the number $x^q - x$ is divisible by $q$.",
+    "idea": "The proof works in the integers mod $q$ and shows $x^q = x$ there. If $x \\equiv 0$, both sides are $0$, using an induction that $0^n = 0$ for $n \\ge 1$. Otherwise it needs $x^{q-1} = 1$ and multiplies by $x$. That step is closed by `apply?`, a library-search tactic, so the code names no lemma for the key fact: it asks Lean to find one at compile time and is not a finished proof script. Finally $x^q - x \\equiv 0 \\pmod q$ is turned into divisibility in $\\mathbb{Z}$.",
+    "statement_latex": "For every natural number $q$ with $q$ prime and every $x \\in \\mathbb{Z}$: $q \\mid x^q - x$ in $\\mathbb{Z}$.",
+    "ingredients": [
+     {
+      "name": "Nat.Prime.two_le",
+      "role": "Gives $q \\ge 2$. This yields $q \\ge 1$ for the zero case and lets the proof rewrite $(q-1)+1 = q$."
+     },
+     {
+      "name": "pow_succ",
+      "role": "Unfolds $0^{n+1} = 0^n \\cdot 0$ in the induction showing $0^n = 0$ for $n \\ge 1$."
+     },
+     {
+      "name": "pow_add",
+      "role": "Splits $x^{(q-1)+1}$ as $x^{q-1} \\cdot x$."
+     },
+     {
+      "name": "sub_eq_zero",
+      "role": "Converts $x^q = x$ into $x^q - x = 0$ in $\\mathbb{Z}/q\\mathbb{Z}$."
+     },
+     {
+      "name": "ZMod.intCast_zmod_eq_zero_iff_dvd",
+      "role": "Says an integer is $0$ in $\\mathbb{Z}/q\\mathbb{Z}$ exactly when $q$ divides it. This gives the final divisibility statement."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hq",
+      "role": "Says $q$ is prime. It gives $q \\ge 2$, and as a `Fact` instance it makes $\\mathbb{Z}/q\\mathbb{Z}$ a field. The field structure is what $x^{q-1} = 1$ for $x \\ne 0$ needs."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.exists_first_term_divisible_by_3_h3"
+  },
+  "IMO2025.P4.imo2025_p4_right8_h3": {
+   "named": {
+    "mutants": [
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (ha0 : a0 = (6 : ℕ) * (12 : ℕ) ^ k * n) (h1 : n ≥ (1 : ℕ)) (h2 : ∀ (m : ℕ), (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (0 : ℕ)) (m : ℕ) : (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (3 : ℕ)",
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (hn : n.Coprime (10 : ℕ)) (h1 : n ≥ (1 : ℕ)) (h2 : ∀ (m : ℕ), (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (0 : ℕ)) (m : ℕ) : (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (3 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (ha0 : a0 = (6 : ℕ) * (12 : ℕ) ^ k * n) (h1 : n ≥ (1 : ℕ)) (h2 : ∀ (m : ℕ), (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (0 : ℕ)) (m : ℕ) : (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (3 : ℕ)",
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (hn : n.Coprime (10 : ℕ)) (h1 : n ≥ (1 : ℕ)) (h2 : ∀ (m : ℕ), (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (0 : ℕ)) (m : ℕ) : (if m ≤ k then (6 : ℕ) * (12 : ℕ) ^ (k - m) * (13 : ℕ) ^ m * n else (6 : ℕ) * (13 : ℕ) ^ k * n) > (3 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every natural number $m$, the number defined by cases ($6 \\cdot 12^{k-m} \\cdot 13^m \\cdot n$ when $m \\le k$, otherwise $6 \\cdot 13^k \\cdot n$) is larger than $3$, as long as $n \\ge 1$.",
+    "idea": "Split on whether $m \\le k$. In each case every power of $12$ or $13$ is at least $1$ (by `Nat.one_le_pow`) and $n \\ge 1$, so the product is at least $6$, hence greater than $3$; `nlinarith`/`linarith` carry out the multiplication of inequalities and `simp [h3]` picks the right branch of the `if`. The statement is easy: only $n \\ge 1$ matters, and the hypotheses `hn`, `ha0`, `h2` are never used.",
+    "statement_latex": "Let $a_0, k, n \\in \\mathbb{N}$ with $\\gcd(n,10)=1$, $a_0 = 6 \\cdot 12^k \\cdot n$, $n \\ge 1$, and suppose that for all $m \\in \\mathbb{N}$, $f(m) > 0$, where $f(m) = 6 \\cdot 12^{k-m} \\cdot 13^m \\cdot n$ if $m \\le k$ and $f(m) = 6 \\cdot 13^k \\cdot n$ otherwise. Then for all $m \\in \\mathbb{N}$, $f(m) > 3$.",
+    "ingredients": [
+     {
+      "name": "Nat.one_le_pow",
+      "role": "Shows $12^{k-m} \\ge 1$, $13^m \\ge 1$ and $13^k \\ge 1$, since the bases are positive."
+     },
+     {
+      "name": "nlinarith",
+      "role": "Multiplies the lower bounds to get that the product is at least $6$."
+     },
+     {
+      "name": "linarith",
+      "role": "Turns the bound $\\ge 6$ into $> 3$ and closes each branch after `simp` unfolds the `if`."
+     },
+     {
+      "name": "simp",
+      "role": "Uses the case hypothesis `h3` to reduce the `if`-expression to the relevant branch."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $\\gcd(n,10)=1$. Not used in the proof."
+     },
+     {
+      "name": "ha0",
+      "role": "Defines $a_0 = 6 \\cdot 12^k \\cdot n$. Not used; $a_0$ does not appear in the conclusion."
+     },
+     {
+      "name": "h1",
+      "role": "States $n \\ge 1$. This is the only hypothesis the proof needs: it supplies the factor $n \\ge 1$ in the lower bound."
+     },
+     {
+      "name": "h2",
+      "role": "States that the case-defined value is positive for every $m$. Not used, and it already follows from $n \\ge 1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.prop_a0_divisible_by_31_h_main'"
+  },
+  "IMO2025.P3.round1_h2": {
+   "named": {
+    "mutants": [
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) : (2 : ℤ) ^ ((2 : ℕ) + padicValNat (2 : ℕ) n.toNat) ≠ (4 : ℤ) * (2 : ℤ) ^ padicValNat (2 : ℕ) n.toNat",
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) : (2 : ℤ) ^ ((3 : ℕ) + padicValNat (2 : ℕ) n.toNat) = (4 : ℤ) * (2 : ℤ) ^ padicValNat (2 : ℕ) n.toNat"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) : (2 : ℤ) ^ ((2 : ℕ) + padicValNat (2 : ℕ) n.toNat) ≠ (4 : ℤ) * (2 : ℤ) ^ padicValNat (2 : ℕ) n.toNat",
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) : (2 : ℤ) ^ ((3 : ℕ) + padicValNat (2 : ℕ) n.toNat) = (4 : ℤ) * (2 : ℤ) ^ padicValNat (2 : ℕ) n.toNat"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For any exponent $m$ (here $m$ is the number of times $2$ divides $n$), $2^{2+m} = 4 \\cdot 2^m$; this is plain arithmetic with powers, and the hypotheses about $n$ and $k$ play no role.",
+    "idea": "Split the power with $a^{b+c} = a^b a^c$ (`pow_add`) and write $2^2 = 2 \\cdot 2$ (`pow_two`). `simp` performs these rewrites and `ring` closes whatever remains by normalising both sides as integer polynomials. Nothing about $2$-adic valuations is used: the exponent is treated as an arbitrary natural number.",
+    "statement_latex": "For $n \\in \\mathbb{Z}$ and $k \\in \\mathbb{N}$ with $n > 0$: $\\;2^{\\,2 + v_2(\\mathrm{toNat}(n))} = 4 \\cdot 2^{\\,v_2(\\mathrm{toNat}(n))}$ in $\\mathbb{Z}$, where $v_2$ is `padicValNat 2` (the exponent of $2$ in a natural number, with $v_2(0) = 0$) and $\\mathrm{toNat}(n) = \\max(n, 0)$.",
+    "ingredients": [
+     {
+      "name": "pow_add",
+      "role": "Rewrites $2^{2+m}$ as $2^2 \\cdot 2^m$."
+     },
+     {
+      "name": "pow_two",
+      "role": "Rewrites $2^2$ as $2 \\cdot 2$, so the constant $4$ can be matched."
+     },
+     {
+      "name": "ring",
+      "role": "Tactic that closes the remaining commutative-ring identity, e.g. $2 \\cdot 2 \\cdot 2^m = 4 \\cdot 2^m$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $n > 0$. The proof never uses it; the identity holds for every integer $n$, and for every exponent in place of $v_2(\\mathrm{toNat}(n))$."
+     },
+     {
+      "name": "k",
+      "role": "A natural number that appears nowhere in the conclusion and is unused. It is a leftover parameter, likely from the surrounding proof this lemma was extracted from."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.translation_equivalence_x_axis_main_proof"
+  },
+  "IMO2025.P4.round1_h_bcd_form": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h12 : (12 : ℕ) ∣ a k) : ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n  b < c ∧\n    c < d ∧\n      d < a k ∧\n        b ∣ a k ∧\n          c ∣ a k ∧\n            d ∣ a k ∧\n              (∀ e < a k, e ∣ a k → e < b ∨ e = c ∨ e = d) ∧\n                a (k + (1 : ℕ)) = b + c + d ∧ b = a k / (4 : ℕ) ∧ c = a k / (3 : ℕ) ∧ d = a k / (2 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h12 : (12 : ℕ) ∣ a k) : ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n  b < c ∧\n    c < d ∧\n      d < a k ∧\n        b ∣ a k ∧\n          c ∣ a k ∧\n            d ∣ a k ∧\n              (∀ e < a k, e ∣ a k → e ≤ b ∨ e = c ∨ e = d) ∧\n                a (k + (1 : ℕ)) = b + c + d ∧ b = a k / (4 : ℕ) ∧ c = a k / (3 : ℕ) ∧ d ≠ a k / (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h12 : (12 : ℕ) ∣ a k) : ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n  b < c ∧\n    c < d ∧\n      d < a k ∧\n        b ∣ a k ∧\n          c ∣ a k ∧\n            d ∣ a k ∧\n              (∀ e < a k, e ∣ a k → e < b ∨ e = c ∨ e = d) ∧\n                a (k + (1 : ℕ)) = b + c + d ∧ b = a k / (4 : ℕ) ∧ c = a k / (3 : ℕ) ∧ d = a k / (2 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h12 : (12 : ℕ) ∣ a k) : ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n  b < c ∧\n    c < d ∧\n      d < a k ∧\n        b ∣ a k ∧\n          c ∣ a k ∧\n            d ∣ a k ∧\n              (∀ e < a k, e ∣ a k → e ≤ b ∨ e = c ∨ e = d) ∧\n                a (k + (1 : ℕ)) = b + c + d ∧ b = a k / (4 : ℕ) ∧ c = a k / (3 : ℕ) ∧ d ≠ a k / (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If every term of a sequence of positive integers is followed by the sum of its three largest proper divisors, and some term $a_k$ is divisible by $12$, then those three largest proper divisors of $a_k$ are exactly $a_k/4$, $a_k/3$ and $a_k/2$.",
+    "idea": "Take the triple $b<c<d$ supplied by $h1$ at index $k$. Since $d$ is a proper divisor, $d \\le a_k/2$. Because $a_k/2$ is itself a proper divisor, the maximality clause forces $d = a_k/2$. The same argument, with a cofactor comparison to rule out the case $a_k/3 \\le b$, gives $c = a_k/3$ and then $b = a_k/4$. Caveat: the proof contains several `exact?` calls, so the existence of cofactors ($a_k = d\\,m$ and similar) is left to a library search that is not written out in the code.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ with $a_n>0$ for all $n$. Suppose that for every $n$ there are $b,c,d\\in\\mathbb{N}$ with $b<c<d<a_n$, $b\\mid a_n$, $c\\mid a_n$, $d\\mid a_n$, such that every $e<a_n$ with $e\\mid a_n$ satisfies $e\\le b \\lor e=c \\lor e=d$, and such that $a_{n+1}=b+c+d$. Let $k\\in\\mathbb{N}$ with $12\\mid a_k$. Then there exist $b,c,d$ satisfying all of these conditions for $n=k$ and in addition $b=\\lfloor a_k/4\\rfloor$, $c=\\lfloor a_k/3\\rfloor$, $d=\\lfloor a_k/2\\rfloor$. Since $12 \\mid a_k$, these divisions are exact, so $a_{k+1}=\\tfrac{13}{12}a_k$.",
+    "ingredients": [
+     {
+      "name": "Nat.div_dvd_of_dvd",
+      "role": "If $m\\mid a_k$ then $a_k/m \\mid a_k$. This shows $a_k/2$, $a_k/3$ and $a_k/4$ are divisors of $a_k$."
+     },
+     {
+      "name": "Nat.div_lt_self",
+      "role": "Gives $a_k/m < a_k$ for $m>1$ and $a_k>0$, so these divisors are proper."
+     },
+     {
+      "name": "Nat.pos_of_dvd_of_pos",
+      "role": "A divisor of a positive number is positive. Used to get $b,c,d>0$."
+     },
+     {
+      "name": "omega / nlinarith / linarith",
+      "role": "Arithmetic automation. Derives $2,3,4\\mid a_k$ from $12\\mid a_k$, and runs the cofactor comparisons, e.g. $a_k = b\\,m = c\\,n$ with $m\\le 3\\le n$ contradicting $b<c$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "Positivity $a_k>0$. Needed for $a_k/m<a_k$ and for positivity of the divisors."
+     },
+     {
+      "name": "h1",
+      "role": "The recurrence. Instantiated at $k$, it supplies $b<c<d$ as the three largest proper divisors together with $a_{k+1}=b+c+d$. Its maximality clause is used to pin down $d$, $c$ and $b$."
+     },
+     {
+      "name": "h12",
+      "role": "$12\\mid a_k$. Gives $2,3,4\\mid a_k$, so $a_k/2$, $a_k/3$ and $a_k/4$ are genuine proper divisors."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.inductive_step_if_contains_horizontal_line_h_filter_eq_h_final"
+  },
+  "IMO2025.P1.round1_h_main_card": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (h1_in_verts : (1 : ℝ) ∈ verts) (h_verts_card_ge_one : verts.card ≥ (1 : ℕ)) (h_erase_card : (verts.erase (1 : ℝ)).card = verts.card - (1 : ℕ)) : (verts.erase (1 : ℝ)).card + lines.card + (1 : ℕ) = n",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (h1_in_verts : (1 : ℝ) ∈ verts) (h_verts_card_ge_one : verts.card ≥ (1 : ℕ)) (h_erase_card : (verts.erase (1 : ℝ)).card = verts.card - (1 : ℕ)) : (verts.erase (1 : ℝ)).card + lines.card + (1 : ℕ) ≠ n"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (h1_in_verts : (1 : ℝ) ∈ verts) (h_verts_card_ge_one : verts.card ≥ (1 : ℕ)) (h_erase_card : (verts.erase (1 : ℝ)).card = verts.card - (1 : ℕ)) : (verts.erase (1 : ℝ)).card + lines.card + (1 : ℕ) = n",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (h1_in_verts : (1 : ℝ) ∈ verts) (h_verts_card_ge_one : verts.card ≥ (1 : ℕ)) (h_erase_card : (verts.erase (1 : ℝ)).card = verts.card - (1 : ℕ)) : (verts.erase (1 : ℝ)).card + lines.card + (1 : ℕ) ≠ n"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a finite set of reals has at least one element, and removing $1$ from it lowers its size by exactly one, then the size after removal, plus the number of lines, plus $1$, still equals $n$ whenever the original sizes added up to $n$.",
+    "idea": "This is pure natural-number arithmetic. Since $|V| \\ge 1$, the truncated subtraction satisfies $(|V| - 1) + 1 = |V|$. Substituting the given value of $|V \\setminus \\{1\\}|$ and rearranging with `omega` and `linarith` reduces the goal to the hypothesis $|L| + |V| = n$. The statement is a bookkeeping step and contains no geometry; the hypothesis $1 \\in V$ is not used, and neither are the variables $k$ and `points`.",
+    "statement_latex": "Let $n, k \\in \\mathbb{N}$, let $V \\subseteq \\mathbb{R}$ be a finite set, let $L \\subseteq \\mathbb{R}\\times\\mathbb{R}$ be a finite set, and let $P \\subseteq \\mathbb{N}\\times\\mathbb{N}$ be a finite set. Suppose $|L| + |V| = n$, $1 \\in V$, $|V| \\ge 1$, and $|V \\setminus \\{1\\}| = |V| - 1$ (subtraction in $\\mathbb{N}$, truncated at $0$). Then $|V \\setminus \\{1\\}| + |L| + 1 = n$.",
+    "ingredients": [
+     {
+      "name": "omega",
+      "role": "Decision procedure for linear arithmetic over $\\mathbb{N}$. It proves $(|V|-1)+1 = |V|$ from $|V| \\ge 1$ and handles the reassociation steps."
+     },
+     {
+      "name": "linarith",
+      "role": "Combines the rewritten equalities with $|L| + |V| = n$ to close the goal."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hcard",
+      "role": "States $|L| + |V| = n$. The final equation reduces to this."
+     },
+     {
+      "name": "h1_in_verts",
+      "role": "States $1 \\in V$. It is not used in the proof; `h_erase_card` already supplies what is needed."
+     },
+     {
+      "name": "h_verts_card_ge_one",
+      "role": "States $|V| \\ge 1$. This makes the truncated subtraction satisfy $(|V|-1)+1 = |V|$."
+     },
+     {
+      "name": "h_erase_card",
+      "role": "States $|V \\setminus \\{1\\}| = |V| - 1$. It is used to rewrite the size after removing $1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.round1_h_2_divides_a_n"
+  },
+  "IMO2025.P4.prop_a0_divisible_by_31_d_eq_2m": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (d : ℕ) (hm_pos : m > (0 : ℕ)) (h1 : m * (2 : ℕ) < d) (h2 : d < (4 : ℕ) * m) : d = (2 : ℕ) * m",
+     "(m : ℕ) (d : ℕ) (hm_pos : m > (0 : ℕ)) (h_dvd : d ∣ (4 : ℕ) * m) (h2 : d < (4 : ℕ) * m) : d = (2 : ℕ) * m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (d : ℕ) (hm_pos : m > (0 : ℕ)) (h1 : m * (2 : ℕ) < d) (h2 : d < (4 : ℕ) * m) : d = (2 : ℕ) * m",
+     "(m : ℕ) (d : ℕ) (hm_pos : m > (0 : ℕ)) (h_dvd : d ∣ (4 : ℕ) * m) (h2 : d < (4 : ℕ) * m) : d = (2 : ℕ) * m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $d$ divides $4m$ and lies strictly between $2m$ and $4m$, then $d = 2m$. No such $d$ exists, so the statement is vacuously true, and its conclusion actually contradicts the hypothesis $2m < d$.",
+    "idea": "Write $4m = d\\,t$. Then $t \\neq 0$ because $m > 0$. Also $t < 3$, since $t \\ge 3$ would give $3d \\le 4m$, which is incompatible with $d > 2m$. If $t = 1$, then $d = 4m$, contradicting $d < 4m$. If $t = 2$, then $4m = 2d$ and `omega` gives $d = 2m$; this case is also inconsistent with $2m < d$. The hypotheses can never all hold, so the lemma carries no mathematical content, and the name's reference to divisibility by $31$ has nothing to do with the statement.",
+    "statement_latex": "For all $m, d \\in \\mathbb{N}$ with $m > 0$, $d \\mid 4m$, $2m < d$ and $d < 4m$, we have $d = 2m$. (The hypotheses are jointly unsatisfiable.)",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Tactic for linear arithmetic. It rewrites the divisibility witness as $4m = d\\,t$, shows $t > 0$, and closes the case $t = 1$ against $d < 4m$."
+     },
+     {
+      "name": "nlinarith",
+      "role": "Tactic for nonlinear arithmetic. It handles the products $d\\,t \\ge 3d$ and derives the contradiction when $t \\ge 3$."
+     },
+     {
+      "name": "omega",
+      "role": "Decision procedure for natural-number arithmetic. It reduces $0 < t < 3$ to $t = 1 \\lor t = 2$ and solves $4m = 2d$ for $d = 2m$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hm_pos",
+      "role": "$m > 0$. Rules out $t = 0$, which would force $4m = 0$."
+     },
+     {
+      "name": "h_dvd",
+      "role": "$d \\mid 4m$. Supplies the cofactor $t$ with $4m = d\\,t$."
+     },
+     {
+      "name": "h1",
+      "role": "$2m < d$. Excludes $t \\ge 3$. It also contradicts the conclusion, which makes the whole statement vacuous."
+     },
+     {
+      "name": "h2",
+      "role": "$d < 4m$. Excludes $t = 1$, i.e. $d = 4m$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.imo2025_p1_prop_n_eq_3_k_eq_0_1_3"
+  },
+  "IMO2025.P1.k_le_3_for_n_le_4": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (hn : n = (3 : ℕ) ∨ n = (4 : ℕ)) : k ≤ (3 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hmain : ∀ p ∈ points, (∃ l ∈ lines, l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts, ↑p.1 = x) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (hn : n = (3 : ℕ) ∨ n = (5 : ℕ)) : k ≤ (3 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (hn : n = (3 : ℕ) ∨ n = (4 : ℕ)) : k ≤ (3 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hmain : ∀ p ∈ points, (∃ l ∈ lines, l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts, ↑p.1 = x) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (hn : n = (3 : ℕ) ∨ n = (5 : ℕ)) : k ≤ (3 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the lattice points $(a,b)$ with $a,b\\ge 1$ and $a+b\\le n+1$ are covered by $n$ distinct lines (some non-vertical lines $y=mx+c$, some vertical lines $x=c$), and $n$ is $3$ or $4$, then at most $3$ of the lines have slope other than $0$ and $-1$.",
+    "idea": "The proof splits on $n=3$ or $n=4$ and hands each case to an earlier project lemma: `round1_case_n_eq_3` for $n=3$ and `k_le_3_for_n_le_4_round1_main` for $n=4$. The hypothesis $3\\le n$ those lemmas need is recovered by `linarith` from the case equation. The result is weak. A line counted in $k$ is a member of `lines`, so $k \\le |\\text{lines}| \\le n$. That makes the case $n=3$ trivial. The only real content is the case $n=4$: the triangle cannot be covered by $4$ lines that are all non-horizontal, non-vertical and of slope $\\ne -1$.",
+    "statement_latex": "Let $n,k\\in\\mathbb{N}$, let $V\\subset\\mathbb{R}$ and $L\\subset\\mathbb{R}^2$ be finite sets, and let $P\\subset\\mathbb{N}^2$ be finite. Assume: $3\\le n$; $|L|+|V|=n$; $(p_1,p_2)\\in P \\iff p_1\\ge 1,\\ p_2\\ge 1,\\ p_1+p_2\\le n+1$; for every $p\\in P$ either there is $(m,c)\\in L$ with $m p_1 + c = p_2$, or there is $x\\in V$ with $p_1 = x$; $|\\{(m,c)\\in L : m\\ne 0,\\ m\\ne -1\\}| = k$; and $n=3$ or $n=4$. Then $k\\le 3$.",
+    "ingredients": [
+     {
+      "name": "round1_case_n_eq_3",
+      "role": "Handles the case $n=3$ and gives $k\\le 3$. Its statement matches the given L0054."
+     },
+     {
+      "name": "k_le_3_for_n_le_4_round1_main",
+      "role": "Handles the case $n=4$ and gives $k\\le 3$. Its statement matches the given L0039."
+     },
+     {
+      "name": "linarith",
+      "role": "Derives $3\\le n$ from $n=3$ or $n=4$, which the two case lemmas require."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn (first, 3 ≤ n)",
+      "role": "Requires $n\\ge 3$. It is shadowed by the second `hn` and never used in the proof; $3\\le n$ is rederived from the case split."
+     },
+     {
+      "name": "hcard",
+      "role": "The total number of lines is $n$: $|L|+|V|=n$. Passed to the case lemmas."
+     },
+     {
+      "name": "hallpoints",
+      "role": "Defines $P$ as the triangular set of lattice points $p_1,p_2\\ge 1$, $p_1+p_2\\le n+1$. Passed to the case lemmas."
+     },
+     {
+      "name": "hmain",
+      "role": "Covering condition: each point of $P$ lies on a non-vertical line $y=mx+c$ from $L$ or on a vertical line $x=c$ from $V$. Passed to the case lemmas."
+     },
+     {
+      "name": "hk",
+      "role": "Defines $k$ as the number of lines in $L$ with slope $m\\ne 0$ and $m\\ne -1$. Passed to the case lemmas."
+     },
+     {
+      "name": "hn (second, n = 3 ∨ n = 4)",
+      "role": "Restricts $n$ to $3$ or $4$. The proof splits on this disjunction to choose which lemma to apply."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.inductive_step_if_contains_horizontal_line_h_sum_card"
+  },
+  "IMO2025.P3.f_is_not_identity_implies_f_p_eq_1_for_p_gt_2_int_toNat_mul": {
+   "named": {
+    "mutants": [
+     "(a : ℤ) (b : ℤ) (ha : (0 : ℤ) < a) (hb : (0 : ℤ) ≤ b) : (a * b).toNat = a.toNat * b.toNat",
+     "(a : ℤ) (b : ℤ) (ha : (0 : ℤ) ≤ a) (hb : (0 : ℤ) ≤ b) : (a * b).toNat ≠ a.toNat * b.toNat"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℤ) (b : ℤ) (ha : (0 : ℤ) < a) (hb : (0 : ℤ) ≤ b) : (a * b).toNat = a.toNat * b.toNat",
+     "(a : ℤ) (b : ℤ) (ha : (0 : ℤ) ≤ a) (hb : (0 : ℤ) ≤ b) : (a * b).toNat ≠ a.toNat * b.toNat"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For two non-negative integers, converting their product to a natural number gives the same result as converting each one to a natural number and then multiplying; the long name about $f$ and primes has nothing to do with this statement, which is a small helper fact.",
+    "idea": "Each of $a$ and $b$ is written as the cast of its own natural-number conversion, so $a b$ equals the cast of $a.\\mathrm{toNat} \\cdot b.\\mathrm{toNat}$. Since $a b \\ge 0$, casting $(a b).\\mathrm{toNat}$ back to $\\mathbb{Z}$ gives $a b$. The two casts are therefore equal in $\\mathbb{Z}$, and because the cast $\\mathbb{N} \\to \\mathbb{Z}$ is injective (handled by `norm_cast` and `omega`), the natural numbers are equal.",
+    "statement_latex": "For all $a, b \\in \\mathbb{Z}$ with $0 \\le a$ and $0 \\le b$: $\\operatorname{toNat}(a \\cdot b) = \\operatorname{toNat}(a) \\cdot \\operatorname{toNat}(b)$, where $\\operatorname{toNat}(x) = \\max(x, 0)$ viewed as a natural number.",
+    "ingredients": [
+     {
+      "name": "mul_nonneg",
+      "role": "Gives $0 \\le a b$ from $0 \\le a$ and $0 \\le b$."
+     },
+     {
+      "name": "Int.toNat_of_nonneg",
+      "role": "For $x \\ge 0$, casting $\\operatorname{toNat}(x)$ back to $\\mathbb{Z}$ returns $x$. It is applied to $x = a b$."
+     },
+     {
+      "name": "mul_comm",
+      "role": "Used by `simp` to rearrange the product while showing that $a b$ equals the cast of $\\operatorname{toNat}(a)\\operatorname{toNat}(b)$."
+     },
+     {
+      "name": "linarith",
+      "role": "Combines the two equalities in $\\mathbb{Z}$ into one equality between casts."
+     },
+     {
+      "name": "norm_cast",
+      "role": "Removes the $\\mathbb{N} \\to \\mathbb{Z}$ casts, which turns the equality in $\\mathbb{Z}$ into the target equality in $\\mathbb{N}$; `omega` closes any arithmetic that remains."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ha",
+      "role": "$0 \\le a$. It lets $a$ be identified with the cast of $\\operatorname{toNat}(a)$, and it is one input to $0 \\le a b$."
+     },
+     {
+      "name": "hb",
+      "role": "$0 \\le b$. It lets $b$ be identified with the cast of $\\operatorname{toNat}(b)$, and it is the other input to $0 \\le a b$. Without these hypotheses the statement fails: for $a = b = -1$ the left side is $1$ and the right side is $0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P5.imo2025_p5_draw_a"
+  },
+  "IMO2025.P4.val_5_of_a_succ_if_div_12_h_d_le_an_div_2": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (n : ℕ) (d : ℕ) (h1_d_dvd_an : d ∣ a n) : d ≤ a n / (2 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (n : ℕ) (d : ℕ) (h1_d_lt_an : d < a n) : d ≤ a n / (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (n : ℕ) (d : ℕ) (h1_d_dvd_an : d ∣ a n) : d ≤ a n / (2 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (n : ℕ) (d : ℕ) (h1_d_lt_an : d < a n) : d ≤ a n / (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $d$ divides a positive number $a_n$ and is strictly smaller than it, then $d$ is at most half of $a_n$ (half rounded down).",
+    "idea": "Assume for contradiction that $d > \\lfloor a_n/2 \\rfloor$. Write $a_n = d k$. Since $a_n > 0$, both $d$ and $k$ are positive. If $k \\ge 2$ then $a_n \\ge 2d$, which contradicts $d > \\lfloor a_n/2 \\rfloor$. So $k = 1$, giving $a_n = d$, which contradicts $d < a_n$. Caveat: the step producing $k$ is written as `exact?`, a search command rather than a finished proof term; it would be closed by `exact h1_d_dvd_an`, since $d \\mid a_n$ unfolds by definition to $\\exists k,\\ a_n = d k$.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ with $a_m > 0$ for all $m$. For all $n, d \\in \\mathbb{N}$, if $d \\mid a_n$ and $d < a_n$, then $d \\le \\lfloor a_n / 2 \\rfloor$.",
+    "ingredients": [
+     {
+      "name": "Nat.pos_of_dvd_of_pos",
+      "role": "Shows $d > 0$: a divisor of a positive natural number is positive."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "Positivity of the sequence. Only $a_n > 0$ is used, to get $d > 0$ and $k > 0$. The rest of the sequence plays no role, so this is a fact about one positive natural number."
+     },
+     {
+      "name": "h1_d_dvd_an",
+      "role": "$d \\mid a_n$. Provides $k$ with $a_n = d k$ and is used to show $d > 0$."
+     },
+     {
+      "name": "h1_d_lt_an",
+      "role": "$d < a_n$. Rules out the case $k = 1$, i.e. $d = a_n$, in the final contradiction."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P3.round1_h_n_toNat_ge_one"
+  },
+  "IMO2025.P1.inductive_step_if_contains_horizontal_line_h_sum_card'": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hl_in_lines : l ∈ lines) (hn : n ≥ (4 : ℕ)) : verts.card + (lines.erase l).card ≠ n - (1 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hl_in_lines : l ∈ lines) (hn : n ≥ (5 : ℕ)) : verts.card + (lines.erase l).card = n - (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hl_in_lines : l ∈ lines) (hn : n ≥ (4 : ℕ)) : verts.card + (lines.erase l).card ≠ n - (1 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hl_in_lines : l ∈ lines) (hn : n ≥ (5 : ℕ)) : verts.card + (lines.erase l).card = n - (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a finite set of lines and a finite set of real numbers together have $n$ elements, then removing one of the lines leaves $n-1$ elements in total.",
+    "idea": "The proof applies the project lemma `inductive_step_if_contains_horizontal_line_h_sum_card` (shown as L0023), which has exactly this statement, passing all arguments through. The mathematics is bookkeeping: removing a member $l$ of a finite set lowers its size by $1$ (`Finset.card_erase_of_mem`), and the sum then drops from $n$ to $n-1$. The statement is a counting fact. The name suggests horizontal lines and an inductive step, but nothing about horizontality appears. The arguments $k$ and points are unused, and the hypothesis $n \\ge 4$ is not needed: $l \\in \\text{lines}$ already forces $n \\ge 1$, so truncated subtraction causes no problem.",
+    "statement_latex": "Let $n, k \\in \\mathbb{N}$, let $V \\subseteq \\mathbb{R}$ be finite, $L \\subseteq \\mathbb{R} \\times \\mathbb{R}$ finite, $P \\subseteq \\mathbb{N} \\times \\mathbb{N}$ finite. If $|L| + |V| = n$, $l \\in L$, and $n \\ge 4$, then $|V| + |L \\setminus \\{l\\}| = n - 1$.",
+    "ingredients": [
+     {
+      "name": "inductive_step_if_contains_horizontal_line_h_sum_card",
+      "role": "Project lemma with the identical statement; the proof applies it directly to all the arguments."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hcard",
+      "role": "Fixes the total count $|L| + |V| = n$, which is the quantity being decreased by one."
+     },
+     {
+      "name": "hl_in_lines",
+      "role": "Ensures $l \\in L$, so removing $l$ lowers $|L|$ by exactly $1$."
+     },
+     {
+      "name": "hn",
+      "role": "Assumes $n \\ge 4$. It is passed to the cited lemma but is not mathematically needed, since $l \\in L$ already gives $n \\ge 1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P5.imo2025_p5_algebra_A"
+  },
+  "IMO2025.P4.round1_h_main_5": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : ¬(5 : ℕ) ∣ a n",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : ¬(6 : ℕ) ∣ a n"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : ¬(5 : ℕ) ∣ a n",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : ¬(6 : ℕ) ∣ a n"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If every term of a sequence of positive whole numbers has at least three proper divisors, and each next term is the sum of the three largest proper divisors of the current one, then no term of the sequence is divisible by $5$.",
+    "idea": "Suppose $5 \\mid a_n$. Apply an earlier lemma to the shifted sequence $i \\mapsto a_{n+i}$ to get an index $m = n+k$ with $5 \\mid a_m$ and $12 \\nmid a_m$. Since every term is divisible by $2$ and by $3$, $30 \\mid a_m$, so $a_m = 30t$ with $t > 0$. If $t$ is even then $12 \\mid a_m$, a contradiction. If $t$ is odd then $t$ is coprime to $2$, so another lemma makes $a_{m+1}$ odd, which contradicts $2 \\mid a_{m+1}$. One step (showing $\\gcd(t,2)=1$ gives `Nat.Coprime t 2`) is closed by `exact?`, a search tactic left in the code rather than an explicit lemma name.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ with $a_n > 0$ for all $n$. Suppose that for every $n$ there exist $b, c, d \\in \\mathbb{N}$ with $b < c < d < a_n$, $b \\mid a_n$, $c \\mid a_n$, $d \\mid a_n$, such that every $e < a_n$ with $e \\mid a_n$ satisfies $e \\le b$ or $e = c$ or $e = d$, and $a_{n+1} = b + c + d$. Then for all $n \\in \\mathbb{N}$, $5 \\nmid a_n$.",
+    "ingredients": [
+     {
+      "name": "exists_first_k_not_divisible_by_12_and_divisible_by_5",
+      "role": "Applied to the shifted sequence $a_{n+i}$ (statement as in L0138). From $5 \\mid a_n$ it gives $k$ with $5 \\mid a_{n+k}$ and $12 \\nmid a_{n+k}$."
+     },
+     {
+      "name": "round1_h_2_divides_a_n",
+      "role": "Every term is even (L0176). Used for $2 \\mid a_m$ and later for $2 \\mid a_{m+1}$."
+     },
+     {
+      "name": "round1_h_3_divides_a_n",
+      "role": "Every term is divisible by $3$ (L0180). Combined with divisibility by $2$ and $5$ it gives $30 \\mid a_m$."
+     },
+     {
+      "name": "if_a_n_is_30k_then_a_n_plus_1_is_odd",
+      "role": "If $a_m = 30t$ with $t$ coprime to $2$, then $a_{m+1}$ is odd (L0145). This yields the final contradiction."
+     },
+     {
+      "name": "Nat.gcd_dvd_right",
+      "role": "Gives $\\gcd(t,2) \\mid 2$, which bounds the gcd when showing $t$ is coprime to $2$."
+     },
+     {
+      "name": "Nat.gcd_pos_of_pos_right",
+      "role": "Gives $\\gcd(t,2) > 0$."
+     },
+     {
+      "name": "Nat.le_of_dvd",
+      "role": "Gives $\\gcd(t,2) \\le 2$, so the gcd can be checked case by case."
+     },
+     {
+      "name": "Nat.gcd_dvd_left",
+      "role": "If $\\gcd(t,2) = 2$ then $2 \\mid t$, contradicting that $t$ is odd."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "All terms are positive. It is needed by the cited lemmas and is used to show $t > 0$ from $a_m = 30t$."
+     },
+     {
+      "name": "h1",
+      "role": "The recurrence: $b < c < d$ are the three largest proper divisors of $a_n$ and $a_{n+1} = b + c + d$. It is passed, shifted to start at index $n$, to every cited lemma."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.v2_of_6_not_4_not_5"
+  },
+  "IMO2025.P1.translation_equivalence_x_axis_h7": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (hn : n > (3 : ℕ)) (h₁ : verts.card + lines.card = n - (1 : ℕ)) (h₄ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 = (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ))\n      (Finset.image (fun (l : ℝ × ℝ) => (l.1, l.1 + l.2)) lines)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (hn : n > (3 : ℕ)) (h₁ : verts.card + lines.card = n - (1 : ℕ)) (h₄ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ))\n      (Finset.image (fun (l : ℝ × ℝ) =≥ (l.1, l.1 + l.2)) lines)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (hn : n > (3 : ℕ)) (h₁ : verts.card + lines.card = n - (1 : ℕ)) (h₄ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 = (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ))\n      (Finset.image (fun (l : ℝ × ℝ) => (l.1, l.1 + l.2)) lines)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (hn : n > (3 : ℕ)) (h₁ : verts.card + lines.card = n - (1 : ℕ)) (h₄ : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ))\n      (Finset.image (fun (l : ℝ × ℝ) =≥ (l.1, l.1 + l.2)) lines)).card =\n  (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a finite set of pairs of real numbers, applying the map $(a,b) \\mapsto (a, a+b)$ and then keeping only the pairs whose first entry is neither $0$ nor $-1$ gives the same number of pairs as keeping those pairs first, without applying the map.",
+    "idea": "The map $(a,b) \\mapsto (a,a+b)$ is injective: the first coordinates agree directly, and subtracting $a$ recovers $b$. It also leaves the first coordinate unchanged, so filtering on the first coordinate commutes with the map, i.e. filter-of-image equals image-of-filter. An injective map preserves the size of a finite set, which gives the equality. The hypotheses $hn$, $h_1$, $h_4$ play no role, and the name's mention of an 'x axis' translation is not reflected in the statement, which is a fact about a shear map.",
+    "statement_latex": "Let $n,k \\in \\mathbb{N}$, let $V \\subseteq \\mathbb{R}$ and $L \\subseteq \\mathbb{R}\\times\\mathbb{R}$ be finite sets, and assume $n > 3$, $|V| + |L| = n - 1$ (truncated subtraction in $\\mathbb{N}$), and $|\\{(a,b)\\in L : a \\neq 0 \\wedge a \\neq -1\\}| = k$. Let $\\varphi(a,b) = (a, a+b)$. Then $|\\{(a,c) \\in \\varphi(L) : a \\neq 0 \\wedge a \\neq -1\\}| = |\\{(a,b)\\in L : a \\neq 0 \\wedge a \\neq -1\\}|$.",
+    "ingredients": [
+     {
+      "name": "Prod.ext_iff",
+      "role": "Splits equality of pairs into equality of coordinates, used to prove that $(a,b)\\mapsto(a,a+b)$ is injective."
+     },
+     {
+      "name": "Finset.mem_filter",
+      "role": "Unfolds membership in a filtered set, used to show that filtering commutes with the map."
+     },
+     {
+      "name": "Finset.mem_image",
+      "role": "Unfolds membership in an image, used to show that filtering commutes with the map."
+     },
+     {
+      "name": "Finset.card_image_of_injective",
+      "role": "The image of a finite set under an injective map has the same cardinality as the set."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "Assumes $n > 3$. Not used in the proof."
+     },
+     {
+      "name": "h₁",
+      "role": "Assumes $|V| + |L| = n - 1$. Not used in the proof."
+     },
+     {
+      "name": "h₄",
+      "role": "Names the filtered cardinality $k$. Not used: the conclusion does not mention $k$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.round1_h_padicValNat_3_a0_ge_1"
+  },
+  "IMO2025.P4.prop_a0_divisible_by_31_main_contradiction": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (b : ℕ) (c : ℕ) (d : ℕ) (h9 : b < c) (h10 : c < d) (h11 : d < a k) (h12 : b ∣ a k) (h13 : c ∣ a k) (h14 : d ∣ a k) (h15 : ∀ e < a k, e ∣ a k → e ≤ b ∨ e = c ∨ e = d) (h16 : a (k + (1 : ℕ)) = b + c + d) (h_3_div_bcd : (3 : ℕ) ∣ b + c + d) (h_not_div_3_b : ¬(3 : ℕ) ∣ b) (h_not_div_3_c : ¬(3 : ℕ) ∣ c) (h_not_div_3_d : ¬(3 : ℕ) ∣ d) (h_4_div_ak : ¬(4 : ℕ) ∣ a k) (h_not_div_3_ak : ¬(3 : ℕ) ∣ a k) : False",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (b : ℕ) (c : ℕ) (d : ℕ) (h9 : b < c) (h10 : c < d) (h11 : d < a k) (h12 : b ∣ a k) (h13 : c ∣ a k) (h14 : d ∣ a k) (h15 : ∀ e < a k, e ∣ a k → e ≤ b ∨ e = c ∨ e = d) (h16 : a (k + (1 : ℕ)) = b + c + d) (h_not_div_3_b : ¬(3 : ℕ) ∣ b) (h_not_div_3_c : ¬(3 : ℕ) ∣ c) (h_not_div_3_d : ¬(3 : ℕ) ∣ d) (h_4_div_ak : ¬(4 : ℕ) ∣ a k) (h_not_div_3_ak : ¬(3 : ℕ) ∣ a k) : False"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (b : ℕ) (c : ℕ) (d : ℕ) (h9 : b < c) (h10 : c < d) (h11 : d < a k) (h12 : b ∣ a k) (h13 : c ∣ a k) (h14 : d ∣ a k) (h15 : ∀ e < a k, e ∣ a k → e ≤ b ∨ e = c ∨ e = d) (h16 : a (k + (1 : ℕ)) = b + c + d) (h_3_div_bcd : (3 : ℕ) ∣ b + c + d) (h_not_div_3_b : ¬(3 : ℕ) ∣ b) (h_not_div_3_c : ¬(3 : ℕ) ∣ c) (h_not_div_3_d : ¬(3 : ℕ) ∣ d) (h_4_div_ak : ¬(4 : ℕ) ∣ a k) (h_not_div_3_ak : ¬(3 : ℕ) ∣ a k) : False",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (b : ℕ) (c : ℕ) (d : ℕ) (h9 : b < c) (h10 : c < d) (h11 : d < a k) (h12 : b ∣ a k) (h13 : c ∣ a k) (h14 : d ∣ a k) (h15 : ∀ e < a k, e ∣ a k → e ≤ b ∨ e = c ∨ e = d) (h16 : a (k + (1 : ℕ)) = b + c + d) (h_not_div_3_b : ¬(3 : ℕ) ∣ b) (h_not_div_3_c : ¬(3 : ℕ) ∣ c) (h_not_div_3_d : ¬(3 : ℕ) ∣ d) (h_4_div_ak : ¬(4 : ℕ) ∣ a k) (h_not_div_3_ak : ¬(3 : ℕ) ∣ a k) : False"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Take a sequence of positive whole numbers in which each next term is the sum of the three largest proper divisors of the current term. At any step $k$, it cannot happen that those three divisors are all non-multiples of $3$ while their sum is a multiple of $3$, and also $4 \\nmid a_k$ and $3 \\nmid a_k$; the hypotheses are jointly contradictory.",
+    "idea": "By earlier lemmas $a_k$ is even and $a_k \\ge 6$, so $2$ and $a_k/2$ are proper divisors. The maximality condition then forces either $b=1, c=2$ (which gives $3 \\mid d$) or $a_k = 2d$. In the case $a_k = 2d$, a parity split on $b$ and $c$ finishes the argument: either $d$ is even, so $4 \\mid a_k$, or an odd divisor $x \\in \\{b,c\\}$ makes $2x$ a proper divisor, which forces $2x \\in \\{c,d\\}$ and hence $3$ divides one of $b, c, d$. Caveats: the proof still contains several `exact?` placeholders, so as written it depends on a tactic search rather than an explicit term. The hypothesis $3 \\nmid a_k$ is never used.",
+    "statement_latex": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ with $a_n>0$ for all $n$. Suppose that for every $n$ there are $b<c<d<a_n$, all dividing $a_n$, such that every $e<a_n$ with $e\\mid a_n$ satisfies $e\\le b$ or $e=c$ or $e=d$, and $a_{n+1}=b+c+d$. Fix $k$ and $b,c,d\\in\\mathbb{N}$ with $b<c<d<a_k$, $b,c,d\\mid a_k$, $\\forall e<a_k,\\ e\\mid a_k\\Rightarrow e\\le b\\lor e=c\\lor e=d$, and $a_{k+1}=b+c+d$. If moreover $3\\mid b+c+d$, $3\\nmid b$, $3\\nmid c$, $3\\nmid d$, $4\\nmid a_k$ and $3\\nmid a_k$, then $\\mathrm{False}$.",
+    "ingredients": [
+     {
+      "name": "prop_a0_divisible_by_31_two_divides_a_n",
+      "role": "Every term is even ($2 \\mid a_n$). Used for $a_k$ and for $a_{k+1}=b+c+d$."
+     },
+     {
+      "name": "prop_a0_divisible_by_31_a_n_ge_6",
+      "role": "Every term satisfies $a_n \\ge 6$, so $2$ and $a_k/2$ are proper divisors of $a_k$."
+     },
+     {
+      "name": "prop_a0_divisible_by_31_mod_3_case_analysis",
+      "role": "If $3 \\mid b+c+d$ and none of $b,c,d$ is a multiple of $3$, then all three are $\\equiv 1$ or all are $\\equiv 2 \\pmod 3$."
+     },
+     {
+      "name": "Nat.pos_of_dvd_of_pos",
+      "role": "A divisor of a positive number is positive, so $b>0$."
+     },
+     {
+      "name": "Nat.le_of_dvd",
+      "role": "A divisor of a positive number is at most that number. Rules out $d \\mid 2b$ when $d>2b$, and bounds $\\gcd(x,2)\\le 2$."
+     },
+     {
+      "name": "Nat.Coprime.dvd_of_dvd_mul_left",
+      "role": "If $x$ is odd and $x \\mid 2d$, then $x \\mid d$."
+     },
+     {
+      "name": "Nat.coprime_iff_gcd_eq_one",
+      "role": "Rewrites coprimality as $\\gcd = 1$."
+     },
+     {
+      "name": "Nat.gcd_dvd_right",
+      "role": "$\\gcd(x,2) \\mid 2$, used to show an odd $x$ is coprime to $2$."
+     },
+     {
+      "name": "Nat.gcd_dvd_left",
+      "role": "$\\gcd(x,2) \\mid x$, used to exclude $\\gcd = 2$ for odd $x$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "All terms are positive. Passed to the helper lemmas and gives $a_k>0$, $b>0$."
+     },
+     {
+      "name": "h1",
+      "role": "The defining recurrence of the sequence. Needed only to apply the helper lemmas ($a_n$ even, $a_n \\ge 6$)."
+     },
+     {
+      "name": "h9",
+      "role": "$b<c$. Used in the size comparisons that eliminate cases."
+     },
+     {
+      "name": "h10",
+      "role": "$c<d$. Used in the size comparisons, e.g. to rule out $d=2c$ when $a_k=2c$."
+     },
+     {
+      "name": "h11",
+      "role": "$d<a_k$. Gives the contradiction $2c<2c$ in the case $a_k=2c$."
+     },
+     {
+      "name": "h12",
+      "role": "$b \\mid a_k$. Gives $b>0$ and $a_k=2b$ in one case; in the odd-$b$ case gives $b \\mid d$."
+     },
+     {
+      "name": "h13",
+      "role": "$c \\mid a_k$. Used to derive $c=2b$ in one case and $c \\mid d$ when $c$ is odd."
+     },
+     {
+      "name": "h14",
+      "role": "$d \\mid a_k$. Used to show $d \\le 2b$ or $d = 2c$ in the respective cases."
+     },
+     {
+      "name": "h15",
+      "role": "$b,c,d$ are the three largest proper divisors. Applied to $2$, $a_k/2$, $2b$ and $2c$ to pin down the case structure."
+     },
+     {
+      "name": "h16",
+      "role": "$a_{k+1}=b+c+d$. Transfers the evenness of $a_{k+1}$ to $b+c+d$."
+     },
+     {
+      "name": "h_3_div_bcd",
+      "role": "$3 \\mid b+c+d$. Feeds the mod-3 case analysis and yields $3 \\mid b$, $c$ or $d$ once one of them is twice another."
+     },
+     {
+      "name": "h_not_div_3_b",
+      "role": "$3 \\nmid b$. Contradicted in the branch $d=2c$."
+     },
+     {
+      "name": "h_not_div_3_c",
+      "role": "$3 \\nmid c$. Contradicted in the branch $d=2b$."
+     },
+     {
+      "name": "h_not_div_3_d",
+      "role": "$3 \\nmid d$. Contradicted in the branches $b=1, c=2$ and $c=2b$."
+     },
+     {
+      "name": "h_4_div_ak",
+      "role": "$4 \\nmid a_k$. Contradicted when $a_k=2d$ with $d$ even."
+     },
+     {
+      "name": "h_not_div_3_ak",
+      "role": "$3 \\nmid a_k$. Never used in the proof."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.boundary_line_exists_at_any_cover_simplified"
+  },
+  "IMO2025.P4.round1_h_goal": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e < b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h_k_not_12_div : ¬(12 : ℕ) ∣ a k) (h_k_prop : ∀ i < k, (12 : ℕ) ∣ a i) : Odd (padicValNat (2 : ℕ) (a (0 : ℕ))) ∧\n  padicValNat (2 : ℕ) (a (0 : ℕ)) < (2 : ℕ) * padicValNat (3 : ℕ) (a (0 : ℕ)) ∧\n    padicValNat (5 : ℕ) (a (0 : ℕ)) = (0 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h_k_not_12_div : ¬(12 : ℕ) ∣ a k) (h_k_prop : ∀ i < k, (12 : ℕ) ∣ a i) : Odd (padicValNat (2 : ℕ) (a (0 : ℕ))) ∧\n  padicValNat (3 : ℕ) (a (0 : ℕ)) < (2 : ℕ) * padicValNat (3 : ℕ) (a (0 : ℕ)) ∧\n    padicValNat (5 : ℕ) (a (0 : ℕ)) = (0 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e < b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h_k_not_12_div : ¬(12 : ℕ) ∣ a k) (h_k_prop : ∀ i < k, (12 : ℕ) ∣ a i) : Odd (padicValNat (2 : ℕ) (a (0 : ℕ))) ∧\n  padicValNat (2 : ℕ) (a (0 : ℕ)) < (2 : ℕ) * padicValNat (3 : ℕ) (a (0 : ℕ)) ∧\n    padicValNat (5 : ℕ) (a (0 : ℕ)) = (0 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (k : ℕ) (h_k_not_12_div : ¬(12 : ℕ) ∣ a k) (h_k_prop : ∀ i < k, (12 : ℕ) ∣ a i) : Odd (padicValNat (2 : ℕ) (a (0 : ℕ))) ∧\n  padicValNat (3 : ℕ) (a (0 : ℕ)) < (2 : ℕ) * padicValNat (3 : ℕ) (a (0 : ℕ)) ∧\n    padicValNat (5 : ℕ) (a (0 : ℕ)) = (0 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Take a sequence of positive integers in which each term has at least three proper divisors and the next term is the sum of its three largest proper divisors. If $k$ is the first index where $12 \\nmid a_k$, then the power of $2$ in $a_0$ is odd and less than twice the power of $3$ in $a_0$, and $5$ does not divide $a_0$.",
+    "idea": "Split on $k$. If $k = 0$: $3 \\mid a_0$ always, so $12 \\nmid a_0$ forces $4 \\nmid a_0$; then $v_2(a_0) = 1$, and with $v_3(a_0) \\ge 1$ both inequalities follow. If $k > 0$: $a_k$ is divisible by $6$ but not by $4$ or $5$, so $v_2(a_k) = 1$. The reduction lemma gives $v_2(a_k) = v_2(a_0) - 2k$ and $v_3(a_k) = v_3(a_0) - k$ (truncated subtraction), which yields $v_2(a_0) = 2k+1$ (odd) and $v_3(a_0) \\ge k+1$, so $2k+1 < 2(k+1) \\le 2v_3(a_0)$. In both cases $v_5(a_0) = 0$ comes from a separate lemma. Caveat: one step is closed with `exact?`, a proof-search call left in the source rather than a named lemma (it only needs $3 \\mid a_k,\\ a_k > 0 \\Rightarrow v_3(a_k) \\ge 1$). The statement also assumes such a $k$ exists; it does not prove that one does.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ with $a_n > 0$ for all $n$. Suppose that for every $n$ there exist $b < c < d < a_n$ with $b, c, d \\mid a_n$, such that every $e < a_n$ with $e \\mid a_n$ satisfies $e \\le b$ or $e = c$ or $e = d$, and $a_{n+1} = b + c + d$. Let $k \\in \\mathbb{N}$ with $12 \\nmid a_k$ and $12 \\mid a_i$ for all $i < k$. Then $v_2(a_0)$ is odd, $v_2(a_0) < 2\\,v_3(a_0)$, and $v_5(a_0) = 0$.",
+    "ingredients": [
+     {
+      "name": "round1_h_3_divides_a_n",
+      "role": "Every term is divisible by $3$ (statement L0180). Used for $a_0$ when $k=0$ and for $a_k$ when $k>0$."
+     },
+     {
+      "name": "round1_h_2_divides_a_n",
+      "role": "Every term is even (L0176). Combined with divisibility by $3$, it gives $6 \\mid a_k$."
+     },
+     {
+      "name": "round1_h_padicValNat_2_a0_eq_1",
+      "role": "If $4 \\nmid a_0$ then $v_2(a_0) = 1$ (L0196). Used in the case $k=0$."
+     },
+     {
+      "name": "round1_h_padicValNat_3_a0_ge_1'",
+      "role": "$v_3(a_0) \\ge 1$ (L0198). Gives the inequality when $k=0$."
+     },
+     {
+      "name": "round1_h_padicValNat_5_a0_eq_0",
+      "role": "$v_5(a_0) = 0$ (L0199). Supplies the third conjunct in both cases."
+     },
+     {
+      "name": "an_cannot_be_divisible_by_5",
+      "role": "No term is divisible by $5$ (L0137). Used to get $5 \\nmid a_k$."
+     },
+     {
+      "name": "v2_of_6_not_4_not_5",
+      "role": "If $6 \\mid x$, $4 \\nmid x$ and $5 \\nmid x$, then $v_2(x) = 1$ (L0208). Gives $v_2(a_k) = 1$."
+     },
+     {
+      "name": "a_k_becomes_6m_form_after_k_steps_of_reduction",
+      "role": "If $12 \\mid a_i$ for all $i<k$, then $v_2(a_k) = v_2(a_0) - 2k$ and $v_3(a_k) = v_3(a_0) - k$ (L0136). This is the main input for the case $k>0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "All terms are positive. Passed to every lemma, and used to get $a_k > 0$ so that $3 \\mid a_k$ implies $v_3(a_k) \\ge 1$."
+     },
+     {
+      "name": "h1",
+      "role": "Defines the recursion: $a_{n+1}$ is the sum of the three largest proper divisors of $a_n$. Passed to all the lemmas."
+     },
+     {
+      "name": "h_k_not_12_div",
+      "role": "$12 \\nmid a_k$. Together with $3 \\mid a_k$ it forces $4 \\nmid a_k$, and hence $v_2(a_k) = 1$."
+     },
+     {
+      "name": "h_k_prop",
+      "role": "$12 \\mid a_i$ for all $i<k$, so $k$ is the first index with $12 \\nmid a_k$. Needed to apply the reduction lemma for $k>0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.round1_h_main'"
+  },
+  "IMO2025.P1.line_not_boundary_covers_at_most_2_boundary_points": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hmain : ∀ p ∈ points, (∃ l ∈ lines, l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts, ↑p.1 = x) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l : ℝ × ℝ) (h_non_boundary : ¬(l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) ∧ ¬(l.1 = (-1 : ℝ) ∧ l.2 = ↑n + (1 : ℝ))) : (Finset.filter (fun (p : ℕ × ℕ) => (p.1 = (1 : ℕ) ∨ p.2 = (1 : ℕ) ∨ p.1 + p.2 = n + (2 : ℕ)) ∧ l.1 * ↑p.1 + l.2 = ↑p.2)\n      points).card ≤\n  (2 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hmain : ∀ p ∈ points, (∃ l ∈ lines, l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts, ↑p.1 = x) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l : ℝ × ℝ) (h_non_boundary : ¬(l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) ∧ ¬(l.1 = (-1 : ℝ) ∧ l.2 = ↑n + (1 : ℝ))) : (Finset.filter (fun (p : ℕ × ℕ) => (p.1 = (2 : ℕ) ∨ p.2 = (1 : ℕ) ∨ p.1 + p.2 = n + (1 : ℕ)) ∧ l.1 * ↑p.1 + l.2 = ↑p.2)\n      points).card ≤\n  (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hmain : ∀ p ∈ points, (∃ l ∈ lines, l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts, ↑p.1 = x) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l : ℝ × ℝ) (h_non_boundary : ¬(l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) ∧ ¬(l.1 = (-1 : ℝ) ∧ l.2 = ↑n + (1 : ℝ))) : (Finset.filter (fun (p : ℕ × ℕ) => (p.1 = (1 : ℕ) ∨ p.2 = (1 : ℕ) ∨ p.1 + p.2 = n + (2 : ℕ)) ∧ l.1 * ↑p.1 + l.2 = ↑p.2)\n      points).card ≤\n  (2 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hn : (3 : ℕ) ≤ n) (hcard : lines.card + verts.card = n) (hallpoints : ∀ (p : ℕ × ℕ), p ∈ points ↔ p.1 ≥ (1 : ℕ) ∧ p.2 ≥ (1 : ℕ) ∧ p.1 + p.2 ≤ n + (1 : ℕ)) (hmain : ∀ p ∈ points, (∃ l ∈ lines, l.1 * ↑p.1 + l.2 = ↑p.2) ∨ ∃ x ∈ verts, ↑p.1 = x) (hk : (Finset.filter (fun (l : ℝ × ℝ) => l.1 ≠ (0 : ℝ) ∧ l.1 ≠ (-1 : ℝ)) lines).card = k) (l : ℝ × ℝ) (h_non_boundary : ¬(l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) ∧ ¬(l.1 = (-1 : ℝ) ∧ l.2 = ↑n + (1 : ℝ))) : (Finset.filter (fun (p : ℕ × ℕ) => (p.1 = (2 : ℕ) ∨ p.2 = (1 : ℕ) ∨ p.1 + p.2 = n + (1 : ℕ)) ∧ l.1 * ↑p.1 + l.2 = ↑p.2)\n      points).card ≤\n  (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "A non-vertical line $y = a x + b$ that is not one of the two non-vertical sides of the lattice triangle $\\{x \\ge 1,\\ y \\ge 1,\\ x + y \\le n+1\\}$ passes through at most two lattice points on the triangle's boundary.",
+    "idea": "The proof splits on the slope $a = l.1$. If $a \\ne 0$ and $a \\ne -1$ it applies the lemma for such slopes. Otherwise $a = 0$ or $a = -1$, and it applies the matching lemma for that slope; `h_non_boundary` rules out the lines $y = 1$ and $x + y = n+1$. All the geometry is in these three lemmas; this theorem only does the case split.",
+    "statement_latex": "Let $n, k \\in \\mathbb{N}$, $V \\subset \\mathbb{R}$ finite, $L \\subset \\mathbb{R}^2$ finite, and $P \\subset \\mathbb{N}^2$ finite. Assume $3 \\le n$, $|L| + |V| = n$, and $(p_1,p_2) \\in P \\iff p_1 \\ge 1 \\wedge p_2 \\ge 1 \\wedge p_1 + p_2 \\le n+1$. Assume every $p \\in P$ satisfies $\\exists (a,b) \\in L,\\ a p_1 + b = p_2$ or $\\exists x \\in V,\\ p_1 = x$. Assume $|\\{(a,b) \\in L : a \\ne 0 \\wedge a \\ne -1\\}| = k$. Then for every $(a,b) \\in \\mathbb{R}^2$ with $\\neg(a = 0 \\wedge b = 1)$ and $\\neg(a = -1 \\wedge b = n+1)$: $\\left|\\{p \\in P : (p_1 = 1 \\vee p_2 = 1 \\vee p_1 + p_2 = n+1) \\wedge a p_1 + b = p_2\\}\\right| \\le 2$.",
+    "ingredients": [
+     {
+      "name": "non_sunny_lines_cover_at_most_2_points_on_boundary",
+      "role": "Handles the case $a \\ne 0$ and $a \\ne -1$ (statement L0041). The name is misleading: the lemma is about lines whose slope is neither $0$ nor $-1$, which are the lines not parallel to a side."
+     },
+     {
+      "name": "round1_case_l1_eq_0",
+      "role": "Handles the case $a = 0$, a horizontal line $y = b$ with $b \\ne 1$ (statement L0052)."
+     },
+     {
+      "name": "round1_case_l1_eq_neg1",
+      "role": "Handles the case $a = -1$, a line $x + y = b$ with $b \\ne n+1$ (statement L0053)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$3 \\le n$. It is only passed to the lemmas."
+     },
+     {
+      "name": "hcard",
+      "role": "$|L| + |V| = n$. It is only passed on. The conclusion concerns the single line $l$, not the sets $L$ or $V$, so this hypothesis is irrelevant to what is proved."
+     },
+     {
+      "name": "hallpoints",
+      "role": "Identifies $P$ as the lattice points of the triangle. This is the hypothesis that gives the conclusion its meaning."
+     },
+     {
+      "name": "hmain",
+      "role": "Says $L$ and $V$ cover $P$. It is only passed on and is logically irrelevant to the conclusion about $l$."
+     },
+     {
+      "name": "hk",
+      "role": "Defines $k$ as the number of lines in $L$ with slope not in $\\{0,-1\\}$. It is only passed on and is irrelevant; $k$ never appears in the conclusion."
+     },
+     {
+      "name": "h_non_boundary",
+      "role": "Excludes the side lines $y = 1$ and $x + y = n+1$, which contain $n$ boundary points. It is passed to the $a = 0$ and $a = -1$ lemmas. The vertical side $x = 1$ needs no exclusion because a pair $(a,b)$ can only encode a non-vertical line."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.prop_a0_divisible_by_31_case_j_gt_0_and_4_div_ak"
+  },
+  "IMO2025.P3.imo2025_p3_subproblem_f1_is_1_or_f_is_const_1": {
+   "named": {
+    "mutants": [
+     "(f : ℤ → ℤ) (hf : ∀ (a b : ℤ), a > (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) : (∀ k > (0 : ℤ), f k = (1 : ℤ)) ∨ f (1 : ℤ) = (1 : ℤ)",
+     "(f : ℤ → ℤ) (hpos : ∀ k > (0 : ℤ), f k > (0 : ℤ)) (hf : ∀ (a b : ℤ), a > (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) : (∀ k > (1 : ℤ), f k = (1 : ℤ)) ∨ f (1 : ℤ) = (1 : ℤ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℤ → ℤ) (hf : ∀ (a b : ℤ), a > (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) : (∀ k > (0 : ℤ), f k = (1 : ℤ)) ∨ f (1 : ℤ) = (1 : ℤ)",
+     "(f : ℤ → ℤ) (hpos : ∀ k > (0 : ℤ), f k > (0 : ℤ)) (hf : ∀ (a b : ℤ), a > (0 : ℤ) → b > (0 : ℤ) → f a ∣ b ^ a.toNat - f b ^ (f a).toNat) : (∀ k > (1 : ℤ), f k = (1 : ℤ)) ∨ f (1 : ℤ) = (1 : ℤ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a function on the integers that is positive on positive inputs and satisfies the divisibility rule $f(a) \\mid b^a - f(b)^{f(a)}$ for all positive $a, b$, either $f$ is constantly $1$ on the positive integers or $f(1) = 1$; the proof always establishes the second option.",
+    "idea": "The proof calls the helper lemma `round1_main` (whose statement matches the listed lemma L0131) to get $f(1) = 1$ directly, then picks the right-hand side of the disjunction. The first alternative, $f \\equiv 1$ on positive integers, is never used and adds nothing: it already implies $f(1) = 1$. The theorem is therefore just a weaker restatement of $f(1) = 1$.",
+    "statement_latex": "Let $f : \\mathbb{Z} \\to \\mathbb{Z}$ with $f(k) > 0$ for all $k > 0$, and suppose that for all $a, b \\in \\mathbb{Z}$ with $a > 0$ and $b > 0$ we have $f(a) \\mid b^{a} - f(b)^{f(a)}$ (exponents taken as natural numbers via $\\mathrm{toNat}$, difference computed in $\\mathbb{Z}$). Then $(\\forall k > 0,\\ f(k) = 1) \\lor f(1) = 1$.",
+    "ingredients": [
+     {
+      "name": "round1_main",
+      "role": "Supplies $f(1) = 1$ from the positivity and divisibility hypotheses. Its statement matches L0131."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "$f(k) > 0$ for every $k > 0$. It is passed to `round1_main`."
+     },
+     {
+      "name": "hf",
+      "role": "The divisibility condition $f(a) \\mid b^{a} - f(b)^{f(a)}$ for positive $a, b$. It is passed to `round1_main`."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P3.prime_divisor_of_fa_divides_fx_minus_x_h1"
+  },
+  "IMO2025.P1.inductive_step_if_contains_horizontal_line_h_sum_card_1": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hl_in_lines : l ∈ lines) : verts.card + (lines.erase l).card = n - (1 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hn : n ≥ (4 : ℕ)) : verts.card + (lines.erase l).card = n - (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hl_in_lines : l ∈ lines) : verts.card + (lines.erase l).card = n - (1 : ℕ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (hcard : lines.card + verts.card = n) (l : ℝ × ℝ) (hn : n ≥ (4 : ℕ)) : verts.card + (lines.erase l).card = n - (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a finite set of lines and a finite set of real numbers have $n$ elements in total, and you delete one line $l$ from the set of lines, then $n-1$ elements remain in total.",
+    "idea": "The proof is a single call to the lemma `inductive_step_if_contains_horizontal_line_h_sum_card'`, which has exactly the same statement. Mathematically this is counting: $l \\in \\text{lines}$ gives $|\\text{lines} \\setminus \\{l\\}| = |\\text{lines}| - 1$, and the claim follows from $|\\text{lines}| + |\\text{verts}| = n$. The statement is a small bookkeeping fact, not a geometric result. The arguments $k$ and $\\text{points}$ are never used. The hypothesis $n \\ge 4$ is not needed either: $l \\in \\text{lines}$ already gives $|\\text{lines}| \\ge 1$, so the subtraction $n - 1$ on natural numbers does not get cut off at $0$.",
+    "statement_latex": "Let $n, k \\in \\mathbb{N}$. Let $\\text{verts} \\subseteq \\mathbb{R}$ be finite, $\\text{lines} \\subseteq \\mathbb{R} \\times \\mathbb{R}$ be finite, and $\\text{points} \\subseteq \\mathbb{N} \\times \\mathbb{N}$ be finite. If $|\\text{lines}| + |\\text{verts}| = n$, $l \\in \\text{lines}$, and $n \\ge 4$, then $|\\text{verts}| + |\\text{lines} \\setminus \\{l\\}| = n - 1$, where $-$ is subtraction on $\\mathbb{N}$.",
+    "ingredients": [
+     {
+      "name": "inductive_step_if_contains_horizontal_line_h_sum_card'",
+      "role": "Has the identical statement, with the same unused arguments; the proof just applies it to the given hypotheses."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hcard",
+      "role": "Says the total count $|\\text{lines}| + |\\text{verts}|$ equals $n$; this is the count that drops by one."
+     },
+     {
+      "name": "hl_in_lines",
+      "role": "Says $l$ is in $\\text{lines}$, so deleting it lowers $|\\text{lines}|$ by exactly $1$."
+     },
+     {
+      "name": "hn",
+      "role": "Requires $n \\ge 4$. It is passed on to the lemma but is not needed for the arithmetic, since $l \\in \\text{lines}$ already forces $n \\ge 1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.translation_equivalence_x_axis_h5"
+  },
+  "IMO2025.P1.inductive_step_if_contains_horizontal_line_h_main'": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (h_has_horizontal : ∀ l ∈ lines, l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) : ∃ l₀ ∈ lines, l₀.1 = (0 : ℝ) ∧ l₀.2 = (1 : ℝ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (h_has_horizontal : ∃ l ∈ lines, l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) : ∃ l₀ ∈ lines, l₀.1 = (1 : ℝ) ∧ l₀.2 = (1 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (h_has_horizontal : ∀ l ∈ lines, l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) : ∃ l₀ ∈ lines, l₀.1 = (0 : ℝ) ∧ l₀.2 = (1 : ℝ)",
+     "(n : ℕ) (k : ℕ) (verts : Finset ℝ) (lines : Finset (ℝ × ℝ)) (points : Finset (ℕ × ℕ)) (h_has_horizontal : ∃ l ∈ lines, l.1 = (0 : ℝ) ∧ l.2 = (1 : ℝ)) : ∃ l₀ ∈ lines, l₀.1 = (1 : ℝ) ∧ l₀.2 = (1 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the finite set of pairs $\\texttt{lines}$ contains a pair whose first entry is $0$ and second entry is $1$, then it contains such a pair; the conclusion only restates the hypothesis.",
+    "idea": "The proof passes all arguments to the earlier lemma $\\texttt{inductive\\_step\\_if\\_contains\\_horizontal\\_line\\_h\\_main}$, whose type (shown as L0017) is the same statement. The result is a tautology: $\\exists l \\in \\texttt{lines},\\ P(l)$ is by definition $\\exists l,\\ l \\in \\texttt{lines} \\wedge P(l)$. The arguments $n, k$, $\\texttt{verts}$ and $\\texttt{points}$ play no role, and the statement proves nothing about horizontal lines or an inductive step.",
+    "statement_latex": "For all $n, k \\in \\mathbb{N}$, every finite set $\\texttt{verts} \\subseteq \\mathbb{R}$, every finite set $\\texttt{lines} \\subseteq \\mathbb{R} \\times \\mathbb{R}$ and every finite set $\\texttt{points} \\subseteq \\mathbb{N} \\times \\mathbb{N}$: if $\\exists\\, l \\in \\texttt{lines}$ with $l_1 = 0$ and $l_2 = 1$, then $\\exists\\, l_0 \\in \\mathbb{R}\\times\\mathbb{R}$ with $l_0 \\in \\texttt{lines}$, $(l_0)_1 = 0$ and $(l_0)_2 = 1$.",
+    "ingredients": [
+     {
+      "name": "inductive_step_if_contains_horizontal_line_h_main",
+      "role": "Earlier lemma with the identical statement (L0017). This proof just applies it to the same arguments."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_has_horizontal",
+      "role": "Says some pair in $\\texttt{lines}$ equals $(0,1)$. It is the same proposition as the conclusion, so it alone proves the result."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P5.imo2025_p5_draw_b"
+  },
+  "IMO2025.P3.lte_2_3n_minus_1_lemma2": {
+   "named": {
+    "mutants": [
+     "(k : ℕ) (hk_pos : k > (0 : ℕ)) (hk_even : k % (2 : ℕ) = (0 : ℕ)) : padicValNat (2 : ℕ) ((3 : ℕ) ^ k - (1 : ℕ)) = (3 : ℕ) + padicValNat (2 : ℕ) k",
+     "(k : ℕ) (hk_pos : k > (0 : ℕ)) (hk_even : k % (2 : ℕ) = (0 : ℕ)) : padicValNat (2 : ℕ) ((4 : ℕ) ^ k - (1 : ℕ)) = (2 : ℕ) + padicValNat (2 : ℕ) k"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(k : ℕ) (hk_pos : k > (0 : ℕ)) (hk_even : k % (2 : ℕ) = (0 : ℕ)) : padicValNat (2 : ℕ) ((3 : ℕ) ^ k - (1 : ℕ)) = (3 : ℕ) + padicValNat (2 : ℕ) k",
+     "(k : ℕ) (hk_pos : k > (0 : ℕ)) (hk_even : k % (2 : ℕ) = (0 : ℕ)) : padicValNat (2 : ℕ) ((4 : ℕ) ^ k - (1 : ℕ)) = (2 : ℕ) + padicValNat (2 : ℕ) k"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every positive even number $k$, the exact power of $2$ dividing $3^k - 1$ is $2$ more than the exact power of $2$ dividing $k$.",
+    "idea": "The proof is by strong induction on $k$. The case $k = 2$ is checked directly: $3^2 - 1 = 8$ has $2$-adic valuation $3 = 2 + 1$. Otherwise write $k = 2m$ and factor $3^{2m} - 1 = (3^m - 1)(3^m + 1)$, so the $2$-adic valuation adds over the two factors. If $m$ is odd, then $3^m \\equiv 3 \\pmod 8$, which gives valuations $1$ and $2$ for the two factors, while $v_2(2m) = 1$. If $m$ is even, the induction hypothesis gives $v_2(3^m - 1) = 2 + v_2(m)$, and $3^m \\equiv 1 \\pmod 4$ gives $v_2(3^m + 1) = 1$. Both cases are then reduced to the identity $v_2(2m) = 1 + v_2(m)$.",
+    "statement_latex": "For all $k \\in \\mathbb{N}$ with $k > 0$ and $k \\bmod 2 = 0$: $\\;v_2(3^k - 1) = 2 + v_2(k)$, where $v_2$ is the $2$-adic valuation on $\\mathbb{N}$ (padicValNat 2) and $3^k - 1$ is natural-number subtraction, which is harmless here because $3^k \\ge 1$.",
+    "ingredients": [
+     {
+      "name": "Nat.strong_induction_on",
+      "role": "Strong induction on $k$. In the case where $m$ is even it lets the proof use the statement for $m < 2m$."
+     },
+     {
+      "name": "lte_2_3n_minus_1_general_lemma_A",
+      "role": "If $2 \\mid x$ and $4 \\nmid x$ then $v_2(x) = 1$. Used for $v_2(2) = 1$, for $v_2(3^m - 1) = 1$ when $m$ is odd, for $v_2(3^m + 1) = 1$ when $m$ is even, and for $v_2(2m) = 1$ when $m$ is odd."
+     },
+     {
+      "name": "lte_2_3n_minus_1_general_lemma_B",
+      "role": "If $4 \\mid x$ and $8 \\nmid x$ then $v_2(x) = 2$. Used for $v_2(4) = 2$ and for $v_2(3^m + 1) = 2$ when $m$ is odd."
+     },
+     {
+      "name": "lte_2_3n_minus_1_h_padicValNat_mul",
+      "role": "Additivity $v_p(ab) = v_p(a) + v_p(b)$ for nonzero $a, b$. Used for $v_2(8)$, for the factorization $(3^m - 1)(3^m + 1)$, and for $v_2(2t) = 1 + v_2(t)$."
+     },
+     {
+      "name": "lte_2_3n_minus_1_h3_pow_mod_8",
+      "role": "For odd $m > 0$, $3^m \\bmod 8 = 3$. This fixes the residues of $3^m \\pm 1$ modulo $4$ and $8$."
+     },
+     {
+      "name": "lte_2_3n_minus_1_h4",
+      "role": "For even $m > 0$, $3^m \\bmod 4 = 1$. This gives $3^m + 1 \\equiv 2 \\pmod 4$."
+     },
+     {
+      "name": "Nat.pow_le_pow_of_le_right",
+      "role": "Gives $3^m \\ge 3$, so $3^m - 1 > 0$ and the factor is nonzero."
+     },
+     {
+      "name": "Nat.one_le_pow",
+      "role": "Gives $3^m \\ge 1$, which is needed to justify the natural-number factorization of $3^{2m} - 1$."
+     },
+     {
+      "name": "le_iff_exists_add",
+      "role": "Writes $3^m = 1 + x$ so that the identity $(3^m)^2 - 1 = (3^m - 1)(3^m + 1)$ can be verified in $\\mathbb{N}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hk_pos",
+      "role": "$k > 0$. Together with evenness it forces $k \\ge 4$ when $k \\ne 2$, gives $k = 2m$ with $m > 0$, and supplies positivity when the induction hypothesis is applied. Without it the statement fails at $k = 0$, since $v_2(0) = 0 \\ne 2 + v_2(0)$."
+     },
+     {
+      "name": "hk_even",
+      "role": "$k$ is even. This lets the proof write $k = 2m$ and factor $3^{2m} - 1$, and it is also checked for $m$ when the induction hypothesis is applied."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P3.lte_2_3n_minus_1_lemma1"
+  },
+  "IMO2025.P4.imo2025_p4_right8_h1": {
+   "named": {
+    "mutants": [
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (ha0 : a0 = (6 : ℕ) * (12 : ℕ) ^ k * n) : n ≥ (1 : ℕ)",
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (hn : n.Coprime (10 : ℕ)) (ha0 : a0 = (6 : ℕ) * (12 : ℕ) ^ k * n) : n > (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (ha0 : a0 = (6 : ℕ) * (12 : ℕ) ^ k * n) : n ≥ (1 : ℕ)",
+     "(a0 : ℕ) (k : ℕ) (n : ℕ) (hn : n.Coprime (10 : ℕ)) (ha0 : a0 = (6 : ℕ) * (12 : ℕ) ^ k * n) : n > (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a natural number $n$ shares no common factor with $10$, then $n$ is not zero; the hypothesis about $a_0$ plays no role.",
+    "idea": "Suppose $n < 1$, so $n = 0$ (found by `omega`). Then the coprimality hypothesis reads $\\gcd(0,10) = 1$. Since $\\gcd(0,10) = 10$, `norm_num` reduces this to a false statement and closes the goal. The trailing `<;> contradiction` is a fallback that does no work once `norm_num` has finished. The result is trivial: it only uses $\\gcd(0,10) \\neq 1$.",
+    "statement_latex": "For all $a_0, k, n \\in \\mathbb{N}$: if $\\gcd(n, 10) = 1$ and $a_0 = 6 \\cdot 12^{k} \\cdot n$, then $n \\ge 1$.",
+    "ingredients": [
+     {
+      "name": "Nat.Coprime",
+      "role": "Defines coprimality as $\\gcd(n,10) = 1$. With $n = 0$ this becomes $\\gcd(0,10) = 1$, which `norm_num` evaluates to false."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $\\gcd(n,10) = 1$. Substituting $n = 0$ turns it into a false statement, which gives the contradiction."
+     },
+     {
+      "name": "ha0",
+      "role": "States $a_0 = 6 \\cdot 12^{k} \\cdot n$. It is never used, and the conclusion holds without it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.valuation_of_3_of_sum_of_divisors1_main"
+  },
+  "IMO2025.P4.round1_h_3_div_a0'": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e < b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_exists_j_div_3 : ∃ (j : ℕ), (3 : ℕ) ∣ a j) : (3 : ℕ) ∣ a (0 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_exists_j_div_3 : ∀ (j : ℕ), (3 : ℕ) ∣ a j) : (3 : ℕ) ∣ a (0 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e < b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_exists_j_div_3 : ∃ (j : ℕ), (3 : ℕ) ∣ a j) : (3 : ℕ) ∣ a (0 : ℕ)",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (h_exists_j_div_3 : ∀ (j : ℕ), (3 : ℕ) ∣ a j) : (3 : ℕ) ∣ a (0 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Take a sequence of positive whole numbers in which each term has at least three proper divisors and the next term is the sum of its three largest proper divisors; if any term of the sequence is divisible by $3$, then the first term $a_0$ is divisible by $3$.",
+    "idea": "The proof is a one-line call to `prop_a0_divisible_by_3`, applied directly to the hypotheses. The formal statement of `L0153` matches this statement exactly, so `prop_a0_divisible_by_3` is presumably that lemma; no new mathematics is done here. The hypotheses are satisfiable: the constant sequence $a_n = 6$ works, since $6 = 1+2+3$. So the statement is not vacuous.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ with $a_n > 0$ for all $n$. Suppose that for every $n$ there exist $b, c, d \\in \\mathbb{N}$ with $b < c < d < a_n$, $b \\mid a_n$, $c \\mid a_n$, $d \\mid a_n$, such that every $e < a_n$ with $e \\mid a_n$ satisfies $e \\le b$ or $e = c$ or $e = d$, and $a_{n+1} = b + c + d$. If there exists $j$ with $3 \\mid a_j$, then $3 \\mid a_0$.",
+    "ingredients": [
+     {
+      "name": "prop_a0_divisible_by_3",
+      "role": "Gives the full conclusion when applied to `a`, `hpos`, `h1`, `h_exists_j_div_3`. Its statement matches `L0153`."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "Every term $a_n$ is positive. Passed directly to the lemma."
+     },
+     {
+      "name": "h1",
+      "role": "The recurrence. $c$ and $d$ are the two largest proper divisors of $a_n$, and $b$ is the third largest, because every other proper divisor is $\\le b$. The next term is $a_{n+1} = b+c+d$. This also forces each $a_n$ to have at least three proper divisors. Passed directly to the lemma."
+     },
+     {
+      "name": "h_exists_j_div_3",
+      "role": "Some term $a_j$ is divisible by $3$. The lemma uses it to carry divisibility by $3$ back to $a_0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.inductive_step_if_contains_horizontal_line_h_filter_eq_h_main"
+  },
+  "IMO2025.P4.round3_h_main": {
+   "named": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : (3 : ℕ) ∣ a n",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) ≠ b + c + d) (n : ℕ) : (3 : ℕ) ∣ a n"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ → ℕ) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) = b + c + d) (n : ℕ) : (3 : ℕ) ∣ a n",
+     "(a : ℕ → ℕ) (hpos : ∀ (n : ℕ), a n > (0 : ℕ)) (h1 : ∀ (n : ℕ),\n  ∃ (b : ℕ) (c : ℕ) (d : ℕ),\n    b < c ∧\n      c < d ∧\n        d < a n ∧\n          b ∣ a n ∧ c ∣ a n ∧ d ∣ a n ∧ (∀ e < a n, e ∣ a n → e ≤ b ∨ e = c ∨ e = d) ∧ a (n + (1 : ℕ)) ≠ b + c + d) (n : ℕ) : (3 : ℕ) ∣ a n"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a sequence of positive integers is such that each term has at least three proper divisors and the next term is the sum of its three largest proper divisors, then every term of the sequence is divisible by $3$.",
+    "idea": "Fix $n$ and form the shifted sequence $b_m = a_{n+m}$, which satisfies the same positivity and recurrence hypotheses. The lemma `round1_h_exists_j_div_3` gives some term of the shifted sequence divisible by $3$, and the lemma `round1_h_3_div_a0''` turns this into divisibility of its first term $b_0 = a_n$. The outer `intro n` followed by an inner proof for all $n$ is redundant but harmless.",
+    "statement_latex": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ with $a_n > 0$ for all $n$. Suppose that for every $n$ there exist $b, c, d \\in \\mathbb{N}$ with $b < c < d < a_n$, $b \\mid a_n$, $c \\mid a_n$, $d \\mid a_n$, such that every $e < a_n$ with $e \\mid a_n$ satisfies $e \\le b$ or $e = c$ or $e = d$, and $a_{n+1} = b + c + d$. Then $3 \\mid a_n$ for every $n \\in \\mathbb{N}$.",
+    "ingredients": [
+     {
+      "name": "round1_h_exists_j_div_3",
+      "role": "Applied to the shifted sequence $b_m = a_{n+m}$, it gives an index $j$ with $3 \\mid b_j$. Its statement matches L0185."
+     },
+     {
+      "name": "round1_h_3_div_a0''",
+      "role": "Applied to the shifted sequence, it says that if some term is divisible by $3$ then so is $b_0$. Since $b_0 = a_n$, this gives the conclusion. Its statement matches L0179."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hpos",
+      "role": "Every term $a_n$ is positive. It is transferred to the shifted sequence so the two lemmas apply. It also rules out $0$ as a divisor, since $0 \\mid a_n$ only when $a_n = 0$."
+     },
+     {
+      "name": "h1",
+      "role": "The recurrence: $b < c < d$ are the three largest proper divisors of $a_n$ (every other proper divisor is $\\le b$), and $a_{n+1} = b + c + d$. It is restated for the shifted sequence; this needs the index identity $(n+m)+1 = n+(m+1)$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P1.round1_case_l1_eq_0"
+  },
+  "IMO2025.P3.round1_h1": {
+   "named": {
+    "mutants": [
+     "(n : ℤ) (k : ℕ) (h_k_le_2_plus_padic : k ≤ (2 : ℕ) + padicValNat (2 : ℕ) n.toNat) : (2 : ℤ) ^ k ≤ (2 : ℤ) ^ ((2 : ℕ) + padicValNat (2 : ℕ) n.toNat)",
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (h_k_le_2_plus_padic : k ≤ (2 : ℕ) + padicValNat (2 : ℕ) n.toNat) : (2 : ℤ) ^ k ≤ (3 : ℤ) ^ ((2 : ℕ) + padicValNat (2 : ℕ) n.toNat)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℤ) (k : ℕ) (h_k_le_2_plus_padic : k ≤ (2 : ℕ) + padicValNat (2 : ℕ) n.toNat) : (2 : ℤ) ^ k ≤ (2 : ℤ) ^ ((2 : ℕ) + padicValNat (2 : ℕ) n.toNat)",
+     "(n : ℤ) (k : ℕ) (hn : n > (0 : ℤ)) (h_k_le_2_plus_padic : k ≤ (2 : ℕ) + padicValNat (2 : ℕ) n.toNat) : (2 : ℤ) ^ k ≤ (3 : ℤ) ^ ((2 : ℕ) + padicValNat (2 : ℕ) n.toNat)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $k$ is at most $2$ plus the number of times $2$ divides $n$, then $2^k$ is at most $2$ raised to that same number; this is just the fact that powers of $2$ increase with the exponent.",
+    "idea": "The proof applies monotonicity of $m \\mapsto a^m$ for a base $a \\ge 1$ (`pow_le_pow_right`), with `norm_num` checking $1 \\le 2$, to the hypothesis on exponents. The statement is a special case of that monotonicity: nothing about $n$ or $2$-adic valuations is used, and the hypothesis `hn` plays no role.",
+    "statement_latex": "For $n \\in \\mathbb{Z}$ and $k \\in \\mathbb{N}$ with $n > 0$ and $k \\le 2 + v_2(\\mathrm{toNat}(n))$, we have $2^k \\le 2^{\\,2 + v_2(\\mathrm{toNat}(n))}$ in $\\mathbb{Z}$, where $v_2$ is `padicValNat 2` and $\\mathrm{toNat}(n)$ is $n$ viewed as a natural number (with $\\mathrm{toNat}(n) = 0$ when $n \\le 0$).",
+    "ingredients": [
+     {
+      "name": "pow_le_pow_right",
+      "role": "Monotonicity of powers in the exponent: if $1 \\le a$ and $m \\le m'$, then $a^m \\le a^{m'}$."
+     },
+     {
+      "name": "norm_num",
+      "role": "Checks the side condition $1 \\le (2 : \\mathbb{Z})$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $n > 0$. The proof never uses it, so the result holds without it."
+     },
+     {
+      "name": "h_k_le_2_plus_padic",
+      "role": "The exponent inequality $k \\le 2 + v_2(\\mathrm{toNat}(n))$, passed directly to `pow_le_pow_right`."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "IMO2025.P4.round1_h_6_div_a0"
+  }
+ }
+}

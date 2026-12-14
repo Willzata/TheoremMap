@@ -1,0 +1,2243 @@
+{
+ "summaries": 517,
+ "mechanical_pass": "502/517",
+ "mechanical_failures": {
+  "prev_ne_next": {
+   "bad_hypotheses": [
+    "hi"
+   ]
+  },
+  "myToEuclidean": {
+   "bad_identifiers": [
+    "WithLp"
+   ]
+  },
+  "hyperbola_map_injective": {
+   "bad_hypotheses": [
+    "h"
+   ]
+  },
+  "putnam_2025_a2": {
+   "bad_hypotheses": [
+    "h",
+    "ha_greatest",
+    "hb_least"
+   ]
+  },
+  "descentCount_eq_for_mod_5": {
+   "bad_identifiers": [
+    "let"
+   ]
+  },
+  "no_valid_g_for_large_r": {
+   "bad_hypotheses": [
+    "hg_pos",
+    "hg_ineq"
+   ]
+  },
+  "putnam_2025_b6": {
+   "bad_identifiers": [
+    "validExponentSet"
+   ]
+  },
+  "altSeqPlus_isAlternating": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "altSeqMinus_last'": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "consEquivConst": {
+   "bad_identifiers": [
+    "Fin.cons"
+   ]
+  },
+  "instDecidablePredGameStringEvenParity": {
+   "bad_identifiers": [
+    "decide",
+    "if"
+   ]
+  },
+  "instDecidablePredGameStringOddParity": {
+   "bad_identifiers": [
+    "decide",
+    "if"
+   ]
+  },
+  "HasWinningStrategy.brecOn": {
+   "bad_identifiers": [
+    "below.win"
+   ]
+  },
+  "matchingSucc_head0": {
+   "bad_identifiers": [
+    "if"
+   ]
+  },
+  "matchingSucc_head2": {
+   "bad_identifiers": [
+    "if"
+   ]
+  }
+ },
+ "full: real accepted": "27/27",
+ "full: mutants rejected": "49/51",
+ "full: decoy rejected (control)": "27/27",
+ "prose: real accepted": "27/27",
+ "prose: mutants rejected": "48/51",
+ "prose: decoy rejected (control)": "27/27",
+ "blind prose: real accepted": "27/27",
+ "blind prose: mutants rejected": "48/51",
+ "sample": {
+  "verify_second_eq": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (u : ℕ) (v : ℕ) (hu : u ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (hv : v ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (huv : ↑u * ↑v = (-1 : ZMod p)) (hu2 : (2 : ℕ) ≤ u) : let k := (↑u - (1 : ZMod p))⁻¹.val;\nmodInv p (k + (1 : ℕ)) - (2 : ℕ) = v",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (u : ℕ) (v : ℕ) (hu : u ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (hv : v ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (huv : ↑u * ↑v = (-1 : ZMod p)) : let k := (↑u - (1 : ZMod p))⁻¹.val;\nmodInv p (k + (1 : ℕ)) - (1 : ℕ) = v"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (u : ℕ) (v : ℕ) (hu : u ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (hv : v ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (huv : ↑u * ↑v = (-1 : ZMod p)) (hu2 : (2 : ℕ) ≤ u) : let k := (↑u - (1 : ZMod p))⁻¹.val;\nmodInv p (k + (1 : ℕ)) - (2 : ℕ) = v",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (u : ℕ) (v : ℕ) (hu : u ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (hv : v ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ))) (huv : ↑u * ↑v = (-1 : ZMod p)) : let k := (↑u - (1 : ZMod p))⁻¹.val;\nmodInv p (k + (1 : ℕ)) - (1 : ℕ) = v"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a prime $p$ and integers $u, v$ in $\\{1,\\dots,p-1\\}$ with $u v \\equiv -1 \\pmod p$ and $u \\ge 2$, let $k$ be the residue of $(u-1)^{-1}$ mod $p$; then applying the function $L0307$ to $p$ and $k+1$ and subtracting $1$ recovers exactly $v$.",
+    "idea": "The proof does `simp only [L0307]` and then rewrites with a formula for $(k+1)^{-1}$. That only works if $L0307\\,p\\,m$ is the residue in $\\{0,\\dots,p-1\\}$ of $m^{-1}$ in $\\mathbb{Z}/p$; this reading is inferred from the proof, since only the type of $L0307$ is shown. The auxiliary lemma $L0280$ gives $(u-1)^{-1} + 1 = (v+1)^{-1}$ in $\\mathbb{Z}/p$. So $k+1 \\equiv (v+1)^{-1}$, and inverting gives $(k+1)^{-1} \\equiv v+1$. Because $L0500$ gives $v \\le p-2$, we have $v+1 < p$, so the residue of $v+1$ is $v+1$ itself, and subtracting $1$ leaves $v$.",
+    "statement_latex": "Let $p$ be prime and $u, v \\in \\mathbb{N}$ with $1 \\le u \\le p-1$, $1 \\le v \\le p-1$, $u \\cdot v = -1$ in $\\mathbb{Z}/p\\mathbb{Z}$, and $2 \\le u$. Put $k = \\mathrm{val}\\big((u-1)^{-1}\\big) \\in \\{0,\\dots,p-1\\}$. Then $L0307(p, k+1) - 1 = v$, where the subtraction is truncated subtraction on $\\mathbb{N}$ (it is harmless here because $L0307(p,k+1) = v+1$).",
+    "ingredients": [
+     {
+      "name": "L0280",
+      "role": "Key identity: $(u-1)^{-1} + 1 = (v+1)^{-1}$ in $\\mathbb{Z}/p$."
+     },
+     {
+      "name": "L0500",
+      "role": "Gives $v \\le p-2$, so $v+1 < p$ and the residue of $v+1$ is $v+1$ itself."
+     },
+     {
+      "name": "L0307",
+      "role": "The function being evaluated. Unfolding it shows it takes the residue of the inverse of $k+1$ mod $p$."
+     },
+     {
+      "name": "ZMod.natCast_zmod_val",
+      "role": "Casting the residue $k$ back to $\\mathbb{Z}/p$ returns $(u-1)^{-1}$."
+     },
+     {
+      "name": "inv_inv",
+      "role": "Inverting $(v+1)^{-1}$ gives back $v+1$."
+     },
+     {
+      "name": "ZMod.val_cast_of_lt",
+      "role": "Since $v+1 < p$, the residue of $v+1$ in $\\mathbb{Z}/p$ equals $v+1$."
+     },
+     {
+      "name": "Nat.Prime.two_le",
+      "role": "Gives $p \\ge 2$, used in the arithmetic step (`omega`)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "$p$ is prime, so $\\mathbb{Z}/p$ is a field and inverses behave well. Also needed by $L0280$ and $L0500$."
+     },
+     {
+      "name": "hu",
+      "role": "$1 \\le u \\le p-1$. Passed to $L0280$ and $L0500$."
+     },
+     {
+      "name": "hv",
+      "role": "$1 \\le v \\le p-1$. Passed to $L0280$ and $L0500$, and used in the final arithmetic."
+     },
+     {
+      "name": "huv",
+      "role": "$u v = -1$ in $\\mathbb{Z}/p$. This relation links $u$ and $v$ in $L0280$ and $L0500$."
+     },
+     {
+      "name": "hu2",
+      "role": "$u \\ge 2$, so $u - 1 \\not\\equiv 0$ and $(u-1)^{-1}$ is a true inverse. Required by $L0280$ and $L0500$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "arc_away_from_point_infinite"
+  },
+  "tails_dominate_heads_U": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (a : Fin m → ℕ) (b : Fin m → ℕ) (hb_rev : ∀ (i : Fin m), b i = a ⟨m - (1 : ℕ) - ↑i, ⋯⟩) (k : Fin (m + (1 : ℕ))) : U m a k ≤ U m b k",
+     "(m : ℕ) (a : Fin m → ℕ) (ha_nondec : ∀ (i j : Fin m), i ≤ j → a i ≤ a j) (b : Fin m → ℕ) (hb_rev : ∀ (i : Fin m), b i = a ⟨m - (2 : ℕ) - ↑i, ⋯⟩) (k : Fin (m + (1 : ℕ))) : U m a k ≤ U m b k"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (a : Fin m → ℕ) (b : Fin m → ℕ) (hb_rev : ∀ (i : Fin m), b i = a ⟨m - (1 : ℕ) - ↑i, ⋯⟩) (k : Fin (m + (1 : ℕ))) : U m a k ≤ U m b k",
+     "(m : ℕ) (a : Fin m → ℕ) (ha_nondec : ∀ (i j : Fin m), i ≤ j → a i ≤ a j) (b : Fin m → ℕ) (hb_rev : ∀ (i : Fin m), b i = a ⟨m - (2 : ℕ) - ↑i, ⋯⟩) (k : Fin (m + (1 : ℕ))) : U m a k ≤ U m b k"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a finite list of natural numbers is sorted in increasing order, then the sum of its first $k$ entries is at most the sum of the first $k$ entries of the same list written backwards; reading backwards gives the $k$ largest entries.",
+    "idea": "Unfolding $L0043$ turns $L0043\\,m\\,a\\,k$ into the sum of $a_j$ over indices $j<k$; this reading is inferred from the proof and $L0043$ is assumed to be such a prefix sum. The cases $m=0$ and $k=0$ are trivial. Otherwise the right side $\\sum_{j<k} a_{m'-j}$ (with $m=m'+1$) is reindexed by the involution $j\\mapsto k-1-j$ of $\\{0,\\dots,k-1\\}$ into $\\sum_{i<k} a_{m'-(k-1-i)}$. The two sums are then compared term by term: $i \\le m'-(k-1-i)$ because $k\\le m'+1$, so monotonicity gives $a_i \\le a_{m'-(k-1-i)}$.",
+    "statement_latex": "Let $m\\in\\mathbb{N}$ and $a:\\{0,\\dots,m-1\\}\\to\\mathbb{N}$ with $a_i\\le a_j$ whenever $i\\le j$. Let $b:\\{0,\\dots,m-1\\}\\to\\mathbb{N}$ satisfy $b_i = a_{m-1-i}$ for all $i$. Then for every $k\\in\\{0,\\dots,m\\}$, $L0043(m,a,k)\\le L0043(m,b,k)$, where (as used in the proof) $L0043(m,a,k)=\\sum_{j<k} a_j$.",
+    "ingredients": [
+     {
+      "name": "L0043",
+      "role": "Prefix-sum function. Unfolding it and applying $\\texttt{Finset.sum\\_filter}$ turns it into $\\sum_{j<k} a_j$."
+     },
+     {
+      "name": "L0457",
+      "role": "Arithmetic identity $k-1-(k-1-j)=j$ for $j<k$. It shows that $j\\mapsto k-1-j$ is its own inverse and that the reindexed terms match."
+     },
+     {
+      "name": "Finset.sum_filter",
+      "role": "Rewrites a sum of an if-then-else expression as a sum over the filtered index set $\\{j : j<k\\}$."
+     },
+     {
+      "name": "Finset.sum_congr",
+      "role": "Simplifies the index $m'+1-1-j$ to $m'-j$ inside the sum."
+     },
+     {
+      "name": "Finset.sum_bij'",
+      "role": "Reindexes the right-hand sum by the bijection $j\\mapsto k-1-j$ with explicit inverse."
+     },
+     {
+      "name": "Finset.sum_le_sum",
+      "role": "Reduces the inequality of sums to a termwise inequality."
+     },
+     {
+      "name": "Nat.lt_succ_iff",
+      "role": "Gives $k\\le m$ from $k<m+1$."
+     },
+     {
+      "name": "Nat.pos_of_ne_zero",
+      "role": "Gives $0<k$ in the case $k\\neq 0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "ha_nondec",
+      "role": "$a$ is nondecreasing. It supplies the final termwise bound $a_i\\le a_{m'-(k-1-i)}$."
+     },
+     {
+      "name": "hb_rev",
+      "role": "Says that the function named $L0071$ (here called $b$) is $a$ reversed, $b_i=a_{m-1-i}$. It is used to rewrite the right-hand side in terms of $a$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "altSeqMinus_eq_neg_altSeqPlus"
+  },
+  "intersection_distinct_from_R_X": {
+   "named": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (A : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) < r) (hAG_ne_r : dist A G ≠ r) (hAX_ne_AG : dist A X ≠ dist A G) (U : EuclideanSpace ℝ (Fin (2 : ℕ))) (hUA : dist U A = dist A G) : U ≠ R ∧ U ≠ X",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (A : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) < r) (hAR : dist A R = r) (hAG_ne_r : dist A G ≠ r) (hAX_ne_AG : dist A X ≠ dist A G) (U : EuclideanSpace ℝ (Fin (2 : ℕ))) (hUA : dist U A ≠ dist A G) : U ≠ R ∧ U ≠ X"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (A : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) < r) (hAG_ne_r : dist A G ≠ r) (hAX_ne_AG : dist A X ≠ dist A G) (U : EuclideanSpace ℝ (Fin (2 : ℕ))) (hUA : dist U A = dist A G) : U ≠ R ∧ U ≠ X",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (A : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) < r) (hAR : dist A R = r) (hAG_ne_r : dist A G ≠ r) (hAX_ne_AG : dist A X ≠ dist A G) (U : EuclideanSpace ℝ (Fin (2 : ℕ))) (hUA : dist U A ≠ dist A G) : U ≠ R ∧ U ≠ X"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a point $U$ lies at distance $|AG|$ from $A$, and $R$ and $X$ are at distances from $A$ different from $|AG|$, then $U$ is neither $R$ nor $X$.",
+    "idea": "Each part is proved by contradiction. If $U = R$, then $|AG| = |UA| = |RA| = |AR| = r$, which contradicts $|AG| \\ne r$. If $U = X$, then $|AX| = |AG|$, which contradicts the hypothesis $|AX| \\ne |AG|$. The geometry plays no real role: the result is a direct consequence of symmetry of distance, and the hypothesis $r > 0$ is never used.",
+    "statement_latex": "Let $R, G, X, A, U \\in \\mathbb{R}^2$ (Euclidean plane) and $r \\in \\mathbb{R}$ with $r > 0$. Suppose $d(A,R) = r$, $d(A,G) \\ne r$, $d(A,X) \\ne d(A,G)$, and $d(U,A) = d(A,G)$. Then $U \\ne R$ and $U \\ne X$.",
+    "ingredients": [
+     {
+      "name": "dist_comm",
+      "role": "Symmetry of distance, $d(R,A) = d(A,R)$ and $d(X,A) = d(A,X)$, used to match the hypotheses."
+     },
+     {
+      "name": "linarith",
+      "role": "Chains the equalities to obtain $d(A,G) = r$ and $d(A,X) = d(A,G)$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "_hr",
+      "role": "Assumes $0 < r$. It is unused in the proof."
+     },
+     {
+      "name": "hAR",
+      "role": "Gives $d(A,R) = r$. In the case $U = R$ it turns $d(U,A)$ into $r$."
+     },
+     {
+      "name": "hAG_ne_r",
+      "role": "Gives $d(A,G) \\ne r$. It is contradicted in the case $U = R$."
+     },
+     {
+      "name": "hAX_ne_AG",
+      "role": "Gives $d(A,X) \\ne d(A,G)$. It is contradicted in the case $U = X$."
+     },
+     {
+      "name": "hUA",
+      "role": "Gives $d(U,A) = d(A,G)$, where $U$ is the point named L0043. It is the defining property of $U$ and is used in both cases."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "psi_nonneg"
+  },
+  "dist_eq_r_finite": {
+   "named": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) < r) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (Y : EuclideanSpace ℝ (Fin (2 : ℕ))) (hXY : X ≠ Y) (hXR : dist X R = r) (hXG : dist X G = r) (hYR : dist Y R = r) (hYG : dist Y G = r) : {A : EuclideanSpace ℝ (Fin (2 : ℕ)) | dist A R = r ∧ dist A G = r}.Finite",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) < r) (hRG : dist R G = r) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (Y : EuclideanSpace ℝ (Fin (2 : ℕ))) (hXR : dist X R = r) (hXG : dist X G = r) (hYR : dist Y R = r) (hYG : dist Y G = r) : {A : EuclideanSpace ℝ (Fin (2 : ℕ)) | dist A R = r ∧ dist A G = r}.Finite"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) < r) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (Y : EuclideanSpace ℝ (Fin (2 : ℕ))) (hXY : X ≠ Y) (hXR : dist X R = r) (hXG : dist X G = r) (hYR : dist Y R = r) (hYG : dist Y G = r) : {A : EuclideanSpace ℝ (Fin (2 : ℕ)) | dist A R = r ∧ dist A G = r}.Finite",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) < r) (hRG : dist R G = r) (X : EuclideanSpace ℝ (Fin (2 : ℕ))) (Y : EuclideanSpace ℝ (Fin (2 : ℕ))) (hXR : dist X R = r) (hXG : dist X G = r) (hYR : dist Y R = r) (hYG : dist Y G = r) : {A : EuclideanSpace ℝ (Fin (2 : ℕ)) | dist A R = r ∧ dist A G = r}.Finite"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Two circles of the same radius $r$, centred at points $R$ and $G$ that are distance $r$ apart, meet in only finitely many points, given that two distinct meeting points $X$ and $Y$ are already known.",
+    "idea": "First, $R \\neq G$: otherwise $\\operatorname{dist}(R,G)=0$, which contradicts $0<r$. The project lemma L0482 says two circles with distinct centres that share two distinct points $X, Y$ meet only in $X$ and $Y$. So the intersection set lies inside $\\{X,Y\\}$, and a subset of a finite set is finite. The proof establishes that the set is contained in $\\{X,Y\\}$ but only states finiteness. Finiteness holds for any two circles with distinct centres, so the hypotheses about $X$ and $Y$ are there to make this proof route work and are not needed for the conclusion to be true. The hypothesis $\\operatorname{dist}(R,G)=r$ is used only to get $R\\neq G$.",
+    "statement_latex": "Let $R, G, X, Y \\in \\mathbb{R}^2$ (Euclidean plane) and $r \\in \\mathbb{R}$ with $0 < r$, $\\operatorname{dist}(R,G) = r$, $X \\neq Y$, $\\operatorname{dist}(X,R) = r$, $\\operatorname{dist}(X,G) = r$, $\\operatorname{dist}(Y,R) = r$, $\\operatorname{dist}(Y,G) = r$. Then the set $\\{A \\in \\mathbb{R}^2 : \\operatorname{dist}(A,R) = r \\wedge \\operatorname{dist}(A,G) = r\\}$ is finite.",
+    "ingredients": [
+     {
+      "name": "L0482",
+      "role": "Two circles with distinct centres that pass through two distinct common points $P_1, P_2$ meet only at $P_1$ or $P_2$. Applied with centres $R, G$, both radii $r$, and $P_1 = X$, $P_2 = Y$."
+     },
+     {
+      "name": "dist_self",
+      "role": "Rewrites $\\operatorname{dist}(G,G) = 0$ in the argument that $R \\neq G$."
+     },
+     {
+      "name": "linarith",
+      "role": "Gets a contradiction from $0 = r$ and $0 < r$."
+     },
+     {
+      "name": "Set.mem_insert_iff",
+      "role": "Unfolds membership in $\\{X,Y\\}$ into $A = X \\vee A = Y$."
+     },
+     {
+      "name": "Set.mem_singleton_iff",
+      "role": "Same purpose as Set.mem_insert_iff, for the singleton part of $\\{X,Y\\}$."
+     },
+     {
+      "name": "Set.toFinite",
+      "role": "Shows that the explicit set $\\{X,Y\\}$ is finite."
+     },
+     {
+      "name": "Set.Finite.subset",
+      "role": "A subset of a finite set is finite."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr",
+      "role": "$0 < r$. Used with hRG to rule out $R = G$."
+     },
+     {
+      "name": "hRG",
+      "role": "$\\operatorname{dist}(R,G) = r$. Used only to deduce $R \\neq G$, which L0482 requires."
+     },
+     {
+      "name": "hXY",
+      "role": "$X \\neq Y$. The two known intersection points are distinct, as L0482 requires."
+     },
+     {
+      "name": "hXR",
+      "role": "$\\operatorname{dist}(X,R) = r$. $X$ lies on the circle about $R$; passed to L0482."
+     },
+     {
+      "name": "hXG",
+      "role": "$\\operatorname{dist}(X,G) = r$. $X$ lies on the circle about $G$; passed to L0482."
+     },
+     {
+      "name": "hYR",
+      "role": "$\\operatorname{dist}(Y,R) = r$. $Y$ lies on the circle about $R$; passed to L0482."
+     },
+     {
+      "name": "hYG",
+      "role": "$\\operatorname{dist}(Y,G) = r$. $Y$ lies on the circle about $G$; passed to L0482."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "main_inequality"
+  },
+  "mod_12_eq_7_imp_mod_3_eq_1": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (7 : ℕ)) : p % (3 : ℕ) = (2 : ℕ)",
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (7 : ℕ)) : p % (3 : ℕ) ≠ (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (7 : ℕ)) : p % (3 : ℕ) = (2 : ℕ)",
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (7 : ℕ)) : p % (3 : ℕ) ≠ (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a natural number $p$ leaves remainder $7$ when divided by $12$, then it leaves remainder $1$ when divided by $3$.",
+    "idea": "Since $3 \\mid 12$, reducing mod $12$ and then mod $3$ is the same as reducing mod $3$ directly, so $p \\bmod 3 = (p \\bmod 12) \\bmod 3 = 7 \\bmod 3 = 1$. The proof is this three-step calculation. Nothing requires $p$ to be prime: the result holds for every natural number $p$, and it is an elementary fact about remainders.",
+    "statement_latex": "For all $p \\in \\mathbb{N}$, if $p \\bmod 12 = 7$, then $p \\bmod 3 = 1$.",
+    "ingredients": [
+     {
+      "name": "Nat.mod_mod_of_dvd",
+      "role": "Gives $(p \\bmod 12) \\bmod 3 = p \\bmod 3$ because $3 \\mid 12$."
+     },
+     {
+      "name": "norm_num",
+      "role": "Checks the numerical facts $3 \\mid 12$ and $7 \\bmod 3 = 1$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hmod",
+      "role": "The assumption $p \\bmod 12 = 7$. It is substituted into $(p \\bmod 12) \\bmod 3$ to get $7 \\bmod 3$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "norm_myToEuclidean_cos_sin"
+  },
+  "matchingSucc_head1_not_init": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s ≠ initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (1 : ℕ))) (hs1 : s.head = (1 : Fin (3 : ℕ))) (hninit : s.tail ≠ initialState n) : matchingSucc M_n hM_even hM_not_init hM_inj s = GameString.cons (1 : Fin (3 : ℕ)) (Classical.choose ⋯)",
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s ≠ initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (1 : ℕ))) (hs1 : s.head = (1 : Fin (4 : ℕ))) (hninit : s.tail ≠ initialState n) (htail_even : s.tail.evenParity) : matchingSucc M_n hM_even hM_not_init hM_inj s = GameString.cons (1 : Fin (3 : ℕ)) (Classical.choose ⋯)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s ≠ initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (1 : ℕ))) (hs1 : s.head = (1 : Fin (3 : ℕ))) (hninit : s.tail ≠ initialState n) : matchingSucc M_n hM_even hM_not_init hM_inj s = GameString.cons (1 : Fin (3 : ℕ)) (Classical.choose ⋯)",
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s ≠ initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (1 : ℕ))) (hs1 : s.head = (1 : Fin (4 : ℕ))) (hninit : s.tail ≠ initialState n) (htail_even : s.tail.evenParity) : matchingSucc M_n hM_even hM_not_init hM_inj s = GameString.cons (1 : Fin (3 : ℕ)) (Classical.choose ⋯)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "When a word of length $n+1$ starts with the letter $1$ and its tail (the remaining $n$ letters) satisfies the evenParity predicate and is not the special word $L0242\\,n$, the map $L0296$ sends it to the word made by putting $1$ in front of a chosen odd-parity preimage of that tail under $M_n$.",
+    "idea": "This is an unfolding lemma: it computes one branch of the case-split definition $L0296$. After unfolding, $h0$ and $h2$ rule out the branches for head $0$ and head $2$. Then $hninit$ and $htail\\_even$ resolve the remaining if-then-else tests, and `simp` reduces the definition to the stated right-hand side. The right-hand side uses `Classical.choose` on the existence statement $L0195$, which supplies an odd-parity $pre$ with $M_n(pre) = s.\\mathrm{tail}$.",
+    "statement_latex": "Let $n \\in \\mathbb{N}$ and $M_n : L0008\\,n \\to L0008\\,n$. Assume: (i) for all $s$, $\\mathrm{odd}(s) \\Rightarrow \\mathrm{even}(M_n s)$; (ii) for all $s$, $\\mathrm{odd}(s) \\Rightarrow M_n s \\neq L0242\\,n$; (iii) for all $s,t$, $\\mathrm{odd}(s) \\wedge \\mathrm{odd}(t) \\wedge M_n s = M_n t \\Rightarrow s = t$. Then for every $s : L0008\\,(n+1)$ with $s.\\mathrm{head} = 1$, $s.\\mathrm{tail} \\neq L0242\\,n$ and $\\mathrm{even}(s.\\mathrm{tail})$, we have $L0296\\,M_n\\,s = L0009\\,1\\,(p)$, where $p = \\mathrm{choose}\\big(\\exists\\, pre,\\ \\mathrm{odd}(pre) \\wedge M_n\\,pre = s.\\mathrm{tail}\\big)$ is the witness given by $L0195$.",
+    "ingredients": [
+     {
+      "name": "L0296",
+      "role": "The map being computed. It is unfolded, and this lemma evaluates its head $=1$ / even / non-initial branch."
+     },
+     {
+      "name": "L0195",
+      "role": "Gives the existence of an odd-parity preimage $pre$ with $M_n\\,pre = s.\\mathrm{tail}$. `Classical.choose` picks the witness from it."
+     },
+     {
+      "name": "Classical.choose",
+      "role": "Extracts a specific preimage from the existence proof $L0195$."
+     },
+     {
+      "name": "L0009",
+      "role": "Prepends the letter $1$ to the chosen preimage."
+     },
+     {
+      "name": "dite_true",
+      "role": "`simp` lemma that resolves a dependent if-then-else whose condition is true."
+     },
+     {
+      "name": "dite_false",
+      "role": "`simp` lemma that resolves a dependent if-then-else whose condition is false."
+     },
+     {
+      "name": "reduceIte",
+      "role": "`simp` procedure that reduces `if` expressions whose condition is decided."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM_even",
+      "role": "Says $M_n$ sends odd-parity words to even-parity words. Used only as an argument to $L0296$ and $L0195$."
+     },
+     {
+      "name": "hM_not_init",
+      "role": "Says $M_n$ never sends an odd-parity word to $L0242\\,n$. Used only as an argument to $L0296$ and $L0195$."
+     },
+     {
+      "name": "hM_inj",
+      "role": "Says $M_n$ is injective on odd-parity words. Used only as an argument to $L0296$ and $L0195$."
+     },
+     {
+      "name": "hs1",
+      "role": "Fixes the first letter as $1$. Together with $h0$ and $h2$ it selects the head-$1$ branch of $L0296$."
+     },
+     {
+      "name": "hninit",
+      "role": "Says the tail is not $L0242\\,n$. It resolves an if-test in $L0296$ and is required by $L0195$."
+     },
+     {
+      "name": "htail_even",
+      "role": "Says the tail satisfies evenParity. It resolves an if-test in $L0296$ and is required by $L0195$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "arith_ineq_case1"
+  },
+  "int_f2_pos": {
+   "named": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_nonneg : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : (0 : ℝ) < ∫ (x : ℝ) in (0 : ℝ)..(2 : ℝ), f x ^ (2 : ℕ)",
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) : (0 : ℝ) < ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_nonneg : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : (0 : ℝ) < ∫ (x : ℝ) in (0 : ℝ)..(2 : ℝ), f x ^ (2 : ℕ)",
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) : (0 : ℝ) < ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function on $[0,1]$ is continuous, strictly increasing and never negative, then the integral of its square over $[0,1]$ is strictly positive.",
+    "idea": "The helper $L0206$ shows $f(1) > 0$: by strict monotonicity, $f(1) > f(0) \\ge 0$. The square $f^2$ is continuous and nonnegative on $[0,1]$, and it is strictly positive at the point $1$. The lemma $integral\\_pos$ then gives a positive integral: a continuous nonnegative function that is positive at one point of the interval has positive integral.",
+    "statement_latex": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be continuous on $[0,1]$ and strictly increasing on $[0,1]$, with $f(x) \\ge 0$ for all $x \\in [0,1]$. Then $0 < \\int_0^1 f(x)^2\\,dx$.",
+    "ingredients": [
+     {
+      "name": "L0206",
+      "role": "Gives $f(1) > 0$ from strict monotonicity and nonnegativity on $[0,1]$."
+     },
+     {
+      "name": "ContinuousOn.pow",
+      "role": "Shows $x \\mapsto f(x)^2$ is continuous on $[0,1]$; used as $hf\\_cont.pow\\ 2$."
+     },
+     {
+      "name": "integral_pos",
+      "role": "On $[a,b]$ with $a<b$, a continuous nonnegative function that is positive at some point has positive integral."
+     },
+     {
+      "name": "sq_nonneg",
+      "role": "Shows $f(x)^2 \\ge 0$, the nonnegativity condition of $integral\\_pos$."
+     },
+     {
+      "name": "right_mem_Icc",
+      "role": "Shows $1 \\in [0,1]$, so $1$ can serve as the point where the integrand is positive."
+     },
+     {
+      "name": "sq_pos_of_pos",
+      "role": "Turns $f(1) > 0$ into $f(1)^2 > 0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hf_cont",
+      "role": "Makes $f^2$ continuous on $[0,1]$, which $integral\\_pos$ requires."
+     },
+     {
+      "name": "hf_mono",
+      "role": "Passed to $L0206$ to get $f(1) > 0$."
+     },
+     {
+      "name": "hf_nonneg",
+      "role": "Passed to $L0206$ (via $f(0) \\ge 0$) to get $f(1) > 0$. It is not needed for $f^2 \\ge 0$, which holds for any real-valued function."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "gcd_2m1_2n1_dvd_diff"
+  },
+  "tripleProduct_neighborCross": {
+   "named": {
+    "mutants": [
+     "(i : Fin (2025 : ℕ)) (j : Fin (2025 : ℕ)) : momentVector ↑j ⬝ᵥ neighborCrossProduct i =\n  Matrix.det\n    ![momentVector ↑j, momentVector ((↑i + (2024 : ℕ)) % (2025 : ℕ)), momentVector ((↑i + (2 : ℕ)) % (2025 : ℕ))]"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(i : Fin (2025 : ℕ)) (j : Fin (2025 : ℕ)) : momentVector ↑j ⬝ᵥ neighborCrossProduct i =\n  Matrix.det\n    ![momentVector ↑j, momentVector ((↑i + (2024 : ℕ)) % (2025 : ℕ)), momentVector ((↑i + (2 : ℕ)) % (2025 : ℕ))]"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For indices $i, j$ in $\\{0,\\dots,2024\\}$, the dot product of the $j$-th vector $L0316(j)$ with $L0333(i)$ equals the $3\\times 3$ determinant whose rows are the $j$-th vector and the two cyclic neighbours (positions $i-1$ and $i+1$ modulo $2025$) of the $i$-th vector.",
+    "idea": "The proof first establishes the scalar triple product identity $v_1 \\cdot (v_2 \\times v_3) = \\det[v_1; v_2; v_3]$ for all $v_1, v_2, v_3 \\in \\mathbb{R}^3$. It does this by expanding the $3\\times 3$ determinant and the cross and dot products coordinate by coordinate, then checking that both sides are the same polynomial. It then unfolds $L0333\\,i$; the proof only goes through if $L0333\\,i$ is (up to simplification) the cross product $L0316((i+2024) \\bmod 2025) \\times L0316((i+1) \\bmod 2025)$. Under that assumption the claim is a direct instance of the identity. The definition of $L0333$ is not shown here, so this is inferred from the proof. Given that definition, the lemma is the triple product identity specialised to these vectors and has no further content.",
+    "statement_latex": "For all $i, j \\in \\mathrm{Fin}\\,2025$: $\\; L0316(j) \\cdot L0333(i) = \\det\\begin{pmatrix} L0316(j) \\\\ L0316\\big((i+2024) \\bmod 2025\\big) \\\\ L0316\\big((i+1) \\bmod 2025\\big) \\end{pmatrix}$, where $L0316 : \\mathbb{N} \\to \\mathbb{R}^3$ and $L0333 : \\mathrm{Fin}\\,2025 \\to \\mathbb{R}^3$.",
+    "ingredients": [
+     {
+      "name": "Matrix.det_fin_three",
+      "role": "Expands a $3\\times 3$ determinant into its explicit six-term formula."
+     },
+     {
+      "name": "crossProduct",
+      "role": "Unfolded to the coordinate formula for $v_2 \\times v_3$."
+     },
+     {
+      "name": "dotProduct",
+      "role": "Unfolded to the sum $\\sum_k v_1(k) w(k)$."
+     },
+     {
+      "name": "Fin.sum_univ_succ",
+      "role": "Splits the sum over $\\mathrm{Fin}\\,3$ into three explicit terms."
+     },
+     {
+      "name": "Fin.sum_univ_zero",
+      "role": "Removes the empty sum left after splitting."
+     },
+     {
+      "name": "Matrix.cons_val_zero",
+      "role": "Evaluates entries of the row list ![v₁, v₂, v₃] at index $0$."
+     },
+     {
+      "name": "Matrix.cons_val_one",
+      "role": "Evaluates entries of the row list at index $1$."
+     },
+     {
+      "name": "Matrix.head_cons",
+      "role": "Simplifies the head of the row list."
+     },
+     {
+      "name": "Fin.val_zero",
+      "role": "Identifies the natural-number value of index $0 \\in \\mathrm{Fin}\\,3$."
+     },
+     {
+      "name": "Fin.val_one",
+      "role": "Identifies the natural-number value of index $1 \\in \\mathrm{Fin}\\,3$."
+     },
+     {
+      "name": "Fin.val_two",
+      "role": "Identifies the natural-number value of index $2 \\in \\mathrm{Fin}\\,3$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "i",
+      "role": "Index in $\\mathrm{Fin}\\,2025$. It selects $L0333(i)$ and the neighbouring positions $(i+2024) \\bmod 2025$ (that is, $i-1$ cyclically) and $(i+1) \\bmod 2025$. This is a variable, not a hypothesis."
+     },
+     {
+      "name": "j",
+      "role": "Index in $\\mathrm{Fin}\\,2025$ selecting the vector $L0316(j)$ that forms the first row of the determinant. This is a variable, not a hypothesis."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "isValidMove_changes_parity"
+  },
+  "val_P_doubling_sub_one": {
+   "named": {
+    "mutants": [
+     "(k : ℕ) (_hk : (1 : ℕ) ≤ k) (n : ℕ) (_hn : n = (2 : ℕ) ^ k) (h1 : emultiplicity (2 : ℤ) (u n) = ↑k + (2 : ℕ∞)) (h2 : emultiplicity (2 : ℤ) (P n - (1 : ℤ)) = ↑k + (1 : ℕ∞)) (h3 : emultiplicity (2 : ℤ) (P n + (1 : ℤ)) = (1 : ℕ∞)) (h_alg : ∃ (Δ : ℤ), P ((2 : ℕ) * n) = P n * (P n + (2 : ℤ) * u n * Δ)) : emultiplicity (2 : ℤ) (P ((2 : ℕ) * n) - (1 : ℤ)) = ↑k + (3 : ℕ∞)",
+     "(k : ℕ) (_hk : (1 : ℕ) ≤ k) (n : ℕ) (_hn : n = (2 : ℕ) ^ k) (h1 : emultiplicity (2 : ℤ) (u n) = ↑k + (2 : ℕ∞)) (h2 : emultiplicity (2 : ℤ) (P n - (1 : ℤ)) ≠ ↑k + (1 : ℕ∞)) (h3 : emultiplicity (2 : ℤ) (P n + (1 : ℤ)) = (1 : ℕ∞)) (h_alg : ∃ (Δ : ℤ), P ((2 : ℕ) * n) = P n * (P n + (2 : ℤ) * u n * Δ)) : emultiplicity (2 : ℤ) (P ((2 : ℕ) * n) - (1 : ℤ)) = ↑k + (2 : ℕ∞)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(k : ℕ) (_hk : (1 : ℕ) ≤ k) (n : ℕ) (_hn : n = (2 : ℕ) ^ k) (h1 : emultiplicity (2 : ℤ) (u n) = ↑k + (2 : ℕ∞)) (h2 : emultiplicity (2 : ℤ) (P n - (1 : ℤ)) = ↑k + (1 : ℕ∞)) (h3 : emultiplicity (2 : ℤ) (P n + (1 : ℤ)) = (1 : ℕ∞)) (h_alg : ∃ (Δ : ℤ), P ((2 : ℕ) * n) = P n * (P n + (2 : ℤ) * u n * Δ)) : emultiplicity (2 : ℤ) (P ((2 : ℕ) * n) - (1 : ℤ)) = ↑k + (3 : ℕ∞)",
+     "(k : ℕ) (_hk : (1 : ℕ) ≤ k) (n : ℕ) (_hn : n = (2 : ℕ) ^ k) (h1 : emultiplicity (2 : ℤ) (u n) = ↑k + (2 : ℕ∞)) (h2 : emultiplicity (2 : ℤ) (P n - (1 : ℤ)) ≠ ↑k + (1 : ℕ∞)) (h3 : emultiplicity (2 : ℤ) (P n + (1 : ℤ)) = (1 : ℕ∞)) (h_alg : ∃ (Δ : ℤ), P ((2 : ℕ) * n) = P n * (P n + (2 : ℤ) * u n * Δ)) : emultiplicity (2 : ℤ) (P ((2 : ℕ) * n) - (1 : ℤ)) = ↑k + (2 : ℕ∞)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $P(n)$ is an integer sequence and $U(n)$ another, and the powers of $2$ dividing $U(n)$, $P(n)-1$ and $P(n)+1$ are exactly $2^{k+2}$, $2^{k+1}$ and $2^1$, and $P(2n) = P(n)\\,(P(n) + 2U(n)\\Delta)$ for some integer $\\Delta$, then the exact power of $2$ dividing $P(2n)-1$ is $2^{k+2}$.",
+    "idea": "Expand $P(2n)-1 = (P(n)-1)(P(n)+1) + 2U(n)\\Delta P(n)$. The first summand has $2$-adic valuation $(k+1)+1 = k+2$. The second has valuation at least $1 + (k+2) = k+3$. When two summands have different valuations, the sum has the smaller one, so the answer is $k+2$. The case $\\Delta = 0$ is handled separately: there $P(2n)-1 = P(n)^2-1$ directly. The hypotheses $1 \\le k$ and $n = 2^k$ are never used (they carry underscore names), so the result holds for every $n$ and $k$ satisfying the valuation hypotheses. The oddness lemma L0171 is invoked, but its result (hP_odd) is not used afterwards.",
+    "statement_latex": "Let $P = \\mathrm{L0035} : \\mathbb{N} \\to \\mathbb{Z}$ and $U = \\mathrm{L0488} : \\mathbb{N} \\to \\mathbb{Z}$, and let $v_2$ denote the $2$-adic multiplicity with values in $\\mathbb{N} \\cup \\{\\infty\\}$ (so $v_2(0) = \\infty$). For $k, n \\in \\mathbb{N}$ with $1 \\le k$ and $n = 2^k$, if $v_2(U(n)) = k+2$, $v_2(P(n)-1) = k+1$, $v_2(P(n)+1) = 1$, and there exists $\\Delta \\in \\mathbb{Z}$ with $P(2n) = P(n)\\,(P(n) + 2U(n)\\Delta)$, then $v_2(P(2n)-1) = k+2$.",
+    "ingredients": [
+     {
+      "name": "Int.prime_two",
+      "role": "$2$ is prime in $\\mathbb{Z}$, which is needed for multiplicativity of $v_2$."
+     },
+     {
+      "name": "emultiplicity_mul",
+      "role": "$v_2(ab) = v_2(a) + v_2(b)$ for the prime $2$. Used to get $v_2((P-1)(P+1)) = k+2$ and $v_2(2U) = k+3$."
+     },
+     {
+      "name": "FiniteMultiplicity.of_prime_left",
+      "role": "Shows the multiplicity of $2$ in $2$ is finite."
+     },
+     {
+      "name": "FiniteMultiplicity.emultiplicity_self",
+      "role": "Gives $v_2(2) = 1$."
+     },
+     {
+      "name": "bot_le",
+      "role": "$v_2(\\Delta P(n)) \\ge 0$, so the second summand has valuation at least $k+3$."
+     },
+     {
+      "name": "add_le_add_left",
+      "role": "Adds $k+3$ to both sides of that lower bound."
+     },
+     {
+      "name": "emultiplicity_add_of_gt",
+      "role": "If $v_2(a) < v_2(b)$ then $v_2(b + a) = v_2(a)$. This is the key step."
+     },
+     {
+      "name": "L0171",
+      "role": "States that $P(n)$ is odd ($v_2(P(n)) = 0$). It is invoked, but the fact it gives is not used."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "_hk",
+      "role": "$1 \\le k$. Unused."
+     },
+     {
+      "name": "_hn",
+      "role": "$n = 2^k$. Unused."
+     },
+     {
+      "name": "h1",
+      "role": "$v_2(U(n)) = k+2$. Gives $v_2(2U(n)) = k+3$, which bounds the correction term from below."
+     },
+     {
+      "name": "h2",
+      "role": "$v_2(P(n)-1) = k+1$. One factor of the main term."
+     },
+     {
+      "name": "h3",
+      "role": "$v_2(P(n)+1) = 1$. The other factor of the main term, so the main term has valuation $k+2$."
+     },
+     {
+      "name": "h_alg",
+      "role": "The identity $P(2n) = P(n)(P(n)+2U(n)\\Delta)$. It lets $P(2n)-1$ be split into the main term plus a correction term."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "exists_witness"
+  },
+  "exists_antipodal_angle": {
+   "named": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) < r) (hRG : dist R G = r) : ∃ θ ∈ Set.Ico (0 : ℝ) ((2 : ℝ) * Real.pi), sphereParam R r θ ≠ (2 : ℝ) • R - G",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) ≤ r) (hRG : dist R G = r) : ∃ θ ∈ Set.Ico (0 : ℝ) ((2 : ℝ) * Real.pi), sphereParam R r θ = (2 : ℝ) • R - G"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) < r) (hRG : dist R G = r) : ∃ θ ∈ Set.Ico (0 : ℝ) ((2 : ℝ) * Real.pi), sphereParam R r θ ≠ (2 : ℝ) • R - G",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (hr : (0 : ℝ) ≤ r) (hRG : dist R G = r) : ∃ θ ∈ Set.Ico (0 : ℝ) ((2 : ℝ) * Real.pi), sphereParam R r θ = (2 : ℝ) • R - G"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $G$ is at distance $r>0$ from $R$, then the mirror image of $G$ through $R$ (the point $2R-G$) is the point at some angle $\\theta \\in [0, 2\\pi)$ on the circle of radius $r$ around $R$.",
+    "idea": "Judging from the unfolding step, $L0451\\,R\\,r\\,\\theta$ is the point $R + (r\\cos\\theta, r\\sin\\theta)$, built from $L0326\\,r\\,\\theta = (r\\cos\\theta, r\\sin\\theta)$. The proof views $R-G$ as the complex number $z$. It checks $|z| = r$ and takes $\\alpha = \\arg z \\in (-\\pi,\\pi]$, so that $(R-G)_0 = r\\cos\\alpha$ and $(R-G)_1 = r\\sin\\alpha$. It then sets $\\theta = \\alpha + 2\\pi$ if $\\alpha<0$ and $\\theta=\\alpha$ otherwise, which puts $\\theta$ in $[0,2\\pi)$ without changing $\\cos$ or $\\sin$. Finally it checks each coordinate: $R_i + (R-G)_i = 2R_i - G_i$.",
+    "statement_latex": "Let $R, G \\in \\mathbb{R}^2$ and $r \\in \\mathbb{R}$ with $0 < r$ and $\\operatorname{dist}(R,G) = r$. Then there exists $\\theta \\in [0, 2\\pi)$ such that $L0451(R, r, \\theta) = 2R - G$, i.e. $R + (r\\cos\\theta,\\ r\\sin\\theta) = 2R - G$.",
+    "ingredients": [
+     {
+      "name": "dist_eq_norm",
+      "role": "Rewrites $\\operatorname{dist}(R,G)$ as $\\|R-G\\|$."
+     },
+     {
+      "name": "EuclideanSpace.norm_eq",
+      "role": "Expresses $\\|R-G\\|$ as $\\sqrt{(R-G)_0^2 + (R-G)_1^2}$."
+     },
+     {
+      "name": "Complex.norm_eq_sqrt_sq_add_sq",
+      "role": "Gives $|z| = \\sqrt{\\operatorname{Re}(z)^2 + \\operatorname{Im}(z)^2}$, so $|z| = r$."
+     },
+     {
+      "name": "Complex.arg_mem_Ioc",
+      "role": "Shows $\\arg z \\in (-\\pi, \\pi]$, which is needed to place $\\theta$ in $[0,2\\pi)$."
+     },
+     {
+      "name": "Complex.norm_mul_cos_arg",
+      "role": "Gives $|z|\\cos(\\arg z) = \\operatorname{Re} z$, so $(R-G)_0 = r\\cos\\alpha$."
+     },
+     {
+      "name": "Complex.norm_mul_sin_arg",
+      "role": "Gives $|z|\\sin(\\arg z) = \\operatorname{Im} z$, so $(R-G)_1 = r\\sin\\alpha$."
+     },
+     {
+      "name": "Real.cos_add_two_pi",
+      "role": "Shows that shifting $\\alpha$ by $2\\pi$ leaves $\\cos$ unchanged."
+     },
+     {
+      "name": "Real.sin_add_two_pi",
+      "role": "Shows that shifting $\\alpha$ by $2\\pi$ leaves $\\sin$ unchanged."
+     },
+     {
+      "name": "dist_self",
+      "role": "Used to show $R \\ne G$: if $R = G$ then $\\operatorname{dist}(R,G) = 0 \\ne r$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr",
+      "role": "Gives $0<r$. It is used only to derive $R \\ne G$, and in turn $z \\ne 0$, and that fact is never used later. So the hypothesis is not actually needed: if $r = 0$ then $R = G$ and $\\theta = 0$ works."
+     },
+     {
+      "name": "hRG",
+      "role": "Gives $\\operatorname{dist}(R,G) = r$. It shows $|R-G| = r$, so the circle of radius $r$ around $R$ passes through $2R-G$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "off_diag_commute_case_x01_ne_zero"
+  },
+  "matchingSucc": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s = initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (1 : ℕ))) : GameString (n + (1 : ℕ))",
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s ≠ initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (2 : ℕ))) : GameString (n + (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s = initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (1 : ℕ))) : GameString (n + (1 : ℕ))",
+     "(n : ℕ) (M_n : GameString n → GameString n) (hM_even : ∀ (s : GameString n), s.oddParity → (M_n s).evenParity) (hM_not_init : ∀ (s : GameString n), s.oddParity → M_n s ≠ initialState n) (hM_inj : ∀ (s t : GameString n), s.oddParity → t.oddParity → M_n s = M_n t → s = t) (s : GameString (n + (2 : ℕ))) : GameString (n + (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Given a map $M_n$ on length-$n$ strings over the digits $\\{0,1,2\\}$, this builds a map on length-$(n+1)$ strings by inspecting the first digit: if it is $0$ or $2$, keep that digit and apply $M_n$ to the rest; if it is $1$, either send the string to a fixed target, or keep the $1$ and replace the rest by a chosen odd-parity preimage under $M_n$, or leave the string unchanged.",
+    "idea": "This is a definition by cases on the head digit $d$ and the tail of $s$. The only nontrivial step is the head-$1$, even-tail, non-initial case. There the lemma L0195 uses the three hypotheses on $M_n$ to prove that some odd-parity string $pre$ satisfies $M_n(pre) = tail$, and Classical.choose picks one such string; this choice is why the definition is noncomputable. The construction appears to extend a parity-changing map from length $n$ to length $n+1$, with the head-$1$ branch acting as a partial inverse of $M_n$.",
+    "statement_latex": "Let $M_n : S_n \\to S_n$, where $S_n$ is the type L0008 $n$ and $\\mathrm{init}_n = $ L0242 $n$. Assume (i) $\\forall s,\\ \\mathrm{odd}(s) \\Rightarrow \\mathrm{even}(M_n s)$; (ii) $\\forall s,\\ \\mathrm{odd}(s) \\Rightarrow M_n s \\neq \\mathrm{init}_n$; (iii) $\\forall s,t,\\ \\mathrm{odd}(s) \\wedge \\mathrm{odd}(t) \\wedge M_n s = M_n t \\Rightarrow s = t$. For $s \\in S_{n+1}$ with head $d$ and tail $t \\in S_n$, define $F(s) = \\begin{cases} 0 \\cdot M_n(t) & d = 0 \\\\ 2 \\cdot M_n(t) & d = 2 \\\\ 2 \\cdot \\mathrm{init}_n & d = 1,\\ t = \\mathrm{init}_n \\\\ 1 \\cdot p & d = 1,\\ t \\neq \\mathrm{init}_n,\\ \\mathrm{even}(t) \\\\ s & \\text{otherwise} \\end{cases}$, where $c \\cdot u$ denotes L0009 $c\\ u$ (presumably prepending the digit $c$) and $p$ is a chosen string with $\\mathrm{odd}(p)$ and $M_n(p) = t$.",
+    "ingredients": [
+     {
+      "name": "L0195",
+      "role": "From (i)-(iii), for an even-parity tail $t \\neq \\mathrm{init}_n$ it gives some $pre$ with $\\mathrm{odd}(pre)$ and $M_n(pre) = t$."
+     },
+     {
+      "name": "Classical.choose",
+      "role": "Picks a witness $p$ from the existence statement of L0195; this makes the definition noncomputable."
+     },
+     {
+      "name": "L0009",
+      "role": "Builds a length-$(n+1)$ string from a digit in $\\mathrm{Fin}\\ 3$ and a length-$n$ string (prepends the digit)."
+     },
+     {
+      "name": "L0242",
+      "role": "The distinguished string $\\mathrm{init}_n$ that is tested against and used as an output."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hM_even",
+      "role": "$M_n$ sends odd-parity strings to even-parity ones. Used only as an argument to L0195."
+     },
+     {
+      "name": "hM_not_init",
+      "role": "$M_n$ never sends an odd-parity string to $\\mathrm{init}_n$. Used only as an argument to L0195."
+     },
+     {
+      "name": "hM_inj",
+      "role": "$M_n$ is injective on odd-parity strings. Used only as an argument to L0195."
+     },
+     {
+      "name": "htail_init",
+      "role": "Local hypothesis $t \\neq \\mathrm{init}_n$ from the if-branch, passed to L0195."
+     },
+     {
+      "name": "htail_even",
+      "role": "Local hypothesis $\\mathrm{even}(t)$ from the if-branch, passed to L0195."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "perp2D_unit"
+  },
+  "gcd_dvd_two_mul_diff": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (n : ℕ) : ↑(((2 : ℕ) * m + (1 : ℕ)).gcd ((2 : ℕ) * n + (1 : ℕ))) ∣ (3 : ℤ) * (↑m - ↑n)",
+     "(m : ℕ) (n : ℕ) : ↑(((2 : ℕ) * m + (1 : ℕ)).gcd ((2 : ℕ) * n + (2 : ℕ))) ∣ (2 : ℤ) * (↑m - ↑n)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (n : ℕ) : ↑(((2 : ℕ) * m + (1 : ℕ)).gcd ((2 : ℕ) * n + (1 : ℕ))) ∣ (3 : ℤ) * (↑m - ↑n)",
+     "(m : ℕ) (n : ℕ) : ↑(((2 : ℕ) * m + (1 : ℕ)).gcd ((2 : ℕ) * n + (2 : ℕ))) ∣ (2 : ℤ) * (↑m - ↑n)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Any common divisor of the two odd numbers $2m+1$ and $2n+1$ also divides twice the difference of $m$ and $n$, viewed as an integer.",
+    "idea": "Let $g = \\gcd(2m+1, 2n+1)$, cast to $\\mathbb{Z}$. It divides $2m+1$ and $2n+1$, so it divides their difference $(2m+1)-(2n+1)$. The `ring` tactic then checks that this difference equals $2(m-n)$.",
+    "statement_latex": "For all $m, n \\in \\mathbb{N}$: $\\gcd(2m+1,\\, 2n+1) \\mid 2(m - n)$ in $\\mathbb{Z}$, where $m - n$ is integer subtraction and may be negative.",
+    "ingredients": [
+     {
+      "name": "Nat.gcd_dvd_left",
+      "role": "Gives $\\gcd(2m+1,2n+1) \\mid 2m+1$ in $\\mathbb{N}$. `exact_mod_cast` then moves this to $\\mathbb{Z}$."
+     },
+     {
+      "name": "Nat.gcd_dvd_right",
+      "role": "Gives $\\gcd(2m+1,2n+1) \\mid 2n+1$, which is likewise cast to $\\mathbb{Z}$."
+     },
+     {
+      "name": "dvd_sub",
+      "role": "If $g \\mid a$ and $g \\mid b$, then $g \\mid a - b$. Applied with $a = 2m+1$ and $b = 2n+1$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "count_diagonal_solutions"
+  },
+  "count_subdiagonal": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) : {x ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) ×ˢ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) |\n      ↑x.1 * ↑x.2 = (-1 : ZMod p) ∧ x.1 = x.2 + (1 : ℕ)}.card =\n  if p % (4 : ℕ) = (1 : ℕ) then (2 : ℕ) else (0 : ℕ)",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) : {x ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) ×ˢ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) |\n      ↑x.1 * ↑x.2 ≠ (-1 : ZMod p) ∧ x.1 = x.2 + (1 : ℕ)}.card =\n  if p % (3 : ℕ) = (1 : ℕ) then (2 : ℕ) else (0 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) : {x ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) ×ˢ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) |\n      ↑x.1 * ↑x.2 = (-1 : ZMod p) ∧ x.1 = x.2 + (1 : ℕ)}.card =\n  if p % (4 : ℕ) = (1 : ℕ) then (2 : ℕ) else (0 : ℕ)",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) : {x ∈ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) ×ˢ Finset.Icc (1 : ℕ) (p - (1 : ℕ)) |\n      ↑x.1 * ↑x.2 ≠ (-1 : ZMod p) ∧ x.1 = x.2 + (1 : ℕ)}.card =\n  if p % (3 : ℕ) = (1 : ℕ) then (2 : ℕ) else (0 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a prime $p > 3$, the number of pairs of consecutive whole numbers $(u, v)$ with $u = v + 1$, both between $1$ and $p-1$, whose product is $-1$ modulo $p$, is $2$ when $p$ leaves remainder $1$ on division by $3$, and $0$ otherwise.",
+    "idea": "The right-hand side is rewritten, using L0139, as the number of $x \\in [1, p-1]$ with $x(x-1) \\equiv -1 \\pmod p$. The map $(u,v) \\mapsto u$ is then shown to be a bijection between the two sets via Finset.card_bij. It lands in the target because $v = u - 1$ and Nat.cast_sub converts $\\overline{u-1}$ to $\\bar u - 1$. It is injective because $v$ is determined by $u$. It is surjective because any valid $x$ satisfies $x \\ge 2$ ($x = 1$ would give $0 = -1$ in $\\mathbb{Z}/p$), so $(x, x-1)$ is a preimage.",
+    "statement_latex": "Let $p$ be a prime with $3 < p$. Then $\\#\\{(u,v) \\in [1, p-1] \\times [1, p-1] \\subset \\mathbb{N}^2 : \\bar u \\cdot \\bar v = -1 \\text{ in } \\mathbb{Z}/p\\mathbb{Z} \\text{ and } u = v + 1 \\text{ in } \\mathbb{N}\\} = \\begin{cases} 2 & \\text{if } p \\bmod 3 = 1, \\\\ 0 & \\text{otherwise.} \\end{cases}$",
+    "ingredients": [
+     {
+      "name": "L0139",
+      "role": "Gives the count of $x \\in [1, p-1]$ with $x(x-1) \\equiv -1 \\pmod p$ as $2$ or $0$ according to $p \\bmod 3$. The goal's right-hand side is rewritten into this count."
+     },
+     {
+      "name": "Finset.card_bij",
+      "role": "Reduces equality of the two cardinalities to showing that $(u,v) \\mapsto u$ maps into the target set, is injective, and is surjective."
+     },
+     {
+      "name": "Nat.cast_sub",
+      "role": "Moves natural-number subtraction through the cast into $\\mathbb{Z}/p$: $\\overline{u-1} = \\bar u - 1$ when $1 \\le u$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "Says $p$ is prime (a `Fact` instance). It makes $\\mathbb{Z}/p$ a field, so $-1 \\ne 0$ there, and it is required by L0139."
+     },
+     {
+      "name": "hp3",
+      "role": "The assumption $3 < p$. It is passed to L0139 to rewrite the right-hand side."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "matchingSucc_even"
+  },
+  "mod_12_11_imp_mod_4_eq_3": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (11 : ℕ)) : p % (4 : ℕ) = (4 : ℕ)",
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (11 : ℕ)) : p % (4 : ℕ) ≠ (3 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (11 : ℕ)) : p % (4 : ℕ) = (4 : ℕ)",
+     "(p : ℕ) (hmod : p % (12 : ℕ) = (11 : ℕ)) : p % (4 : ℕ) ≠ (3 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a natural number leaves remainder $11$ when divided by $12$, then it leaves remainder $3$ when divided by $4$.",
+    "idea": "Write $p = 12k + 11 = 4(3k + 2) + 3$; the remainder mod $4$ is therefore $3$. Lean's `omega` tactic, a decision procedure for linear arithmetic over integers and naturals with constant moduli, checks this automatically. The statement is elementary; despite any suggestion in the variable name $p$, primality is not assumed.",
+    "statement_latex": "For every $p \\in \\mathbb{N}$: if $p \\bmod 12 = 11$, then $p \\bmod 4 = 3$.",
+    "ingredients": [
+     {
+      "name": "omega",
+      "role": "Tactic that decides linear arithmetic with `%` by constants; it closes the goal from the hypothesis directly."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hmod",
+      "role": "The assumption $p \\bmod 12 = 11$, i.e. $p = 12k + 11$ for some $k$; since $4 \\mid 12$, it fixes $p \\bmod 4 = 11 \\bmod 4 = 3$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "isValidMove_tail_change"
+  },
+  "case_p_mod_12_eq_5": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (hmod : p % (12 : ℕ) = (5 : ℕ)) : ↑p / (4 : ℚ) - (1 : ℚ) ≤ ↑(descentCount p)",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (hmod : p % (12 : ℕ) = (5 : ℕ)) : ↑p / (5 : ℚ) - (1 : ℚ) < ↑(descentCount p)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (hmod : p % (12 : ℕ) = (5 : ℕ)) : ↑p / (4 : ℚ) - (1 : ℚ) ≤ ↑(descentCount p)",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (hmod : p % (12 : ℕ) = (5 : ℕ)) : ↑p / (5 : ℚ) - (1 : ℚ) < ↑(descentCount p)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a prime $p > 3$ with $p \\equiv 5 \\pmod{12}$, the value of the project function $L0143$ at $p$ is strictly larger than $p/4 - 1$.",
+    "idea": "The proof rewrites $L0143(p)$ as $\\lfloor (p-3)/2 \\rfloor$ (natural-number subtraction and division) using $L0144$, then applies the arithmetic inequality $L0293$, which says $p/4 - 1 < (p-3)/2$. The code does not show what $L0143$ means; the lemma only uses the closed form. The bound is weak: since $p$ is odd, $(p-3)/2 - (p/4 - 1) = (p-2)/4 > 0$, so it is a coarse inequality and not a sharp estimate.",
+    "statement_latex": "For every $p \\in \\mathbb{N}$ with $p$ prime, $3 < p$, and $p \\bmod 12 = 5$: $\\dfrac{p}{4} - 1 < L0143(p)$, where the left side is computed in $\\mathbb{Q}$ and $L0143(p) \\in \\mathbb{N}$ is cast to $\\mathbb{Q}$.",
+    "ingredients": [
+     {
+      "name": "L0144",
+      "role": "Closed form: under the same hypotheses, $L0143(p) = (p-3)/2$ with truncated natural-number subtraction and division. Used to rewrite the goal."
+     },
+     {
+      "name": "L0293",
+      "role": "Arithmetic fact: for $3 < p$ with $p \\bmod 12 = 5$, $p/4 - 1 < (p-3)/2$ in $\\mathbb{Q}$. It closes the rewritten goal and does not require primality."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "Primality of $p$, supplied as an instance. It is needed only so that $L0144$ applies, which is where the closed form for $L0143(p)$ comes from."
+     },
+     {
+      "name": "hp3",
+      "role": "$3 < p$. Passed to both $L0144$ and $L0293$."
+     },
+     {
+      "name": "hmod",
+      "role": "$p \\equiv 5 \\pmod{12}$. Passed to both $L0144$ and $L0293$. It makes $p$ odd, so $(p-3)/2$ is an exact integer."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "mono_down"
+  },
+  "entry_le_path_down": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (A : Matrix (Fin (m + (2 : ℕ))) (Fin (m + (2 : ℕ))) ℕ) (hb : ∀ (i : Fin (m + (1 : ℕ))) (j : Fin (m + (2 : ℕ))), A i.succ j = A i.castSucc j ∨ A i.succ j = A i.castSucc j + (1 : ℕ)) (i : Fin (m + (2 : ℕ))) (i' : Fin (m + (2 : ℕ))) (j : Fin (m + (2 : ℕ))) (hi : i < i') : A i' j ≤ A i j + (↑i' - ↑i)",
+     "(m : ℕ) (A : Matrix (Fin (m + (2 : ℕ))) (Fin (m + (2 : ℕ))) ℕ) (hb : ∀ (i : Fin (m + (1 : ℕ))) (j : Fin (m + (2 : ℕ))), A i.succ j = A i.castSucc j ∨ A i.succ j = A i.castSucc j + (1 : ℕ)) (i : Fin (m + (2 : ℕ))) (i' : Fin (m + (2 : ℕ))) (j : Fin (m + (2 : ℕ))) : A i' j ≤ A i j + (↑i' - ↑i)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (A : Matrix (Fin (m + (2 : ℕ))) (Fin (m + (2 : ℕ))) ℕ) (hb : ∀ (i : Fin (m + (1 : ℕ))) (j : Fin (m + (2 : ℕ))), A i.succ j = A i.castSucc j ∨ A i.succ j = A i.castSucc j + (1 : ℕ)) (i : Fin (m + (2 : ℕ))) (i' : Fin (m + (2 : ℕ))) (j : Fin (m + (2 : ℕ))) (hi : i < i') : A i' j ≤ A i j + (↑i' - ↑i)",
+     "(m : ℕ) (A : Matrix (Fin (m + (2 : ℕ))) (Fin (m + (2 : ℕ))) ℕ) (hb : ∀ (i : Fin (m + (1 : ℕ))) (j : Fin (m + (2 : ℕ))), A i.succ j = A i.castSucc j ∨ A i.succ j = A i.castSucc j + (1 : ℕ)) (i : Fin (m + (2 : ℕ))) (i' : Fin (m + (2 : ℕ))) (j : Fin (m + (2 : ℕ))) : A i' j ≤ A i j + (↑i' - ↑i)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "In a square table of natural numbers where moving down one row in any column either keeps the entry the same or raises it by exactly one, going down from row $i$ to a lower row $i'$ in the same column can raise the entry by at most the number of rows skipped.",
+    "idea": "Induction on the lower row $i'$. In the base case $i' = 0$, so $i = 0$ and the bound is trivial. In the step to row $k+1$: if $i \\le k$, the induction hypothesis gives $A_{k,j} \\le A_{i,j} + (k - i)$, and L0454 gives the one-step bound $A_{k+1,j} \\le A_{k,j} + 1$; `omega` combines the two. Otherwise $i = k+1$, and the bound reads $A_{i,j} \\le A_{i,j} + 0$.",
+    "statement_latex": "Let $m \\in \\mathbb{N}$ and let $A$ be an $(m+2) \\times (m+2)$ matrix with entries in $\\mathbb{N}$, rows and columns indexed by $\\{0, \\dots, m+1\\}$. Suppose that for every $i \\in \\{0, \\dots, m\\}$ and every $j$, either $A_{i+1,j} = A_{i,j}$ or $A_{i+1,j} = A_{i,j} + 1$. Then for all $i, i', j \\in \\{0, \\dots, m+1\\}$ with $i \\le i'$, we have $A_{i',j} \\le A_{i,j} + (i' - i)$.",
+    "ingredients": [
+     {
+      "name": "L0454",
+      "role": "One-step bound $A_{k+1,j} \\le A_{k,j} + 1$, derived from the hypothesis that each step adds $0$ or $1$."
+     },
+     {
+      "name": "Fin.induction",
+      "role": "Induction principle on the row index $i' \\in \\{0, \\dots, m+1\\}$."
+     },
+     {
+      "name": "Fin.le_zero_iff",
+      "role": "Base case: $i \\le 0$ forces $i = 0$."
+     },
+     {
+      "name": "Fin.coe_castSucc",
+      "role": "The row $k$, viewed in the larger index set, has the same natural-number value $k$."
+     },
+     {
+      "name": "Fin.val_succ",
+      "role": "The next row $k+1$ has natural-number value $k + 1$."
+     },
+     {
+      "name": "Fin.eq_of_val_eq",
+      "role": "Shows $i = k+1$ in the case $i > k$ by comparing natural-number values."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hb",
+      "role": "Each entry grows by $0$ or $1$ from one row to the next. It is passed to L0454 to get the one-step bound in the inductive step."
+     },
+     {
+      "name": "hi",
+      "role": "The assumption $i \\le i'$. It gives $i = 0$ in the base case and pins $i = k+1$ in the second case of the inductive step. It also makes the natural-number subtraction $i' - i$ an honest difference instead of truncating to $0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "dist_from_A"
+  },
+  "tail_odd_of_head_even": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (s : GameString (n + (1 : ℕ))) (hs : s.oddParity) (hhead : s.head = (0 : Fin (3 : ℕ)) ∨ s.head = (2 : Fin (4 : ℕ))) : s.tail.oddParity",
+     "(n : ℕ) (s : GameString (n + (1 : ℕ))) (hs : s.oddParity) (hhead : s.head = (0 : Fin (3 : ℕ)) ∨ s.head = (3 : Fin (3 : ℕ))) : s.tail.oddParity"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (s : GameString (n + (1 : ℕ))) (hs : s.oddParity) (hhead : s.head = (0 : Fin (3 : ℕ)) ∨ s.head = (2 : Fin (4 : ℕ))) : s.tail.oddParity",
+     "(n : ℕ) (s : GameString (n + (1 : ℕ))) (hs : s.oddParity) (hhead : s.head = (0 : Fin (3 : ℕ)) ∨ s.head = (3 : Fin (3 : ℕ))) : s.tail.oddParity"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a length-$(n+1)$ string over $\\{0,1,2\\}$ has odd parity and its first entry is $0$ or $2$ (an even digit), then the remaining string, with the first entry removed, also has odd parity.",
+    "idea": "Rewrite the odd-parity hypothesis with the characterization L0354: odd parity of $s$ means either (head even and tail odd) or (head odd and tail even). In each case $\\mathrm{head}(s)=0$ or $\\mathrm{head}(s)=2$, `simp` computes $\\mathrm{head}(s) \\bmod 2 = 0$. This removes the second disjunct and leaves exactly that the tail is odd.",
+    "statement_latex": "Let $n \\in \\mathbb{N}$ and let $s$ be an element of $\\mathrm{L0008}(n+1)$, with first entry $\\mathrm{head}(s) \\in \\{0,1,2\\}$ and tail $\\mathrm{tail}(s) \\in \\mathrm{L0008}(n)$. If $s$ has odd parity and $\\mathrm{head}(s) = 0 \\lor \\mathrm{head}(s) = 2$, then $\\mathrm{tail}(s)$ has odd parity.",
+    "ingredients": [
+     {
+      "name": "L0354",
+      "role": "Unfolds odd parity of $s$ as $(\\mathrm{head}(s) \\bmod 2 = 0 \\land \\mathrm{tail}(s)\\text{ odd}) \\lor (\\mathrm{head}(s) \\bmod 2 = 1 \\land \\mathrm{tail}(s)\\text{ even})$. With an even head, only the first disjunct can hold."
+     },
+     {
+      "name": "L0013",
+      "role": "The head map $\\mathrm{L0008}(n+1) \\to \\mathrm{Fin}\\,3$ that gives the first entry. The case hypotheses constrain it."
+     },
+     {
+      "name": "L0019",
+      "role": "The tail map $\\mathrm{L0008}(n+1) \\to \\mathrm{L0008}(n)$. Its odd parity is the conclusion."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hs",
+      "role": "States that $s$ has odd parity. Rewritten via L0354, it yields the tail's parity once the head is known."
+     },
+     {
+      "name": "hhead",
+      "role": "States that $\\mathrm{head}(s) \\in \\{0,2\\}$, so $\\mathrm{head}(s) \\bmod 2 = 0$. The proof splits into these two cases and in each eliminates the disjunct in which the tail has even parity."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "U_mono"
+  },
+  "antipodal_far_from_G": {
+   "named": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) < r) (hRG : dist R G = r) : dist ((2 : ℝ) • R - G) G = (3 : ℝ) * r",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) ≤ r) (hRG : dist R G = r) : dist ((2 : ℝ) • R - G) G = (2 : ℝ) * r"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) < r) (hRG : dist R G = r) : dist ((2 : ℝ) • R - G) G = (3 : ℝ) * r",
+     "(R : EuclideanSpace ℝ (Fin (2 : ℕ))) (G : EuclideanSpace ℝ (Fin (2 : ℕ))) (r : ℝ) (_hr : (0 : ℝ) ≤ r) (hRG : dist R G = r) : dist ((2 : ℝ) • R - G) G = (2 : ℝ) * r"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a point $R$ is at distance $r$ from a point $G$ in the plane, then the reflection of $G$ through $R$ (the point $2R - G$) is at distance $2r$ from $G$.",
+    "idea": "Write the distance as a norm: $(2R - G) - G = 2(R - G)$ by algebra, so the norm is $|2|\\cdot\\|R - G\\| = 2\\,\\mathrm{dist}(R,G) = 2r$. The hypothesis $0 < r$ is never used (its name begins with an underscore); the identity holds for any $r$, and nothing about dimension 2 is needed either.",
+    "statement_latex": "For $R, G \\in \\mathbb{R}^2$ (Euclidean) and $r \\in \\mathbb{R}$ with $0 < r$ and $\\mathrm{dist}(R, G) = r$, we have $\\mathrm{dist}(2R - G,\\, G) = 2r$.",
+    "ingredients": [
+     {
+      "name": "dist_eq_norm",
+      "role": "Rewrites $\\mathrm{dist}(x,y)$ as $\\|x - y\\|$, and later back again."
+     },
+     {
+      "name": "smul_sub",
+      "role": "Distributes scalar multiplication over subtraction: $2(R - G) = 2R - 2G$."
+     },
+     {
+      "name": "two_smul",
+      "role": "Rewrites $2 \\cdot x$ as $x + x$ so that `abel` can finish the identity $2R - G - G = 2(R - G)$."
+     },
+     {
+      "name": "norm_smul",
+      "role": "Gives $\\|2 \\cdot v\\| = \\|2\\| \\cdot \\|v\\|$."
+     },
+     {
+      "name": "Real.norm_eq_abs",
+      "role": "The norm of a real number is its absolute value."
+     },
+     {
+      "name": "abs_of_pos",
+      "role": "Gives $|2| = 2$ because $2 > 0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "_hr",
+      "role": "Assumes $0 < r$. The proof never uses it, so the result holds without it."
+     },
+     {
+      "name": "hRG",
+      "role": "States $\\mathrm{dist}(R, G) = r$. Used in the last step to replace $\\mathrm{dist}(R,G)$ with $r$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "u_mod_u"
+  },
+  "open_set_intersect_Ioo_infinite": {
+   "named": {
+    "mutants": [
+     "(U : Set ℝ) (hU : IsOpen U) (θ₀ : ℝ) (hθ₀ : θ₀ ∈ U) (hθ₀_range : θ₀ ∈ Set.Ico (0 : ℝ) ((2 : ℝ) * Real.pi)) : (U ∩ Set.Ioo (1 : ℝ) ((2 : ℝ) * Real.pi)).Infinite",
+     "(U : Set ℝ) (hU : IsOpen U) (θ₀ : ℝ) (hθ₀ : θ₀ ∈ U) (hθ₀_range : θ₀ ∈ Set.Ico (0 : ℝ) ((3 : ℝ) * Real.pi)) : (U ∩ Set.Ioo (0 : ℝ) ((2 : ℝ) * Real.pi)).Infinite"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(U : Set ℝ) (hU : IsOpen U) (θ₀ : ℝ) (hθ₀ : θ₀ ∈ U) (hθ₀_range : θ₀ ∈ Set.Ico (0 : ℝ) ((2 : ℝ) * Real.pi)) : (U ∩ Set.Ioo (1 : ℝ) ((2 : ℝ) * Real.pi)).Infinite",
+     "(U : Set ℝ) (hU : IsOpen U) (θ₀ : ℝ) (hθ₀ : θ₀ ∈ U) (hθ₀_range : θ₀ ∈ Set.Ico (0 : ℝ) ((3 : ℝ) * Real.pi)) : (U ∩ Set.Ioo (0 : ℝ) ((2 : ℝ) * Real.pi)).Infinite"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If an open set of real numbers contains some point $\\theta_0$ with $0 \\le \\theta_0 < 2\\pi$, then it contains infinitely many points strictly between $0$ and $2\\pi$.",
+    "idea": "Because $U$ is open, it contains an interval $(\\theta_0-\\varepsilon, \\theta_0+\\varepsilon)$. If $\\theta_0 = 0$, the interval $(0, \\min(\\varepsilon, 2\\pi))$ lies in $U \\cap (0,2\\pi)$. Otherwise the interval $(\\max(0,\\theta_0-\\varepsilon), \\min(\\theta_0+\\varepsilon, 2\\pi))$ does, and it is nonempty because $0<\\theta_0<2\\pi$. In both cases a nondegenerate open interval of reals is infinite, so the larger set is infinite. The result is elementary.",
+    "statement_latex": "Let $U \\subseteq \\mathbb{R}$ be open and $\\theta_0 \\in U$ with $0 \\le \\theta_0 < 2\\pi$. Then $U \\cap (0, 2\\pi)$ is an infinite set.",
+    "ingredients": [
+     {
+      "name": "Metric.isOpen_iff",
+      "role": "Gives a radius $\\varepsilon>0$ with the ball of radius $\\varepsilon$ about $\\theta_0$ contained in $U$."
+     },
+     {
+      "name": "Real.ball_eq_Ioo",
+      "role": "Rewrites that ball as the open interval $(\\theta_0-\\varepsilon, \\theta_0+\\varepsilon)$."
+     },
+     {
+      "name": "Real.pi_pos",
+      "role": "Shows $\\pi>0$, so $2\\pi>0$ and the truncated intervals are nonempty."
+     },
+     {
+      "name": "Set.Ioo_infinite",
+      "role": "An open interval $(a,b)$ with $a<b$ is infinite."
+     },
+     {
+      "name": "Set.Infinite.mono",
+      "role": "A set containing an infinite subset is infinite (used as `h_inf.mono`)."
+     },
+     {
+      "name": "min_le_left",
+      "role": "Bounds the truncated right endpoint by $\\theta_0+\\varepsilon$ or by $\\varepsilon$."
+     },
+     {
+      "name": "min_le_right",
+      "role": "Bounds the truncated right endpoint by $2\\pi$."
+     },
+     {
+      "name": "le_max_left",
+      "role": "Shows the left endpoint $\\max(0,\\theta_0-\\varepsilon)$ is at least $0$."
+     },
+     {
+      "name": "le_max_right",
+      "role": "Shows the left endpoint is at least $\\theta_0-\\varepsilon$."
+     },
+     {
+      "name": "max_lt",
+      "role": "Shows $\\max(0,\\theta_0-\\varepsilon) < \\theta_0$."
+     },
+     {
+      "name": "lt_min",
+      "role": "Shows $\\min(\\varepsilon, 2\\pi) > 0$ in the case $\\theta_0=0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hU",
+      "role": "$U$ (written `L0043`) is open. This yields the interval around $\\theta_0$ inside $U$."
+     },
+     {
+      "name": "hθ₀",
+      "role": "$\\theta_0 \\in U$. This is the point the interval is centred on."
+     },
+     {
+      "name": "hθ₀_range",
+      "role": "$0 \\le \\theta_0 < 2\\pi$. It guarantees that the interval around $\\theta_0$, cut down to $(0,2\\pi)$, is still nonempty. Without it, $\\theta_0$ could lie far outside $[0,2\\pi)$ and the claim could fail."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "neighbor_iff_diff_in_set"
+  },
+  "two_theta_eq_psi": {
+   "named": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) : (2 : ℝ) *\n    ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (0 : ℝ) (1 : ℝ),\n      theta f p ∂MeasureTheory.volume.prod MeasureTheory.volume =\n  ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (0 : ℝ) (2 : ℝ),\n    psi f p ∂MeasureTheory.volume.prod MeasureTheory.volume",
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) : (2 : ℝ) *\n    ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (1 : ℝ) (1 : ℝ),\n      theta f p ∂MeasureTheory.volume.prod MeasureTheory.volume =\n  ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (0 : ℝ) (1 : ℝ),\n    psi f p ∂MeasureTheory.volume.prod MeasureTheory.volume"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) : (2 : ℝ) *\n    ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (0 : ℝ) (1 : ℝ),\n      theta f p ∂MeasureTheory.volume.prod MeasureTheory.volume =\n  ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (0 : ℝ) (2 : ℝ),\n    psi f p ∂MeasureTheory.volume.prod MeasureTheory.volume",
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) : (2 : ℝ) *\n    ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (1 : ℝ) (1 : ℝ),\n      theta f p ∂MeasureTheory.volume.prod MeasureTheory.volume =\n  ∫ (p : ℝ × ℝ) in Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (0 : ℝ) (1 : ℝ),\n    psi f p ∂MeasureTheory.volume.prod MeasureTheory.volume"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function $f$ is continuous on $[0,1]$, then twice the integral of the auxiliary function $L0468\\,f$ over the unit square equals the integral of the function $L0411\\,f$ over the same square.",
+    "idea": "Write $\\theta = L0468\\,f$ and $F = L0411\\,f$. Lemma L0471 says $\\theta(x,y) + \\theta(y,x) = F(x,y)$ at every point, so integrating over the square gives $\\int \\theta + \\int \\theta\\circ\\mathrm{swap} = \\int F$. The swap $(x,y)\\mapsto(y,x)$ maps the square onto itself and preserves area, so $\\int \\theta\\circ\\mathrm{swap} = \\int \\theta$ (L0446), and the identity becomes $2\\int\\theta = \\int F$. The general symmetrization trick applies; the specific contents of L0411 and L0468 are not visible here.",
+    "statement_latex": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be continuous on $[0,1]$, and set $\\theta = L0468\\,f$ and $F = L0411\\,f$, both functions $\\mathbb{R}^2\\to\\mathbb{R}$. Then $2\\int_{[0,1]\\times[0,1]} \\theta(p)\\,dp = \\int_{[0,1]\\times[0,1]} F(p)\\,dp$, where both integrals are taken against Lebesgue measure on $\\mathbb{R}^2$ (the product of Lebesgue measures).",
+    "ingredients": [
+     {
+      "name": "L0470",
+      "role": "Gives integrability of $\\theta$ on the unit square, using continuity of $f$."
+     },
+     {
+      "name": "L0472",
+      "role": "Gives integrability of the swapped function $(x,y)\\mapsto\\theta(y,x)$ on the unit square."
+     },
+     {
+      "name": "integral_add",
+      "role": "Combines the two integrals into the integral of the sum $\\theta(p)+\\theta(\\mathrm{swap}\\,p)$; this needs both integrability facts."
+     },
+     {
+      "name": "setIntegral_congr_fun",
+      "role": "Replaces the integrand on the square by $F$, using the pointwise identity."
+     },
+     {
+      "name": "measurableSet_Icc",
+      "role": "Shows $[0,1]$ is measurable; with the product construction this gives measurability of the square, which setIntegral_congr_fun requires."
+     },
+     {
+      "name": "L0471",
+      "role": "The pointwise identity $\\theta(p) + \\theta(p_2,p_1) = F(p)$."
+     },
+     {
+      "name": "L0446",
+      "role": "Swap invariance: for any $g$ integrable on the square, $\\int g(z_2,z_1) = \\int g(z)$ over the square."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hf_cont",
+      "role": "Continuity of $f$ on $[0,1]$. It is used only to obtain integrability of $\\theta$ and of its swap via L0470 and L0472, which the additivity and swap-invariance steps require."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "GameString"
+  },
+  "diff_ne_zero": {
+   "named": {
+    "mutants": [
+     "(m : ℕ → ℕ) (n : ℕ → ℕ) (_hm : ∀ (k : ℕ), (0 : ℕ) < m k) (hn : ∀ (k : ℕ), (0 : ℕ) < n k) (_h_coprime : ∀ (k : ℕ), (0 : ℕ) < k → (m k).Coprime (n k)) (h_recurrence : ∀ (k : ℕ), ↑(m (k + (1 : ℕ))) / ↑(n (k + (1 : ℕ))) = ((2 : ℚ) * ↑(m k) + (1 : ℚ)) / ((2 : ℚ) * ↑(n k) + (1 : ℚ))) (k : ℕ) : (↑(m k) - ↑(n k)).natAbs ≠ (0 : ℕ)",
+     "(m : ℕ → ℕ) (n : ℕ → ℕ) (_hm : ∀ (k : ℕ), (0 : ℕ) < m k) (hn : ∀ (k : ℕ), (0 : ℕ) < n k) (h_distinct : m (0 : ℕ) = n (0 : ℕ)) (_h_coprime : ∀ (k : ℕ), (0 : ℕ) < k → (m k).Coprime (n k)) (h_recurrence : ∀ (k : ℕ), ↑(m (k + (1 : ℕ))) / ↑(n (k + (1 : ℕ))) = ((2 : ℚ) * ↑(m k) + (1 : ℚ)) / ((2 : ℚ) * ↑(n k) + (1 : ℚ))) (k : ℕ) : (↑(m k) - ↑(n k)).natAbs ≠ (0 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ → ℕ) (n : ℕ → ℕ) (_hm : ∀ (k : ℕ), (0 : ℕ) < m k) (hn : ∀ (k : ℕ), (0 : ℕ) < n k) (_h_coprime : ∀ (k : ℕ), (0 : ℕ) < k → (m k).Coprime (n k)) (h_recurrence : ∀ (k : ℕ), ↑(m (k + (1 : ℕ))) / ↑(n (k + (1 : ℕ))) = ((2 : ℚ) * ↑(m k) + (1 : ℚ)) / ((2 : ℚ) * ↑(n k) + (1 : ℚ))) (k : ℕ) : (↑(m k) - ↑(n k)).natAbs ≠ (0 : ℕ)",
+     "(m : ℕ → ℕ) (n : ℕ → ℕ) (_hm : ∀ (k : ℕ), (0 : ℕ) < m k) (hn : ∀ (k : ℕ), (0 : ℕ) < n k) (h_distinct : m (0 : ℕ) = n (0 : ℕ)) (_h_coprime : ∀ (k : ℕ), (0 : ℕ) < k → (m k).Coprime (n k)) (h_recurrence : ∀ (k : ℕ), ↑(m (k + (1 : ℕ))) / ↑(n (k + (1 : ℕ))) = ((2 : ℚ) * ↑(m k) + (1 : ℚ)) / ((2 : ℚ) * ↑(n k) + (1 : ℚ))) (k : ℕ) : (↑(m k) - ↑(n k)).natAbs ≠ (0 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If two sequences of positive whole numbers start out different and each new ratio $m_{k+1}/n_{k+1}$ equals $(2m_k+1)/(2n_k+1)$, then $m_k$ and $n_k$ stay different at every step $k$.",
+    "idea": "The goal $|m_k - n_k| \\neq 0$ is first rewritten as $m_k \\neq n_k$, which is proved by induction on $k$. The base case is the hypothesis $m_0 \\neq n_0$. For the step, $m_k \\neq n_k$ gives $2m_k+1 \\neq 2n_k+1$, so the ratio $(2m_k+1)/(2n_k+1)$ is not $1$; by the recurrence $m_{k+1}/n_{k+1} \\neq 1$, and since $n_{k+1} > 0$ this forces $m_{k+1} \\neq n_{k+1}$. The conclusion is only that the two terms differ, which is a weak statement, and the positivity of $m$ and the coprimality hypothesis are never used.",
+    "statement_latex": "Let $m, n : \\mathbb{N} \\to \\mathbb{N}$ with $m_k > 0$ and $n_k > 0$ for all $k$, $m_0 \\neq n_0$, $\\gcd(m_k, n_k) = 1$ for all $k > 0$, and $\\dfrac{m_{k+1}}{n_{k+1}} = \\dfrac{2m_k+1}{2n_k+1}$ in $\\mathbb{Q}$ for all $k$. Then for every $k \\in \\mathbb{N}$, $|m_k - n_k| \\neq 0$ (computed in $\\mathbb{Z}$), i.e. $m_k \\neq n_k$.",
+    "ingredients": [
+     {
+      "name": "Int.natAbs_eq_zero",
+      "role": "Turns $|a| = 0$ into $a = 0$, so the goal becomes a statement about $m_k - n_k$."
+     },
+     {
+      "name": "sub_eq_zero",
+      "role": "Turns $m_k - n_k = 0$ into $m_k = n_k$."
+     },
+     {
+      "name": "Int.ofNat_inj",
+      "role": "Moves the equality $m_k = n_k$ from $\\mathbb{Z}$ back to $\\mathbb{N}$."
+     },
+     {
+      "name": "ne_eq",
+      "role": "Unfolds $\\neq$ as the negation of $=$ during that rewriting."
+     },
+     {
+      "name": "div_eq_one_iff_eq",
+      "role": "From $(2m_k+1)/(2n_k+1) = 1$ with nonzero denominator, gets $2m_k+1 = 2n_k+1$."
+     },
+     {
+      "name": "div_self",
+      "role": "Shows $n_{k+1}/n_{k+1} = 1$, which contradicts the ratio being $\\neq 1$ if $m_{k+1} = n_{k+1}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "_hm",
+      "role": "Positivity of every $m_k$. Not used in the proof (the underscore marks it as unused)."
+     },
+     {
+      "name": "hn",
+      "role": "Positivity of every $n_k$. Used to make $n_{k+1} \\neq 0$ so that $n_{k+1}/n_{k+1} = 1$."
+     },
+     {
+      "name": "h_distinct",
+      "role": "Base case of the induction: $m_0 \\neq n_0$."
+     },
+     {
+      "name": "_h_coprime",
+      "role": "Coprimality of $m_k$ and $n_k$ for $k > 0$. Not used in the proof."
+     },
+     {
+      "name": "h_recurrence",
+      "role": "Inductive step: transfers $(2m_k+1)/(2n_k+1) \\neq 1$ to $m_{k+1}/n_{k+1} \\neq 1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "alt_in_solution"
+  },
+  "myToEuclidean": {
+   "named": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) : EuclideanSpace ℝ (Fin (3 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) : EuclideanSpace ℝ (Fin (3 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Given two real numbers $x$ and $y$, this builds the point $(x, y)$ in the Euclidean plane.",
+    "idea": "This is a definition, not a theorem. It packages the pair $x, y$ as the vector `![x, y]` and reads it as an element of `EuclideanSpace ℝ (Fin 2)`, which is $\\mathbb{R}^2$ with the standard Euclidean norm and inner product. It lets later statements write points in the plane by their coordinates. The `noncomputable` tag comes from Lean's handling of real numbers and does not affect the mathematics.",
+    "statement_latex": "For $x, y \\in \\mathbb{R}$, define $\\mathrm{L0326}(x, y) := (x, y) \\in \\mathbb{R}^2$, where $\\mathbb{R}^2$ carries the Euclidean structure, so that $\\|(x,y)\\| = \\sqrt{x^2 + y^2}$.",
+    "ingredients": [],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "row_weight_sum_eq"
+  },
+  "putnam_2025_b2": {
+   "named": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_nonneg : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x <\n  (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x ^ (3 : ℕ)) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ)",
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_nonneg : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x <\n  (∫ (x : ℝ) in (0 : ℝ)..(2 : ℝ), x * f x ^ (2 : ℕ)) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_nonneg : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x <\n  (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x ^ (3 : ℕ)) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ)",
+     "(f : ℝ → ℝ) (hf_cont : ContinuousOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_mono : StrictMonoOn f (Set.Icc (0 : ℝ) (1 : ℝ))) (hf_nonneg : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x <\n  (∫ (x : ℝ) in (0 : ℝ)..(2 : ℝ), x * f x ^ (2 : ℕ)) / ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a nonnegative, strictly increasing, continuous function $f$ on $[0,1]$, the weighted average position (center of mass) of $[0,1]$ under the weight $f^2$ lies strictly to the right of the one under the weight $f$.",
+    "idea": "Both denominators are positive by two project lemmas, so the inequality of fractions is equivalent to the cross-multiplied inequality (via `div_lt_div_iff₀`). That cross-multiplied inequality is exactly the project lemma L0294, and `linarith` closes the goal once the two products are rearranged.",
+    "statement_latex": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be continuous on $[0,1]$, strictly increasing on $[0,1]$, with $f(x)\\ge 0$ for all $x\\in[0,1]$. Then $$\\frac{\\int_0^1 x f(x)\\,dx}{\\int_0^1 f(x)\\,dx} < \\frac{\\int_0^1 x f(x)^2\\,dx}{\\int_0^1 f(x)^2\\,dx}.$$",
+    "ingredients": [
+     {
+      "name": "L0253",
+      "role": "Gives $\\int_0^1 f > 0$, so the left denominator is positive."
+     },
+     {
+      "name": "L0252",
+      "role": "Gives $\\int_0^1 f^2 > 0$, so the right denominator is positive."
+     },
+     {
+      "name": "L0294",
+      "role": "The core inequality $\\left(\\int_0^1 f\\right)\\left(\\int_0^1 x f^2\\right) > \\left(\\int_0^1 x f\\right)\\left(\\int_0^1 f^2\\right)$, which is the cross-multiplied form of the goal."
+     },
+     {
+      "name": "div_lt_div_iff₀",
+      "role": "For positive denominators, $a/b < c/d \\iff a d < c b$; turns the fraction inequality into a product inequality."
+     },
+     {
+      "name": "linarith",
+      "role": "Matches the rewritten goal with the hypothesis from L0294; only the order of factors in the products differs."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hf_cont",
+      "role": "Continuity of $f$ on $[0,1]$; passed to L0252, L0253 and L0294."
+     },
+     {
+      "name": "hf_mono",
+      "role": "Strict monotonicity of $f$ on $[0,1]$; passed to the three lemmas. It makes $f$ non-constant, which gives the positivity of the integrals and the strict inequality."
+     },
+     {
+      "name": "hf_nonneg",
+      "role": "$f(x)\\ge 0$ on $[0,1]$; passed to the three lemmas. It is needed for the integrals to be positive and for $f$ and $f^2$ to act as weights."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "verify_first_eq"
+  },
+  "u_taylor_congr": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (j : ℕ) : u n ^ (3 : ℕ) ∣ u (n + j) - u j - u n * P j"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (j : ℕ) : u n ^ (3 : ℕ) ∣ u (n + j) - u j - u n * P j"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For the integer sequence $a_k$ given by `L0488` (which, as the proof uses it, starts at $a_0 = 0$ and satisfies $a_{k+1} = a_k^2 + a_k + 2$), the term $a_{n+j}$ equals $a_j + a_n P_j$ up to a multiple of $a_n^2$, where $P_j$ (`L0035`) is the product $\\prod_{i<j}(2a_i+1)$.",
+    "idea": "The proof is induction on $j$; $j=0$ holds because both sides are $0$. For the step, write $a_{n+m} = a_m + a_n P_m + k a_n^2$ from the induction hypothesis. Then apply the recurrence to $a_{n+m+1}$ and $a_{m+1}$, use $P_{m+1} = P_m(2a_m+1)$, and expand with `ring_nf`: the difference becomes $a_n^2 \\cdot (P_m^2 + 2a_m k + 2P_m k a_n + k^2 a_n^2 + k)$. In other words, this is the first-order Taylor expansion of the $j$-fold iterate of $f(x)=x^2+x+2$ at $0$, since $(f^{j})'(0) = \\prod_{i<j}(2a_i+1)$.",
+    "statement_latex": "Let $a_k = \\texttt{L0488}(k)$ and $P_k = \\texttt{L0035}(k)$ in $\\mathbb{Z}$; the proof uses $a_0=0$, $a_{k+1}=a_k^2+a_k+2$, $P_0=1$, and $P_{k+1}=P_k(2a_k+1)$. Then for all $n, j \\in \\mathbb{N}$: $a_n^2 \\mid a_{n+j} - a_j - a_n P_j$.",
+    "ingredients": [
+     {
+      "name": "add_zero",
+      "role": "Rewrites $a_{n+0}$ as $a_n$ in the base case."
+     },
+     {
+      "name": "pow_two",
+      "role": "Used with `simp` when unfolding `L0488`/`L0071` to get the recurrence $a_{k+1}=a_k^2+a_k+2$."
+     },
+     {
+      "name": "Finset.prod_range_succ",
+      "role": "Unfolds `L0035` as a product over a range, giving $P_{m+1}=P_m(2a_m+1)$."
+     },
+     {
+      "name": "L0488",
+      "role": "The sequence $a_k$; unfolded to obtain $a_0=0$ and the recurrence."
+     },
+     {
+      "name": "L0071",
+      "role": "Auxiliary definition unfolded with `L0488` to compute $a_0$ and the recurrence."
+     },
+     {
+      "name": "L0035",
+      "role": "The product $P_j$; unfolded to obtain $P_0=1$ and its step formula."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "instDecidableIsValidMove"
+  },
+  "odd_gcd_2m1_2n1": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (n : ℕ) : Odd (((2 : ℕ) * m + (1 : ℕ)).gcd ((2 : ℕ) * n + (2 : ℕ)))",
+     "(m : ℕ) (n : ℕ) : Odd (((2 : ℕ) * m + (1 : ℕ)).gcd ((3 : ℕ) * n + (1 : ℕ)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (n : ℕ) : Odd (((2 : ℕ) * m + (1 : ℕ)).gcd ((2 : ℕ) * n + (2 : ℕ)))",
+     "(m : ℕ) (n : ℕ) : Odd (((2 : ℕ) * m + (1 : ℕ)).gcd ((3 : ℕ) * n + (1 : ℕ)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "The greatest common divisor of two odd natural numbers of the form $2m+1$ and $2n+1$ is itself odd.",
+    "idea": "Since $2m+1$ is odd (witness $m$), and the gcd divides $2m+1$, the gcd is odd, because any divisor of an odd natural number is odd. The second number $2n+1$ plays no role in the argument; oddness of one argument already suffices.",
+    "statement_latex": "For all $m, n \\in \\mathbb{N}$: $\\gcd(2m+1,\\, 2n+1)$ is odd.",
+    "ingredients": [
+     {
+      "name": "Nat.gcd_dvd_left",
+      "role": "Gives $\\gcd(2m+1, 2n+1) \\mid 2m+1$."
+     },
+     {
+      "name": "Odd.of_dvd_nat",
+      "role": "A divisor of an odd natural number is odd; applied to the gcd dividing $2m+1$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "rankOne_mul_rankOne"
+  },
+  "chain_parity_mod_two": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (play : List (GameString n)) (a : GameString n) (hchain : List.Chain isValidMove a play) : (play.getLast?.getD a).parity % (2 : ℕ) = (a.parity + play.length) % (3 : ℕ)",
+     "(n : ℕ) (play : List (GameString n)) (a : GameString n) (hchain : List.Chain isValidMove a play) : (play.getLast?.getD a).parity % (2 : ℕ) ≠ (a.parity + play.length) % (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (play : List (GameString n)) (a : GameString n) (hchain : List.Chain isValidMove a play) : (play.getLast?.getD a).parity % (2 : ℕ) = (a.parity + play.length) % (3 : ℕ)",
+     "(n : ℕ) (play : List (GameString n)) (a : GameString n) (hchain : List.Chain isValidMove a play) : (play.getLast?.getD a).parity % (2 : ℕ) ≠ (a.parity + play.length) % (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If you start at a state $a$ and make a sequence of moves where each move flips the parity counter by one, then the parity of the final state equals the parity of the starting state plus the number of moves, taken mod $2$.",
+    "idea": "Induction on the list of moves, generalizing the starting state $a$. The empty list is immediate. For a list $s :: \\mathrm{rest}$, the last state of the whole play equals the last state of $\\mathrm{rest}$ started from $s$; the induction hypothesis gives its parity as $(s.\\mathrm{parity} + |\\mathrm{rest}|) \\bmod 2$, and L0273 gives $s.\\mathrm{parity} \\equiv a.\\mathrm{parity} + 1 \\pmod 2$, so `omega` closes the arithmetic.",
+    "statement_latex": "For $n \\in \\mathbb{N}$, a list $\\mathrm{play} = [s_1, \\dots, s_k]$ of elements of $\\mathrm{L0008}\\ n$ and $a \\in \\mathrm{L0008}\\ n$: if $\\mathrm{L0269}(a, s_1)$ and $\\mathrm{L0269}(s_i, s_{i+1})$ for all $1 \\le i < k$, then $\\mathrm{parity}(\\mathrm{last}) \\bmod 2 = (\\mathrm{parity}(a) + k) \\bmod 2$, where $\\mathrm{last} = s_k$ if $k \\ge 1$ and $\\mathrm{last} = a$ if $k = 0$.",
+    "ingredients": [
+     {
+      "name": "L0273",
+      "role": "A single move $\\mathrm{L0269}(s_1, s_2)$ gives $s_2.\\mathrm{parity} \\equiv s_1.\\mathrm{parity} + 1 \\pmod 2$; this is the inductive step's key fact."
+     },
+     {
+      "name": "List.chain_cons",
+      "role": "Splits the chain hypothesis on $s :: \\mathrm{rest}$ into the first move $a \\to s$ and the chain from $s$ through $\\mathrm{rest}$."
+     },
+     {
+      "name": "List.getLast?_cons_cons",
+      "role": "Computes the last element of a list with at least two entries, used to show the last state of $s :: \\mathrm{rest}$ is the last state of $\\mathrm{rest}$ started from $s$."
+     },
+     {
+      "name": "List.length_cons",
+      "role": "Rewrites the length of $s :: \\mathrm{rest}$ as $|\\mathrm{rest}| + 1$."
+     },
+     {
+      "name": "Option.getD_some",
+      "role": "Simplifies taking the default of a present value."
+     },
+     {
+      "name": "Option.getD",
+      "role": "Unfolds the default-value operation in the empty-list case, where the last state is $a$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hchain",
+      "role": "States that $a$ followed by the list is a chain of consecutive L0269 moves; it supplies the per-move parity flip (via L0273) at each induction step."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "val_P_doubling_add_one"
+  },
+  "exists_perfect_matching": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : (1 : ℕ) ≤ n) : ∀ (M : GameString n → GameString n),\n  (∀ (s : GameString n), s.oddParity → isValidMove s (M s)) ∧\n    (∀ (s : GameString n), s.oddParity → (M s).evenParity) ∧\n      (∀ (s : GameString n), s.oddParity → M s ≠ initialState n) ∧\n        ∀ (s t : GameString n), s.oddParity → t.oddParity → M s = M t → s = t",
+     "(n : ℕ) (hn : (1 : ℕ) ≤ n) : ∃ (M : GameString n → GameString n),\n  (∀ (s : GameString n), s.oddParity → isValidMove s (M s)) ∧\n    (∀ (s : GameString n), s.oddParity → (M s).evenParity) ∧\n      (∀ (s : GameString n), s.oddParity → M s ≠ initialState n) ∧\n        ∀ (s t : GameString n), s.oddParity → t.oddParity → M s = M t → s ≠ t"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : (1 : ℕ) ≤ n) : ∀ (M : GameString n → GameString n),\n  (∀ (s : GameString n), s.oddParity → isValidMove s (M s)) ∧\n    (∀ (s : GameString n), s.oddParity → (M s).evenParity) ∧\n      (∀ (s : GameString n), s.oddParity → M s ≠ initialState n) ∧\n        ∀ (s t : GameString n), s.oddParity → t.oddParity → M s = M t → s = t",
+     "(n : ℕ) (hn : (1 : ℕ) ≤ n) : ∃ (M : GameString n → GameString n),\n  (∀ (s : GameString n), s.oddParity → isValidMove s (M s)) ∧\n    (∀ (s : GameString n), s.oddParity → (M s).evenParity) ∧\n      (∀ (s : GameString n), s.oddParity → M s ≠ initialState n) ∧\n        ∀ (s t : GameString n), s.oddParity → t.oddParity → M s = M t → s ≠ t"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every $n \\ge 1$ there is a way to send each \"odd\" object of the family $L0008\\,n$ to an \"even\" object that is related to it by $L0269$, never lands on the special object $L0242\\,n$, and never sends two different odd objects to the same place.",
+    "idea": "Induction on $n$ starting at $1$ (via `Nat.le_induction`). The case $n = 1$ is exactly the project lemma `L0191`. For the step, the map $M_n$ for level $n$ and its four properties are fed to `L0192`, which returns a map with the same four properties at level $n+1$. The meaning of $L0008$, the parity predicates, $L0242$ and $L0269$ is not visible in this code, so the result can only be read abstractly; it is exactly as strong as `L0191` and `L0192` combined.",
+    "statement_latex": "For every $n \\in \\mathbb{N}$ with $1 \\le n$, there exists $M : L0008\\,n \\to L0008\\,n$ such that: (i) $\\forall s,\\ \\mathrm{oddParity}(s) \\Rightarrow L0269(s, M(s))$; (ii) $\\forall s,\\ \\mathrm{oddParity}(s) \\Rightarrow \\mathrm{evenParity}(M(s))$; (iii) $\\forall s,\\ \\mathrm{oddParity}(s) \\Rightarrow M(s) \\ne L0242\\,n$; (iv) $\\forall s, t,\\ \\mathrm{oddParity}(s) \\wedge \\mathrm{oddParity}(t) \\wedge M(s) = M(t) \\Rightarrow s = t$.",
+    "ingredients": [
+     {
+      "name": "Nat.le_induction",
+      "role": "Induction principle for statements about all $n \\ge 1$: prove the case $n = 1$, then show that the case $n$ implies the case $n+1$ whenever $1 \\le n$."
+     },
+     {
+      "name": "L0191",
+      "role": "Base case: supplies the required map and its four properties for $n = 1$."
+     },
+     {
+      "name": "L0192",
+      "role": "Inductive step: turns a map with the four properties at level $n \\ge 1$ into one with the same properties at level $n+1$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "The assumption $1 \\le n$. It makes the induction start at $1$, where `L0191` applies, and it is passed to `L0192`, which requires $1 \\le n$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "two_circles_equal_radius_intersect_existence"
+  }
+ }
+}
