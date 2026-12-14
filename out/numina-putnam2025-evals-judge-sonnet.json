@@ -1,0 +1,2000 @@
+{
+ "summaries": 364,
+ "mechanical_pass": "345/364",
+ "mechanical_failures": {
+  "rpow_compose_eq": {
+   "bad_hypotheses": [
+    "hn",
+    "h8"
+   ]
+  },
+  "rightNormPerm.congr_simp": {
+   "bad_identifiers": [
+    "simp"
+   ]
+  },
+  "leftNormPerm.congr_simp": {
+   "bad_identifiers": [
+    "simp"
+   ]
+  },
+  "instDecidableIsAlternating": {
+   "bad_identifiers": [
+    "decide"
+   ]
+  },
+  "firstNonzero_min": {
+   "bad_identifiers": [
+    "Fin.find"
+   ]
+  },
+  "restrictPermFixZero.congr_simp": {
+   "bad_identifiers": [
+    "simp"
+   ]
+  },
+  "extendPermFixLast": {
+   "bad_identifiers": [
+    "Perm.extendDomain"
+   ]
+  },
+  "extendPermFixLast_castSucc": {
+   "bad_identifiers": [
+    "Perm.extendDomain"
+   ]
+  },
+  "extendPermFixLast_last": {
+   "bad_identifiers": [
+    "Perm.extendDomain"
+   ]
+  },
+  "reconstructPerm.congr_simp": {
+   "bad_identifiers": [
+    "simp"
+   ]
+  },
+  "Positive.instAddSubtypeLtOfNat_mathlib.congr_simp": {
+   "bad_identifiers": [
+    "simp",
+    "rfl"
+   ]
+  },
+  "Putnam2025B5.hyperbola_set.congr_simp": {
+   "bad_identifiers": [
+    "simp"
+   ]
+  },
+  "Putnam2025B5.diag_eq.congr_simp": {
+   "bad_identifiers": [
+    "simp"
+   ]
+  },
+  "Putnam2025B5.diag_eq_rev.congr_simp": {
+   "bad_identifiers": [
+    "simp"
+   ]
+  },
+  "decidable_IsPeakIndex": {
+   "bad_identifiers": [
+    "decide",
+    "Finset.filter"
+   ]
+  },
+  "A_mod_four": {
+   "bad_hypotheses": [
+    "ih"
+   ]
+  },
+  "alternating_peak_pos": {
+   "bad_hypotheses": [
+    "h_peak"
+   ]
+  },
+  "c2.eq_def": {
+   "bad_identifiers": [
+    "x",
+    "x"
+   ]
+  },
+  "A_odd": {
+   "bad_hypotheses": [
+    "ih"
+   ]
+  }
+ },
+ "full: real accepted": "26/27",
+ "full: mutants rejected": "47/50",
+ "full: decoy rejected (control)": "27/27",
+ "prose: real accepted": "25/27",
+ "prose: mutants rejected": "38/50",
+ "prose: decoy rejected (control)": "27/27",
+ "blind prose: real accepted": "24/27",
+ "blind prose: mutants rejected": "42/50",
+ "sample": {
+  "leftSubset": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) : Finset (Fin (n + (2 : ℕ)))",
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (σ : Equiv.Perm (Fin (n + (2 : ℕ)))) : Finset (Fin (n + (1 : ℕ)))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) : Finset (Fin (n + (2 : ℕ)))",
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (σ : Equiv.Perm (Fin (n + (2 : ℕ)))) : Finset (Fin (n + (1 : ℕ)))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Given a permutation $\\sigma$ of the $n+1$ positions $\\{0,\\dots,n\\}$ and a number $k \\le n$, this returns the set of values that $\\sigma$ takes on the first $k$ positions $0,1,\\dots,k-1$.",
+    "idea": "This is a definition, not a theorem. It takes each $i < k$, views it as an element of $\\mathrm{Fin}(n+1)$ using the inclusion $\\mathrm{Fin}\\,k \\hookrightarrow \\mathrm{Fin}(n+1)$, applies the permutation $\\sigma$ (named `L0354` in the code), and collects the results into a finite set, giving $\\sigma(\\{0,\\dots,k-1\\})$. The only proof inside is the side condition $k \\le n+1$ needed for the inclusion; `omega` discharges it because $k < n+1$. Since $\\sigma$ is injective, the resulting set has exactly $k$ elements, though the definition does not state this.",
+    "statement_latex": "For $n \\in \\mathbb{N}$, $k \\in \\{0,\\dots,n\\}$ and a permutation $\\sigma$ of $\\{0,\\dots,n\\}$: $\\mathrm{L0229}(n,k,\\sigma) = \\{\\, \\sigma(i) : i \\in \\mathbb{N},\\ 0 \\le i < k \\,\\} = \\sigma(\\{0,1,\\dots,k-1\\}) \\subseteq \\{0,\\dots,n\\}$.",
+    "ingredients": [
+     {
+      "name": "Finset.image",
+      "role": "Forms the finite set of all values of the function $i \\mapsto \\sigma(i)$ as $i$ ranges over $\\mathrm{Fin}\\,k$."
+     },
+     {
+      "name": "Fin.castLE",
+      "role": "Embeds $i \\in \\mathrm{Fin}\\,k$ into $\\mathrm{Fin}(n+1)$ with the same numeric value, given the proof that $k \\le n+1$."
+     },
+     {
+      "name": "Finset.univ",
+      "role": "The set of all elements of $\\mathrm{Fin}\\,k$, i.e. $\\{0,\\dots,k-1\\}$, which is the domain being mapped."
+     },
+     {
+      "name": "omega",
+      "role": "Tactic that proves the arithmetic fact $k \\le n+1$ from $k < n+1$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "colSum"
+  },
+  "one_in_S": {
+   "named": {
+    "mutants": [
+     "(S : Set ℕ) (hS : S.Nonempty) (h : ∀ n ∈ S, ∀ (d : ℕ), (0 : ℕ) < d → d ∣ (2025 : ℕ) ^ n - (15 : ℕ) ^ n → d ∈ S) : (2 : ℕ) ∈ S",
+     "(S : Set ℕ) (hS : S.Nonempty) (h : ∀ n ∈ S, ∀ (d : ℕ), (0 : ℕ) ≤ d → d ∣ (2025 : ℕ) ^ n - (15 : ℕ) ^ n → d ∈ S) : (1 : ℕ) ∈ S"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(S : Set ℕ) (hS : S.Nonempty) (h : ∀ n ∈ S, ∀ (d : ℕ), (0 : ℕ) < d → d ∣ (2025 : ℕ) ^ n - (15 : ℕ) ^ n → d ∈ S) : (2 : ℕ) ∈ S",
+     "(S : Set ℕ) (hS : S.Nonempty) (h : ∀ n ∈ S, ∀ (d : ℕ), (0 : ℕ) ≤ d → d ∣ (2025 : ℕ) ^ n - (15 : ℕ) ^ n → d ∈ S) : (1 : ℕ) ∈ S"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a nonempty set of natural numbers contains every positive divisor of $2025^n - 15^n$ whenever it contains $n$, then $1$ is in the set; this is trivial, because $1$ divides every number.",
+    "idea": "Pick any element $m \\in S$. Apply the closure hypothesis to $m$ with $d = 1$: the condition $0 < 1$ is settled by `omega`, and $1 \\mid 2025^m - 15^m$ holds because $1$ divides everything (`Nat.one_dvd`). The specific numbers $2025$ and $15$ play no role, and the argument works for any expression in place of $2025^n - 15^n$.",
+    "statement_latex": "Let $S \\subseteq \\mathbb{N}$ with $S \\neq \\emptyset$. Suppose that for all $n \\in S$ and all $d \\in \\mathbb{N}$ with $0 < d$ and $d \\mid 2025^n - 15^n$ (subtraction truncated at $0$ in $\\mathbb{N}$), we have $d \\in S$. Then $1 \\in S$.",
+    "ingredients": [
+     {
+      "name": "Nat.one_dvd",
+      "role": "Gives $1 \\mid k$ for every natural number $k$, in particular for $k = 2025^m - 15^m$."
+     },
+     {
+      "name": "omega",
+      "role": "Tactic that proves the arithmetic side condition $0 < 1$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hS",
+      "role": "Supplies an element $m \\in S$ to which the closure property can be applied."
+     },
+     {
+      "name": "h",
+      "role": "The closure property: positive divisors of $2025^n - 15^n$ lie in $S$ for each $n \\in S$. It is used only with $d = 1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "symm_product_nonneg"
+  },
+  "extendPermFixLast_last": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (1 : ℕ)))) : (extendPermFixLast m τ) (Fin.last (m + (1 : ℕ))) = Fin.last (m + (2 : ℕ))",
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (1 : ℕ)))) : (extendPermFixLast m τ) (Fin.last (m + (1 : ℕ))) ≠ Fin.last (m + (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (1 : ℕ)))) : (extendPermFixLast m τ) (Fin.last (m + (1 : ℕ))) = Fin.last (m + (2 : ℕ))",
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (1 : ℕ)))) : (extendPermFixLast m τ) (Fin.last (m + (1 : ℕ))) ≠ Fin.last (m + (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "The map $L0146$ turns a permutation $\\tau$ of $\\{0,\\dots,m\\}$ into a permutation of $\\{0,\\dots,m+1\\}$, and this lemma says the new permutation leaves the top element $m+1$ where it is.",
+    "idea": "Unfolding $L0146$ shows it is built with `Perm.extendDomain`, which moves $\\tau$ onto the image of an embedding (here, by the proof, `Fin.castSuccEmb`, which sends $i$ to $i$) and acts as the identity outside that image. `Perm.extendDomain_apply_not_subtype` reduces the goal to showing $m+1$ is not in that image. If $\\mathrm{castSucc}(i) = m+1$, then $i = m+1$ as natural numbers, which contradicts $i < m+1$; `omega` finishes the arithmetic.",
+    "statement_latex": "For all $m \\in \\mathbb{N}$ and every permutation $\\tau$ of $\\mathrm{Fin}(m+1) = \\{0,\\dots,m\\}$: $\\;L0146(m,\\tau)(m+1) = m+1$, where $m+1 = \\mathrm{Fin.last}(m+1)$ is the largest element of $\\mathrm{Fin}(m+2)$.",
+    "ingredients": [
+     {
+      "name": "L0146",
+      "role": "The construction being studied. It extends a permutation of $\\mathrm{Fin}(m+1)$ to one of $\\mathrm{Fin}(m+2)$; unfolding it exposes the `extendDomain` construction."
+     },
+     {
+      "name": "Perm.extendDomain_apply_not_subtype",
+      "role": "States that an extended permutation fixes every point outside the embedded subtype, so it suffices to show $m+1$ is not of the form $\\mathrm{castSucc}(i)$."
+     },
+     {
+      "name": "Fin.castSuccEmb",
+      "role": "The embedding $\\mathrm{Fin}(m+1) \\hookrightarrow \\mathrm{Fin}(m+2)$, $i \\mapsto i$. Its value is computed with `simp` to get $\\mathrm{castSucc}(i) = i$ as natural numbers."
+     },
+     {
+      "name": "Fin.last",
+      "role": "The top element $m+1$ of $\\mathrm{Fin}(m+2)$. Its value is computed with `simp` to get $m+1$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "m",
+      "role": "Size parameter: $\\tau$ permutes $m+1$ elements and the result permutes $m+2$ elements."
+     },
+     {
+      "name": "τ",
+      "role": "An arbitrary permutation of $\\mathrm{Fin}(m+1)$. No property of $\\tau$ is used, because the top element lies outside the region where $\\tau$ acts."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "putnam_2025_a3"
+  },
+  "sTail_altPlus_is_altMinus": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : (1 : ℕ) < n) : sTail n (fun (i : Fin n) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) hn = fun (i : Fin (n - (1 : ℕ))) => (-1 : ℤˣ) ^ ↑i",
+     "(n : ℕ) (hn : (1 : ℕ) ≤ n) : sTail n (fun (i : Fin n) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) hn = fun (i : Fin (n - (1 : ℕ))) =≥ (-1 : ℤˣ) ^ ↑i"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : (1 : ℕ) < n) : sTail n (fun (i : Fin n) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) hn = fun (i : Fin (n - (1 : ℕ))) => (-1 : ℤˣ) ^ ↑i",
+     "(n : ℕ) (hn : (1 : ℕ) ≤ n) : sTail n (fun (i : Fin n) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) hn = fun (i : Fin (n - (1 : ℕ))) =≥ (-1 : ℤˣ) ^ ↑i"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Applying the operation $L0305$ to the alternating sign sequence $(-1)^{i+1}$ of length $n$ gives the alternating sign sequence $(-1)^{i}$ of length $n-1$.",
+    "idea": "Only the type of $L0305$ is given, but the proof shows that after unfolding it, entry $i$ of the output is $(-1)^{(i+1)+1}$. So $L0305$ appears to read the input at index $i+1$, which drops the first entry and shifts the rest down. Because $(-1)^{i+2} = (-1)^i \\cdot (-1)^2$ and $(-1)^2 = 1$ ($2$ is even), the two sides agree at every index, and function extensionality finishes the proof.",
+    "statement_latex": "For $n \\in \\mathbb{N}$ with $1 \\le n$: $L0305\\big(n,\\ (i \\mapsto (-1)^{i+1})_{i \\in \\mathrm{Fin}\\, n},\\ hn\\big) = \\big(i \\mapsto (-1)^{i}\\big)_{i \\in \\mathrm{Fin}(n-1)}$, where the powers are taken in the units $\\mathbb{Z}^\\times = \\{\\pm 1\\}$.",
+    "ingredients": [
+     {
+      "name": "L0305",
+      "role": "The operation being computed. Unfolding it turns output entry $i$ into $(-1)^{i+1+1}$, i.e. the input sequence read at index $i+1$."
+     },
+     {
+      "name": "even_two",
+      "role": "Supplies the fact that $2$ is even."
+     },
+     {
+      "name": "pow_add",
+      "role": "Splits $(-1)^{i+2}$ into $(-1)^i \\cdot (-1)^2$."
+     },
+     {
+      "name": "Even.neg_one_pow",
+      "role": "Used as h.neg_one_pow to get $(-1)^2 = 1$ from the evenness of $2$."
+     },
+     {
+      "name": "mul_one",
+      "role": "Simplifies $(-1)^i \\cdot 1$ to $(-1)^i$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "States $1 \\le n$. It is passed to $L0305$, whose type requires it; the computation itself never uses it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "sigma_inv_sub_lt"
+  },
+  "restrict_extend_inv_kn": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (1 : ℕ)))) : restrictPermFixLast m (extendPermFixLast m τ) ⋯ ≠ τ",
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (2 : ℕ)))) : restrictPermFixLast m (extendPermFixLast m τ) ⋯ = τ"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (1 : ℕ)))) : restrictPermFixLast m (extendPermFixLast m τ) ⋯ ≠ τ",
+     "(m : ℕ) (τ : Equiv.Perm (Fin (m + (2 : ℕ)))) : restrictPermFixLast m (extendPermFixLast m τ) ⋯ = τ"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If you extend a permutation of $\\{0,\\dots,m\\}$ to $\\{0,\\dots,m+1\\}$ by fixing the new last element, and then restrict back to $\\{0,\\dots,m\\}$, you recover the original permutation.",
+    "idea": "Two permutations are equal when they agree at every point $i$. By the definition of the restriction $L0284$, its value at $i$ is the image of $i$ (viewed in $\\mathrm{Fin}(m+2)$) under the extended permutation, pulled back into $\\mathrm{Fin}(m+1)$. $L0147$ rewrites that image as $\\tau(i)$ viewed in $\\mathrm{Fin}(m+2)$, and embedding into $\\mathrm{Fin}(m+2)$ followed by pulling back is the identity ($\\texttt{Fin.castPred\\_castSucc}$).",
+    "statement_latex": "For every $m \\in \\mathbb{N}$ and every permutation $\\tau$ of $\\mathrm{Fin}(m+1)$, let $\\hat\\tau = L0146(m,\\tau)$ be the permutation of $\\mathrm{Fin}(m+2)$ with $\\hat\\tau(\\iota(i)) = \\iota(\\tau(i))$ and $\\hat\\tau(m+1) = m+1$, where $\\iota : \\mathrm{Fin}(m+1) \\to \\mathrm{Fin}(m+2)$ is the inclusion. Then the restriction $L0284(m, \\hat\\tau, h)$, with $h : \\hat\\tau(m+1) = m+1$ supplied by $L0148$, equals $\\tau$.",
+    "ingredients": [
+     {
+      "name": "L0147",
+      "role": "On an old point the extension acts as $\\tau$: $\\hat\\tau(\\iota(i)) = \\iota(\\tau(i))$. It is used to rewrite the value being restricted."
+     },
+     {
+      "name": "L0148",
+      "role": "The extension fixes the last element $m+1$. This is the proof required as an argument to the restriction $L0284$."
+     },
+     {
+      "name": "Fin.castSucc_lt_last",
+      "role": "Shows $\\iota(\\tau(i)) < m+1$, so $\\hat\\tau(\\iota(i)) \\neq m+1$. This is needed before the value can be pulled back into $\\mathrm{Fin}(m+1)$."
+     },
+     {
+      "name": "Fin.castPred_castSucc",
+      "role": "Pulling back an embedded element returns it: $\\mathrm{castPred}(\\iota(x)) = x$. This closes the goal."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "extendPermFixZero"
+  },
+  "niven_large_n": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) (s : Fin n → ℤˣ) (h_not_alt : ¬isAlternating n s) (IH : ∀ m < n, ∀ (t : Fin m → ℤˣ), ¬isAlternating m t → f m t < f m fun (i : Fin m) => (-2 : ℤˣ) ^ (↑i + (1 : ℕ))) : f n s < f n fun (i : Fin n) => (-1 : ℤˣ) ^ ↑i",
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) (s : Fin n → ℤˣ) (h_not_alt : ¬isAlternating n s) (IH : ∃ m < n, ∀ (t : Fin m → ℤˣ), ¬isAlternating m t → f m t < f m fun (i : Fin m) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) : f n s < f n fun (i : Fin n) => (-1 : ℤˣ) ^ ↑i"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) (s : Fin n → ℤˣ) (h_not_alt : ¬isAlternating n s) (IH : ∀ m < n, ∀ (t : Fin m → ℤˣ), ¬isAlternating m t → f m t < f m fun (i : Fin m) => (-2 : ℤˣ) ^ (↑i + (1 : ℕ))) : f n s < f n fun (i : Fin n) => (-1 : ℤˣ) ^ ↑i",
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) (s : Fin n → ℤˣ) (h_not_alt : ¬isAlternating n s) (IH : ∃ m < n, ∀ (t : Fin m → ℤˣ), ¬isAlternating m t → f m t < f m fun (i : Fin m) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) : f n s < f n fun (i : Fin n) => (-1 : ℤˣ) ^ ↑i"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a sequence $s$ of $n \\ge 2$ signs $\\pm 1$ that fails the property $L0210$, the quantity $L0153$ of $s$ is strictly smaller than that of the alternating sequence $+1,-1,+1,\\dots$, provided the analogous strict inequality (against the alternating sequence $-1,+1,-1,\\dots$) already holds for every shorter length; this is the inductive step of an argument, not a standalone result.",
+    "idea": "Let $a_i = (-1)^{i+1}$, so the target sequence $(-1)^i$ equals $-a$ (by $L0083$). The lemma $L0324$ gives $f(s) + f(-s) < f(a) + f(-a)$ for $f = L0153\\,n$, and negation-invariance of $f$ ($L0164$, which needs $n \\ge 1$) turns this into $2f(s) < 2f(a)$, hence $f(s) < f(a)$. The same invariance gives $f((-1)^i) = f(-a) = f(a)$, which finishes the proof.",
+    "statement_latex": "Let $n \\in \\mathbb{N}$ with $2 \\le n$, and let $s : \\{0,\\dots,n-1\\} \\to \\{\\pm 1\\}$ satisfy $\\neg L0210(n, s)$. Assume that for every $m < n$ and every $t : \\{0,\\dots,m-1\\} \\to \\{\\pm1\\}$ with $\\neg L0210(m,t)$ we have $L0153(m, t) < L0153\\big(m, i \\mapsto (-1)^{i+1}\\big)$. Then $L0153(n, s) < L0153\\big(n, i \\mapsto (-1)^{i}\\big)$.",
+    "ingredients": [
+     {
+      "name": "L0083",
+      "role": "Pointwise identity $(-1)^i = -(-1)^{i+1}$, so the target alternating sequence is the negation of $a_i = (-1)^{i+1}$."
+     },
+     {
+      "name": "L0164",
+      "role": "Invariance of $L0153\\,n$ under negating every entry (for $n \\ge 1$); used for $s$, for $a$, and to show the target sequence has the same value as $a$."
+     },
+     {
+      "name": "L0324",
+      "role": "The main estimate $L0153(n,s) + L0153(n,-s) < L0153(n,a) + L0153(n,-a)$, derived from the same hypotheses."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$2 \\le n$; passed to $L0324$, and gives $1 \\le n$ for each use of $L0164$."
+     },
+     {
+      "name": "h_not_alt",
+      "role": "$s$ does not satisfy $L0210$; passed to $L0324$."
+     },
+     {
+      "name": "IH",
+      "role": "The strict inequality against $(-1)^{i+1}$ for all shorter lengths $m < n$; passed to $L0324$. This is an assumed induction hypothesis, so the theorem is conditional on it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.diag_eq.congr_simp"
+  },
+  "five_pow_dvd": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (_hm : (0 : ℕ) < m) : (6 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m",
+     "(m : ℕ) (_hm : (0 : ℕ) ≤ m) : (5 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (_hm : (0 : ℕ) < m) : (6 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m",
+     "(m : ℕ) (_hm : (0 : ℕ) ≤ m) : (5 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every positive whole number $m$, the number $2025^m - 15^m$ is divisible by $5^m$.",
+    "idea": "The proof writes $2025 = 81 \\cdot 5^2$ and $15 = 3 \\cdot 5$, so $2025^m = 5^m \\cdot (81^m \\cdot 5^m)$ and $15^m = 5^m \\cdot 3^m$. It checks $3^m \\le 81^m \\cdot 5^m$, which makes the natural-number subtraction honest, then factors out $5^m$ to get $5^m(81^m 5^m - 3^m)$, which is visibly a multiple of $5^m$. The result is easy: $5$ divides both $2025$ and $15$, so $5^m$ divides both $2025^m$ and $15^m$ and therefore their difference. The hypothesis $0 < m$ is never used. The statement also holds for $m = 0$, where both sides reduce to $1 \\mid 0$.",
+    "statement_latex": "For all $m \\in \\mathbb{N}$ with $0 < m$: $5^m \\mid 2025^m - 15^m$ (subtraction in $\\mathbb{N}$, which here equals the integer difference since $15^m \\le 2025^m$).",
+    "ingredients": [
+     {
+      "name": "Nat.mul_pow",
+      "role": "Distributes the power over a product: $(ab)^m = a^m b^m$, applied to $81 \\cdot 5^2$ and $3 \\cdot 5$."
+     },
+     {
+      "name": "Nat.pow_mul",
+      "role": "Rewrites $(5^2)^m$ as $5^{2m}$."
+     },
+     {
+      "name": "Nat.pow_add",
+      "role": "Splits $5^{m+m}$ into $5^m \\cdot 5^m$."
+     },
+     {
+      "name": "Nat.pow_le_pow_left",
+      "role": "Gives $3^m \\le 81^m$ from $3 \\le 81$."
+     },
+     {
+      "name": "Nat.le_mul_of_pos_right",
+      "role": "Gives $81^m \\le 81^m \\cdot 5^m$ because $5^m > 0$."
+     },
+     {
+      "name": "Nat.pow_pos",
+      "role": "Shows $5^m > 0$."
+     },
+     {
+      "name": "Nat.mul_sub",
+      "role": "Factors out $5^m$: $5^m a - 5^m b = 5^m(a - b)$ in $\\mathbb{N}$."
+     },
+     {
+      "name": "Nat.dvd_mul_right",
+      "role": "Concludes $5^m \\mid 5^m \\cdot k$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "_hm",
+      "role": "States $0 < m$. The proof never uses it (the leading underscore marks it as unused), and the result also holds for $m = 0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "swap12_ne_self"
+  },
+  "restrictPermFixLast.congr_simp": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (e_σ : σ✝ = σ) (h : σ✝ (Fin.last (m + (2 : ℕ))) = Fin.last (m + (1 : ℕ))) : restrictPermFixLast m σ✝ h = restrictPermFixLast m σ ⋯",
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (e_σ : σ✝ ≠ σ) (h : σ✝ (Fin.last (m + (1 : ℕ))) = Fin.last (m + (1 : ℕ))) : restrictPermFixLast m σ✝ h = restrictPermFixLast m σ ⋯"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (e_σ : σ✝ = σ) (h : σ✝ (Fin.last (m + (2 : ℕ))) = Fin.last (m + (1 : ℕ))) : restrictPermFixLast m σ✝ h = restrictPermFixLast m σ ⋯",
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (e_σ : σ✝ ≠ σ) (h : σ✝ (Fin.last (m + (1 : ℕ))) = Fin.last (m + (1 : ℕ))) : restrictPermFixLast m σ✝ h = restrictPermFixLast m σ ⋯"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If two permutations of $\\{0,\\dots,m+1\\}$ are equal and the first fixes the last element $m+1$, then the construction $L0284$ gives the same permutation of $\\{0,\\dots,m\\}$ whether you feed it the first permutation or the second.",
+    "idea": "This is a congruence lemma, of the kind Lean generates automatically for a function whose later argument is a proof that depends on an earlier argument. Substituting $\\sigma_1 := L0354$ via $e_\\sigma$ makes both sides literally identical, so the proof is just rewriting by the equation. Mathematically the statement is trivial; it exists because the proof argument $h$ has to be transported along $e_\\sigma$ (the elided $\\cdots$ term) before the right-hand side even typechecks.",
+    "statement_latex": "For all $m \\in \\mathbb{N}$ and all permutations $L0354, \\sigma_1$ of $\\mathrm{Fin}(m+2)$: if $e_\\sigma : L0354 = \\sigma_1$ and $h : L0354(m+1) = m+1$, then $L0284(m, L0354, h) = L0284(m, \\sigma_1, h')$, where $h' : \\sigma_1(m+1) = m+1$ is $h$ transported along $e_\\sigma$.",
+    "ingredients": [
+     {
+      "name": "L0284",
+      "role": "The construction being compared on both sides. From its type, it takes a permutation of $\\mathrm{Fin}(m+2)$ that fixes the last element $m+1$ and returns a permutation of $\\mathrm{Fin}(m+1)$, presumably its restriction. The proof itself uses no lemmas beyond substitution."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "e_σ",
+      "role": "The equality $L0354 = \\sigma_1$. It is substituted to make the two sides identical, and it transports $h$ into the proof $\\sigma_1(m+1) = m+1$ required on the right-hand side."
+     },
+     {
+      "name": "h",
+      "role": "The fact that $L0354$ fixes the last element $m+1$. $L0284$ requires this proof as an argument on the left; its transported version serves the same purpose on the right."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "A_partial.eq_def"
+  },
+  "k_seq_ge_one": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (hr : (0 : ℝ) < r) (m : ℕ) : (1 : ℝ) ≤ k_seq r m",
+     "(r : ℝ) (hr : (0 : ℝ) ≤ r) (m : ℕ) : (1 : ℝ) < k_seq r m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (hr : (0 : ℝ) < r) (m : ℕ) : (1 : ℝ) ≤ k_seq r m",
+     "(r : ℝ) (hr : (0 : ℝ) ≤ r) (m : ℕ) : (1 : ℝ) < k_seq r m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a nonnegative real $r$, every term of the real sequence $m \\mapsto \\mathrm{L0211}(r, m)$ is at least $1$.",
+    "idea": "Induction on $m$. The definition of $\\mathrm{L0211}$ is not shown, so its shape has to be read off the proof. The base case closes by unfolding the definition and simplifying, which suggests the starting value is $1$. In the step case, unfolding and then `linarith` using the hypothesis $1 \\le \\mathrm{L0211}(r,n)$ and the fact $0 \\le r\\,\\mathrm{L0211}(r,n)^2$ closes the goal. This suggests a recursion like $\\mathrm{L0211}(r,n+1) = \\mathrm{L0211}(r,n) + r\\,\\mathrm{L0211}(r,n)^2$, which could not decrease the value.",
+    "statement_latex": "For all $r \\in \\mathbb{R}$ with $0 \\le r$, and for all $m \\in \\mathbb{N}$: $1 \\le \\mathrm{L0211}(r, m)$.",
+    "ingredients": [
+     {
+      "name": "L0211",
+      "role": "The sequence being bounded. It is unfolded in both cases. Its definition is not provided, so the recursion described above is inferred from how the proof closes."
+     },
+     {
+      "name": "positivity",
+      "role": "Proves $0 \\le r\\,(\\mathrm{L0211}(r,n))^2$ from $0 \\le r$ and the fact that a square is nonnegative."
+     },
+     {
+      "name": "linarith",
+      "role": "Combines the induction hypothesis $1 \\le \\mathrm{L0211}(r,n)$ with $0 \\le r\\,\\mathrm{L0211}(r,n)^2$ to get the bound at $n+1$."
+     },
+     {
+      "name": "simp",
+      "role": "Unfolds the definition at $0$ and closes the base case."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr",
+      "role": "$0 \\le r$. Used, via `positivity`, to make the added term $r\\,\\mathrm{L0211}(r,n)^2$ nonnegative, so each step cannot drop below the previous value."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.isUnit_of_ne_zero"
+  },
+  "vec3_dot": {
+   "named": {
+    "mutants": [
+     "(u : Fin (3 : ℕ) → ℝ) (v : Fin (4 : ℕ) → ℝ) : ℝ",
+     "(u : Fin (4 : ℕ) → ℝ) (v : Fin (3 : ℕ) → ℝ) : ℝ"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(u : Fin (3 : ℕ) → ℝ) (v : Fin (4 : ℕ) → ℝ) : ℝ",
+     "(u : Fin (4 : ℕ) → ℝ) (v : Fin (3 : ℕ) → ℝ) : ℝ"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For two vectors in three-dimensional real space, this takes the products of their matching coordinates and adds them up, giving the usual dot product.",
+    "idea": "This is a definition with no proof. A vector is a function $u : \\{0,1,2\\} \\to \\mathbb{R}$, and the definition returns $u_0 v_0 + u_1 v_1 + u_2 v_2$, the standard dot product on $\\mathbb{R}^3$, written out by hand instead of using Mathlib's general inner product.",
+    "statement_latex": "For $u, v : \\mathrm{Fin}\\,3 \\to \\mathbb{R}$, define $\\mathrm{L0348}(u,v) := u_0 v_0 + u_1 v_1 + u_2 v_2 \\in \\mathbb{R}$.",
+    "ingredients": [],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "max_at_unique_position"
+  },
+  "complementSubset_eq_rightSubset": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk_lt : ↑k < n) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) (h_max : σ k = Fin.last n) : complementSubset n (leftSubset n k σ) ≠ rightSubset n k hk_lt σ",
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk_lt : ↑k < n) (σ : Equiv.Perm (Fin (n + (2 : ℕ)))) (h_max : σ k = Fin.last n) : complementSubset n (leftSubset n k σ) = rightSubset n k hk_lt σ"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk_lt : ↑k < n) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) (h_max : σ k = Fin.last n) : complementSubset n (leftSubset n k σ) ≠ rightSubset n k hk_lt σ",
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk_lt : ↑k < n) (σ : Equiv.Perm (Fin (n + (2 : ℕ)))) (h_max : σ k = Fin.last n) : complementSubset n (leftSubset n k σ) = rightSubset n k hk_lt σ"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a permutation $\\sigma$ of $\\{0,\\dots,n\\}$ sends position $k$ to the top value $n$, then the values it puts after position $k$ are exactly the values that appear neither before position $k$ nor equal $n$.",
+    "idea": "This explanation infers the definitions from how the proof unfolds them. $L0229$ is the set of values $\\sigma(i)$ for $i<k$. $L0294$ is the index map $j \\mapsto k+1+j$, and $L0299$ is the set of values $\\sigma(k+1+j)$. $L0122$ of a set $S$ is the set of elements outside $S$ other than $n$. The proof checks membership both ways. For $\\subseteq$, write $p=\\sigma^{-1}(x)$ and split into cases. If $p<k$, then $x$ is an early value, a contradiction. If $p=k$, then $x=\\sigma(k)=n$, a contradiction. If $p>k$, then $x=\\sigma(k+1+(p-k-1))$. For $\\supseteq$, take $x=\\sigma(k+1+j)$. It cannot be an early value, because $L0312$ would then give $\\sigma^{-1}(x)<k$. It cannot equal $n$, because injectivity of $\\sigma$ would force $k=k+1+j$.",
+    "statement_latex": "Let $n\\in\\mathbb{N}$, $k\\in\\{0,\\dots,n\\}$ with $k<n$, and let $\\sigma$ be a permutation of $\\{0,\\dots,n\\}$ with $\\sigma(k)=n$. Then $\\{x\\in\\{0,\\dots,n\\} : x\\notin\\{\\sigma(i): 0\\le i<k\\} \\text{ and } x\\neq n\\} = \\{\\sigma(k+1+j) : 0\\le j< n-k\\}$.",
+    "ingredients": [
+     {
+      "name": "L0312",
+      "role": "Every value $x$ in $L0229\\,n\\,k\\,\\sigma$ satisfies $\\sigma^{-1}(x)<k$. This rules out a late value also being an early value."
+     },
+     {
+      "name": "L0294",
+      "role": "The index map $j\\mapsto k+1+j$. It is unfolded and handled by `omega` to match positions."
+     },
+     {
+      "name": "Equiv.apply_symm_apply",
+      "role": "$\\sigma(\\sigma^{-1}(x))=x$. Used to rewrite $x$ as $\\sigma$ applied to its position."
+     },
+     {
+      "name": "Fin.ext",
+      "role": "Turns the equality of natural-number values $p=k$ into the equality $p=k$ in $\\mathrm{Fin}$."
+     },
+     {
+      "name": "Fin.castLE",
+      "role": "Embeds an index $i<k$ into $\\{0,\\dots,n\\}$. This matches the definition of $L0229$."
+     },
+     {
+      "name": "Finset.mem_filter",
+      "role": "Unfolds membership in the filtered set $L0122$."
+     },
+     {
+      "name": "Finset.mem_image",
+      "role": "Unfolds membership in the image sets $L0229$ and $L0299$."
+     },
+     {
+      "name": "not_lt",
+      "role": "Gives the final contradiction from $k<\\sigma^{-1}(x)<k$."
+     },
+     {
+      "name": "lt_irrefl",
+      "role": "Gives the contradiction $k<k$ in the case $x=n$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hk_lt",
+      "role": "$k<n$. Needed so that the index map $L0294$ and the set $L0299$ are defined. The arithmetic bounds on indices also rely on it."
+     },
+     {
+      "name": "h_max",
+      "role": "$\\sigma(k)=n$. In the forward direction it rules out position $p=k$, because that would make $x=n$. In the backward direction it shows a late value cannot equal $n$, using injectivity."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "A_add_one_val"
+  },
+  "rightSubset_card": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk : ↑k < n) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) (_h : σ k = Fin.last n) : (rightSubset n k hk σ).card ≠ n - ↑k",
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk : ↑k < n) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) : (rightSubset n k hk σ).card = n - ↑k"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk : ↑k < n) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) (_h : σ k = Fin.last n) : (rightSubset n k hk σ).card ≠ n - ↑k",
+     "(n : ℕ) (k : Fin (n + (1 : ℕ))) (hk : ↑k < n) (σ : Equiv.Perm (Fin (n + (1 : ℕ)))) : (rightSubset n k hk σ).card = n - ↑k"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Given a permutation $\\sigma$ of $\\{0,\\dots,n\\}$ and an index $k<n$, the finite set $L0299(n,k,hk,\\sigma)$ has exactly $n-k$ elements.",
+    "idea": "Unfolding $L0299$ shows it is the image of all of $\\mathrm{Fin}(n-k)$ under a map built from $\\sigma$ and the index map $L0294$. The proof reads this off the `unfold`/`rw` steps; the definition of $L0299$ itself is not shown. The image of a finite set under an injective map has the same size, and $|\\mathrm{Fin}(n-k)| = n-k$. For injectivity, $\\sigma$ is injective, which reduces the problem to $L0294$. After unfolding, $L0294$ produces elements of $\\mathrm{Fin}(n+1)$ whose values depend on $x$ through linear arithmetic, so equal outputs force equal inputs (`omega`).",
+    "statement_latex": "For $n \\in \\mathbb{N}$, $k \\in \\mathrm{Fin}(n+1)$ with $k < n$, and a permutation $\\sigma$ of $\\mathrm{Fin}(n+1)$ with $\\sigma(k) = n$: $\\;|L0299(n,k,hk,\\sigma)| = n - k$.",
+    "ingredients": [
+     {
+      "name": "Finset.card_image_of_injective",
+      "role": "The image of a finset under an injective function has the same cardinality as the finset."
+     },
+     {
+      "name": "Finset.card_fin",
+      "role": "Shows that $\\mathrm{Fin}(n-k)$, as a finset, has $n-k$ elements."
+     },
+     {
+      "name": "L0294",
+      "role": "The index map $\\mathrm{Fin}(n-k) \\to \\mathrm{Fin}(n+1)$. It is unfolded to show that it is injective."
+     },
+     {
+      "name": "Fin.mk.injEq",
+      "role": "Turns equality of two elements of $\\mathrm{Fin}(n+1)$ into equality of their underlying natural numbers."
+     },
+     {
+      "name": "Fin.ext",
+      "role": "Concludes $x = y$ in $\\mathrm{Fin}(n-k)$ from equality of their values."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hk",
+      "role": "$k < n$. Required as an argument by $L0294$ and $L0299$, and it ensures $n-k$ is a genuine positive count."
+     },
+     {
+      "name": "L0354",
+      "role": "The permutation $\\sigma$ of $\\mathrm{Fin}(n+1)$. Its injectivity is used in the proof. The name is just a variable name here."
+     },
+     {
+      "name": "_h",
+      "role": "$\\sigma(k) = n$, i.e. $\\sigma$ sends $k$ to the last element. It is unused (note the underscore), so the result holds for every permutation $\\sigma$ and this hypothesis is superfluous."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "rightNormPerm_satisfies"
+  },
+  "Putnam2025B5.upper_region": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) : Finset (ℕ × ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) : Finset (ℕ × ℕ)"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a prime $p$, this picks out the pairs $(x, y)$ in a previously defined finite set of natural-number pairs, called `hyperbola_set p`, whose second coordinate exceeds the first by more than $2$.",
+    "idea": "This is a definition, so there is no proof. It filters the finite set `hyperbola_set p` and keeps exactly the pairs with $x + 2 < y$. The code given does not show what `hyperbola_set p` contains, so the only fact this definition fixes is the filtering condition. The name suggests the part of a hyperbola-shaped set lying well above the line $y = x$; presumably it is one piece of a case split by the relative size of $x$ and $y$.",
+    "statement_latex": "For a prime $p$: $\\mathrm{upper\\_region}(p) = \\{(x, y) \\in \\mathrm{hyperbola\\_set}(p) \\mid x + 2 < y\\} \\subseteq \\mathbb{N} \\times \\mathbb{N}$, a finite set.",
+    "ingredients": [
+     {
+      "name": "hyperbola_set",
+      "role": "The finite set of pairs $(x, y) \\in \\mathbb{N} \\times \\mathbb{N}$, depending on $p$, that is being filtered. Its definition is not shown in the code given."
+     },
+     {
+      "name": "Finset.filter",
+      "role": "Keeps the elements of a finite set that satisfy a condition, here $x + 2 < y$. Called via the `.filter` notation."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "The instance `Fact (Nat.Prime p)`, saying $p$ is prime. It is required only so that `hyperbola_set p` can be formed; the filtering step does not use it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "g_witness_compose"
+  },
+  "f_sInit_altPlus_eq": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) : f (n - (1 : ℕ)) (sInit n fun (i : Fin n) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) =\n  f (n - (2 : ℕ)) fun (i : Fin (n - (1 : ℕ))) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))",
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) : f (n - (1 : ℕ)) (sInit n fun (i : Fin n) => (-2 : ℤˣ) ^ (↑i + (1 : ℕ))) =\n  f (n - (1 : ℕ)) fun (i : Fin (n - (1 : ℕ))) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) : f (n - (1 : ℕ)) (sInit n fun (i : Fin n) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))) =\n  f (n - (2 : ℕ)) fun (i : Fin (n - (1 : ℕ))) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))",
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) : f (n - (1 : ℕ)) (sInit n fun (i : Fin n) => (-2 : ℤˣ) ^ (↑i + (1 : ℕ))) =\n  f (n - (1 : ℕ)) fun (i : Fin (n - (1 : ℕ))) => (-1 : ℤˣ) ^ (↑i + (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Applying the operation $L0303$ to the alternating sign sequence of length $n$ gives the alternating sign sequence of length $n-1$, so $L0153$ takes the same value on both.",
+    "idea": "The lemma rewrites with $L0304$, which says $L0303$ sends the alternating sequence $(-1)^{i+1}$ on $\\mathrm{Fin}\\,n$ to the alternating sequence on $\\mathrm{Fin}\\,(n-1)$. After that rewrite the two sides are identical. The hypothesis $2 \\le n$ is stronger than needed; `omega` only uses it to derive the $1 \\le n$ that $L0304$ asks for. The statement is a direct corollary of $L0304$: apply $L0153$ to both sides.",
+    "statement_latex": "For all $n \\in \\mathbb{N}$ with $2 \\le n$: $L0153\\big(n-1,\\ L0303(n, (i \\mapsto (-1)^{i+1})_{i \\in \\mathrm{Fin}\\,n})\\big) = L0153\\big(n-1,\\ (i \\mapsto (-1)^{i+1})_{i \\in \\mathrm{Fin}\\,(n-1)}\\big)$, where $(-1)^{i+1} \\in \\mathbb{Z}^\\times$.",
+    "ingredients": [
+     {
+      "name": "L0304",
+      "role": "States that $L0303$ maps the alternating sign sequence of length $n$ to the alternating sign sequence of length $n-1$ when $1 \\le n$. Rewriting with it closes the goal."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$2 \\le n$. `omega` uses it to produce the hypothesis $1 \\le n$ required by $L0304$. Only the weaker bound $1 \\le n$ is actually needed."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "exists_r_k_gt_two"
+  },
+  "Putnam2025B5.lower_condition_iff_target": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (k : ZMod p) (hcond : (Putnam2025B5.target_to_pair p k).2 + (2 : ℕ) < (Putnam2025B5.target_to_pair p k).1) : (k + (1 : ZMod p))⁻¹.val < k⁻¹.val",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (k : ZMod p) (hkm1 : k ≠ (-1 : ZMod p)) (hcond : (Putnam2025B5.target_to_pair p k).2 + (2 : ℕ) < (Putnam2025B5.target_to_pair p k).1) : (k + (2 : ZMod p))⁻¹.val < k⁻¹.val"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (k : ZMod p) (hcond : (Putnam2025B5.target_to_pair p k).2 + (2 : ℕ) < (Putnam2025B5.target_to_pair p k).1) : (k + (1 : ZMod p))⁻¹.val < k⁻¹.val",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (k : ZMod p) (hkm1 : k ≠ (-1 : ZMod p)) (hcond : (Putnam2025B5.target_to_pair p k).2 + (2 : ℕ) < (Putnam2025B5.target_to_pair p k).1) : (k + (2 : ZMod p))⁻¹.val < k⁻¹.val"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a residue $k$ modulo a prime $p$ with $k \\neq -1$, if the pair of natural numbers that `target_to_pair` assigns to $k$ has second entry plus $2$ smaller than its first entry, then the standard representative of $(k+1)^{-1}$ is smaller than that of $k^{-1}$.",
+    "idea": "The proof unfolds `target_to_pair` so that `hcond` becomes an inequality between natural numbers built from $(k+1)^{-1}$.val and $k^{-1}$.val. It uses `inv_kp1_val_ne_zero` to get $(k+1)^{-1}$.val $> 0$, and `omega` finishes by linear arithmetic over $\\mathbb{N}$. The body of `target_to_pair` is not shown, so the exact pair is unknown here. It must be built from these two values, possibly with truncated subtraction, which would explain why positivity is needed. The name says \"iff\" but only one direction is proved: the condition implies the inequality.",
+    "statement_latex": "Let $p$ be prime and $k \\in \\mathbb{Z}/p\\mathbb{Z}$ with $k \\neq -1$. Write $(a,b) = \\mathrm{target\\_to\\_pair}_p(k) \\in \\mathbb{N}\\times\\mathbb{N}$. If $b + 2 < a$, then $\\mathrm{val}\\big((k+1)^{-1}\\big) < \\mathrm{val}\\big(k^{-1}\\big)$, where $\\mathrm{val}$ is the representative in $\\{0,\\dots,p-1\\}$ and $0^{-1} = 0$ in Lean's convention.",
+    "ingredients": [
+     {
+      "name": "target_to_pair",
+      "role": "The definition that is unfolded. It turns `hcond` into an arithmetic inequality involving $\\mathrm{val}(k^{-1})$ and $\\mathrm{val}((k+1)^{-1})$."
+     },
+     {
+      "name": "inv_kp1_val_ne_zero",
+      "role": "Gives $\\mathrm{val}((k+1)^{-1}) \\neq 0$ when $k \\neq -1$."
+     },
+     {
+      "name": "Nat.pos_of_ne_zero",
+      "role": "Converts $\\neq 0$ into $> 0$ for natural numbers."
+     },
+     {
+      "name": "omega",
+      "role": "Decision procedure for linear arithmetic over $\\mathbb{N}$. It derives the goal from the unfolded `hcond` and the positivity fact."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hkm1",
+      "role": "The condition $k \\neq -1$. It ensures $k+1 \\neq 0$, so $\\mathrm{val}((k+1)^{-1}) > 0$ via `inv_kp1_val_ne_zero`."
+     },
+     {
+      "name": "hcond",
+      "role": "The main assumption $b + 2 < a$ on the pair from `target_to_pair`. After unfolding, it is the inequality from which `omega` obtains the conclusion."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "g_strict_mono"
+  },
+  "exp_seq_eq_k_seq": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (m : ℕ) : exp_seq r m ≠ k_seq r m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (m : ℕ) : exp_seq r m ≠ k_seq r m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Two functions $L0142$ and $L0211$, each taking a real number $r$ and a natural number $m$, give the same real value for every input.",
+    "idea": "The proof is induction on $m$. In the base case $m = 0$, unfolding both definitions and simplifying closes the goal. In the step from $n$ to $n+1$, unfolding both definitions at $n+1$ and rewriting with the induction hypothesis $L0142\\,r\\,n = L0211\\,r\\,n$ closes the goal. This suggests both are defined by recursion on $m$, with matching base values and matching recursive steps, but their definitions are not shown here, so what they compute cannot be determined from this code.",
+    "statement_latex": "For all $r \\in \\mathbb{R}$ and $m \\in \\mathbb{N}$: $L0142(r, m) = L0211(r, m)$.",
+    "ingredients": [
+     {
+      "name": "L0142",
+      "role": "First function; its definition is unfolded in both the base case and the inductive step."
+     },
+     {
+      "name": "L0211",
+      "role": "Second function; its definition is unfolded the same way so the two sides can be compared."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.diag_eq_rev"
+  },
+  "strategyB_valid": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (s : State n) (h : s.1 = fun (x : Fin n) => (0 : Fin (3 : ℕ))) (hσ_in : σ s.1 h ∈ s.2) : strategyB n s ∈ s.validNext",
+     "(n : ℕ) (s : State n) (h : s.1 ≠ fun (x : Fin n) => (0 : Fin (4 : ℕ))) (hσ_in : σ s.1 h ∈ s.2) : strategyB n s ∈ s.validNext"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (s : State n) (h : s.1 = fun (x : Fin n) => (0 : Fin (3 : ℕ))) (hσ_in : σ s.1 h ∈ s.2) : strategyB n s ∈ s.validNext",
+     "(n : ℕ) (s : State n) (h : s.1 ≠ fun (x : Fin n) => (0 : Fin (4 : ℕ))) (hσ_in : σ s.1 h ∈ s.2) : strategyB n s ∈ s.validNext"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the configuration $x$ stored in a state $s$ is not the all-zero configuration, and the configuration $\\sigma$ that $L0354$ chooses next is still in $s$'s set of remaining configurations, then the state produced by the step function $L0319$ is one of the allowed successor states of $s$.",
+    "idea": "Write $s = (x, S)$ with $x : \\mathrm{Fin}\\,n \\to \\mathrm{Fin}\\,3$. When $x \\neq 0$, the unfolding lemma $L0320$ rewrites the step $L0319\\,n\\,s$ as $(\\sigma, S \\setminus \\{\\sigma\\})$, where $\\sigma = L0354\\,x\\,h$. Unfolding $L0079$ turns membership in $s.\\mathrm{validNext}$ (a filter of the finite universe) into three conditions. The first is $\\sigma \\in S$, which is the hypothesis $hσ\\_in$. The second is an adjacency condition: $\\sigma$ differs from $x$ in exactly one coordinate, by $\\pm 1$. This is the exact statement of $L0356$. The third closes with $\\mathtt{trivial}$; this suggests it reduces to $\\mathrm{True}$ or holds by definition, but the definition of $L0079$ is not shown, so this is an inference from the proof.",
+    "statement_latex": "For $n \\in \\mathbb{N}$ and a state $s = (x, S) \\in L0077\\,n$ with $x : \\mathrm{Fin}\\,n \\to \\mathrm{Fin}\\,3$ and $x \\neq (i \\mapsto 0)$: if $L0354\\,x\\,h \\in S$, then $L0319\\,n\\,s \\in L0079\\,s$ (the finset $s.\\mathrm{validNext}$).",
+    "ingredients": [
+     {
+      "name": "L0320",
+      "role": "Unfolds the step function: for $x \\neq 0$, $L0319\\,n\\,s = (L0354\\,x\\,h,\\ S.\\mathrm{erase}(L0354\\,x\\,h))$."
+     },
+     {
+      "name": "L0079",
+      "role": "Definition of $\\mathrm{validNext}$ as a filter of the finite universe. Unfolding it with $\\mathtt{mem\\_filter}$, $\\mathtt{mem\\_univ}$ and $\\mathtt{true\\_and}$ reduces the goal to its three membership conditions."
+     },
+     {
+      "name": "L0356",
+      "role": "Supplies the adjacency condition: there are $i$ and $\\delta \\in \\{1,-1\\}$ with $\\sigma_i = x_i + \\delta$ (as integers) and $\\sigma_j = x_j$ for all $j \\neq i$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "$x \\neq 0$. It is needed for $L0354\\,x\\,h$ to be defined and for $L0320$ to unfold the step function."
+     },
+     {
+      "name": "hσ_in",
+      "role": "$L0354\\,x\\,h \\in S$, i.e. the chosen next configuration is still available. It discharges the first conjunct of the $\\mathrm{validNext}$ condition."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "c2_mod_four"
+  },
+  "σ_invol": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (x : Fin n → Fin (3 : ℕ)) (hx : x = fun (x : Fin n) => (0 : Fin (3 : ℕ))) : σ (σ x hx) ⋯ = x",
+     "(n : ℕ) (x : Fin n → Fin (3 : ℕ)) (hx : x ≠ fun (x : Fin n) => (1 : Fin (3 : ℕ))) : σ (σ x hx) ⋯ = x"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (x : Fin n → Fin (3 : ℕ)) (hx : x = fun (x : Fin n) => (0 : Fin (3 : ℕ))) : σ (σ x hx) ⋯ = x",
+     "(n : ℕ) (x : Fin n → Fin (3 : ℕ)) (hx : x ≠ fun (x : Fin n) => (1 : Fin (3 : ℕ))) : σ (σ x hx) ⋯ = x"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Applying the operation $L0354$ twice to a nonzero vector $x$ with entries in $\\{0,1,2\\}$ gives back $x$, so $L0354$ undoes itself (it is an involution).",
+    "idea": "Write $k = L0167(x)$ for the special index that $L0354$ changes. By $L0171$, the modified vector has the same special index $k$. The proof compares the two sides coordinate by coordinate. At $k$, the entry becomes $L0326(L0326(x_k))$, which equals $x_k$ by $L0329$. At every $i \\ne k$, neither application changes the entry, by $L0358$. In both cases the proof unfolds the definition of $L0354$, an if-then-else on whether $j = L0167(\\cdot)$, and uses $L0171$ to decide which branch applies.",
+    "statement_latex": "For every $n \\in \\mathbb{N}$ and every $x : \\mathrm{Fin}\\,n \\to \\mathrm{Fin}\\,3$ with $h_x : x \\neq 0$ (the constant zero function), $L0354\\big(L0354(x, h_x),\\, L0363(x,h_x)\\big) = x$.",
+    "ingredients": [
+     {
+      "name": "L0171",
+      "role": "Shows that the special index of $L0354(x)$ equals the special index $L0167(x)$ of $x$, so both applications act at the same coordinate $k$."
+     },
+     {
+      "name": "L0363",
+      "role": "Shows that $L0354(x)$ is nonzero, which is needed before $L0354$ can be applied a second time."
+     },
+     {
+      "name": "L0357",
+      "role": "Gives the value at $k$: $L0354(x)_k = L0326(x_k)$."
+     },
+     {
+      "name": "L0358",
+      "role": "Gives the value away from $k$: $L0354(x)_j = x_j$ for $j \\ne k$."
+     },
+     {
+      "name": "L0329",
+      "role": "States that $L0326$ undoes itself, $L0326(L0326(v)) = v$, which closes the case $i = k$."
+     },
+     {
+      "name": "L0354",
+      "role": "Its definition is unfolded with `rw` to rewrite the outer application through `if_pos` or `if_neg`."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hx",
+      "role": "Says $x$ is not the zero vector. $L0354$, $L0167$ and $L0363$ all require this as an argument, so the operation is defined only on nonzero vectors."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "units_int_eq_one_or_neg_one"
+  },
+  "four_div_pi_sq_is_least_upper_bound": {
+   "named": {
+    "mutants": [
+     "(b : ℝ) (h : ∀ x ∈ Set.Icc (0 : ℝ) Real.pi, b * x * (Real.pi - x) ≥ Real.sin x) : (4 : ℝ) / Real.pi ^ (2 : ℕ) < b",
+     "(b : ℝ) (h : ∀ x ∈ Set.Icc (0 : ℝ) Real.pi, b * x * (Real.pi - x) ≥ Real.sin x) : (4 : ℝ) / Real.pi ^ (3 : ℕ) ≤ b"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(b : ℝ) (h : ∀ x ∈ Set.Icc (0 : ℝ) Real.pi, b * x * (Real.pi - x) ≥ Real.sin x) : (4 : ℝ) / Real.pi ^ (2 : ℕ) < b",
+     "(b : ℝ) (h : ∀ x ∈ Set.Icc (0 : ℝ) Real.pi, b * x * (Real.pi - x) ≥ Real.sin x) : (4 : ℝ) / Real.pi ^ (3 : ℕ) ≤ b"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the parabola-shaped curve $b\\,x(\\pi - x)$ lies on or above the sine curve everywhere on $[0,\\pi]$, then the coefficient $b$ must be at least $4/\\pi^2$.",
+    "idea": "The proof evaluates the hypothesis at the single point $x = \\pi/2$. There $\\sin(\\pi/2) = 1$ and $b\\cdot\\frac{\\pi}{2}\\cdot(\\pi - \\frac{\\pi}{2}) = b\\,\\pi^2/4$, so $b\\,\\pi^2/4 \\ge 1$. Dividing by the positive number $\\pi^2/4$ (done by `nlinarith`) gives $b \\ge 4/\\pi^2$. Only a necessary condition is proved; the statement does not claim that $b = 4/\\pi^2$ actually satisfies the hypothesis.",
+    "statement_latex": "Let $b \\in \\mathbb{R}$. If $b\\,x\\,(\\pi - x) \\ge \\sin x$ for all $x \\in [0,\\pi]$, then $\\dfrac{4}{\\pi^2} \\le b$.",
+    "ingredients": [
+     {
+      "name": "pi_pos",
+      "role": "Gives $\\pi > 0$, used to check that $\\pi/2 \\in [0,\\pi]$."
+     },
+     {
+      "name": "sin_pi_div_two",
+      "role": "Gives $\\sin(\\pi/2) = 1$, turning the hypothesis at $\\pi/2$ into $b\\,\\pi^2/4 \\ge 1$."
+     },
+     {
+      "name": "positivity",
+      "role": "Tactic that proves $\\pi^2/4 > 0$, needed to divide the inequality by it."
+     },
+     {
+      "name": "field_simp",
+      "role": "Tactic that proves $\\frac{4}{\\pi^2}\\cdot\\frac{\\pi^2}{4} = 1$."
+     },
+     {
+      "name": "nlinarith",
+      "role": "Tactic that derives $4/\\pi^2 \\le b$ from $b\\,\\pi^2/4 \\ge 1$ and $\\pi^2/4 > 0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "The assumption $b\\,x(\\pi - x) \\ge \\sin x$ on $[0,\\pi]$. It is used only at $x = \\pi/2$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "exists_exp_gt_one"
+  },
+  "Putnam2025B5.lower_region": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) : Finset (ℕ × ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) : Finset (ℕ × ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Out of a finite set of pairs of natural numbers attached to a prime $p$ (the project's `hyperbola_set p`), keep only the pairs $(x,y)$ whose first coordinate exceeds the second by more than $2$.",
+    "idea": "This is a definition, so there is no proof. It filters the finite set `hyperbola_set p` by the condition $y + 2 < x$, which picks out the part of that set lying strictly below the line $y = x - 2$; the name suggests it is used to split the set into regions. The code given does not say what `hyperbola_set p` contains. It is presumably the declaration listed as `L0042`, which only shows the type `Finset (ℕ × ℕ)` for a prime $p$, so its contents are unknown here.",
+    "statement_latex": "For a prime $p$, $\\mathrm{lower\\_region}(p) = \\{(x,y) \\in \\mathrm{hyperbola\\_set}(p) : y + 2 < x\\} \\subseteq \\mathbb{N} \\times \\mathbb{N}$.",
+    "ingredients": [
+     {
+      "name": "hyperbola_set",
+      "role": "The finite set of pairs $(x,y) \\in \\mathbb{N}\\times\\mathbb{N}$ being filtered; its definition is not shown (signature as in `L0042`)."
+     },
+     {
+      "name": "Finset.filter",
+      "role": "Restricts the finite set to the pairs satisfying $y + 2 < x$ (written as `.filter`)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "Instance argument `Fact (Nat.Prime p)` stating that $p$ is prime. It is required only because `hyperbola_set p` takes it; the filter condition does not use it."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "State.init"
+  },
+  "Putnam2025B5.hyperbola_set": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) : Finset (ℕ × ℕ)"
+    ],
+    "full": {
+     "real": false,
+     "mutants": [
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": false,
+     "mutants": [
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) : Finset (ℕ × ℕ)"
+    ],
+    "prose": {
+     "real": false,
+     "mutants": [
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "This is the finite set of pairs of whole numbers $(x, y)$ with $1 \\le x, y < p$ whose product leaves remainder $p-1$ when divided by $p$, i.e. $xy \\equiv -1 \\pmod p$.",
+    "idea": "It takes all pairs in the grid $\\{1, \\dots, p-1\\} \\times \\{1, \\dots, p-1\\}$ and keeps those where $x \\cdot y$, computed in $\\mathbb{Z}/p\\mathbb{Z}$ (Lean's `ZMod p`), equals $-1$. This gives the lattice points of the curve $xy = -1$ over $\\mathbb{Z}/p\\mathbb{Z}$ that have nonzero coordinates, presumably so they can be counted elsewhere. Here $p$ is a natural number fixed in the surrounding context; the definition itself does not require $p$ to be prime. For $p \\le 1$ the set is empty.",
+    "statement_latex": "$\\mathrm{hyperbola\\_set} = \\{(x, y) \\in \\mathbb{N} \\times \\mathbb{N} : 1 \\le x < p,\\ 1 \\le y < p,\\ x y \\equiv -1 \\pmod{p}\\}$",
+    "ingredients": [
+     {
+      "name": "Finset.Ico",
+      "role": "Builds the range $\\{1, \\dots, p-1\\}$ for each coordinate."
+     },
+     {
+      "name": "Finset.filter",
+      "role": "Keeps only the pairs satisfying $x y = -1$ in `ZMod p`."
+     },
+     {
+      "name": "ZMod",
+      "role": "Supplies $\\mathbb{Z}/p\\mathbb{Z}$, where the product is compared with $-1$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "swap12_eq_add_diff"
+  },
+  "g_telescope_lower_bound": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr_pos : r > (0 : ℝ)) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) > ↑↑(g (g n)) ^ r) (h_ge : ∀ (n : ℕ+), n ≤ g n) (N : ℕ+) : ↑↑(g N) ≥ ↑↑(g (1 : ℕ+)) + ∑ k ∈ Finset.range (↑N - (1 : ℕ)), (↑k + (1 : ℝ)) ^ r",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr_pos : r > (0 : ℝ)) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_ge : ∀ (n : ℕ+), n ≤ g n) (N : ℕ+) : ↑↑(g N) ≥ ↑↑(g (1 : ℕ+)) + ∑ k ∈ Finset.range (↑N - (1 : ℕ)), (↑k + (2 : ℝ)) ^ r"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr_pos : r > (0 : ℝ)) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) > ↑↑(g (g n)) ^ r) (h_ge : ∀ (n : ℕ+), n ≤ g n) (N : ℕ+) : ↑↑(g N) ≥ ↑↑(g (1 : ℕ+)) + ∑ k ∈ Finset.range (↑N - (1 : ℕ)), (↑k + (1 : ℝ)) ^ r",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr_pos : r > (0 : ℝ)) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_ge : ∀ (n : ℕ+), n ≤ g n) (N : ℕ+) : ↑↑(g N) ≥ ↑↑(g (1 : ℕ+)) + ∑ k ∈ Finset.range (↑N - (1 : ℕ)), (↑k + (2 : ℝ)) ^ r"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function $f$ on the positive integers satisfies $f(n) \\ge n$ and its successive differences satisfy $f(n+1)-f(n) \\ge f(f(n))^r$ with $r>0$, then $f(N)$ is at least $f(1)$ plus the sum $1^r + 2^r + \\dots + (N-1)^r$.",
+    "idea": "Induction on $N$. The base case $N=1$ is an empty sum. For the step, $f(f(n)) \\ge f(n) \\ge n$ and monotonicity of $x \\mapsto x^r$ give $f(n+1) \\ge f(n) + f(f(n))^r \\ge f(n) + n^r$; the induction hypothesis then bounds $f(n)$, and the sum is re-indexed by splitting off its last term $n^r$. The lemma is a growth lower bound. Its hypotheses may be jointly unsatisfiable, which would make it a step in a contradiction argument, but nothing in this code shows that.",
+    "statement_latex": "Let $r \\in \\mathbb{R}$ with $r > 0$ and $f : \\mathbb{N}^+ \\to \\mathbb{N}^+$. Suppose $f(n+1) - f(n) \\ge f(f(n))^r$ for all $n \\in \\mathbb{N}^+$, with the subtraction taken in $\\mathbb{R}$, and $n \\le f(n)$ for all $n \\in \\mathbb{N}^+$. Then for every $N \\in \\mathbb{N}^+$, $f(N) \\ge f(1) + \\sum_{k=0}^{N-2} (k+1)^r$, i.e. $f(N) \\ge f(1) + \\sum_{j=1}^{N-1} j^r$, where the sum is empty when $N=1$.",
+    "ingredients": [
+     {
+      "name": "PNat.recOn",
+      "role": "Induction principle on the positive integers, starting at $1$."
+     },
+     {
+      "name": "Real.rpow_le_rpow",
+      "role": "Monotonicity of $x \\mapsto x^r$ for $x \\ge 0$ and $r \\ge 0$; turns $f(f(n)) \\ge n$ into $f(f(n))^r \\ge n^r$."
+     },
+     {
+      "name": "Finset.sum_range_succ",
+      "role": "Splits the last term off a sum over $\\{0,\\dots,m\\}$; used to re-index the sum in the inductive step."
+     },
+     {
+      "name": "Nat.sub_add_cancel",
+      "role": "Shows $(n-1)+1 = n$ for $n \\ge 1$, so the split-off term equals $n^r$."
+     },
+     {
+      "name": "Finset.range_zero",
+      "role": "Together with Finset.sum_empty, reduces the base-case sum to $0$."
+     },
+     {
+      "name": "Finset.sum_empty",
+      "role": "The empty sum is $0$ (base case)."
+     },
+     {
+      "name": "PNat.add_coe",
+      "role": "Coerces $n+1$ from $\\mathbb{N}^+$ to $\\mathbb{N}$, so that $(n+1)-1 = n$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr_pos",
+      "role": "$r > 0$; its consequence $r \\ge 0$ is what Real.rpow_le_rpow needs for monotonicity of $x^r$."
+     },
+     {
+      "name": "hg",
+      "role": "The recurrence inequality $f(n+1) - f(n) \\ge f(f(n))^r$, giving $f(n+1) \\ge f(n) + f(f(n))^r$ in the inductive step."
+     },
+     {
+      "name": "h_ge",
+      "role": "$n \\le f(n)$, applied twice to get $f(f(n)) \\ge f(n) \\ge n$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "putnam_2025_b1"
+  },
+  "reconstructPerm_max_at_k": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (s : Fin n → ℤˣ) (k : Fin (n + (1 : ℕ))) (hk_pos : (0 : ℕ) < ↑k) (hk_lt : ↑k < n) (L : Finset (Fin (n + (1 : ℕ)))) (h_card : L.card = ↑k) (h_no_last : Fin.last n ∉ L) (τ_L : Equiv.Perm (Fin ↑k)) (τ_R : Equiv.Perm (Fin (n - ↑k))) : have σ := reconstructPerm n s k hk_pos hk_lt L h_card h_no_last τ_L τ_R;\nσ k ≠ Fin.last n",
+     "(n : ℕ) (s : Fin n → ℤˣ) (k : Fin (n + (1 : ℕ))) (hk_pos : (0 : ℕ) < ↑k) (hk_lt : ↑k < n) (L : Finset (Fin (n + (1 : ℕ)))) (h_card : L.card ≠ ↑k) (h_no_last : Fin.last n ∉ L) (τ_L : Equiv.Perm (Fin ↑k)) (τ_R : Equiv.Perm (Fin (n - ↑k))) : have σ := reconstructPerm n s k hk_pos hk_lt L h_card h_no_last τ_L τ_R;\nσ k = Fin.last n"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (s : Fin n → ℤˣ) (k : Fin (n + (1 : ℕ))) (hk_pos : (0 : ℕ) < ↑k) (hk_lt : ↑k < n) (L : Finset (Fin (n + (1 : ℕ)))) (h_card : L.card = ↑k) (h_no_last : Fin.last n ∉ L) (τ_L : Equiv.Perm (Fin ↑k)) (τ_R : Equiv.Perm (Fin (n - ↑k))) : have σ := reconstructPerm n s k hk_pos hk_lt L h_card h_no_last τ_L τ_R;\nσ k ≠ Fin.last n",
+     "(n : ℕ) (s : Fin n → ℤˣ) (k : Fin (n + (1 : ℕ))) (hk_pos : (0 : ℕ) < ↑k) (hk_lt : ↑k < n) (L : Finset (Fin (n + (1 : ℕ)))) (h_card : L.card ≠ ↑k) (h_no_last : Fin.last n ∉ L) (τ_L : Equiv.Perm (Fin ↑k)) (τ_R : Equiv.Perm (Fin (n - ↑k))) : have σ := reconstructPerm n s k hk_pos hk_lt L h_card h_no_last τ_L τ_R;\nσ k = Fin.last n"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "The permutation of $\\{0,1,\\dots,n\\}$ built by the project construction L0280 always sends the position $k$ to the last element $n$, whatever the other inputs are.",
+    "idea": "The proof unfolds the definition of L0280. Its underlying function is evidently defined by cases on how the input $i$ compares with $k$, for example a branch `if i < k then ...`. At $i = k$ the test $k < k$ fails by irreflexivity. Once that branch is discarded, the simplifier reduces the dependent if-then-else to the branch whose value is `Fin.last n`. The definition of L0280 was not shown, so this case structure is inferred from the proof script. The data $s$, $\\tau_L$, $\\tau_R$, $L$ play no role at the point $k$.",
+    "statement_latex": "Let $n \\in \\mathbb{N}$, $s : \\{0,\\dots,n-1\\} \\to \\{\\pm 1\\}$, and $k \\in \\{0,\\dots,n\\}$ with $0 < k < n$. Let $L \\subseteq \\{0,\\dots,n\\}$ with $|L| = k$ and $n \\notin L$. Let $\\tau_L \\in S_k$ and $\\tau_R \\in S_{n-k}$. Write $\\sigma = \\mathrm{L0280}(n, s, k, L, \\tau_L, \\tau_R) \\in \\mathrm{Perm}(\\{0,\\dots,n\\})$. Then $\\sigma(k) = n$.",
+    "ingredients": [
+     {
+      "name": "L0280",
+      "role": "The permutation construction; its definition is unfolded to evaluate it at $k$."
+     },
+     {
+      "name": "lt_irrefl",
+      "role": "Gives $\\neg(k < k)$, which rules out the first case of the definition."
+     },
+     {
+      "name": "Equiv.coe_fn_mk",
+      "role": "Simp lemma that turns the permutation applied to $k$ into its explicit underlying function."
+     },
+     {
+      "name": "reduceDIte",
+      "role": "Simproc that collapses the dependent if-then-else once its condition is decided."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hk_pos",
+      "role": "$0 < k$; needed only as an argument to L0280, not used in the proof itself."
+     },
+     {
+      "name": "hk_lt",
+      "role": "$k < n$; needed only as an argument to L0280."
+     },
+     {
+      "name": "h_card",
+      "role": "$|L| = k$; needed only as an argument to L0280."
+     },
+     {
+      "name": "h_no_last",
+      "role": "$n \\notin L$; needed only as an argument to L0280."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.inv_val_pos"
+  },
+  "three_pow_dvd": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (_hm : (0 : ℕ) < m) : (4 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m",
+     "(m : ℕ) (_hm : (0 : ℕ) ≤ m) : (3 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (_hm : (0 : ℕ) < m) : (4 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m",
+     "(m : ℕ) (_hm : (0 : ℕ) ≤ m) : (3 : ℕ) ^ m ∣ (2025 : ℕ) ^ m - (15 : ℕ) ^ m"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every positive whole number $m$, the number $2025^m - 15^m$ is divisible by $3^m$.",
+    "idea": "Write $2025 = 3^4 \\cdot 25$ and $15 = 3 \\cdot 5$, so $2025^m = 3^m \\cdot (3^{3m} \\cdot 25^m)$ and $15^m = 3^m \\cdot 5^m$. Factoring $3^m$ out of the difference gives $3^m \\cdot (3^{3m} 25^m - 5^m)$, which is visibly a multiple of $3^m$. The proof also shows $5^m \\le 3^{3m} 25^m$ (the step `hle`), but that fact is never used: the factoring lemma `Nat.mul_sub` holds even with natural-number truncated subtraction. Subtraction here is on $\\mathbb{N}$, where a negative result is replaced by $0$; this causes no trouble because $2025^m \\ge 15^m$. The hypothesis $0 < m$ is also unused, and the statement holds for $m = 0$ as well, since $1 - 1 = 0$ is divisible by $1$.",
+    "statement_latex": "For all $m \\in \\mathbb{N}$ with $0 < m$: $3^m \\mid 2025^m - 15^m$ (subtraction in $\\mathbb{N}$).",
+    "ingredients": [
+     {
+      "name": "Nat.mul_pow",
+      "role": "Rewrites $(ab)^m = a^m b^m$, splitting $(81 \\cdot 25)^m$ and $(3 \\cdot 5)^m$."
+     },
+     {
+      "name": "Nat.pow_mul",
+      "role": "Converts between $(3^4)^m$ and $3^{4m}$, and between $(3^3)^m$ and $3^{3m}$."
+     },
+     {
+      "name": "Nat.pow_add",
+      "role": "Splits $3^{m+3m}$ into $3^m \\cdot 3^{3m}$."
+     },
+     {
+      "name": "Nat.mul_sub",
+      "role": "Factors the difference: $3^m A - 3^m B = 3^m (A - B)$."
+     },
+     {
+      "name": "Nat.dvd_mul_right",
+      "role": "Concludes that $3^m$ divides $3^m \\cdot (A - B)$."
+     },
+     {
+      "name": "Nat.le_mul_of_pos_left",
+      "role": "Used in the unneeded bound `hle`, to get $5^m \\le 27^m \\cdot 5^m$."
+     },
+     {
+      "name": "Nat.pow_pos",
+      "role": "Shows $27^m > 0$ for that bound."
+     },
+     {
+      "name": "Nat.mul_le_mul_left",
+      "role": "Multiplies the inequality $5^m \\le 25^m$ by $27^m$ in the unneeded bound."
+     },
+     {
+      "name": "Nat.pow_le_pow_left",
+      "role": "Gives $5^m \\le 25^m$ from $5 \\le 25$ in the unneeded bound."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "_hm",
+      "role": "Assumes $0 < m$. It is never used; the leading underscore marks it as intentionally unused, and the result is true for $m = 0$ too."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.inv_kp1_val_ne_one"
+  },
+  "Putnam2025B5.lower_region.congr_simp": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (p : ℕ) (e_p : p✝ = p) (hp : Fact (Nat.Prime p✝)) : Putnam2025B5.lower_region p✝ ≠ Putnam2025B5.lower_region p",
+     "(p : ℕ) (p : ℕ) (e_p : p✝ = p) : Putnam2025B5.lower_region p✝ = Putnam2025B5.lower_region p"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (p : ℕ) (e_p : p✝ = p) (hp : Fact (Nat.Prime p✝)) : Putnam2025B5.lower_region p✝ ≠ Putnam2025B5.lower_region p",
+     "(p : ℕ) (p : ℕ) (e_p : p✝ = p) : Putnam2025B5.lower_region p✝ = Putnam2025B5.lower_region p"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If two natural numbers $p$ and $p_1$ are equal and $p$ is prime, then the finite set of pairs that the project definition L0055 builds from $p$ is the same as the one it builds from $p_1$.",
+    "idea": "This is a congruence lemma of the kind Lean generates automatically: rewrite $p_1$ to $p$ using $e_p$ (with the primality instance carried along the equation) and both sides become syntactically identical, so reflexivity closes the goal. The statement is trivial. It only says that a function returns equal values on equal inputs. Its practical use is to let rewriting tactics change the argument $p$ when the hidden instance argument would otherwise block the rewrite.",
+    "statement_latex": "For all $p, p_1 \\in \\mathbb{N}$ with $e_p : p = p_1$ and $p$ prime, $\\mathrm{L0055}(p) = \\mathrm{L0055}(p_1)$ as elements of $\\mathrm{Finset}(\\mathbb{N} \\times \\mathbb{N})$. The primality instance on the right is the one for $p$, transported along $e_p$.",
+    "ingredients": [
+     {
+      "name": "L0055",
+      "role": "The project definition, a finite set of pairs in $\\mathbb{N} \\times \\mathbb{N}$ depending on a prime $p$. The lemma states that it respects equality of its argument $p$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "e_p",
+      "role": "The equation $p = p_1$. Substituting with it makes the two sides identical, and it is also used to transport the primality instance from $p$ to $p_1$."
+     },
+     {
+      "name": "hp",
+      "role": "The instance saying $p$ is prime. L0055 requires this argument. The lemma makes no mathematical use of primality; it is present only so that $\\mathrm{L0055}(p)$ is well-formed."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "g_growth_with_const"
+  },
+  "perm_ne_last_of_ne_last": {
+   "named": {
+    "mutants": [
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (h : σ (Fin.last (m + (1 : ℕ))) = Fin.last (m + (1 : ℕ))) (i : Fin (m + (2 : ℕ))) (hi : i ≠ Fin.last (m + (2 : ℕ))) : σ i ≠ Fin.last (m + (1 : ℕ))",
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (h : σ (Fin.last (m + (1 : ℕ))) = Fin.last (m + (1 : ℕ))) (i : Fin (m + (2 : ℕ))) : σ i ≠ Fin.last (m + (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (h : σ (Fin.last (m + (1 : ℕ))) = Fin.last (m + (1 : ℕ))) (i : Fin (m + (2 : ℕ))) (hi : i ≠ Fin.last (m + (2 : ℕ))) : σ i ≠ Fin.last (m + (1 : ℕ))",
+     "(m : ℕ) (σ : Equiv.Perm (Fin (m + (2 : ℕ)))) (h : σ (Fin.last (m + (1 : ℕ))) = Fin.last (m + (1 : ℕ))) (i : Fin (m + (2 : ℕ))) : σ i ≠ Fin.last (m + (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a permutation of $\\{0,1,\\dots,m+1\\}$ keeps the last element $m+1$ where it is, then no other element can be sent to $m+1$.",
+    "idea": "Suppose $\\sigma(i) = m+1$. Write $i = \\sigma^{-1}(\\sigma(i)) = \\sigma^{-1}(m+1)$. Since $\\sigma(m+1) = m+1$ and $\\sigma$ is injective, $\\sigma^{-1}(m+1) = m+1$, so $i = m+1$, which contradicts $i \\ne m+1$. The statement is just injectivity of a bijection, specialised to the last point.",
+    "statement_latex": "Let $m \\in \\mathbb{N}$ and let $\\sigma$ be a permutation of $\\mathrm{Fin}(m+2) = \\{0,\\dots,m+1\\}$ with $\\sigma(m+1) = m+1$. Then for every $i \\in \\mathrm{Fin}(m+2)$ with $i \\neq m+1$ we have $\\sigma(i) \\neq m+1$.",
+    "ingredients": [
+     {
+      "name": "L0354.injective",
+      "role": "Injectivity of the permutation $\\sigma$. It is used to show $\\sigma^{-1}(m+1) = m+1$ by checking that $\\sigma$ sends both sides to the same value."
+     },
+     {
+      "name": "simp",
+      "role": "Simplifies $\\sigma^{-1}(\\sigma(i))$ to $i$, and $\\sigma(\\sigma^{-1}(m+1))$ to $m+1$ (using $h$ for the other side)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "L0354",
+      "role": "The permutation $\\sigma$ of $\\mathrm{Fin}(m+2)$."
+     },
+     {
+      "name": "h",
+      "role": "$\\sigma$ fixes the last element $m+1$. It is used to show $\\sigma^{-1}(m+1) = m+1$."
+     },
+     {
+      "name": "hi",
+      "role": "$i \\neq m+1$. It supplies the contradiction once $i = m+1$ has been derived."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "rightNormPerm.congr_simp"
+  },
+  "g_diff_lower_bound": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr : (0 : ℝ) < r) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) > ↑↑(g (g n)) ^ r) (h_incr : ∀ (n : ℕ+), g n < g (n + (1 : ℕ+))) (h_ge : ∀ (n : ℕ+), n ≤ g n) (n : ℕ+) : ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g n) ^ r",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr : (0 : ℝ) < r) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_ge : ∀ (n : ℕ+), n ≤ g n) (n : ℕ+) : ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g n) ^ r"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr : (0 : ℝ) < r) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) > ↑↑(g (g n)) ^ r) (h_incr : ∀ (n : ℕ+), g n < g (n + (1 : ℕ+))) (h_ge : ∀ (n : ℕ+), n ≤ g n) (n : ℕ+) : ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g n) ^ r",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (hr : (0 : ℝ) < r) (hg : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_ge : ∀ (n : ℕ+), n ≤ g n) (n : ℕ+) : ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g n) ^ r"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a strictly increasing function $g$ on the positive integers satisfies $g(n) \\ge n$ and each jump $g(n+1)-g(n)$ is at least $g(g(n))^r$, then each jump is also at least $g(n)^r$.",
+    "idea": "Lemma L0180 gives $g(n) \\le g(g(n))$. Since $r>0$ and both sides are nonnegative, raising to the power $r$ keeps the order, so $g(n)^r \\le g(g(n))^r$. Chaining this with the hypothesis $g(n+1)-g(n) \\ge g(g(n))^r$ gives the claim by linear arithmetic.",
+    "statement_latex": "Let $r \\in \\mathbb{R}$ with $r > 0$ and $g : \\mathbb{N}^+ \\to \\mathbb{N}^+$. Suppose that for all $n \\in \\mathbb{N}^+$: $g(n+1) - g(n) \\ge g(g(n))^r$ (computed in $\\mathbb{R}$), $g(n) < g(n+1)$, and $n \\le g(n)$. Then for every $n \\in \\mathbb{N}^+$, $g(n+1) - g(n) \\ge g(n)^r$.",
+    "ingredients": [
+     {
+      "name": "L0180",
+      "role": "For strictly increasing $g$ with $n \\le g(n)$, gives $g(n) \\le g(g(n))$."
+     },
+     {
+      "name": "Real.rpow_le_rpow",
+      "role": "Monotonicity of $x \\mapsto x^r$ on $[0,\\infty)$ for $r \\ge 0$, turning $g(n) \\le g(g(n))$ into $g(n)^r \\le g(g(n))^r$."
+     },
+     {
+      "name": "positivity",
+      "role": "Shows $0 \\le g(n)$ as a real number, a side condition of Real.rpow_le_rpow."
+     },
+     {
+      "name": "linarith",
+      "role": "Combines $g(n+1)-g(n) \\ge g(g(n))^r$ with $g(g(n))^r \\ge g(n)^r$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr",
+      "role": "$0 < r$; weakened to $0 \\le r$ so that $x \\mapsto x^r$ is monotone."
+     },
+     {
+      "name": "hg",
+      "role": "The main gap inequality $g(n+1)-g(n) \\ge g(g(n))^r$, which the conclusion weakens."
+     },
+     {
+      "name": "h_incr",
+      "role": "Strict increase of $g$, passed to L0180."
+     },
+     {
+      "name": "h_ge",
+      "role": "$n \\le g(n)$, passed to L0180."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.p_ne_zero"
+  }
+ }
+}

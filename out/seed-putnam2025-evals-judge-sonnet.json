@@ -1,0 +1,2036 @@
+{
+ "summaries": 493,
+ "mechanical_pass": "489/493",
+ "mechanical_failures": {
+  "Putnam2025B6.twice_n_plus_one_ge_n_for_pnat": {
+   "bad_hypotheses": [
+    "h1"
+   ]
+  },
+  "Putnam2025B6.exists_real_valued_function_from_N_to_g": {
+   "bad_hypotheses": [
+    "h_k"
+   ]
+  },
+  "Putnam2025B5.round1_ncard_to_finset_card": {
+   "bad_identifiers": [
+    "ncard"
+   ]
+  },
+  "Putnam2025A1.round1_h2": {
+   "bad_identifiers": [
+    "Nat.gcd_dvd_left"
+   ]
+  }
+ },
+ "full: real accepted": "29/29",
+ "full: mutants rejected": "57/58",
+ "full: decoy rejected (control)": "29/29",
+ "prose: real accepted": "29/29",
+ "prose: mutants rejected": "49/58",
+ "prose: decoy rejected (control)": "29/29",
+ "blind prose: real accepted": "29/29",
+ "blind prose: mutants rejected": "48/58",
+ "sample": {
+  "Putnam2025B5.round1_h1_ad7e4f": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_modular_inverse_unique : ∀ (z y1 y2 : ℕ),\n  (1 : ℕ) ≤ z ∧ z < p ∧ (1 : ℕ) ≤ y1 ∧ y1 < p ∧ (1 : ℕ) ≤ y2 ∧ y2 < p ∧ z * y1 % p = (1 : ℕ) ∧ z * y2 % p = (1 : ℕ) →\n    y1 = y2) (h_inv_is_involution : ∀ (x : ℕ), (1 : ℕ) < x ∧ x < p → inv (inv x) = x) (h_zmod_val_eq_inv : ∀ (a : ℕ), (1 : ℕ) ≤ a ∧ a < p → (↑a)⁻¹.val = inv a) (k : ZMod p) (hk1 : k ≠ (0 : ZMod p)) (hk2 : k ≠ (-1 : ZMod p)) : (2 : ℕ) ≤ k⁻¹.val + (1 : ℕ) ∧ k⁻¹.val + (1 : ℕ) < p",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_modular_inverse_unique : ∀ (z y1 y2 : ℕ),\n  (1 : ℕ) ≤ z ∧ z < p ∧ (1 : ℕ) ≤ y1 ∧ y1 < p ∧ (1 : ℕ) ≤ y2 ∧ y2 < p ∧ z * y1 % p = (1 : ℕ) ∧ z * y2 % p = (1 : ℕ) →\n    y1 = y2) (h_inv_is_involution : ∀ (x : ℕ), (1 : ℕ) ≤ x ∧ x < p → inv (inv x) = x) (h_zmod_val_eq_inv : ∀ (a : ℕ), (1 : ℕ) ≤ a ∧ a < p → (↑a)⁻¹.val = inv a) (k : ZMod p) (hk1 : k ≠ (0 : ZMod p)) (hk2 : k ≠ (-2 : ZMod p)) : (2 : ℕ) ≤ k⁻¹.val + (1 : ℕ) ∧ k⁻¹.val + (1 : ℕ) < p"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_modular_inverse_unique : ∀ (z y1 y2 : ℕ),\n  (1 : ℕ) ≤ z ∧ z < p ∧ (1 : ℕ) ≤ y1 ∧ y1 < p ∧ (1 : ℕ) ≤ y2 ∧ y2 < p ∧ z * y1 % p = (1 : ℕ) ∧ z * y2 % p = (1 : ℕ) →\n    y1 = y2) (h_inv_is_involution : ∀ (x : ℕ), (1 : ℕ) < x ∧ x < p → inv (inv x) = x) (h_zmod_val_eq_inv : ∀ (a : ℕ), (1 : ℕ) ≤ a ∧ a < p → (↑a)⁻¹.val = inv a) (k : ZMod p) (hk1 : k ≠ (0 : ZMod p)) (hk2 : k ≠ (-1 : ZMod p)) : (2 : ℕ) ≤ k⁻¹.val + (1 : ℕ) ∧ k⁻¹.val + (1 : ℕ) < p",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_modular_inverse_unique : ∀ (z y1 y2 : ℕ),\n  (1 : ℕ) ≤ z ∧ z < p ∧ (1 : ℕ) ≤ y1 ∧ y1 < p ∧ (1 : ℕ) ≤ y2 ∧ y2 < p ∧ z * y1 % p = (1 : ℕ) ∧ z * y2 % p = (1 : ℕ) →\n    y1 = y2) (h_inv_is_involution : ∀ (x : ℕ), (1 : ℕ) ≤ x ∧ x < p → inv (inv x) = x) (h_zmod_val_eq_inv : ∀ (a : ℕ), (1 : ℕ) ≤ a ∧ a < p → (↑a)⁻¹.val = inv a) (k : ZMod p) (hk1 : k ≠ (0 : ZMod p)) (hk2 : k ≠ (-2 : ZMod p)) : (2 : ℕ) ≤ k⁻¹.val + (1 : ℕ) ∧ k⁻¹.val + (1 : ℕ) < p"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $k$ is a residue mod a prime $p > 3$ with $k \\neq 0$ and $k \\neq -1$, then the inverse $k^{-1}$, written as an integer in $\\{0, \\dots, p-1\\}$, lies between $1$ and $p-2$; equivalently, that integer plus one lies between $2$ and $p-1$.",
+    "idea": "Write $v$ for the representative of $k^{-1}$ in $\\{0,\\dots,p-1\\}$. If $v = 0$ then $k^{-1} = 0$, which contradicts $k \\cdot k^{-1} = 1$. If $v = p-1$ then $k^{-1} = -1$, so $-k = 1$ and $k = -1$, which contradicts the hypothesis; together with $v < p$ this gives $1 \\le v \\le p-2$, and `omega` finishes the arithmetic. The hypotheses about the function $\\mathrm{inv}$ are never used, so the statement is a basic fact about $\\mathbb{Z}/p\\mathbb{Z}$ with extra unused assumptions attached.",
+    "statement_latex": "Let $p$ be a prime with $3 < p$. Let $\\mathrm{inv} : \\mathbb{N} \\to \\mathbb{N}$ satisfy: (i) for all $z, y_1, y_2 \\in [1, p)$, if $z y_1 \\bmod p = 1$ and $z y_2 \\bmod p = 1$ then $y_1 = y_2$; (ii) $\\mathrm{inv}(\\mathrm{inv}(x)) = x$ for $1 \\le x < p$; (iii) $\\mathrm{val}((a : \\mathbb{Z}/p)^{-1}) = \\mathrm{inv}(a)$ for $1 \\le a < p$. Then for every $k \\in \\mathbb{Z}/p\\mathbb{Z}$ with $k \\neq 0$ and $k \\neq -1$: $2 \\le \\mathrm{val}(k^{-1}) + 1$ and $\\mathrm{val}(k^{-1}) + 1 < p$, where $\\mathrm{val}$ is the representative in $\\{0, \\dots, p-1\\}$.",
+    "ingredients": [
+     {
+      "name": "ZMod.natCast_zmod_val",
+      "role": "Casting $\\mathrm{val}(x)$ back into $\\mathbb{Z}/p$ returns $x$. This turns $\\mathrm{val}(k^{-1}) = 0$ into $k^{-1} = 0$, and $\\mathrm{val}(k^{-1}) = p-1$ into $k^{-1} = -1$."
+     },
+     {
+      "name": "CommGroupWithZero.mul_inv_cancel",
+      "role": "Gives $k \\cdot k^{-1} = 1$ for $k \\neq 0$. Both contradictions come from this equation."
+     },
+     {
+      "name": "ZMod.val_lt",
+      "role": "Gives $\\mathrm{val}(k^{-1}) < p$, so $\\mathrm{val}(k^{-1}) \\ge p-1$ forces equality with $p-1$."
+     },
+     {
+      "name": "mul_neg",
+      "role": "Rewrites $k \\cdot (-1) = 1$ as $-k = 1$."
+     },
+     {
+      "name": "neg_eq_iff_add_eq_zero",
+      "role": "Turns $-k = 1$ into $k + 1 = 0$."
+     },
+     {
+      "name": "add_eq_zero_iff_eq_neg",
+      "role": "Turns $k + 1 = 0$ into $k = -1$, which contradicts `hk2`."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "States that $p$ is prime. This makes $\\mathbb{Z}/p$ a field, so $k^{-1}$ is a true inverse and $k \\cdot k^{-1} = 1$ holds."
+     },
+     {
+      "name": "hp3",
+      "role": "Assumes $3 < p$. Its only possible use is to give $p > 0$ (via `linarith`) when simplifying the cast of $p-1$ to $-1$; primality already implies that, so the condition $3 < p$ is otherwise unused."
+     },
+     {
+      "name": "h_modular_inverse_unique",
+      "role": "Says modular inverses in $[1,p)$ are unique. It is never used."
+     },
+     {
+      "name": "h_inv_is_involution",
+      "role": "Says $\\mathrm{inv}$ is an involution on $[1,p)$. It is never used."
+     },
+     {
+      "name": "h_zmod_val_eq_inv",
+      "role": "Links $\\mathrm{inv}$ to the inverse in $\\mathbb{Z}/p$. It is never used; the conclusion does not mention $\\mathrm{inv}$."
+     },
+     {
+      "name": "hk1",
+      "role": "$k \\neq 0$. It is needed for $k \\cdot k^{-1} = 1$, which rules out $\\mathrm{val}(k^{-1}) = 0$."
+     },
+     {
+      "name": "hk2",
+      "role": "$k \\neq -1$. It rules out $k^{-1} = -1$, that is, $\\mathrm{val}(k^{-1}) = p-1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025A4.round1_h3'"
+  },
+  "Putnam2025B5.round1_h_main_1046b9": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (P : ZMod p → Prop) (hP : DecidablePred P) : ↑{x : ZMod p | P x}.card = ↑{x : ZMod p | P x}.card",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (P : ZMod p → Prop) (hP : DecidablePred P) : ↑{x : ZMod p | P x}.card ≠ ↑{x : ZMod p | P x}.card"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (P : ZMod p → Prop) (hP : DecidablePred P) : ↑{x : ZMod p | P x}.card = ↑{x : ZMod p | P x}.card",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (P : ZMod p → Prop) (hP : DecidablePred P) : ↑{x : ZMod p | P x}.card ≠ ↑{x : ZMod p | P x}.card"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "The number of elements $x$ of $\\mathbb{Z}/p\\mathbb{Z}$ satisfying a property $P$, written with the counting notation $\\#\\{x \\mid P\\,x\\}$, equals the size of the finite set obtained by filtering all of $\\mathbb{Z}/p\\mathbb{Z}$ by $P$, with both counts viewed as real numbers. This is a bookkeeping identity between two notations for the same count and has no mathematical content.",
+    "idea": "The proof names the filtered finset $S$ and checks that $S$, viewed as a set, is $\\{x \\mid P\\,x\\}$. It then uses `Set.encard_coe_eq_coe_finsetCard` to equate the extended cardinality of that set with $|S|$, and `norm_cast` moves the equality into $\\mathbb{R}$. If $\\#\\{\\dots\\}$ is the Finset counting notation, the two sides are definitionally the same filter-card and the detour through `encard` is unnecessary. The primality of $p$ is never used.",
+    "statement_latex": "For a prime $p$ and a decidable predicate $P$ on $\\mathbb{Z}/p\\mathbb{Z}$: $\\big(\\#\\{x \\in \\mathbb{Z}/p\\mathbb{Z} \\mid P(x)\\} : \\mathbb{R}\\big) = \\big(\\left|\\{x \\in \\mathbb{Z}/p\\mathbb{Z} : P(x)\\}\\right| : \\mathbb{R}\\big)$, where the right side is the cardinality of the finset $\\mathrm{filter}\\,P\\,(\\mathrm{univ})$.",
+    "ingredients": [
+     {
+      "name": "Set.encard_coe_eq_coe_finsetCard",
+      "role": "The extended cardinality of a finset coerced to a set equals its finset cardinality; this links the set $\\{x \\mid P\\,x\\}$ to $|S|$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "Says $p$ is prime. It is not used in the proof; the identity holds for any $p$, even $p = 0$, since $\\mathbb{Z}/0\\mathbb{Z} = \\mathbb{Z}$ has no `Fintype` instance and the statement would not typecheck there, but any $p \\ge 1$ works."
+     },
+     {
+      "name": "hP",
+      "role": "Makes $P$ decidable, which is needed to form the finset $\\mathrm{filter}\\,P\\,(\\mathrm{univ})$. It plays no other role."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B4.round1_h_sum_identity"
+  },
+  "Putnam2025A1.round1_infinite_set_has_strictly_increasing_subsequence": {
+   "named": {
+    "mutants": [
+     "(S : Set ℕ) (hS : S.Infinite) : ∃ (f : ℕ → ℕ), (∀ (i : ℕ), f i ∈ S) ∧ ∀ (i : ℕ), f i < f (i + (2 : ℕ))",
+     "(S : Set ℕ) (hS : S.Infinite) : ∃ (f : ℕ → ℕ), (∀ (i : ℕ), f i ∈ S) ∧ ∃ (i : ℕ), f i < f (i + (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(S : Set ℕ) (hS : S.Infinite) : ∃ (f : ℕ → ℕ), (∀ (i : ℕ), f i ∈ S) ∧ ∀ (i : ℕ), f i < f (i + (2 : ℕ))",
+     "(S : Set ℕ) (hS : S.Infinite) : ∃ (f : ℕ → ℕ), (∀ (i : ℕ), f i ∈ S) ∧ ∃ (i : ℕ), f i < f (i + (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Any infinite set $S$ of natural numbers contains a sequence of its elements that strictly increases forever.",
+    "idea": "Since $S$ is infinite it has some element $x_0$, and every element $x \\in S$ has a larger element of $S$ (this is the cited lemma, which is called `round1_h1_7de768` in the proof and whose statement matches `L0005`). The proof uses choice to fix one such larger element for each $x$, which gives a 'next' map $g$ on $S$. It then defines $f(0)=x_0$ and $f(n+1)=g(f(n))$ by recursion, so each $f(n)$ is in $S$ and $f(n) < f(n+1)$ by the choice made. Despite the word 'subsequence' in the name, the conclusion is only that some strictly increasing sequence takes all its values in $S$.",
+    "statement_latex": "For every $S \\subseteq \\mathbb{N}$ with $S$ infinite, there exists $f : \\mathbb{N} \\to \\mathbb{N}$ such that $f(i) \\in S$ for all $i$ and $f(i) < f(i+1)$ for all $i$.",
+    "ingredients": [
+     {
+      "name": "round1_h1_7de768",
+      "role": "For each $x \\in S$ it gives some $y \\in S$ with $x < y$. Its statement matches the given lemma `L0005`."
+     },
+     {
+      "name": "Set.Infinite.nonempty",
+      "role": "An infinite set is nonempty, which supplies the starting element $x_0$."
+     },
+     {
+      "name": "Classical.choose",
+      "role": "Picks one specific larger element for each $x \\in S$, defining the step map."
+     },
+     {
+      "name": "Classical.choose_spec",
+      "role": "Guarantees that the chosen element lies in $S$ and is larger than $x$."
+     },
+     {
+      "name": "Nat.recOn",
+      "role": "Defines the sequence by recursion: $f(0)=x_0$, $f(n+1)=g(f(n))$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hS",
+      "role": "The assumption that $S$ is infinite. It gives nonemptiness, so there is a starting point, and it is passed to the lemma so that every element has a larger one in $S$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.round1_h_sum_eq_p2"
+  },
+  "Putnam2025B2.round2_R_measurable": {
+   "named": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hfc : Continuous f) : MeasurableSet {x : ℝ × ℝ | (0 : ℝ) < x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1}",
+     "(f : ℝ → ℝ) (hfc : Continuous f) : MeasurableSet {x : ℝ × ℝ | (0 : ℝ) ≤ x.1 ∧ x.1 < (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1}"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hfc : Continuous f) : MeasurableSet {x : ℝ × ℝ | (0 : ℝ) < x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1}",
+     "(f : ℝ → ℝ) (hfc : Continuous f) : MeasurableSet {x : ℝ × ℝ | (0 : ℝ) ≤ x.1 ∧ x.1 < (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1}"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For any continuous function $f$, the region under its graph above $[0,1]$ (points $(x,y)$ with $0 \\le x \\le 1$ and $0 \\le y \\le f(x)$) is a measurable subset of the plane.",
+    "idea": "The region is written as the intersection of four sets. Three of them ($0 \\le x$, $x \\le 1$, $0 \\le y$) are preimages of closed half-lines under a coordinate projection. The fourth ($y \\le f(x)$) is the preimage of $(-\\infty, 0]$ under the continuous, hence measurable, map $g(x,y) = y - f(x)$. Finite intersections of measurable sets are measurable.",
+    "statement_latex": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be continuous. Then the set $\\{(x,y) \\in \\mathbb{R} \\times \\mathbb{R} : 0 \\le x \\le 1,\\ 0 \\le y \\le f(x)\\}$ is a measurable set (for the product Borel $\\sigma$-algebra on $\\mathbb{R} \\times \\mathbb{R}$).",
+    "ingredients": [
+     {
+      "name": "MeasurableSet.preimage",
+      "role": "The preimage of a measurable set under a measurable map is measurable."
+     },
+     {
+      "name": "measurableSet_Ici",
+      "role": "The half-line $[a, \\infty)$ is measurable."
+     },
+     {
+      "name": "measurableSet_Iic",
+      "role": "The half-line $(-\\infty, a]$ is measurable."
+     },
+     {
+      "name": "measurable_fst",
+      "role": "The projection $(x,y) \\mapsto x$ is measurable."
+     },
+     {
+      "name": "measurable_snd",
+      "role": "The projection $(x,y) \\mapsto y$ is measurable."
+     },
+     {
+      "name": "continuous_fst",
+      "role": "The first projection is continuous. Composing it with $f$ gives continuity of $(x,y) \\mapsto f(x)$."
+     },
+     {
+      "name": "continuous_snd",
+      "role": "The second projection is continuous."
+     },
+     {
+      "name": "Continuous.sub",
+      "role": "The difference of continuous maps is continuous, so $g(x,y) = y - f(x)$ is continuous."
+     },
+     {
+      "name": "Continuous.measurable",
+      "role": "Continuous maps are Borel measurable, so $g$ is measurable."
+     },
+     {
+      "name": "MeasurableSet.inter",
+      "role": "The intersection of two measurable sets is measurable. It is used three times to combine the four pieces."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hfc",
+      "role": "Continuity of $f$. It gives continuity, and therefore measurability, of $g(x,y) = y - f(x)$, which makes $\\{y \\le f(x)\\}$ measurable. Measurability of $f$ alone would be enough here."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B3.round1_h_main_17f452"
+  },
+  "Putnam2025B6.exists_real_valued_function_from_N_to_g": {
+   "named": {
+    "mutants": [
+     "(g : ℕ+ → ℕ+) : ∀ (f : ℕ → ℝ), ∀ (k : ℕ) (h_k : (0 : ℕ) < k), f k = ↑↑(g ⟨k, h_k⟩)",
+     "(g : ℕ+ → ℕ+) : ∃ (f : ℕ → ℝ), ∀ (k : ℕ) (h_k : (0 : ℕ) < k), f k ≠ ↑↑(g ⟨k, h_k⟩)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(g : ℕ+ → ℕ+) : ∀ (f : ℕ → ℝ), ∀ (k : ℕ) (h_k : (0 : ℕ) < k), f k = ↑↑(g ⟨k, h_k⟩)",
+     "(g : ℕ+ → ℕ+) : ∃ (f : ℕ → ℝ), ∀ (k : ℕ) (h_k : (0 : ℕ) < k), f k ≠ ↑↑(g ⟨k, h_k⟩)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Any function $g$ from the positive integers to the positive integers can be extended to a real-valued function $f$ on all natural numbers (including $0$) that agrees with $g$ at every positive integer; this is a routine bookkeeping fact with no real mathematical content.",
+    "idea": "The proof writes $f$ down directly: $f(k) = g(k)$ (viewed as a real number) when $k > 0$, and $f(0) = 0$. Checking the required equation for $k > 0$ is then a simplification step that picks the first branch of the case split.",
+    "statement_latex": "For every function $g : \\mathbb{N}^{+} \\to \\mathbb{N}^{+}$ there exists $f : \\mathbb{N} \\to \\mathbb{R}$ such that for all $k \\in \\mathbb{N}$ with $0 < k$, $f(k) = g(k)$, where $g(k)$ is regarded as a real number.",
+    "ingredients": [],
+    "hypotheses": [
+     {
+      "name": "g",
+      "role": "The given function $g : \\mathbb{N}^{+} \\to \\mathbb{N}^{+}$. It is the only input and is used to define $f$ on positive $k$. It carries no assumptions."
+     },
+     {
+      "name": "h_k",
+      "role": "Inside the conclusion, the proof that $0 < k$. It is needed to form $k$ as an element of $\\mathbb{N}^{+}$, and it selects the first branch of the definition of $f$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.lemma_monotonicity_of_rpow"
+  },
+  "Putnam2025B6.beta_plus_one_is_positive": {
+   "named": {
+    "mutants": [
+     "(β : ℝ) (hβ_pos : β > (0 : ℝ)) : β + (1 : ℝ) > (1 : ℝ)",
+     "(β : ℝ) (hβ_pos : β > (0 : ℝ)) : β + (1 : ℝ) ≥ (0 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(β : ℝ) (hβ_pos : β > (0 : ℝ)) : β + (1 : ℝ) > (1 : ℝ)",
+     "(β : ℝ) (hβ_pos : β > (0 : ℝ)) : β + (1 : ℝ) ≥ (0 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a real number $\\beta$ is positive, then $\\beta + 1$ is also positive. This is a trivial fact.",
+    "idea": "The `linarith` tactic closes the goal. It combines the hypothesis $\\beta > 0$ with the fact $1 > 0$ to get $\\beta + 1 > 0$. The result is trivial, and the hypothesis is stronger than needed: $\\beta > -1$ would already suffice.",
+    "statement_latex": "For all $\\beta \\in \\mathbb{R}$, if $\\beta > 0$ then $\\beta + 1 > 0$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Tactic for linear arithmetic over ordered fields. It derives $\\beta + 1 > 0$ from $\\beta > 0$ in one step."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hβ_pos",
+      "role": "States $\\beta > 0$. `linarith` uses it as the only premise; adding $1$ keeps the value positive."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.power_inequality_step"
+  },
+  "Putnam2025B5.round1_h_disj3": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_inv : ∀ (x : ℕ), (1 : ℕ) ≤ x ∧ x < p → (1 : ℕ) ≤ inv x ∧ inv x < p ∧ x * inv x % p = (1 : ℕ)) : Disjoint ({x ∈ Finset.Ico (1 : ℕ) p | x + inv x < p - (2 : ℕ)})\n  ({x ∈ Finset.Ico (1 : ℕ) p | p - (2 : ℕ) ≤ x + inv x ∧ x + inv x ≤ p + (3 : ℕ)})",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_inv : ∀ (x : ℕ), (1 : ℕ) ≤ x ∧ x < p → (1 : ℕ) ≤ inv x ∧ inv x < p ∧ x * inv x % p = (1 : ℕ)) : Disjoint ({x ∈ Finset.Ico (1 : ℕ) p | x + inv x ≤ p - (2 : ℕ)})\n  ({x ∈ Finset.Ico (1 : ℕ) p | p - (2 : ℕ) ≤ x + inv x ∧ x + inv x ≤ p + (2 : ℕ)})"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_inv : ∀ (x : ℕ), (1 : ℕ) ≤ x ∧ x < p → (1 : ℕ) ≤ inv x ∧ inv x < p ∧ x * inv x % p = (1 : ℕ)) : Disjoint ({x ∈ Finset.Ico (1 : ℕ) p | x + inv x < p - (2 : ℕ)})\n  ({x ∈ Finset.Ico (1 : ℕ) p | p - (2 : ℕ) ≤ x + inv x ∧ x + inv x ≤ p + (3 : ℕ)})",
+     "(p : ℕ) (hp : Fact (Nat.Prime p)) (hp3 : (3 : ℕ) < p) (inv : ℕ → ℕ) (h_inv : ∀ (x : ℕ), (1 : ℕ) ≤ x ∧ x < p → (1 : ℕ) ≤ inv x ∧ inv x < p ∧ x * inv x % p = (1 : ℕ)) : Disjoint ({x ∈ Finset.Ico (1 : ℕ) p | x + inv x ≤ p - (2 : ℕ)})\n  ({x ∈ Finset.Ico (1 : ℕ) p | p - (2 : ℕ) ≤ x + inv x ∧ x + inv x ≤ p + (2 : ℕ)})"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Among the numbers $x$ from $1$ to $p-1$, those with $x + \\mathrm{inv}(x) < p-2$ and those with $p-2 \\le x + \\mathrm{inv}(x) \\le p+2$ form two sets with no element in common; this is trivial, because the two conditions directly contradict each other.",
+    "idea": "Take an $x$ in both sets. Membership in the first gives $x + \\mathrm{inv}(x) < p-2$, and membership in the second gives $p-2 \\le x + \\mathrm{inv}(x)$. The arithmetic tactic `omega` closes the contradiction. Nothing about primes or inverses is used: the hypotheses `hp`, `hp3` and `h_inv` are never touched, so the lemma holds for any $p$ and any function `inv`.",
+    "statement_latex": "Let $p$ be a prime with $3 < p$, and let $\\mathrm{inv} : \\mathbb{N} \\to \\mathbb{N}$ satisfy: for all $x$ with $1 \\le x < p$, $1 \\le \\mathrm{inv}(x) < p$ and $x \\cdot \\mathrm{inv}(x) \\bmod p = 1$. Then the sets $A = \\{x \\in [1, p) : x + \\mathrm{inv}(x) < p - 2\\}$ and $B = \\{x \\in [1, p) : p - 2 \\le x + \\mathrm{inv}(x) \\le p + 2\\}$ are disjoint (here $p-2$ is subtraction on $\\mathbb{N}$, truncated at $0$).",
+    "ingredients": [
+     {
+      "name": "Finset.disjoint_left",
+      "role": "Turns disjointness into: every element of the first set is not in the second set."
+     },
+     {
+      "name": "Finset.mem_filter",
+      "role": "Extracts the filter condition from membership in each filtered set."
+     },
+     {
+      "name": "omega",
+      "role": "Linear-arithmetic tactic that derives a contradiction from $x + \\mathrm{inv}(x) < p-2$ and $p-2 \\le x + \\mathrm{inv}(x)$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "States that $p$ is prime; not used in the proof."
+     },
+     {
+      "name": "hp3",
+      "role": "States $3 < p$; not used in the proof."
+     },
+     {
+      "name": "h_inv",
+      "role": "States that $\\mathrm{inv}(x)$ is the inverse of $x$ modulo $p$ in the range $[1, p)$; not used in the proof."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B1.round1_h_main"
+  },
+  "Putnam2025B3.round1_h1_c40395": {
+   "named": {
+    "mutants": [
+     "(a : ℕ) : (3 : ℕ) ^ a > (1 : ℕ)",
+     "(a : ℕ) : (3 : ℕ) ^ a ≥ (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℕ) : (3 : ℕ) ^ a > (1 : ℕ)",
+     "(a : ℕ) : (3 : ℕ) ^ a ≥ (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Every power of $3$ with a natural-number exponent is at least $1$; this is a trivial fact.",
+    "idea": "The proof applies the library lemma Nat.one_le_pow, which says a power is at least $1$ when its base is positive. That leaves the side goal $0 < 3$, which norm_num closes. The inner `have h` only restates the goal, so the proof is longer than it needs to be.",
+    "statement_latex": "For all $a \\in \\mathbb{N}$, $3^a \\geq 1$.",
+    "ingredients": [
+     {
+      "name": "Nat.one_le_pow",
+      "role": "States that $1 \\le m^n$ for natural numbers when $0 < m$; it reduces the goal to checking that the base $3$ is positive."
+     },
+     {
+      "name": "norm_num",
+      "role": "Tactic that proves the numeric side condition $0 < 3$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.integral_le_pow_at_right_endpoint"
+  },
+  "Putnam2025B6.adding_positive_is_strictly_greater": {
+   "named": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) (hx : x > (0 : ℝ)) : x + y ≥ y",
+     "(x : ℝ) (y : ℝ) (hx : x > (1 : ℝ)) : x + y > y"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(x : ℝ) (y : ℝ) (hx : x > (0 : ℝ)) : x + y ≥ y",
+     "(x : ℝ) (y : ℝ) (hx : x > (1 : ℝ)) : x + y > y"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If you add a positive real number to any real number, the result is strictly bigger than the number you started with.",
+    "idea": "The `linarith` tactic closes the goal. The claim $x + y > y$ is a linear rearrangement of the hypothesis $x > 0$: subtract $y$ from both sides. This is an elementary fact about ordered fields and carries no deeper content.",
+    "statement_latex": "For all $x, y \\in \\mathbb{R}$, if $x > 0$ then $x + y > y$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Tactic that proves linear (in)equalities over ordered fields by combining hypotheses. Here it derives $x + y > y$ from $x > 0$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hx",
+      "role": "States $x > 0$. It is the only fact `linarith` needs. Without it the conclusion is false, for example with $x = 0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.algebraic_rewriting_of_sequence_a"
+  },
+  "Putnam2025B6.lemma5_g_n_plus_1_gt_g_g_n_r": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) > ↑n) (n : ℕ+) (h : ↑(g n) ≥ ↑n + (2 : ℕ)) : ↑↑(g (n + (1 : ℕ+))) > ↑↑(g (g n)) ^ r",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (n : ℕ+) (h : ↑(g n) > ↑n + (2 : ℕ)) : ↑↑(g (n + (1 : ℕ+))) > ↑↑(g (g n)) ^ r"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) > ↑n) (n : ℕ+) (h : ↑(g n) ≥ ↑n + (2 : ℕ)) : ↑↑(g (n + (1 : ℕ+))) > ↑↑(g (g n)) ^ r",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (n : ℕ+) (h : ↑(g n) > ↑n + (2 : ℕ)) : ↑↑(g (n + (1 : ℕ+))) > ↑↑(g (g n)) ^ r"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If the jump of $g$ from $n$ to $n+1$ is always at least $g(g(n))^r$, then the value $g(n+1)$ itself is strictly larger than $g(g(n))^r$.",
+    "idea": "The hypothesis rearranges to $g(n+1) \\ge g(n) + g(g(n))^r$. Since $g(n) > 0$, the right side is strictly larger than $g(g(n))^r$, and `linarith` chains the two inequalities. The hypothesis $g(n) \\ge n+2$ is only used to get $g(n) > 0$, which already holds because $g$ takes values in the positive integers, so that hypothesis is redundant. The hypothesis `h_g_prop` is never used.",
+    "statement_latex": "Let $r \\in \\mathbb{R}$ and $g : \\mathbb{N}^+ \\to \\mathbb{N}^+$. Assume (i) for all $n \\in \\mathbb{N}^+$, $g(n+1) - g(n) \\ge g(g(n))^r$ in $\\mathbb{R}$; (ii) for all $n$, $g(n+1) > g(n)$, and for all $n$, $g(n) \\ge n$. Let $n \\in \\mathbb{N}^+$ with $g(n) \\ge n + 2$. Then $g(n+1) > g(g(n))^r$ in $\\mathbb{R}$.",
+    "ingredients": [
+     {
+      "name": "lemma_g_n_is_positive_from_ge_n_plus_2",
+      "role": "Gives $g(n) > 0$ as a real number from $g(n) \\ge n+2$."
+     },
+     {
+      "name": "lemma_ineq_from_h_ineq_rearranged",
+      "role": "Rearranges `h_ineq` to $g(n+1) \\ge g(n) + g(g(n))^r$."
+     },
+     {
+      "name": "lemma_add_positive_gt_self",
+      "role": "From $a > 0$ concludes $a + b > b$, with $a = g(n)$ and $b = g(g(n))^r$."
+     },
+     {
+      "name": "linarith",
+      "role": "Combines $g(n+1) \\ge g(n) + g(g(n))^r$ and $g(n) + g(g(n))^r > g(g(n))^r$ into the strict conclusion."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_ineq",
+      "role": "The difference inequality $g(n+1) - g(n) \\ge g(g(n))^r$. It is the main input and gives $g(n+1) \\ge g(n) + g(g(n))^r$."
+     },
+     {
+      "name": "h_g_prop",
+      "role": "States that $g$ is strictly increasing and satisfies $g(n) \\ge n$. It is unused in the proof."
+     },
+     {
+      "name": "h",
+      "role": "The assumption $g(n) \\ge n+2$. It is used only to derive $g(n) > 0$, which is automatic for a map into $\\mathbb{N}^+$, so it is redundant."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.from_super_exponential_to_nat_power"
+  },
+  "Putnam2025B2.A_mul_D_sub_B_mul_C_is_positive": {
+   "named": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) < f x) (hfm : StrictMono f) (hfc : Continuous f) : ((∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x ^ (2 : ℕ)) -\n    (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ) >\n  (0 : ℝ)",
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) (hfm : StrictMono f) (hfc : Continuous f) : ((∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x ^ (2 : ℕ)) -\n    (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ) ≥\n  (0 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) < f x) (hfm : StrictMono f) (hfc : Continuous f) : ((∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x ^ (2 : ℕ)) -\n    (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ) >\n  (0 : ℝ)",
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) (hfm : StrictMono f) (hfc : Continuous f) : ((∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x ^ (2 : ℕ)) -\n    (∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), x * f x) * ∫ (x : ℝ) in (0 : ℝ)..(1 : ℝ), f x ^ (2 : ℕ) ≥\n  (0 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $f$ is continuous, strictly increasing, and nonnegative on $[0,1]$, then $\\int_0^1 f \\cdot \\int_0^1 x f(x)^2\\,dx$ is strictly larger than $\\int_0^1 x f(x)\\,dx \\cdot \\int_0^1 f^2$.",
+    "idea": "The proof uses the double integral $I = \\int_0^1\\int_0^1 (x-u) f(x) f(u)(f(x)-f(u))\\,du\\,dx$. One earlier result shows $I$ equals twice the target expression. Another shows $I > 0$, because for $x \\ne u$ the factors $x-u$ and $f(x)-f(u)$ have the same sign. Substituting the identity into the positivity result and dividing by $2$ (via `linarith`) gives the claim.",
+    "statement_latex": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be continuous and strictly increasing on $\\mathbb{R}$, with $f(x) \\ge 0$ for all $x \\in [0,1]$. Then $\\left(\\int_0^1 f(x)\\,dx\\right)\\left(\\int_0^1 x f(x)^2\\,dx\\right) - \\left(\\int_0^1 x f(x)\\,dx\\right)\\left(\\int_0^1 f(x)^2\\,dx\\right) > 0$.",
+    "ingredients": [
+     {
+      "name": "main_identity_final",
+      "role": "Identity (statement L0169): $\\int_0^1\\int_0^1 (x-u) f(x) f(u)(f(x)-f(u))\\,du\\,dx$ equals $2$ times the target expression. The proof applies it to `hfc`, `hf`, `hfm`."
+     },
+     {
+      "name": "round7_double_integral_pos",
+      "role": "Positivity (statement L0199): the same double integral is strictly positive under the hypotheses."
+     },
+     {
+      "name": "linarith",
+      "role": "Turns $2E > 0$ into $E > 0$, where $E$ is the target expression."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hf",
+      "role": "$f \\ge 0$ on $[0,1]$. This makes $f(x) f(u) \\ge 0$, so the integrand of the double integral is nonnegative. Passed to both lemmas."
+     },
+     {
+      "name": "hfm",
+      "role": "$f$ is strictly increasing on all of $\\mathbb{R}$. This gives $(x-u)(f(x)-f(u)) > 0$ for $x \\ne u$, which drives the strict positivity. Required by both lemmas."
+     },
+     {
+      "name": "hfc",
+      "role": "$f$ is continuous on $\\mathbb{R}$. This makes the integrals well-behaved, which the identity (Fubini-type rearrangement) and the positivity argument both need."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B2.round2_den_eq"
+  },
+  "Putnam2025B6.exists_nat_ge_real": {
+   "named": {
+    "mutants": [
+     "(x : ℝ) : ∀ (N₁ : ℕ), ↑N₁ ≥ x",
+     "(x : ℝ) : ∃ (N₁ : ℕ), ↑N₁ > x"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(x : ℝ) : ∀ (N₁ : ℕ), ↑N₁ ≥ x",
+     "(x : ℝ) : ∃ (N₁ : ℕ), ↑N₁ > x"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Every real number is at most some natural number.",
+    "idea": "Mathlib's Archimedean lemma `exists_nat_gt` gives a natural number $N_1$ with $N_1 > x$. A strict inequality implies the non-strict one, and `linarith` closes that step. This is a slightly weaker restatement of `exists_nat_gt`.",
+    "statement_latex": "For every $x \\in \\mathbb{R}$ there exists $N_1 \\in \\mathbb{N}$ such that $(N_1 : \\mathbb{R}) \\ge x$.",
+    "ingredients": [
+     {
+      "name": "exists_nat_gt",
+      "role": "Archimedean property: gives $N_1 \\in \\mathbb{N}$ with $N_1 > x$."
+     },
+     {
+      "name": "linarith",
+      "role": "Turns $N_1 > x$ into $N_1 \\ge x$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025A3.IsRollout"
+  },
+  "Putnam2025A6.round1_h3_85b877": {
+   "named": {
+    "mutants": [
+     "(b : ℕ → ℤ) (k : ℕ) (m : ℤ) : padicValInt (2 : ℕ) ((2 : ℤ) ^ (k + (1 : ℕ))) = k + (2 : ℕ)",
+     "(b : ℕ → ℤ) (k : ℕ) (m : ℤ) : padicValInt (2 : ℕ) ((2 : ℤ) ^ (k + (2 : ℕ))) = k + (1 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(b : ℕ → ℤ) (k : ℕ) (m : ℤ) : padicValInt (2 : ℕ) ((2 : ℤ) ^ (k + (1 : ℕ))) = k + (2 : ℕ)",
+     "(b : ℕ → ℤ) (k : ℕ) (m : ℤ) : padicValInt (2 : ℕ) ((2 : ℤ) ^ (k + (2 : ℕ))) = k + (1 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "The exponent of $2$ in the prime factorization of the integer $2^{k+1}$ is exactly $k+1$.",
+    "idea": "First compute $v_2(2) = 1$ by unfolding `padicValInt` and simplifying. Then apply the power rule $v_2(x^n) = n \\cdot v_2(x)$ for nonzero $x$ (invoked as `round1_h3_aux2`, whose statement matches the listed lemma L0106) with $x = 2$ and $n = k+1$. This gives $(k+1)\\cdot 1$, and `ring` closes the goal. The statement is a basic fact; the extra parameters $b$ and $m$ play no role.",
+    "statement_latex": "For any $b : \\mathbb{N} \\to \\mathbb{Z}$, $k \\in \\mathbb{N}$, $m \\in \\mathbb{Z}$: $\\;v_2\\big(2^{k+1}\\big) = k + 1$, where $v_2$ is the $2$-adic valuation on $\\mathbb{Z}$ (with values in $\\mathbb{N}$).",
+    "ingredients": [
+     {
+      "name": "round1_h3_aux2",
+      "role": "Power rule $v_2(x^n) = n \\cdot v_2(x)$ for $x \\neq 0$ (same statement as L0106), applied with $x = 2$; the side condition $2 \\neq 0$ is discharged by `norm_num`."
+     },
+     {
+      "name": "padicValInt",
+      "role": "Unfolded via `dsimp` so that `norm_num` can evaluate $v_2(2) = 1$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "b",
+      "role": "Unused parameter: a sequence $b : \\mathbb{N} \\to \\mathbb{Z}$ that appears nowhere in the statement or proof."
+     },
+     {
+      "name": "m",
+      "role": "Unused parameter: an integer $m$ that appears nowhere in the statement or proof."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.inductive_step_property"
+  },
+  "Putnam2025B2.round2_integrable_fst": {
+   "named": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) (hfc : Continuous f) (R : Set (ℝ × ℝ)) (hR_def : R = {x : ℝ × ℝ | (0 : ℝ) < x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1}) : MeasureTheory.Integrable (R.indicator fun (p : ℝ × ℝ) => p.1) MeasureTheory.volume",
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) (hfc : Continuous f) (R : Set (ℝ × ℝ)) : MeasureTheory.Integrable (R.indicator fun (p : ℝ × ℝ) => p.1) MeasureTheory.volume"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) (hfc : Continuous f) (R : Set (ℝ × ℝ)) (hR_def : R = {x : ℝ × ℝ | (0 : ℝ) < x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1}) : MeasureTheory.Integrable (R.indicator fun (p : ℝ × ℝ) => p.1) MeasureTheory.volume",
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) (hfc : Continuous f) (R : Set (ℝ × ℝ)) : MeasureTheory.Integrable (R.indicator fun (p : ℝ × ℝ) => p.1) MeasureTheory.volume"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $f$ is continuous and nonnegative on $[0,1]$, then the function that equals the first coordinate $x$ on the region under the graph of $f$ over $[0,1]$, and $0$ elsewhere, is Lebesgue integrable on the plane.",
+    "idea": "The region $R$ is measurable and has finite area; both facts come from earlier lemmas. The function $g_1 = \\mathbf{1}_R \\cdot p_1$ is measurable because it is a measurable function times the indicator of a measurable set. It satisfies $|g_1| \\le 1$, since $0 \\le x \\le 1$ on $R$, and it vanishes outside $R$. A bounded measurable function supported on a set of finite measure has finite integral, and this gives integrability.",
+    "statement_latex": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be continuous with $f(x) \\ge 0$ for all $x \\in [0,1]$. Let $R = \\{(x,y) \\in \\mathbb{R}^2 : 0 \\le x \\le 1,\\ 0 \\le y \\le f(x)\\}$. Then the function $g(x,y) = x \\cdot \\mathbf{1}_R(x,y)$ is integrable on $\\mathbb{R}^2$ with respect to Lebesgue measure.",
+    "ingredients": [
+     {
+      "name": "round2_R_measurable",
+      "role": "Shows that $R$ is a measurable set when $f$ is continuous (statement L0179)."
+     },
+     {
+      "name": "round2_R_finite_volume",
+      "role": "Shows that $R$ has finite Lebesgue measure, using $f \\ge 0$ on $[0,1]$ and continuity of $f$ (statement L0178)."
+     },
+     {
+      "name": "round2_has_finite_integral",
+      "role": "If $S$ is measurable with $\\mu(S) < \\infty$, $|g| \\le 1$, $\\operatorname{supp} g \\subseteq S$ and $g$ is a.e.-measurable, then $\\int |g| \\, d\\mu < \\infty$ (statement L0191)."
+     },
+     {
+      "name": "Measurable.indicator",
+      "role": "Gives measurability of $\\mathbf{1}_R \\cdot p_1$ from measurability of the projection $p_1$ and of $R$."
+     },
+     {
+      "name": "abs_of_nonneg",
+      "role": "Gives $|x| = x$ when $0 \\le x$, used to prove the bound $|g_1| \\le 1$ on $R$."
+     },
+     {
+      "name": "AEMeasurable.aestronglyMeasurable",
+      "role": "Upgrades a.e.-measurability to a.e.-strong measurability, which together with the finite integral is the definition of integrability."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hf",
+      "role": "Nonnegativity of $f$ on $[0,1]$; it is passed on to the finite-volume lemma."
+     },
+     {
+      "name": "hfc",
+      "role": "Continuity of $f$; it is used for both the measurability and the finite volume of $R$."
+     },
+     {
+      "name": "hR_def",
+      "role": "Defines $R$ as the region under the graph of $f$ over $[0,1]$. It supplies $0 \\le x \\le 1$ on $R$ and lets the lemmas stated for that explicit set be applied to $R$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025A1.round1_h2"
+  },
+  "Putnam2025A4.round1_commute_1x1_matrices": {
+   "named": {
+    "mutants": [
+     "(X : Matrix (Fin (1 : ℕ)) (Fin (1 : ℕ)) ℝ) (Y : Matrix (Fin (1 : ℕ)) (Fin (1 : ℕ)) ℝ) : X * Y ≠ Y * X",
+     "(X : Matrix (Fin (1 : ℕ)) (Fin (1 : ℕ)) ℝ) (Y : Matrix (Fin (2 : ℕ)) (Fin (1 : ℕ)) ℝ) : X * Y = Y * X"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(X : Matrix (Fin (1 : ℕ)) (Fin (1 : ℕ)) ℝ) (Y : Matrix (Fin (1 : ℕ)) (Fin (1 : ℕ)) ℝ) : X * Y ≠ Y * X",
+     "(X : Matrix (Fin (1 : ℕ)) (Fin (1 : ℕ)) ℝ) (Y : Matrix (Fin (2 : ℕ)) (Fin (1 : ℕ)) ℝ) : X * Y = Y * X"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Any two $1\\times 1$ real matrices commute: multiplying them in either order gives the same matrix.",
+    "idea": "Two matrices are equal when all their entries agree (`ext`). A $1\\times 1$ matrix has only the entry at $(0,0)$, so `fin_cases` reduces the goal to that one entry. `simp [Matrix.mul_apply]` rewrites both sides as $X_{00}Y_{00}$ and $Y_{00}X_{00}$, and `ring` closes the goal using commutativity of real multiplication.",
+    "statement_latex": "For all $X, Y \\in M_{1\\times 1}(\\mathbb{R})$ (matrices indexed by $\\mathrm{Fin}\\,1$), $XY = YX$.",
+    "ingredients": [
+     {
+      "name": "Matrix.mul_apply",
+      "role": "Expresses the $(i,j)$ entry of a matrix product as $\\sum_k X_{ik}Y_{kj}$. Over $\\mathrm{Fin}\\,1$ this sum has the single term $X_{00}Y_{00}$."
+     },
+     {
+      "name": "fin_cases",
+      "role": "Splits on every possible value of the indices $i, j \\in \\mathrm{Fin}\\,1$. There is only one value, $0$."
+     },
+     {
+      "name": "ring",
+      "role": "Proves $X_{00}Y_{00} = Y_{00}X_{00}$ in the commutative ring $\\mathbb{R}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "X",
+      "role": "The first $1\\times 1$ real matrix. It carries no assumptions."
+     },
+     {
+      "name": "Y",
+      "role": "The second $1\\times 1$ real matrix. It carries no assumptions."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025A4.round1_algebra_case2"
+  },
+  "Putnam2025B6.lemma_positivity_of_K": {
+   "named": {
+    "mutants": [
+     "(C : ℝ) (r : ℝ) (α : ℝ) (hC_pos : C > (0 : ℝ)) (hr_pos : r > (0 : ℝ)) (hα : α > (1 : ℝ)) : C ^ (r * (α + (1 : ℝ))) > (0 : ℝ)",
+     "(C : ℝ) (r : ℝ) (α : ℝ) (hC_pos : C > (0 : ℝ)) (hr_pos : r > (0 : ℝ)) (hα : α ≥ (1 : ℝ)) : C ^ (r * (α + (1 : ℝ))) > (1 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(C : ℝ) (r : ℝ) (α : ℝ) (hC_pos : C > (0 : ℝ)) (hr_pos : r > (0 : ℝ)) (hα : α > (1 : ℝ)) : C ^ (r * (α + (1 : ℝ))) > (0 : ℝ)",
+     "(C : ℝ) (r : ℝ) (α : ℝ) (hC_pos : C > (0 : ℝ)) (hr_pos : r > (0 : ℝ)) (hα : α ≥ (1 : ℝ)) : C ^ (r * (α + (1 : ℝ))) > (1 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "A positive real number raised to any real power is still positive; here the power happens to be $r(\\alpha+1)$.",
+    "idea": "The proof applies the general fact that $C^x > 0$ for every real exponent $x$ whenever $C > 0$. Only $C > 0$ is used. The hypotheses $r > 0$ and $\\alpha \\ge 1$ play no role, so the result is weaker than its setup suggests: it holds for any real $r$ and $\\alpha$.",
+    "statement_latex": "For real numbers $C, r, \\alpha$ with $C > 0$, $r > 0$ and $\\alpha \\ge 1$, we have $C^{r(\\alpha+1)} > 0$, where the power is the real power function.",
+    "ingredients": [
+     {
+      "name": "Real.rpow_pos_of_pos",
+      "role": "States that if $0 < x$ then $0 < x^y$ for every real exponent $y$. Applying it with $x = C$ and $y = r(\\alpha+1)$ closes the goal."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hC_pos",
+      "role": "$C > 0$. This is the only hypothesis the proof uses; it is passed to Real.rpow_pos_of_pos."
+     },
+     {
+      "name": "hr_pos",
+      "role": "$r > 0$. Not used by the proof."
+     },
+     {
+      "name": "hα",
+      "role": "$\\alpha \\ge 1$. Not used by the proof."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.sequence_exceeds_constant_if_converges_to_larger"
+  },
+  "Putnam2025B2.round1_h1'": {
+   "named": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : have R := {x : ℝ × ℝ | (0 : ℝ) ≤ x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) < x.2 ∧ x.2 ≤ f x.1};\nhave R' := {x' : ℝ × ℝ × ℝ | ∃ x ∈ R, ∃ (θ : ℝ), x'.1 = x.1 ∧ x'.2.1 = x.2 * Real.cos θ ∧ x'.2.2 = x.2 * Real.sin θ};\nR' ⊆ {p : ℝ × ℝ × ℝ | p.1 ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧ p.2.1 ^ (2 : ℕ) + p.2.2 ^ (2 : ℕ) ≤ f p.1 ^ (2 : ℕ)}",
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (1 : ℝ) ≤ f x) : have R := {x : ℝ × ℝ | (0 : ℝ) ≤ x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1};\nhave R' := {x' : ℝ × ℝ × ℝ | ∃ x ∈ R, ∃ (θ : ℝ), x'.1 = x.1 ∧ x'.2.1 = x.2 * Real.cos θ ∧ x'.2.2 = x.2 * Real.sin θ};\nR' ⊆ {p : ℝ × ℝ × ℝ | p.1 ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧ p.2.1 ^ (2 : ℕ) + p.2.2 ^ (2 : ℕ) ≤ f p.1 ^ (2 : ℕ)}"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (0 : ℝ) ≤ f x) : have R := {x : ℝ × ℝ | (0 : ℝ) ≤ x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) < x.2 ∧ x.2 ≤ f x.1};\nhave R' := {x' : ℝ × ℝ × ℝ | ∃ x ∈ R, ∃ (θ : ℝ), x'.1 = x.1 ∧ x'.2.1 = x.2 * Real.cos θ ∧ x'.2.2 = x.2 * Real.sin θ};\nR' ⊆ {p : ℝ × ℝ × ℝ | p.1 ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧ p.2.1 ^ (2 : ℕ) + p.2.2 ^ (2 : ℕ) ≤ f p.1 ^ (2 : ℕ)}",
+     "(f : ℝ → ℝ) (hf : ∀ x ∈ Set.Icc (0 : ℝ) (1 : ℝ), (1 : ℝ) ≤ f x) : have R := {x : ℝ × ℝ | (0 : ℝ) ≤ x.1 ∧ x.1 ≤ (1 : ℝ) ∧ (0 : ℝ) ≤ x.2 ∧ x.2 ≤ f x.1};\nhave R' := {x' : ℝ × ℝ × ℝ | ∃ x ∈ R, ∃ (θ : ℝ), x'.1 = x.1 ∧ x'.2.1 = x.2 * Real.cos θ ∧ x'.2.2 = x.2 * Real.sin θ};\nR' ⊆ {p : ℝ × ℝ × ℝ | p.1 ∈ Set.Icc (0 : ℝ) (1 : ℝ) ∧ p.2.1 ^ (2 : ℕ) + p.2.2 ^ (2 : ℕ) ≤ f p.1 ^ (2 : ℕ)}"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If you spin the region under the graph of a nonnegative function $f$ on $[0,1]$ around the horizontal axis, every point of the resulting solid lies in the set of points $(t,y,z)$ with $t \\in [0,1]$ and $y^2+z^2 \\le f(t)^2$.",
+    "idea": "Take a point $p=(x_1,\\, x_2\\cos\\theta,\\, x_2\\sin\\theta)$ coming from some $(x_1,x_2)$ under the graph. The identity $\\cos^2\\theta+\\sin^2\\theta=1$ gives $p_{2}^2+p_{3}^2 = x_2^2$. From $0 \\le x_2 \\le f(x_1)$ one gets $x_2^2 \\le f(x_1)^2$, and since $p_1 = x_1 \\in [0,1]$ both conditions hold. The result is only one inclusion (the rotated region is contained in the disc-slice solid), not an equality. The hypothesis $hf$ is redundant: $0 \\le x_2 \\le f(x_1)$ already forces $f(x_1) \\ge 0$.",
+    "statement_latex": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ with $f(x)\\ge 0$ for all $x\\in[0,1]$. Let $R=\\{(a,b)\\in\\mathbb{R}^2 : 0\\le a\\le 1,\\ 0\\le b\\le f(a)\\}$ and $R'=\\{(t,y,z)\\in\\mathbb{R}^3 : \\exists (a,b)\\in R,\\ \\exists \\theta\\in\\mathbb{R},\\ t=a,\\ y=b\\cos\\theta,\\ z=b\\sin\\theta\\}$. Then $R' \\subseteq \\{(t,y,z) : t\\in[0,1],\\ y^2+z^2\\le f(t)^2\\}$.",
+    "ingredients": [
+     {
+      "name": "Real.cos_sq_add_sin_sq",
+      "role": "Gives $\\cos^2\\theta+\\sin^2\\theta=1$, so $(x_2\\cos\\theta)^2+(x_2\\sin\\theta)^2 = x_2^2$."
+     },
+     {
+      "name": "nlinarith",
+      "role": "Proves the nonlinear steps: the sum-of-squares identity and squaring $0\\le x_2\\le f(x_1)$ to get $x_2^2\\le f(x_1)^2$."
+     },
+     {
+      "name": "linarith",
+      "role": "Proves the linear bounds $0\\le p_1\\le 1$ from $p_1=x_1$ and $0\\le x_1\\le 1$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hf",
+      "role": "Nonnegativity of $f$ on $[0,1]$. It is passed to nlinarith when squaring $x_2\\le f(x_1)$. It is not logically needed, because $0\\le x_2\\le f(x_1)$ already gives $f(x_1)\\ge 0$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B5.round1_h_disj1"
+  },
+  "Putnam2025B6.g_is_strictly_increasing_and_ge_n": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (hr : r > (1 / 4 : ℝ)) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) : (∀ (n : ℕ+), g (n + (1 : ℕ+)) ≥ g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n",
+     "(r : ℝ) (hr : r > (1 / 4 : ℝ)) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) : (∀ (n : ℕ+), g (n + (2 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (hr : r > (1 / 4 : ℝ)) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) : (∀ (n : ℕ+), g (n + (1 : ℕ+)) ≥ g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n",
+     "(r : ℝ) (hr : r > (1 / 4 : ℝ)) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) : (∀ (n : ℕ+), g (n + (2 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a function $g$ from positive integers to positive integers satisfies $g(n+1) - g(n) \\ge g(g(n))^r$ for some exponent $r > 1/4$, then $g$ is strictly increasing and $g(n) \\ge n$ for every $n$.",
+    "idea": "First, $g(g(n))^r \\ge 1$ for every $n$. This holds because $g(g(n))$ is a positive integer, so it is at least $1$, and a positive power of a number at least $1$ is at least $1$; the condition $r > 1/4$ guarantees $r > 0$. The hypothesis then gives $g(n+1) - g(n) \\ge 1$, so $g$ is strictly increasing. A strictly increasing map on the positive integers satisfies $g(n) \\ge n$ by induction starting from $g(1) \\ge 1$. The theorem only chains three earlier lemmas together; it does not claim that any such $g$ exists.",
+    "statement_latex": "Let $r \\in \\mathbb{R}$ with $r > \\tfrac14$, and let $g : \\mathbb{Z}_{>0} \\to \\mathbb{Z}_{>0}$ satisfy $g(n+1) - g(n) \\ge g(g(n))^r$ (computed in $\\mathbb{R}$) for all $n \\in \\mathbb{Z}_{>0}$. Then $\\big(\\forall n \\in \\mathbb{Z}_{>0},\\ g(n+1) > g(n)\\big) \\wedge \\big(\\forall n \\in \\mathbb{Z}_{>0},\\ g(n) \\ge n\\big)$.",
+    "ingredients": [
+     {
+      "name": "g_g_n_pow_r_ge_one",
+      "role": "Lemma (statement L0359): from $r > 1/4$ and the inequality hypothesis, derives $g(g(n))^r \\ge 1$ for all $n$."
+     },
+     {
+      "name": "g_is_strictly_increasing",
+      "role": "Lemma (statement L0361): from the inequality and $g(g(n))^r \\ge 1$, derives $g(n+1) > g(n)$ for all $n$."
+     },
+     {
+      "name": "g_n_ge_n_from_strictly_increasing",
+      "role": "Lemma (statement L0365): a map $g : \\mathbb{Z}_{>0} \\to \\mathbb{Z}_{>0}$ with $g(n+1) > g(n)$ for all $n$ satisfies $g(n) \\ge n$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hr",
+      "role": "$r > 1/4$. It is passed only to the first lemma; there it ensures $r > 0$, so that $g(g(n))^r \\ge 1$."
+     },
+     {
+      "name": "h_ineq",
+      "role": "The functional inequality $g(n+1) - g(n) \\ge g(g(n))^r$. Combined with $g(g(n))^r \\ge 1$, it forces each step $g(n+1) - g(n)$ to be at least $1$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.round1_main"
+  },
+  "Putnam2025B6.round1_h_main_bf2d79": {
+   "named": {
+    "mutants": [
+     "(n : ℕ+) : ↑↑n > (1 : ℝ)",
+     "(n : ℕ+) : ↑↑n ≥ (0 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ+) : ↑↑n > (1 : ℝ)",
+     "(n : ℕ+) : ↑↑n ≥ (0 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Every positive natural number stays positive when you view it as a real number.",
+    "idea": "First record that the underlying natural number of $n$ is positive, using `n.pos`. Then `exact_mod_cast` moves this inequality from $\\mathbb{N}$ to $\\mathbb{R}$, since the map $\\mathbb{N} \\to \\mathbb{R}$ preserves strict order. The statement is a trivial casting fact.",
+    "statement_latex": "For every $n \\in \\mathbb{N}^{+}$ (positive naturals), $(n : \\mathbb{R}) > 0$.",
+    "ingredients": [
+     {
+      "name": "n.pos",
+      "role": "Gives $(n : \\mathbb{N}) > 0$ for a positive natural $n$."
+     },
+     {
+      "name": "exact_mod_cast",
+      "role": "Moves the inequality $n > 0$ from $\\mathbb{N}$ to $\\mathbb{R}$ by normalising the casts."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "n",
+      "role": "A positive natural number. Its built-in positivity is the only fact the proof uses."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.round1_h2"
+  },
+  "Putnam2025B6.lemma_g_n_ge_n_minus_1_sq_from_N0": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) > ↑↑(g k) ^ (2 : ℕ)) : have N2 := max (N0 + (1 : ℕ)) (4 : ℕ);\n∀ (n : ℕ+), ↑n ≥ N2 → ↑(g n) ≥ (↑n - (1 : ℕ)) ^ (2 : ℕ)",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) : have N2 := max (N0 + (1 : ℕ)) (4 : ℕ);\n∀ (n : ℕ+), ↑n ≥ N2 → ↑(g n) ≥ (↑n - (1 : ℕ)) ^ (3 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) > ↑↑(g k) ^ (2 : ℕ)) : have N2 := max (N0 + (1 : ℕ)) (4 : ℕ);\n∀ (n : ℕ+), ↑n ≥ N2 → ↑(g n) ≥ (↑n - (1 : ℕ)) ^ (2 : ℕ)",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) : have N2 := max (N0 + (1 : ℕ)) (4 : ℕ);\n∀ (n : ℕ+), ↑n ≥ N2 → ↑(g n) ≥ (↑n - (1 : ℕ)) ^ (3 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If a strictly increasing function $g$ on the positive integers satisfies $g(n) \\ge n$ and squares-or-more at each step from some index $N_0$ on, then from $\\max(N_0+1,4)$ onward $g(n)$ is at least $(n-1)^2$.",
+    "idea": "Given $n \\ge \\max(N_0+1,4)$, set $k = n-1$, which is a positive integer with $k \\ge N_0$. The imported lemma gives $g(k+1) \\ge k^2$, and $k+1=n$ turns this into $g(n) \\ge (n-1)^2$. The underlying reason is $g(k+1) \\ge g(k)^2 \\ge k^2$, using $g(k) \\ge k$; the hypothesis h_ineq and the parameter $r$ are passed along but play no real role.",
+    "statement_latex": "Let $r \\in \\mathbb{R}$, $g : \\mathbb{N}^+ \\to \\mathbb{N}^+$ and $N_0 \\in \\mathbb{N}$. Assume (i) $g(n+1) - g(n) \\ge g(g(n))^r$ in $\\mathbb{R}$ for all $n \\in \\mathbb{N}^+$; (ii) $g(n+1) > g(n)$ and $g(n) \\ge n$ for all $n \\in \\mathbb{N}^+$; (iii) $g(k+1) \\ge g(k)^2$ for all $k \\in \\mathbb{N}^+$ with $k \\ge N_0$. Let $N_2 = \\max(N_0+1, 4)$. Then for all $n \\in \\mathbb{N}^+$ with $n \\ge N_2$, $g(n) \\ge (n-1)^2$, where $n-1$ is truncated subtraction in $\\mathbb{N}$ (harmless here, since $n \\ge 4$).",
+    "ingredients": [
+     {
+      "name": "le_max_left",
+      "role": "Gives $N_0+1 \\le \\max(N_0+1,4)$, so $n \\ge N_0+1$."
+     },
+     {
+      "name": "le_max_right",
+      "role": "Gives $4 \\le \\max(N_0+1,4)$, so $n \\ge 4$."
+     },
+     {
+      "name": "lemma2_exists_pos_nat_k_eq_n_minus_one",
+      "role": "Produces a positive integer $k$ with $k = n-1$ (this is L0380)."
+     },
+     {
+      "name": "lemma1_g_k_plus_one_ge_k_sq",
+      "role": "For $k \\ge N_0$, gives $g(k+1) \\ge k^2$ (this is L0376)."
+     },
+     {
+      "name": "lemma3_g_k_plus_one_eq_g_n_when_k_plus_one_eq_n",
+      "role": "Rewrites $g(k+1)$ as $g(n)$ when $k+1=n$ (this is L0385)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_ineq",
+      "role": "Growth inequality $g(n+1)-g(n) \\ge g(g(n))^r$. It is only forwarded to lemma1 and is not logically needed for the conclusion."
+     },
+     {
+      "name": "h_g_prop",
+      "role": "Strict monotonicity and $g(n) \\ge n$. Forwarded to lemma1, where $g(k) \\ge k$ turns $g(k)^2$ into a bound by $k^2$."
+     },
+     {
+      "name": "h_N0",
+      "role": "Squaring growth $g(k+1) \\ge g(k)^2$ for $k \\ge N_0$. This is the main input to lemma1."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.nat_ge_one_implies_pos"
+  },
+  "Putnam2025A6.round1_h_main": {
+   "named": {
+    "mutants": [
+     "(g : ℕ → ℤ → ℤ) (hg1 : ∀ (t : ℤ), g (0 : ℕ) t = t) (hg2 : ∀ (n : ℕ) (t : ℤ), g (n + (1 : ℕ)) t = (2 : ℤ) * g n t ^ (2 : ℕ) + g n t + (1 : ℤ)) (m : ℕ) (t : ℤ) (n : ℕ) : g (n + m) t ≠ g n (g m t)",
+     "(g : ℕ → ℤ → ℤ) (hg1 : ∀ (t : ℤ), g (0 : ℕ) t = t) (hg2 : ∀ (n : ℕ) (t : ℤ), g (n + (1 : ℕ)) t = (2 : ℤ) * g n t ^ (3 : ℕ) + g n t + (1 : ℤ)) (m : ℕ) (t : ℤ) (n : ℕ) : g (n + m) t = g n (g m t)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(g : ℕ → ℤ → ℤ) (hg1 : ∀ (t : ℤ), g (0 : ℕ) t = t) (hg2 : ∀ (n : ℕ) (t : ℤ), g (n + (1 : ℕ)) t = (2 : ℤ) * g n t ^ (2 : ℕ) + g n t + (1 : ℤ)) (m : ℕ) (t : ℤ) (n : ℕ) : g (n + m) t ≠ g n (g m t)",
+     "(g : ℕ → ℤ → ℤ) (hg1 : ∀ (t : ℤ), g (0 : ℕ) t = t) (hg2 : ∀ (n : ℕ) (t : ℤ), g (n + (1 : ℕ)) t = (2 : ℤ) * g n t ^ (3 : ℕ) + g n t + (1 : ℤ)) (m : ℕ) (t : ℤ) (n : ℕ) : g (n + m) t = g n (g m t)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If $g_n$ is the $n$-fold iterate of the map $x \\mapsto 2x^2 + x + 1$ on the integers (with $g_0$ the identity), then doing $m$ steps and then $n$ more steps is the same as doing $n+m$ steps.",
+    "idea": "Fix $m$ and $t$ and induct on $n$. The base case is $g_0(g_m(t)) = g_m(t)$, which is $hg1$. For the step, rewrite $(n+1)+m$ as $(n+m)+1$ and unfold both $g_{n+m+1}(t)$ and $g_{n+1}(g_m(t))$ with $hg2$. Applying the induction hypothesis $g_{n+m}(t) = g_n(g_m(t))$ then makes the two sides identical.",
+    "statement_latex": "Let $g : \\mathbb{N} \\to \\mathbb{Z} \\to \\mathbb{Z}$ satisfy $g_0(t) = t$ for all $t \\in \\mathbb{Z}$ and $g_{n+1}(t) = 2\\,g_n(t)^2 + g_n(t) + 1$ for all $n \\in \\mathbb{N}$ and $t \\in \\mathbb{Z}$. Then for all $m \\in \\mathbb{N}$, $t \\in \\mathbb{Z}$ and $n \\in \\mathbb{N}$, $g_{n+m}(t) = g_n(g_m(t))$.",
+    "ingredients": [
+     {
+      "name": "hg1",
+      "role": "Closes the base case $n = 0$ through `simp`."
+     },
+     {
+      "name": "hg2",
+      "role": "Unfolds one step of the recursion on both sides in the inductive step."
+     },
+     {
+      "name": "ring_nf",
+      "role": "Rewrites the index $(n+1)+m$ as $n+m+1$ so that $hg2$ applies."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hg1",
+      "role": "Fixes $g_0$ as the identity map; needed for the base case."
+     },
+     {
+      "name": "hg2",
+      "role": "The recursion $g_{n+1}(t) = 2g_n(t)^2 + g_n(t) + 1$; used to unfold $g_{n+m+1}(t)$ and $g_{n+1}(g_m(t))$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025A1.putnam_2025_a1"
+  },
+  "Putnam2025B3.round1_h3": {
+   "named": {
+    "mutants": [
+     "(b : ℕ) : ((5 : ℕ) ^ b).totient > b",
+     "(b : ℕ) : ((6 : ℕ) ^ b).totient ≥ b"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(b : ℕ) : ((5 : ℕ) ^ b).totient > b",
+     "(b : ℕ) : ((6 : ℕ) ^ b).totient ≥ b"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For every natural number $b$, the number of integers between $1$ and $5^b$ that share no common factor with $5^b$ is at least $b$.",
+    "idea": "Split on whether $b = 0$. If $b = 0$, the claim is $\\varphi(1) = 1 \\ge 0$, which `norm_num` checks. If $b \\ge 1$, rewrite $\\varphi(5^b)$ as $4 \\cdot 5^{b-1}$ using the totient formula for prime powers, then apply the separate inequality $4 \\cdot 5^{b-1} \\ge b$. The statement is a weak bound: $\\varphi(5^b)$ grows exponentially in $b$.",
+    "statement_latex": "$\\forall b \\in \\mathbb{N},\\ \\varphi(5^b) \\ge b$, where $\\varphi$ is Euler's totient function.",
+    "ingredients": [
+     {
+      "name": "round1_h3a",
+      "role": "For $b \\ge 1$, gives $\\varphi(5^b) = 4 \\cdot 5^{b-1}$. Its statement matches the listed lemma `L0210`. Used to rewrite the goal."
+     },
+     {
+      "name": "round1_h3b",
+      "role": "For $b \\ge 1$, gives $4 \\cdot 5^{b-1} \\ge b$. Its statement matches the listed lemma `L0211`. Closes the rewritten goal."
+     },
+     {
+      "name": "norm_num",
+      "role": "Settles the case $b = 0$, where the goal is $\\varphi(5^0) \\ge 0$."
+     },
+     {
+      "name": "omega",
+      "role": "Derives $b \\ge 1$ from $b \\ne 0$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.lemma_nonnegativity_of_intermediate_expression"
+  },
+  "Putnam2025A4.round1_h3": {
+   "named": {
+    "mutants": [
+     "(h1 : Real.pi / (2 : ℝ) < (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) (h2 : (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ) < Real.pi) : Real.cos ((2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) < (1 : ℝ)",
+     "(h1 : Real.pi / (2 : ℝ) < (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) (h2 : (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ) < Real.pi) : Real.cos ((2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) ≤ (0 : ℝ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(h1 : Real.pi / (2 : ℝ) < (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) (h2 : (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ) < Real.pi) : Real.cos ((2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) < (1 : ℝ)",
+     "(h1 : Real.pi / (2 : ℝ) < (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) (h2 : (2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ) < Real.pi) : Real.cos ((2 : ℝ) * Real.pi * (508 : ℝ) / (2025 : ℝ)) ≤ (0 : ℝ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "The cosine of the angle $\\frac{2\\pi \\cdot 508}{2025}$ is negative, provided that angle lies strictly between $\\frac{\\pi}{2}$ and $\\pi$.",
+    "idea": "Cosine is negative on the open interval $(\\frac{\\pi}{2}, \\frac{3\\pi}{2})$. The lower bound is given directly by $h1$. The upper bound $\\frac{2\\pi\\cdot 508}{2025} < \\pi + \\frac{\\pi}{2}$ follows by linear arithmetic from $h2$ and $\\pi > 0$. The library lemma then gives the result. Both hypotheses are true numerical facts ($\\frac{508}{2025} \\approx 0.2509$ lies between $\\frac14$ and $\\frac12$), so they are harmless, but the lemma takes them as assumptions rather than proving them.",
+    "statement_latex": "If $\\frac{\\pi}{2} < \\frac{2\\pi \\cdot 508}{2025}$ and $\\frac{2\\pi \\cdot 508}{2025} < \\pi$, then $\\cos\\left(\\frac{2\\pi \\cdot 508}{2025}\\right) < 0$.",
+    "ingredients": [
+     {
+      "name": "Real.cos_neg_of_pi_div_two_lt_of_lt",
+      "role": "Library fact: if $\\frac{\\pi}{2} < x < \\pi + \\frac{\\pi}{2}$ then $\\cos x < 0$. It gives the conclusion."
+     },
+     {
+      "name": "Real.pi_pos",
+      "role": "The fact $\\pi > 0$, given to linarith to weaken the upper bound $< \\pi$ to $< \\pi + \\frac{\\pi}{2}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h1",
+      "role": "The lower bound $\\frac{\\pi}{2} < \\frac{2\\pi\\cdot 508}{2025}$. It is passed directly as the first argument of the cosine-negativity lemma."
+     },
+     {
+      "name": "h2",
+      "role": "The upper bound $\\frac{2\\pi\\cdot 508}{2025} < \\pi$. With $\\pi > 0$ it yields the bound $< \\frac{3\\pi}{2}$ that the lemma requires. The hypothesis is stronger than needed."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.div_inequality_to_mul_inequality"
+  },
+  "Putnam2025B6.sub_ge_implication_for_reals": {
+   "named": {
+    "mutants": [
+     "(a : ℝ) (b : ℝ) (c : ℝ) (h : a - b > c) : a ≥ b + c",
+     "(a : ℝ) (b : ℝ) (c : ℝ) (h : a - b ≥ c) : a > b + c"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(a : ℝ) (b : ℝ) (c : ℝ) (h : a - b > c) : a ≥ b + c",
+     "(a : ℝ) (b : ℝ) (c : ℝ) (h : a - b ≥ c) : a > b + c"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For real numbers, if $a$ minus $b$ is at least $c$, then $a$ is at least $b$ plus $c$; this rearranges an inequality by moving $b$ to the other side.",
+    "idea": "The statement is a one-step linear rearrangement: $a - b \\ge c$ and $a \\ge b + c$ are equivalent by adding $b$ to both sides. The `linarith` tactic, which settles goals that follow linearly from hypotheses, closes it directly. The result is elementary and matches what the name suggests.",
+    "statement_latex": "For all $a, b, c \\in \\mathbb{R}$, if $a - b \\ge c$, then $a \\ge b + c$.",
+    "ingredients": [
+     {
+      "name": "linarith",
+      "role": "Tactic that derives the goal $a \\ge b + c$ from the hypothesis $a - b \\ge c$ by linear arithmetic over ordered fields."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h",
+      "role": "The assumption $a - b \\ge c$. `linarith` uses it as the only premise, and adding $b$ to both sides gives the conclusion."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B4.lemma3"
+  },
+  "Putnam2025A3.round1_h3": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (i : Fin n) (x : Fin n → Fin (3 : ℕ)) : have apply_op_at := fun (i : Fin n) (x : Fin n → Fin (3 : ℕ)) =>\n  let xi := x i;\n  if hxi1 : xi = (1 : Fin (3 : ℕ)) then Function.update x i (xi + (1 : Fin (3 : ℕ)))\n  else if hxi2 : xi ≠ (2 : Fin (3 : ℕ)) then Function.update x i (xi - (1 : Fin (3 : ℕ))) else x;\napply_op_at i (apply_op_at i x) = x",
+     "(n : ℕ) (i : Fin n) (x : Fin n → Fin (3 : ℕ)) : have apply_op_at := fun (i : Fin n) (x : Fin n → Fin (3 : ℕ)) =>\n  let xi := x i;\n  if hxi1 : xi = (1 : Fin (3 : ℕ)) then Function.update x i (xi + (1 : Fin (4 : ℕ)))\n  else if hxi2 : xi = (2 : Fin (3 : ℕ)) then Function.update x i (xi - (1 : Fin (3 : ℕ))) else x;\napply_op_at i (apply_op_at i x) = x"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (i : Fin n) (x : Fin n → Fin (3 : ℕ)) : have apply_op_at := fun (i : Fin n) (x : Fin n → Fin (3 : ℕ)) =>\n  let xi := x i;\n  if hxi1 : xi = (1 : Fin (3 : ℕ)) then Function.update x i (xi + (1 : Fin (3 : ℕ)))\n  else if hxi2 : xi ≠ (2 : Fin (3 : ℕ)) then Function.update x i (xi - (1 : Fin (3 : ℕ))) else x;\napply_op_at i (apply_op_at i x) = x",
+     "(n : ℕ) (i : Fin n) (x : Fin n → Fin (3 : ℕ)) : have apply_op_at := fun (i : Fin n) (x : Fin n → Fin (3 : ℕ)) =>\n  let xi := x i;\n  if hxi1 : xi = (1 : Fin (3 : ℕ)) then Function.update x i (xi + (1 : Fin (4 : ℕ)))\n  else if hxi2 : xi = (2 : Fin (3 : ℕ)) then Function.update x i (xi - (1 : Fin (3 : ℕ))) else x;\napply_op_at i (apply_op_at i x) = x"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      true
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "Take a string of length $n$ over the symbols $\\{0,1,2\\}$ and an operation at position $i$ that swaps a $1$ to a $2$ or a $2$ to a $1$ and leaves a $0$ alone; doing this operation twice at the same position returns the original string.",
+    "idea": "Split into three cases on the value of $x_i$. If $x_i = 0$ the operation does nothing, so twice also does nothing. If $x_i = 1$ the first step writes $1+1 = 2$ at position $i$ and the second writes $2-1 = 1$ back. If $x_i = 2$ it is the same in reverse. Each case is closed by unfolding the definition and running `simp`/`aesop`. The statement is an elementary involution fact.",
+    "statement_latex": "For every $n \\in \\mathbb{N}$, every $i \\in \\{0,\\dots,n-1\\}$ and every $x : \\{0,\\dots,n-1\\} \\to \\mathbb{Z}/3$, define $A_i(x)$ to be $x$ with its $i$-th entry replaced by $x_i + 1$ if $x_i = 1$, by $x_i - 1$ if $x_i = 2$, and $A_i(x) = x$ if $x_i = 0$. Then $A_i(A_i(x)) = x$.",
+    "ingredients": [
+     {
+      "name": "Function.update",
+      "role": "Replaces the $i$-th entry of $x$. Unfolding it and simplifying gives the value at $i$ after each step."
+     },
+     {
+      "name": "Fin.ext_iff",
+      "role": "Turns equality in $\\mathrm{Fin}\\,3$ into equality of the underlying naturals. This establishes that $x_i \\in \\{0,1,2\\}$."
+     }
+    ],
+    "hypotheses": [],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B2.main_identity_final"
+  },
+  "Putnam2025B6.round1_h_main_5c1c2b": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) > ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) (k : ℕ+) (hk : ↑k ≥ N0) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) (k : ℕ+) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) > ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) (k : ℕ+) (hk : ↑k ≥ N0) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) (k : ℕ+) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If from some index $N_0$ on each value $g(k+1)$ is at least the square of the previous value $g(k)$, and $g(n) \\ge n$ always, then $g(k+1) \\ge k^2$ for every $k \\ge N_0$.",
+    "idea": "Chain two inequalities: $g(k+1) \\ge g(k)^2$ (hypothesis `h_N0`) and $g(k)^2 \\ge k^2$ (square both sides of $g(k) \\ge k$). The argument is done over $\\mathbb{R}$ and cast back to $\\mathbb{N}$. The hypotheses involving $r$ and the strict monotonicity of $g$ are never used, so the result is a two-line consequence of `h_N0` and $g(n) \\ge n$.",
+    "statement_latex": "Let $r \\in \\mathbb{R}$ and $g : \\mathbb{N}_{>0} \\to \\mathbb{N}_{>0}$. Suppose (i) $g(n+1) - g(n) \\ge g(g(n))^r$ for all $n \\in \\mathbb{N}_{>0}$; (ii) $g(n+1) > g(n)$ and $g(n) \\ge n$ for all $n \\in \\mathbb{N}_{>0}$; (iii) $N_0 \\in \\mathbb{N}$ satisfies $g(k+1) \\ge g(k)^2$ for every $k \\in \\mathbb{N}_{>0}$ with $k \\ge N_0$. Then for every $k \\in \\mathbb{N}_{>0}$ with $k \\ge N_0$, $g(k+1) \\ge k^2$.",
+    "ingredients": [
+     {
+      "name": "gcongr",
+      "role": "Tactic that turns $g(k) \\ge k$ (both sides nonnegative) into $g(k)^2 \\ge k^2$."
+     },
+     {
+      "name": "linarith",
+      "role": "Chains $g(k+1) \\ge g(k)^2$ and $g(k)^2 \\ge k^2$ into $g(k+1) \\ge k^2$ over $\\mathbb{R}$."
+     },
+     {
+      "name": "exact_mod_cast",
+      "role": "Moves the inequality $g(k) \\ge k$ from $\\mathbb{N}$ to $\\mathbb{R}$, and moves the final inequality from $\\mathbb{R}$ back to $\\mathbb{N}$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_ineq",
+      "role": "The difference inequality $g(n+1) - g(n) \\ge g(g(n))^r$. Not used in the proof."
+     },
+     {
+      "name": "h_g_prop",
+      "role": "Only the second part, $g(n) \\ge n$, is used, applied at $n = k$. The strict monotonicity part is unused."
+     },
+     {
+      "name": "h_N0",
+      "role": "Supplies $g(k+1) \\ge g(k)^2$ for $k \\ge N_0$, the main step of the proof."
+     },
+     {
+      "name": "hk",
+      "role": "The condition $k \\ge N_0$ needed to apply `h_N0` at $k$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.sum_inequality_from_pointwise_inequality"
+  },
+  "Putnam2025B4.lemma2": {
+   "named": {
+    "mutants": [
+     "(n : ℕ) (hn : (2 : ℕ) < n) (A : ℕ → ℕ → ℕ) (h : Putnam2025B4.MatrixProp n A) (j : ℕ) (hj : (1 : ℕ) ≤ j ∧ j ≤ n) : Putnam2025B4.colSum n A j ≤ ∑ t ∈ Finset.range j, Putnam2025B4.colNonzeros n A (t + (1 : ℕ))",
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) (A : ℕ → ℕ → ℕ) (h : Putnam2025B4.MatrixProp n A) (j : ℕ) (hj : (1 : ℕ) < j ∧ j ≤ n) : Putnam2025B4.colSum n A j ≤ ∑ t ∈ Finset.range j, Putnam2025B4.colNonzeros n A (t + (1 : ℕ))"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(n : ℕ) (hn : (2 : ℕ) < n) (A : ℕ → ℕ → ℕ) (h : Putnam2025B4.MatrixProp n A) (j : ℕ) (hj : (1 : ℕ) ≤ j ∧ j ≤ n) : Putnam2025B4.colSum n A j ≤ ∑ t ∈ Finset.range j, Putnam2025B4.colNonzeros n A (t + (1 : ℕ))",
+     "(n : ℕ) (hn : (2 : ℕ) ≤ n) (A : ℕ → ℕ → ℕ) (h : Putnam2025B4.MatrixProp n A) (j : ℕ) (hj : (1 : ℕ) < j ∧ j ≤ n) : Putnam2025B4.colSum n A j ≤ ∑ t ∈ Finset.range j, Putnam2025B4.colNonzeros n A (t + (1 : ℕ))"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For a matrix-like function $A$ satisfying the property `MatrixProp`, the quantity `colSum` at column $j$ is at most the total of the `colNonzeros` values of columns $1$ through $j$.",
+    "idea": "Induction on $j$. The case $j=0$ contradicts $1 \\le j$. For $j+1$: if $j=0$, the claim is `round1_h_lemma10` ($\\mathrm{colSum}(1) \\le \\mathrm{colNonzeros}(1)$). Otherwise the induction hypothesis bounds $\\mathrm{colSum}(j)$, `round1_h_lemma7` gives $\\mathrm{colSum}(j+1) \\le \\mathrm{colSum}(j) + \\mathrm{colNonzeros}(j+1)$, and splitting off the last term of the sum with `Finset.sum_range_succ` lets `linarith` combine the two inequalities. The definitions of `MatrixProp`, `colSum` and `colNonzeros` are not shown, so their meaning (for example, whether `colSum` really is a column sum) can be judged only from their names, which the code does not confirm.",
+    "statement_latex": "For all $n \\in \\mathbb{N}$ with $2 \\le n$, all $A : \\mathbb{N} \\to \\mathbb{N} \\to \\mathbb{N}$ with $\\mathrm{MatrixProp}(n, A)$, and all $j \\in \\mathbb{N}$ with $1 \\le j \\le n$: $\\mathrm{colSum}(n, A, j) \\le \\sum_{t=0}^{j-1} \\mathrm{colNonzeros}(n, A, t+1)$.",
+    "ingredients": [
+     {
+      "name": "round1_h_lemma10",
+      "role": "Base case $j=1$: $\\mathrm{colSum}(n,A,1) \\le \\mathrm{colNonzeros}(n,A,1)$. It needs $2 \\le n$ and `MatrixProp`."
+     },
+     {
+      "name": "round1_h_lemma7",
+      "role": "Step bound: for $1 \\le j$ and $j+1 \\le n$, $\\mathrm{colSum}(j+1) \\le \\mathrm{colSum}(j) + \\mathrm{colNonzeros}(j+1)$."
+     },
+     {
+      "name": "Finset.sum_range_succ",
+      "role": "Splits off the last term: $\\sum_{t<j+1} f(t) = \\sum_{t<j} f(t) + f(j)$."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hn",
+      "role": "$2 \\le n$. Used only in the base case, as an argument to `round1_h_lemma10`."
+     },
+     {
+      "name": "h",
+      "role": "$\\mathrm{MatrixProp}(n, A)$. Passed to both auxiliary lemmas."
+     },
+     {
+      "name": "hj",
+      "role": "$1 \\le j \\le n$. The lower bound rules out $j=0$. The upper bound supplies $j+1 \\le n$ for the step lemma and lets the induction hypothesis be applied at $j$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B4.colNonzeros"
+  },
+  "Putnam2025B5.round2_h_mod_lemma": {
+   "named": {
+    "mutants": [
+     "(p : ℕ) (x : ℕ) (hp : (0 : ℕ) < p) (hx1 : (1 : ℕ) ≤ x) (hx2 : x < p) : ((p - x) ^ (3 : ℕ) + (p - x) + (1 : ℕ)) % p = (x ^ (2 : ℕ) - x + (1 : ℕ)) % p",
+     "(p : ℕ) (x : ℕ) (hp : (0 : ℕ) < p) (hx1 : (2 : ℕ) ≤ x) (hx2 : x < p) : ((p - x) ^ (2 : ℕ) + (p - x) + (1 : ℕ)) % p = (x ^ (2 : ℕ) - x + (1 : ℕ)) % p"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(p : ℕ) (x : ℕ) (hp : (0 : ℕ) < p) (hx1 : (1 : ℕ) ≤ x) (hx2 : x < p) : ((p - x) ^ (3 : ℕ) + (p - x) + (1 : ℕ)) % p = (x ^ (2 : ℕ) - x + (1 : ℕ)) % p",
+     "(p : ℕ) (x : ℕ) (hp : (0 : ℕ) < p) (hx1 : (2 : ℕ) ≤ x) (hx2 : x < p) : ((p - x) ^ (2 : ℕ) + (p - x) + (1 : ℕ)) % p = (x ^ (2 : ℕ) - x + (1 : ℕ)) % p"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "For natural numbers $1 \\le x < p$, the numbers $(p-x)^2 + (p-x) + 1$ and $x^2 - x + 1$ leave the same remainder when divided by $p$; $p$ need not be prime.",
+    "idea": "Cast to the integers, where the subtractions behave normally because $x \\le p$ and $x \\le x^2$. The integer identity $(p-x)^2+(p-x)+1-(x^2-x+1) = p(p-2x+1)$ (`algebra_identity`, matching the displayed L0248) shows that $p$ divides the difference. That divisibility gives a congruence mod $p$, which is then transferred back to remainders of natural numbers. Mathematically it is just the observation $p - x \\equiv -x \\pmod p$.",
+    "statement_latex": "For $p, x \\in \\mathbb{N}$ with $0 < p$, $1 \\le x$, $x < p$: $\\big((p-x)^2 + (p-x) + 1\\big) \\bmod p = \\big(x^2 - x + 1\\big) \\bmod p$, where $-$ is truncated natural-number subtraction; it agrees with ordinary subtraction here because $x \\le p$ and $x \\le x^2$.",
+    "ingredients": [
+     {
+      "name": "algebra_identity",
+      "role": "Integer identity $(p-x)^2+(p-x)+1-(x^2-x+1) = p(p-2x+1)$, shown above as L0248; it rewrites the difference as a multiple of $p$."
+     },
+     {
+      "name": "Nat.cast_sub",
+      "role": "Moves natural subtraction into $\\mathbb{Z}$ for $p - x$ (needs $x \\le p$) and for $x^2 - x$ (needs $x \\le x^2$)."
+     },
+     {
+      "name": "dvd_mul_right",
+      "role": "Gives $p \\mid p\\cdot(p-2x+1)$, so $p$ divides the difference."
+     },
+     {
+      "name": "Int.emod_eq_emod_iff_emod_sub_eq_zero",
+      "role": "Converts $p \\mid A - B$ into equality of remainders, i.e. the congruence $A \\equiv B \\pmod p$ (`Int.ModEq`)."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "hp",
+      "role": "Requires $0 < p$. It is never used explicitly and is redundant, since it follows from $x < p$."
+     },
+     {
+      "name": "hx1",
+      "role": "Requires $1 \\le x$. It is available to `nlinarith` when proving $x^2 \\ge x$, but that inequality also holds for $x = 0$, so the hypothesis is not essential."
+     },
+     {
+      "name": "hx2",
+      "role": "Requires $x < p$. It gives $x \\le p$ (via `omega`), so $p - x$ does not truncate and `Nat.cast_sub` applies."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025B6.round1_h_main_bf2d79"
+  },
+  "Putnam2025B6.lemma1_g_k_plus_one_ge_k_sq": {
+   "named": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) (k : ℕ+) (hk : ↑k ≥ N0) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (k : ℕ+) (hk : ↑k ≥ N0) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)"
+    ],
+    "full": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    },
+    "prose": {
+     "real": true,
+     "mutants": [
+      false,
+      false
+     ],
+     "decoy": false
+    }
+   },
+   "blind": {
+    "mutants": [
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (h_N0 : ∀ (k : ℕ+), ↑k ≥ N0 → ↑↑(g (k + (1 : ℕ+))) ≥ ↑↑(g k) ^ (2 : ℕ)) (k : ℕ+) (hk : ↑k ≥ N0) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)",
+     "(r : ℝ) (g : ℕ+ → ℕ+) (h_ineq : ∀ (n : ℕ+), ↑↑(g (n + (1 : ℕ+))) - ↑↑(g n) ≥ ↑↑(g (g n)) ^ r) (h_g_prop : (∀ (n : ℕ+), g (n + (1 : ℕ+)) > g n) ∧ ∀ (n : ℕ+), ↑(g n) ≥ ↑n) (N0 : ℕ) (k : ℕ+) (hk : ↑k ≥ N0) : ↑(g (k + (1 : ℕ+))) ≥ ↑k ^ (2 : ℕ)"
+    ],
+    "prose": {
+     "real": true,
+     "mutants": [
+      true,
+      false
+     ]
+    }
+   },
+   "blind_card": {
+    "intuition": "If, from index $N_0$ on, each value $g(k+1)$ is at least the square of the previous value $g(k)$, and $g(n) \\ge n$ for all $n$, then $g(k+1) \\ge k^2$ for every $k \\ge N_0$.",
+    "idea": "The proof is one call to the auxiliary lemma `round1_h_main_5c1c2b` with all arguments passed through. Its body is not shown, but the result follows in one line: $g(k+1) \\ge g(k)^2 \\ge k^2$, using `h_N0` and then $g(k) \\ge k$. The result is close to trivial. The functional inequality `h_ineq`, the parameter $r$, and strict monotonicity are not needed for this conclusion.",
+    "statement_latex": "Let $r \\in \\mathbb{R}$ and $g : \\mathbb{Z}_{>0} \\to \\mathbb{Z}_{>0}$. Assume (i) $g(n+1) - g(n) \\ge g(g(n))^r$ for all $n \\in \\mathbb{Z}_{>0}$ (as reals); (ii) $g(n+1) > g(n)$ and $g(n) \\ge n$ for all $n \\in \\mathbb{Z}_{>0}$; (iii) for some $N_0 \\in \\mathbb{N}$, $g(k+1) \\ge g(k)^2$ for all $k \\in \\mathbb{Z}_{>0}$ with $k \\ge N_0$. Then for every $k \\in \\mathbb{Z}_{>0}$ with $k \\ge N_0$, $g(k+1) \\ge k^2$ (in $\\mathbb{N}$).",
+    "ingredients": [
+     {
+      "name": "round1_h_main_5c1c2b",
+      "role": "Auxiliary lemma with exactly this statement (the same statement as `L0453`). It is applied directly to all the hypotheses to close the goal."
+     }
+    ],
+    "hypotheses": [
+     {
+      "name": "h_ineq",
+      "role": "The functional inequality $g(n+1) - g(n) \\ge g(g(n))^r$. It is passed to the auxiliary lemma but is not needed for the conclusion."
+     },
+     {
+      "name": "h_g_prop",
+      "role": "Strict increase of $g$ and $g(n) \\ge n$. Only the second part is needed, to turn $g(k)^2$ into $k^2$."
+     },
+     {
+      "name": "h_N0",
+      "role": "Squaring growth $g(k+1) \\ge g(k)^2$ for $k \\ge N_0$ (stated over $\\mathbb{R}$). This is the main input."
+     },
+     {
+      "name": "hk",
+      "role": "$k \\ge N_0$, so that `h_N0` applies at $k$."
+     }
+    ],
+    "label": "AI Summary",
+    "blind": true
+   },
+   "decoy": "Putnam2025A3.State"
+  }
+ }
+}
