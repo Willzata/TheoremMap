@@ -45,7 +45,7 @@
     "median_cut": 0.8337218337218337,
     "interval": [
      0.7967391304347826,
-     0.850793897882939
+     0.8554292929292929
     ],
     "median_length": 112.5
    },
@@ -55,6 +55,13 @@
    ],
    "deleted": 10,
    "merged": 46,
+   "evals": {
+    "mechanical_pass": "222/234",
+    "full: real accepted": "30/30",
+    "full: mutants rejected": "55/59",
+    "full: decoy rejected (control)": "30/30",
+    "judge": "sonnet"
+   },
    "reproved": {
     "theorems": 234,
     "in_mathlib": 0,
@@ -78,6 +85,13 @@
      0.0714285714285714
     ],
     "median_length": 67.5
+   },
+   "evals": {
+    "mechanical_pass": "129/130",
+    "full: real accepted": "24/24",
+    "full: mutants rejected": "45/48",
+    "full: decoy rejected (control)": "24/24",
+    "judge": "sonnet"
    },
    "reproved": {
     "theorems": 102,
@@ -175,6 +189,66 @@
     "theorems": 98,
     "in_mathlib": 0,
     "share": 0.0
+   }
+  },
+  {
+   "stem": "seed-putnam2025",
+   "label": "Putnam 2025 (Seed-Prover 1.5)",
+   "written_by": "AI",
+   "declarations": 493,
+   "theorems": 483,
+   "duplicate_share": 0.14285714285714285,
+   "long_proof_share": 0.11594202898550725,
+   "compress": null,
+   "evals": {
+    "mechanical_pass": "489/493",
+    "full: real accepted": "29/29",
+    "full: mutants rejected": "57/58",
+    "full: decoy rejected (control)": "29/29",
+    "judge": "sonnet"
+   }
+  },
+  {
+   "stem": "axiom-putnam2025",
+   "label": "Putnam 2025 (AxiomProver)",
+   "written_by": "AI",
+   "declarations": 517,
+   "theorems": 447,
+   "duplicate_share": 0.017897091722595078,
+   "long_proof_share": 0.11185682326621924,
+   "compress": null,
+   "evals": {
+    "mechanical_pass": "502/517",
+    "full: real accepted": "27/27",
+    "full: mutants rejected": "49/51",
+    "full: decoy rejected (control)": "27/27",
+    "judge": "sonnet"
+   }
+  },
+  {
+   "stem": "numina-putnam2025",
+   "label": "Putnam 2025 (Numina agent)",
+   "written_by": "AI",
+   "declarations": 364,
+   "theorems": 298,
+   "duplicate_share": 0.013422818791946308,
+   "long_proof_share": 0.1644295302013423,
+   "compress": {
+    "n": 1,
+    "accepted": 0,
+    "median_cut": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "median_length": 1970
+   },
+   "evals": {
+    "mechanical_pass": "345/364",
+    "full: real accepted": "26/27",
+    "full: mutants rejected": "47/50",
+    "full: decoy rejected (control)": "27/27",
+    "judge": "sonnet"
    }
   }
  ],

@@ -9,6 +9,7 @@ type Row = {
   duplicate_share: number;
   compress?: { n: number; accepted: number; median_cut: number; interval: [number, number]; median_length: number } | null;
   project_lines?: [number, number];
+  evals?: Record<string, string>;
 };
 type Pair = { problem: string; writer: string; tokens?: number; missing?: boolean; axioms?: string[] };
 type Tactics = { per_1k: Record<string, number>; automation_share: number };
@@ -264,6 +265,39 @@ export default function Meta() {
                 </td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="panel">
+        <h3>Can the AI explanations be trusted?</h3>
+        <p className="def">
+          Every page explains each result in plain English, written by an AI. These are our checks on those
+          explanations. Mechanical: every lemma and hypothesis an explanation names really exists and is used. Real
+          accepted: a second AI (the judge), shown a sample of explanations with their Lean statements, agrees they
+          match. Altered rejected: the judge spots when the statement has been subtly changed (a flipped inequality,
+          a dropped hypothesis).
+        </p>
+        <table className="tests">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Mechanical</th>
+              <th>Real accepted</th>
+              <th>Altered rejected</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.projects
+              .filter((r) => r.evals)
+              .map((r) => (
+                <tr key={r.stem}>
+                  <td style={{ color: colour(r.written_by) }}>{r.label}</td>
+                  <td className="num">{r.evals!["mechanical_pass"]}</td>
+                  <td className="num">{r.evals!["full: real accepted"]}</td>
+                  <td className="num">{r.evals!["full: mutants rejected"]}</td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </section>

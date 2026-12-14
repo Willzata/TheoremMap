@@ -21,6 +21,9 @@ PROJECTS = [  # stem, label, written by
     ("strongpnt", "Strong PNT (Gauss)", "AI"),
     ("pntplus", "PrimeNumberTheoremAnd", "people"),
     ("human-imo2025p1", "IMO 2025 P1 (compfiles)", "people"),
+    ("seed-putnam2025", "Putnam 2025 (Seed-Prover 1.5)", "AI"),
+    ("axiom-putnam2025", "Putnam 2025 (AxiomProver)", "AI"),
+    ("numina-putnam2025", "Putnam 2025 (Numina agent)", "AI"),
 ]
 
 
